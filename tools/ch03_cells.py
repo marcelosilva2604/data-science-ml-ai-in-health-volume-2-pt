@@ -197,7 +197,7 @@ print("⟦Per standard deviation: age|Por desvio padrão: idade⟧", round(full.
 new = np.array([[1, 70, 24, 1, 0, 0]])
 pred = full.get_prediction(new).summary_frame(alpha=0.05)
 print("⟦Fitted:|Ajustado:⟧", round(pred["mean"][0], 4), "; ⟦mean interval:|intervalo da média:⟧", round(pred["mean_ci_lower"][0], 4), "⟦to|a⟧", round(pred["mean_ci_upper"][0], 4), "; ⟦prediction interval:|intervalo de predição:⟧", round(pred["obs_ci_lower"][0], 4), "⟦to|a⟧", round(pred["obs_ci_upper"][0], 4))
-print("⟦Same woman, non-smoker:|Mesma mulher, não fumante:⟧", round(full.predict(np.array([[1, 70, 24, 0, 0, 0]]))[0], 4), "; ⟦moderately active non-smoker:|não fumante moderadamente ativa:⟧", round(full.predict(np.array([[1, 70, 24, 0, 1, 0]]))[0], 4))
+print("⟦Non-smoker, same age, BMI and activity:|Não fumante, mesma idade, IMC e atividade:⟧", round(full.predict(np.array([[1, 70, 24, 0, 0, 0]]))[0], 4), "; ⟦moderately active non-smoker:|não fumante moderadamente ativa:⟧", round(full.predict(np.array([[1, 70, 24, 0, 1, 0]]))[0], 4))
 ''')
 
 C["s10"] = R('''
@@ -375,7 +375,7 @@ EX[13] = ("One woman", "Uma mulher", R('''
 full = sm.OLS(bmd, sm.add_constant(np.column_stack([age, bmi, smoker, moderate, active]))).fit()
 pred = full.get_prediction(np.array([[1, 70, 24, 1, 0, 0]])).summary_frame(alpha=0.05)
 print("⟦Fitted:|Ajustado:⟧", round(pred["mean"][0], 4), "; ⟦mean:|média:⟧", round(pred["mean_ci_lower"][0], 4), round(pred["mean_ci_upper"][0], 4), "; ⟦one woman:|uma mulher:⟧", round(pred["obs_ci_lower"][0], 4), round(pred["obs_ci_upper"][0], 4))
-print("⟦Same woman, non-smoker:|Mesma mulher, não fumante:⟧", round(full.predict(np.array([[1, 70, 24, 0, 0, 0]]))[0], 4))
+print("⟦Non-smoker, same age, BMI and activity:|Não fumante, mesma idade, IMC e atividade:⟧", round(full.predict(np.array([[1, 70, 24, 0, 0, 0]]))[0], 4))
 '''))
 EX[14] = ("VIF and standard errors", "VIF e erros padrão", R('''
 # 1. ⟦VIF of the six predictors, and the standard error of age with and without years since menopause|VIF dos seis preditores e erro padrão da idade com e sem anos desde a menopausa⟧
