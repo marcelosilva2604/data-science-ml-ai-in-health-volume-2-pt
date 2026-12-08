@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CHAPTERS = {
     "01": ("ch01_bayesian_inference_en.ipynb", "ch01_inferencia_bayesiana_pt.ipynb", "1.13"),
     "02": ("ch02_bayesian_models_computation_en.ipynb", "ch02_modelos_bayesianos_calculo_pt.ipynb", "2.14"),
+    "03": ("ch03_linear_regression_en.ipynb", "ch03_regressao_linear_pt.ipynb", "3.14"),
 }
 
 

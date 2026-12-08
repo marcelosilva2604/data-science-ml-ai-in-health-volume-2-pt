@@ -18,10 +18,14 @@ ALL = [
      "Case: a hospital committee decides whether to keep a reduced-dose anticoagulant protocol for frail adults, from 80 new patients and a register of 400.", "chapters/ch01/ch01_bayesian_inference_en.ipynb"),
     ("ch02_en", "en", "Chapter 2", "Bayesian Models and Computation",
      "Case: a rehabilitation unit compares early mobilization with usual care after hip fracture surgery in 120 patients, with a grid and a Metropolis sampler.", "chapters/ch02/ch02_bayesian_models_computation_en.ipynb"),
+    ("ch03_en", "en", "Chapter 3", "Simple and Multiple Linear Regression",
+     "Case: a bone health clinic describes lumbar spine bone density in 360 postmenopausal women by age, body mass index, smoking, and activity, with least squares, intervals, nested models, and collinearity.", "chapters/ch03/ch03_linear_regression_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
      "Caso: uma unidade de reabilitação compara a mobilização precoce com o cuidado usual após cirurgia de fratura de quadril em 120 pacientes, com grade e amostrador de Metropolis.", "chapters/ch02/ch02_modelos_bayesianos_calculo_pt.ipynb"),
+    ("ch03_pt", "pt", "Capítulo 3", "Regressão Linear Simples e Múltipla",
+     "Caso: um ambulatório de saúde óssea descreve a densidade óssea da coluna lombar de 360 mulheres na pós-menopausa por idade, índice de massa corporal, tabagismo e atividade, com mínimos quadrados, intervalos, modelos aninhados e colinearidade.", "chapters/ch03/ch03_regressao_linear_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
