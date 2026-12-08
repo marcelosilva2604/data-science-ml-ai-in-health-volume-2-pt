@@ -14,6 +14,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 | Capítulo | Caso | Caderno | Página |
 |---|---|---|---|
 | 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori | Comissão de farmácia e terapêutica: um protocolo de anticoagulante em dose reduzida para adultos frágeis, 80 pacientes novos e um registro de 400 | `chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb` | `docs/ch01_pt.html` |
+| 2. Modelos Bayesianos e Cálculo | Unidade de reabilitação: mobilização precoce contra cuidado usual após cirurgia de fratura de quadril, 120 pacientes, uma grade e um amostrador de Metropolis | `chapters/ch02/ch02_modelos_bayesianos_calculo_pt.ipynb` | `docs/ch02_pt.html` |
 
 Mais capítulos serão listados aqui à medida que forem fechados.
 
