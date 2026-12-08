@@ -32,7 +32,7 @@ A **Parte A** percorre o caso do capítulo, o ambulatório de saúde óssea e a 
 **Modelo.** `bmd` é uma função linear dos preditores mais um erro de mesma variância para toda mulher. A regressão simples usa só `age`; a múltipla acrescenta `bmi`, `smoker` e duas indicadoras de `activity` (sedentary é a referência). Execute as células em ordem.
 """)
 
-FOOT = R("---\n*⟦Synthetic data (seed 5, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any bone health program.⟧⟦|Dados sintéticos (semente 5, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de qualquer programa de saúde óssea.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 5, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any bone health program.|Dados sintéticos (semente 5, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de qualquer programa de saúde óssea.⟧*")
 
 C = {}
 C["load"] = R('''

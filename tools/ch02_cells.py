@@ -32,7 +32,7 @@ A **Parte A** percorre o caso do capítulo, a mobilização precoce após cirurg
 **Modelo.** O logaritmo dos dias é normal em cada grupo, com média `mu` e desvio padrão `sigma`; as prioris são `mu ~ Normal(2, 1)` e `sigma ~ meia-normal(1)`. O amostrador trabalha com `l = log(sigma)`, de modo que o log da posteriori traz o termo extra `l` da mudança de variável.
 """)
 
-FOOT = R("---\n*⟦Synthetic data (seed 3, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any rehabilitation program.⟧⟦|Dados sintéticos (semente 3, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer programa de reabilitação.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 3, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any rehabilitation program.|Dados sintéticos (semente 3, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer programa de reabilitação.⟧*")
 
 C = {}
 C["load"] = R('''

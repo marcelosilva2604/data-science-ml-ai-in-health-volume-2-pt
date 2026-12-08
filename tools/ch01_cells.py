@@ -27,7 +27,7 @@ A **Parte A** percorre o caso do capítulo, um protocolo de anticoagulante em do
 **Dados.** `data/anticoag.csv`: 480 linhas, uma por paciente, e cinco colunas: `patient_id`, `period` (earlier = o registro com a dose padrão, new = o protocolo de dose reduzida), `age`, `bleed` (1 = sangramento maior nos seis meses, 0 = nenhum) e `months` (meses em risco: o tempo até o primeiro sangramento, ou 6).
 """)
 
-FOOT = R("---\n*⟦Synthetic data (seed 2, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any anticoagulant.⟧⟦|Dados sintéticos (semente 2, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer anticoagulante.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 2, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any anticoagulant.|Dados sintéticos (semente 2, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer anticoagulante.⟧*")
 
 
 def S(title_en, title_pt, q_en, q_pt):

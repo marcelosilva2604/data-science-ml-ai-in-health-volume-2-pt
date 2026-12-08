@@ -32,7 +32,7 @@ A **Parte A** percorre o caso do capítulo, o ambulatório de lípides e os trig
 **Modelos.** Primeiro `tg` sobre idade, sexo, IMC, álcool e diabetes; depois o log de `tg`, um termo quadrático do IMC, o produto de sexo e álcool, erros padrão robustos e seleção de variáveis. Execute as células em ordem.
 """)
 
-FOOT = R("---\n*⟦Synthetic data (seed 6, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any lipid program.⟧⟦|Dados sintéticos (semente 6, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de qualquer programa de lípides.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 6, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any lipid program.|Dados sintéticos (semente 6, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de qualquer programa de lípides.⟧*")
 
 C = {}
 C["load"] = R('''
@@ -53,7 +53,7 @@ n = len(df)
 print("⟦Patients:|Pacientes:⟧", n, "; ⟦men:|homens:⟧", int(df["male"].sum()), "; ⟦diabetes:|diabetes:⟧", int(df["diabetes"].sum()), "; ⟦no alcohol:|sem álcool:⟧", int((df["alcohol"] == 0).sum()))
 print("TG: ⟦mean|média⟧", round(df["tg"].mean(), 1), ", ⟦standard deviation|desvio padrão⟧", round(df["tg"].std(), 1), ", ⟦median|mediana⟧", df["tg"].median(), ", ⟦range|faixa⟧", df["tg"].min(), "-", df["tg"].max())
 print("TG >= 200:", int((df["tg"] >= 200).sum()), "; >= 500:", int((df["tg"] >= 500).sum()), "; ⟦skewness of TG and of log TG:|assimetria de TG e do log de TG:⟧", round(stats.skew(df["tg"]), 2), round(stats.skew(df["ltg"]), 2))
-df["bmi_band"] = pd.cut(df["bmi"], [0, 25, 30, 100], labels=["<25", "25-30", ">=30"])
+df["bmi_band"] = np.where(df["bmi"] < 25, "<25", np.where(df["bmi"] < 30, "25 to <30", ">=30"))
 ''')
 C["s3"] = R('''
 # 1. ⟦First model: TG in mg/dL on age, sex, BMI, alcohol and diabetes|Primeiro modelo: TG em mg/dL sobre idade, sexo, IMC, álcool e diabetes⟧
@@ -65,11 +65,28 @@ print(M0.params.round(2).to_dict())
 infl = M0.get_influence()
 standardized = infl.resid_studentized_internal
 print("⟦Skewness:|Assimetria:⟧", round(stats.skew(M0.resid), 2), "; ⟦excess kurtosis:|curtose em excesso:⟧", round(stats.kurtosis(M0.resid), 1), "; |std. resid| > 3:", int((abs(standardized) > 3).sum()), "(⟦expected|esperado⟧", round(2 * stats.norm.sf(3) * n, 1), ")")
-print("⟦Residual standard deviation by BMI band:|Desvio padrão dos resíduos por faixa de IMC:⟧", pd.Series(M0.resid).groupby(df["bmi_band"], observed=True).std().round(1).to_dict())
+print("⟦Residual standard deviation by BMI band:|Desvio padrão dos resíduos por faixa de IMC:⟧", pd.Series(M0.resid).groupby(df["bmi_band"]).std().round(1).to_dict())
 
 # 3. ⟦Leverage: the mean is p / n|Alavancagem: a média é p / n⟧
 leverage = infl.hat_matrix_diag
 print("⟦Mean leverage =|Alavancagem média =⟧", round(leverage.mean(), 5), "; p / n =", round(6 / n, 5), "; ⟦leverage > 2p/n:|alavancagem > 2p/n:⟧", int((leverage > 12 / n).sum()))
+''')
+C["s3b"] = R('''
+# 1. ⟦The diagnostic plots of the first model: residuals against fitted values and the normal quantile plot|Os gráficos de diagnóstico do primeiro modelo: resíduos contra valores ajustados e gráfico de quantis normais⟧
+import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2))
+axes[0].scatter(M0.fittedvalues, standardized, s=6, color="gray")
+axes[0].axhline(0, color="black", lw=0.8)
+axes[0].set_xlabel("⟦fitted value|valor ajustado⟧")
+axes[0].set_ylabel("⟦standardized residual|resíduo padronizado⟧")
+q = stats.probplot(standardized, dist="norm")
+axes[1].scatter(q[0][0], q[0][1], s=6, color="gray")
+axes[1].plot([-3, 3], [-3, 3], color="black", lw=0.8)
+axes[1].set_xlabel("⟦normal quantile|quantil normal⟧")
+axes[2].scatter(leverage, standardized, s=4 + 600 * infl.cooks_distance[0], color="lightgray", edgecolor="black", lw=0.3)
+axes[2].set_xlabel("⟦leverage|alavancagem⟧")
+plt.tight_layout()
+plt.show()
 ''')
 C["s4"] = R('''
 # 1. ⟦Cook's distance: the five largest|Distância de Cook: as cinco maiores⟧
@@ -91,7 +108,7 @@ M1 = smf.ols("ltg ~ age + male + bmi + alcohol + diabetes", df).fit()
 infl1 = M1.get_influence()
 print("R2 =", round(M1.rsquared, 3), "; ⟦residual standard error =|erro padrão residual =⟧", round(np.sqrt(M1.scale), 3))
 print("⟦Skewness of the residuals:|Assimetria dos resíduos:⟧", round(stats.skew(M1.resid), 2), "; ⟦excess kurtosis:|curtose em excesso:⟧", round(stats.kurtosis(M1.resid), 2), "; |std. resid| > 3:", int((abs(infl1.resid_studentized_internal) > 3).sum()), "; ⟦largest Cook:|maior Cook:⟧", round(infl1.cooks_distance[0].max(), 3))
-print("⟦Residual standard deviation by band:|Desvio padrão dos resíduos por faixa:⟧", pd.Series(M1.resid).groupby(df["bmi_band"], observed=True).std().round(3).to_dict())
+print("⟦Residual standard deviation by band:|Desvio padrão dos resíduos por faixa:⟧", pd.Series(M1.resid).groupby(df["bmi_band"]).std().round(3).to_dict())
 
 # 2. ⟦Coefficients as ratios of geometric means, with 95% intervals|Coeficientes como razões de médias geométricas, com intervalos de 95%⟧
 ci = M1.conf_int()
@@ -107,7 +124,7 @@ print("⟦Geometric mean:|Média geométrica:⟧", round(geometric, 1), "; ⟦sm
 ''')
 C["s6"] = R('''
 # 1. ⟦Mean residual of the straight-line model by BMI band|Resíduo médio do modelo de reta por faixa de IMC⟧
-print(pd.Series(M1.resid).groupby(df["bmi_band"], observed=True).mean().round(3).to_dict())
+print(pd.Series(M1.resid).groupby(df["bmi_band"]).mean().round(3).to_dict())
 
 # 2. ⟦Squared term of the centered BMI and its partial F test|Termo quadrático do IMC centrado e seu teste F parcial⟧
 M2 = smf.ols("ltg ~ age + male + bmic + I(bmic**2) + alcohol + diabetes", df).fit()
@@ -126,6 +143,20 @@ M2s = smf.ols("ltg ~ age + male + bmi + h25 + h30 + h35 + alcohol + diabetes", d
 F_sp = ((M1.ssr - M2s.ssr) / 3) / (M2s.ssr / M2s.df_resid)
 slopes = [M2s.params["bmi"], M2s.params["bmi"] + M2s.params["h25"], M2s.params["bmi"] + M2s.params["h25"] + M2s.params["h30"], M2s.params["bmi"] + M2s.params["h25"] + M2s.params["h30"] + M2s.params["h35"]]
 print("⟦Slopes by segment:|Inclinações por segmento:⟧", [round(float(s), 3) for s in slopes], "; F =", round(F_sp, 1), "⟦on 3 and|com 3 e⟧", int(M2s.df_resid), "; ⟦adjusted R2:|R2 ajustado:⟧", round(M2s.rsquared_adj, 3))
+
+# 5. ⟦Influence in the final model: the largest Cook's distance|Influência no modelo final: a maior distância de Cook⟧
+formula = "ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"
+Mf = smf.ols(formula, df).fit()
+inf_f = Mf.get_influence()
+cook_f = inf_f.cooks_distance[0]
+k = int(np.argmax(cook_f))
+print("⟦Largest Cook's distance:|Maior distância de Cook:⟧", round(cook_f[k], 3), "; ⟦patient|paciente⟧", df["patient_id"][k], ": BMI", df["bmi"][k], ", TG", df["tg"][k], ", ⟦leverage|alavancagem⟧", round(inf_f.hat_matrix_diag[k], 3), ", ⟦standardized residual|resíduo padronizado⟧", round(inf_f.resid_studentized_internal[k], 2), "; ⟦next:|seguinte:⟧", round(np.sort(cook_f)[-2], 3))
+print("⟦Fitted TG for this patient:|TG ajustado para este paciente:⟧", round(float(np.exp(Mf.fittedvalues[k]))))
+Mw = smf.ols(formula, df[df["patient_id"] != 421]).fit()
+for name in ["I(bmic ** 2)", "diabetes", "male:alcohol"]:
+    print(name, ":", round(Mf.params[name], 5), "→ ⟦without patient 421:|sem o paciente 421:⟧", round(Mw.params[name], 5))
+d40 = 12
+print("⟦Ratio at BMI 40 against 28: with and without|Razão no IMC 40 contra 28: com e sem⟧", round(float(np.exp(Mf.params["bmic"] * d40 + Mf.params["I(bmic ** 2)"] * d40 ** 2)), 2), round(float(np.exp(Mw.params["bmic"] * d40 + Mw.params["I(bmic ** 2)"] * d40 ** 2)), 2))
 ''')
 C["s7"] = R('''
 # 1. ⟦Alcohol by sex|Álcool por sexo⟧
@@ -146,7 +177,7 @@ print("⟦Ratio men/women at no alcohol and at ten drinks:|Razão homens/mulhere
 ''')
 C["s8"] = R('''
 # 1. ⟦Spread of the residuals of the final model by BMI band|Dispersão dos resíduos do modelo final por faixa de IMC⟧
-print(pd.Series(M3.resid).groupby(df["bmi_band"], observed=True).std().round(3).to_dict())
+print(pd.Series(M3.resid).groupby(df["bmi_band"]).std().round(3).to_dict())
 
 # 2. ⟦Standard errors: usual, HC0 and HC3|Erros padrão: usual, HC0 e HC3⟧
 formula = "ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"
@@ -167,6 +198,25 @@ for k in range(1000):
     boot.append([b["I(bmic ** 2)"], b["male:alcohol"]])
 boot = np.array(boot)
 print("⟦Bootstrap standard deviation: square|Desvio padrão bootstrap: quadrado⟧", round(boot[:, 0].std(), 5), "; ⟦interaction|interação⟧", round(boot[:, 1].std(), 5), "; ⟦percentile interval of the interaction:|intervalo percentílico da interação:⟧", np.percentile(boot[:, 1], [2.5, 97.5]).round(4))
+
+# 4. ⟦The same standard errors without patient 421, and the bootstrap by whether the resample contains him|Os mesmos erros padrão sem o paciente 421, e o bootstrap conforme a reamostra o contenha⟧
+without = df[df["patient_id"] != 421]
+for kind in ["nonrobust", "HC0", "HC3"]:
+    m = smf.ols(formula, without).fit(cov_type=kind)
+    print(kind, "⟦without 421:|sem o 421:⟧", round(float(m.bse["I(bmic ** 2)"]), 5))
+m3w = smf.ols(formula, without).fit(cov_type="HC3")
+print("HC3 ⟦interval of the square without 421:|intervalo do quadrado sem o 421:⟧", m3w.conf_int().loc["I(bmic ** 2)"].round(4).to_list())
+rng = np.random.default_rng(41)
+with_421 = []
+without_421 = []
+for k in range(1000):
+    i = rng.integers(0, n, n)
+    b = smf.ols(formula, df.iloc[i]).fit().params["I(bmic ** 2)"]
+    if (df["patient_id"].to_numpy()[i] == 421).any():
+        with_421.append(b)
+    else:
+        without_421.append(b)
+print("⟦resamples with 421:|reamostras com o 421:⟧", len(with_421), "⟦mean|média⟧", round(np.mean(with_421), 5), "; ⟦without:|sem:⟧", len(without_421), "⟦mean|média⟧", round(np.mean(without_421), 5))
 ''')
 C["s9"] = R('''
 # 1. ⟦The eleven candidates in one model|As onze candidatas em um só modelo⟧
@@ -241,7 +291,7 @@ print("R2 =", round(mh.rsquared, 3), "; n =", n, "; ⟦coefficients:|coeficiente
 
 SECTIONS = [
     ("4.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("4.3", "Residuals, leverage, and Cook's distance", "Resíduos, alavancagem e distância de Cook", "Does a first model for triglycerides meet the assumptions?", "Um primeiro modelo para triglicerídeos cumpre os pressupostos?", "s3"),
+    ("4.3", "Residuals, leverage, and Cook's distance", "Resíduos, alavancagem e distância de Cook", "Does a first model for triglycerides meet the assumptions?", "Um primeiro modelo para triglicerídeos cumpre os pressupostos?", ["s3", "s3b"]),
     ("4.4", "Influence", "Influência", "Do a few patients determine the result?", "Poucos pacientes determinam o resultado?", "s4"),
     ("4.5", "Transforming the outcome: the log of triglycerides", "Transformando o desfecho: o log dos triglicerídeos", "Does the log scale repair the model, and how are its coefficients read?", "A escala log repara o modelo, e como se leem seus coeficientes?", "s5"),
     ("4.6", "Nonlinear terms: squares and splines", "Termos não lineares: quadrados e splines", "Is the association with body mass index a straight line?", "A associação com o índice de massa corporal é uma reta?", "s6"),
@@ -257,14 +307,14 @@ EX[1] = ("First model and residuals", "Primeiro modelo e resíduos", R('''
 M0 = smf.ols("tg ~ age + male + bmi + alcohol + diabetes", df).fit()
 st = M0.get_influence().resid_studentized_internal
 print("R2 =", round(M0.rsquared, 3), "; s =", round(np.sqrt(M0.scale), 1), "; ⟦skewness|assimetria⟧", round(stats.skew(M0.resid), 2), "; ⟦excess kurtosis|curtose em excesso⟧", round(stats.kurtosis(M0.resid), 1), "; |std| > 3:", int((abs(st) > 3).sum()))
-print(pd.Series(M0.resid).groupby(df["bmi_band"], observed=True).std().round(1).to_dict(), df["bmi_band"].value_counts().sort_index().to_dict())
+print(pd.Series(M0.resid).groupby(df["bmi_band"]).std().round(1).to_dict(), df["bmi_band"].value_counts().sort_index().to_dict())
 '''))
 EX[2] = ("Leverage", "Alavancagem", R('''
 # 1. ⟦Mean leverage and the patients above 2p/n|Alavancagem média e os pacientes acima de 2p/n⟧
 M0 = smf.ols("tg ~ age + male + bmi + alcohol + diabetes", df).fit()
 lev = M0.get_influence().hat_matrix_diag
 print("⟦mean|média⟧", round(lev.mean(), 5), "; p/n =", round(6 / n, 5), "; ⟦above 2p/n:|acima de 2p/n:⟧", int((lev > 12 / n).sum()))
-print([(int(df["patient_id"][i]), round(float(lev[i]), 3)) for i in np.argsort(-lev)[:5]])
+print([(int(df["patient_id"][i]), round(float(lev[i]), 3)) for i in np.argsort(-lev) if lev[i] > 12 / n])
 '''))
 EX[3] = ("Cook's distance and the deletion formula", "Distância de Cook e a fórmula de exclusão", R('''
 # 1. ⟦Cook's distance and the formula b - b(i) = (X'X)^-1 x_i e_i / (1 - h_i) for patient 106|Distância de Cook e a fórmula b - b(i) = (X'X)^-1 x_i e_i / (1 - h_i) para o paciente 106⟧
@@ -388,7 +438,7 @@ for b in range(200):
                 break
     for c in cur:
         counts[c] = counts[c] + 1
-print({c: round(v / 200, 2) for c, v in counts.items()})
+print({c: round(v / 200 + 1e-9, 2) for c, v in counts.items()})
 '''))
 EX[14] = ("A pure-noise outcome", "Um desfecho de puro ruído", R('''
 # 1. ⟦Pure noise regressed on the eleven candidates, 1,000 times|Puro ruído regredido sobre as onze candidatas, 1.000 vezes⟧
@@ -405,6 +455,18 @@ for k in range(1000):
     total = total + (p < 0.05).sum()
 print(hit / 1000, total / 1000)
 '''))
+EX[15] = ("Influence in the final model", "Influência no modelo final", R('''
+# 1. ⟦Cook's distance of the final model and the model without the most influential patient|Distância de Cook do modelo final e o modelo sem o paciente mais influente⟧
+formula = "ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"
+Mf = smf.ols(formula, df).fit()
+cook_f = Mf.get_influence().cooks_distance[0]
+k = int(np.argmax(cook_f))
+print(int(df["patient_id"][k]), round(float(cook_f[k]), 3))
+Mw = smf.ols(formula, df.drop(index=k)).fit()
+print(round(Mf.params["I(bmic ** 2)"], 5), round(Mw.params["I(bmic ** 2)"], 5), round(float(np.exp(Mf.params["bmic"] * 12 + Mf.params["I(bmic ** 2)"] * 144)), 2), round(float(np.exp(Mw.params["bmic"] * 12 + Mw.params["I(bmic ** 2)"] * 144)), 2))
+for kind in ["nonrobust", "HC0", "HC3"]:
+    print(kind, round(float(smf.ols(formula, df).fit(cov_type=kind).bse["I(bmic ** 2)"]), 5), round(float(smf.ols(formula, df.drop(index=k)).fit(cov_type=kind).bse["I(bmic ** 2)"]), 5))
+'''))
 
 
 def cells(lang_unused=None):
@@ -417,7 +479,7 @@ def cells(lang_unused=None):
         for k in (key if isinstance(key, list) else [key]):
             part_a.append(("code", C[k]))
     exs = []
-    for k in range(1, 15):
+    for k in range(1, 16):
         t_en, t_pt, code = EX[k]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((k, title, code, tex_to_md(items[k - 1], LANG)))
