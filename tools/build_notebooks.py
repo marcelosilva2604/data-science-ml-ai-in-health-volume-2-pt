@@ -1,0 +1,49 @@
+"""Build the companion notebooks of Volume 2 (one language per repository, see tools/LANG).
+
+Companion, not the book: code and numeric results only. One code cell per book section that has a calculation, headed by the
+book's own number and title, then one cell per exercise with its written solution.
+Run from the repository root:  python tools/build_notebooks.py [01 02 ...]
+"""
+from pathlib import Path
+import importlib
+import sys
+import nbformat as nbf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import LANG, R
+
+ROOT = Path(__file__).resolve().parents[1]
+CHAPTERS = {
+    "01": ("ch01_bayesian_inference_en.ipynb", "ch01_inferencia_bayesiana_pt.ipynb", "1.13"),
+    "02": ("ch02_bayesian_models_computation_en.ipynb", "ch02_modelos_bayesianos_calculo_pt.ipynb", "2.14"),
+}
+
+
+def build(num):
+    mod = importlib.import_module("ch%s_cells" % num)
+    en_name, pt_name, ex_num = CHAPTERS[num]
+    cells = []
+    md = lambda s: cells.append(nbf.v4.new_markdown_cell(s.strip("\n")))
+    code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip("\n")))
+    md(mod.HEAD)
+    part_a, exs = mod.cells()
+    for kind, text in part_a:
+        (md if kind == "md" else code)(text)
+    md("## Part B. Exercise solutions" if LANG == "en" else "## Parte B. Soluções dos exercícios")
+    for k, title, block, sol in exs:
+        md("### %s %s %d. %s" % (ex_num, "Exercise" if LANG == "en" else "Exercício", k, title))
+        md(sol)
+        if block:
+            code(block)
+    md(mod.FOOT)
+    nb = nbf.v4.new_notebook()
+    nb.cells = cells
+    nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
+    out = ROOT / "chapters" / ("ch" + num) / (en_name if LANG == "en" else pt_name)
+    nbf.write(nb, out)
+    print("wrote", out.name, len(cells), "cells")
+
+
+if __name__ == "__main__":
+    for num in (sys.argv[1:] or sorted(CHAPTERS)):
+        build(num)

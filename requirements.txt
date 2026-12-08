@@ -1,0 +1,11 @@
+# Tested with Python 3.12.12. These are the versions with which every notebook was run and every printed number checked.
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+jupyterlab==4.6.3
+ipykernel==7.3.0
+nbformat==5.11.1
+nbconvert==7.17.1

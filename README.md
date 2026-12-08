@@ -11,7 +11,11 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 
 ## Capítulos
 
-Os capítulos serão listados aqui à medida que forem fechados.
+| Capítulo | Caso | Caderno | Página |
+|---|---|---|---|
+| 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori | Comissão de farmácia e terapêutica: um protocolo de anticoagulante em dose reduzida para adultos frágeis, 80 pacientes novos e um registro de 400 | `chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb` | `docs/ch01_pt.html` |
+
+Mais capítulos serão listados aqui à medida que forem fechados.
 
 ## Estrutura
 
