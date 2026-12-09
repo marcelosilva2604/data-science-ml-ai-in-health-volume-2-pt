@@ -14,7 +14,7 @@ HEAD = R("""
 
 ## Part A. The case
 
-**Data.** `data/catheters.csv`: 600 rows, one per catheter, and eight columns: `patient_id`, `age`, `male`, `pn` (parenteral nutrition), `tunneled`, `neutropenia`, `lock_start` (day an antibiotic lock was started, 0 if none), `time_days` and `status` (0 censored, 1 infection, 2 removal or death).
+**Data.** `data/catheters.csv`: 600 rows, one per catheter, and nine columns: `patient_id`, `age`, `male`, `pn` (parenteral nutrition), `tunneled`, `neutropenia`, `lock_start` (day an antibiotic lock was started, 0 if none), `time_days` and `status` (0 censored, 1 infection, 2 removal or death).
 
 **Methods.** The Cox model is fitted with `statsmodels`; the partial likelihood, the Breslow baseline, the Schoenfeld test, the Aalen-Johansen estimate, the split of follow-up and the subsets are written out in loops. Run the cells in order.
 """) if LANG == "en" else R("""
@@ -27,7 +27,7 @@ A **Parte A** percorre o caso do capítulo, o tempo até a primeira infecção d
 
 ## Parte A. O caso
 
-**Dados.** `data/catheters.csv`: 600 linhas, uma por cateter, e oito colunas: `patient_id`, `age`, `male`, `pn` (nutrição parenteral), `tunneled`, `neutropenia`, `lock_start` (dia em que uma trava de antibiótico foi iniciada, 0 se nenhuma), `time_days` e `status` (0 censurado, 1 infecção, 2 retirada ou óbito).
+**Dados.** `data/catheters.csv`: 600 linhas, uma por cateter, e nove colunas: `patient_id`, `age`, `male`, `pn` (nutrição parenteral), `tunneled`, `neutropenia`, `lock_start` (dia em que uma trava de antibiótico foi iniciada, 0 se nenhuma), `time_days` e `status` (0 censurado, 1 infecção, 2 retirada ou óbito).
 
 **Métodos.** O modelo de Cox é ajustado com o `statsmodels`; a verossimilhança parcial, o basal de Breslow, o teste de Schoenfeld, a estimativa de Aalen-Johansen, a divisão do seguimento e os subconjuntos são escritos em laços. Execute as células em ordem.
 """)
@@ -36,6 +36,7 @@ FOOT = R("---\n*⟦Synthetic data (seed 10, `generate_data.py`). Teaching values
 C = {}
 C["load"] = R('''
 # 1. ⟦Read the file: one row is one catheter|Leia o arquivo: uma linha é um cateter⟧
+import warnings
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -79,6 +80,8 @@ for it in range(5):
         info = info + dj * (s2 / s0 - (s1 / s0) ** 2)
     print("⟦iteration|iteração⟧", it, ": b =", round(b, 5), ", ⟦log partial likelihood|log-verossimilhança parcial⟧ =", round(loglik, 3), ", ⟦score|escore⟧ =", round(score, 3), ", ⟦information|informação⟧ =", round(info, 3))
     b = b + score / info
+newton_b = b
+newton_info = info
 
 # 2. ⟦Check against the software|Confira com o programa⟧
 fit1 = sm.PHReg(d["time_days"], d[["tunneled"]], status=d["inf"], ties="breslow").fit()
@@ -108,13 +111,18 @@ for i in np.where(d["inf"].to_numpy() == 1)[0]:
 print("C =", round(conc / pairs, 3))
 
 # 4. ⟦Breslow baseline and the probability of being infection-free for four profiles|Basal de Breslow e a probabilidade de estar sem infecção em quatro perfis⟧
-bch = fit_b.baseline_cumulative_hazard[0]
+infection_days = np.unique(T[d["inf"].to_numpy() == 1])
+weights_b = np.exp(d[X].to_numpy() @ fit_b.params)
+H0_all = []
+for u in infection_days:
+    H0_all.append(((T == u) & (d["inf"].to_numpy() == 1)).sum() / weights_b[T >= u].sum())
+H0_all = np.cumsum(H0_all)
 profiles = {"6y, no PN, non-tunneled": [0, 0, 0, 0], "6y, no PN, tunneled": [0, 0, 1, 0], "6y, PN, tunneled": [0, 1, 1, 0], "6y, PN, neutropenia, non-tunneled": [0, 1, 0, 1]}
 for label in profiles:
     risk = np.exp(np.array(profiles[label]) @ fit_b.params)
     probs = []
     for day in [90, 180, 365]:
-        H0 = bch[1][bch[0] <= day][-1]
+        H0 = H0_all[infection_days <= day][-1]
         probs.append(round(float(np.exp(-H0 * risk)), 3))
     print(label, probs)
 
@@ -125,7 +133,7 @@ print("age^2:", round(fit_sq.params[-1], 3), round(fit_sq.bse[-1], 3), ", LR =",
 d["age_group"] = pd.cut(d["age"], [0, 2, 6, 12, 18], right=False, labels=["<2", "2-5", "6-11", "12-17"])
 dummies = pd.get_dummies(d["age_group"], prefix="a", dtype=float).drop(columns=["a_<2"])
 fit_g = sm.PHReg(d["time_days"], pd.concat([dummies, d[["pn", "tunneled", "neutropenia"]]], axis=1), status=d["inf"], ties="efron").fit()
-print("⟦age groups against under 2, HR:|faixas etárias contra menores de 2, HR:⟧", np.round(np.exp(fit_g.params[:3]), 3), "; ⟦categories against line, LR on 2 df:|categorias contra a reta, RV com 2 gl:⟧", round(2 * (fit_g.llf - fit.llf), 2), round(stats.chi2.sf(2 * (fit_g.llf - fit.llf), 2), 3))
+print("⟦age groups against under 2, HR:|faixas etárias contra menores de 2, HR:⟧", np.round(np.exp(fit_g.params[:3]), 3))
 
 # 6. ⟦Logistic regression instead of Cox: complete follow-up only|Regressão logística em vez de Cox: só seguimento completo⟧
 complete = d[(d["time_days"] >= 365) | (d["inf"] == 1)].copy()
@@ -174,11 +182,11 @@ split30 = pd.DataFrame(rows, columns=["start", "stop", "event", "age5", "pn", "t
 split30["neu_early"] = split30["neutropenia"] * split30["early"]
 split30["neu_late"] = split30["neutropenia"] * (1 - split30["early"])
 cols_split = ["age5", "pn", "tunneled", "neu_early", "neu_late"]
-fit_split = sm.PHReg(split30["stop"], split30[cols_split], status=split30["event"], entry=split30["start"], ties="efron").fit()
+fit_split = sm.PHReg(split30["stop"], split30[cols_split], status=split30["event"], entry=split30["start"] + 0.5, ties="efron").fit()
 ci_s = fit_split.conf_int()
 for i in [3, 4]:
     print(cols_split[i], ": HR =", round(np.exp(fit_split.params[i]), 2), "(", round(np.exp(ci_s[i, 0]), 2), ",", round(np.exp(ci_s[i, 1]), 2), ")")
-fit_same = sm.PHReg(split30["stop"], split30[["age5", "pn", "tunneled", "neutropenia"]], status=split30["event"], entry=split30["start"], ties="efron").fit()
+fit_same = sm.PHReg(split30["stop"], split30[["age5", "pn", "tunneled", "neutropenia"]], status=split30["event"], entry=split30["start"] + 0.5, ties="efron").fit()
 lr_split = 2 * (fit_split.llf - fit_same.llf)
 print("⟦LR for equal effects:|RV para efeitos iguais:⟧", round(lr_split, 2), ", p =", round(stats.chi2.sf(lr_split, 1), 4))
 print("⟦infections in the first 30 days:|infecções nos primeiros 30 dias:⟧", int(split30[split30["early"] == 1]["event"].sum()), "; ⟦with neutropenia:|com neutropenia:⟧", int(split30[(split30["early"] == 1) & (split30["neutropenia"] == 1)]["event"].sum()))
@@ -283,12 +291,13 @@ for label, xprof in [("non-tunneled, no PN", [0, 0, 0, 0]), ("tunneled, no PN", 
     H2 = 0.0
     c_inf = 0.0
     c_rem = 0.0
+    S_now = 1.0
     for j in range(len(ut)):
         if ut[j] > 365:
             break
-        S_now = np.exp(-(H1 + H2))
         c_inf = c_inf + S_now * dH1[j] * e1
         c_rem = c_rem + S_now * dH2[j] * e2
+        S_now = S_now * (1 - dH1[j] * e1 - dH2[j] * e2)
         H1 = H1 + dH1[j] * e1
         H2 = H2 + dH2[j] * e2
     print(label, ": 365 ⟦days: CIF infection|dias: CIF infecção⟧", round(c_inf, 3), ", ⟦removal|retirada⟧", round(c_rem, 3), ", 1 - S ⟦infection only|só infecção⟧", round(1 - np.exp(-H1), 3))
@@ -310,7 +319,7 @@ for r in d.itertuples():
     else:
         rows.append((r.patient_id, 0, r.time_days, 0, r.inf, r.age5, r.pn, r.tunneled, r.neutropenia))
 long = pd.DataFrame(rows, columns=["id", "start", "stop", "lock", "event", "age5", "pn", "tunneled", "neutropenia"])
-fit_td = sm.PHReg(long["stop"], long[X + ["lock"]], status=long["event"], entry=long["start"], ties="efron").fit()
+fit_td = sm.PHReg(long["stop"], long[X + ["lock"]], status=long["event"], entry=long["start"] + 0.5, ties="efron").fit()
 ci_t = fit_td.conf_int()
 print("⟦time-dependent HR of the lock:|HR da trava dependente do tempo:⟧", round(np.exp(fit_td.params[-1]), 3), "(", round(np.exp(ci_t[-1, 0]), 3), ",", round(np.exp(ci_t[-1, 1]), 3), ") , p =", round(fit_td.pvalues[-1], 3))
 on = long[long["lock"] == 1]
@@ -339,7 +348,10 @@ for size in [100, 200, 400]:
         sub = d.iloc[rng.choice(n, size, replace=False)]
         n_events_sub.append(sub["inf"].sum())
         try:
-            estimates.append(sm.PHReg(sub["time_days"], sub[X], status=sub["inf"], ties="efron").fit().params[2])
+            with warnings.catch_warnings():
+                warnings.simplefilter("error")
+                one_fit = sm.PHReg(sub["time_days"], sub[X], status=sub["inf"], ties="efron").fit()
+            estimates.append(one_fit.params[2])
         except Exception:
             pass
     estimates = np.array(estimates)
@@ -359,7 +371,7 @@ for r in long.itertuples():
             rows.append((a, b, r.event if b == r.stop else 0, r.age5, r.pn, r.tunneled, r.neutropenia * flag, r.neutropenia * (1 - flag), r.lock))
 final = pd.DataFrame(rows, columns=["start", "stop", "event", "age5", "pn", "tunneled", "neu_early", "neu_late", "lock"])
 cols_final = ["age5", "pn", "tunneled", "neu_early", "neu_late", "lock"]
-fit_final = sm.PHReg(final["stop"], final[cols_final], status=final["event"], entry=final["start"], ties="efron").fit()
+fit_final = sm.PHReg(final["stop"], final[cols_final], status=final["event"], entry=final["start"] + 0.5, ties="efron").fit()
 ci_f = fit_final.conf_int()
 for i in range(6):
     print(cols_final[i], ": HR =", round(np.exp(fit_final.params[i]), 2), "(", round(np.exp(ci_f[i, 0]), 2), "to", round(np.exp(ci_f[i, 1]), 2), ")")
@@ -385,13 +397,13 @@ print(np.round(np.exp(fit.params), 3), np.round(np.exp(fit_b.params), 3), round(
 ''')
 ex(4, "Partial likelihood and Newton", "Verossimilhança parcial e Newton", '''
 # 1. ⟦Final estimate and standard error (cell of Section 8.2)|Estimativa final e erro padrão (célula da Seção 8.2)⟧
-print(round(b, 5), round(1 / np.sqrt(info), 4))
+print(round(newton_b, 5), round(1 / np.sqrt(newton_info), 4))
 ''')
 ex(5, "Baseline and predicted probabilities", "Basal e probabilidades previstas", '''
 # 1. ⟦Probabilities of being infection-free for a 6-year-old child with PN, with and without a tunneled catheter|Probabilidades de estar sem infecção para uma criança de 6 anos com PN, com e sem cateter tunelizado⟧
 for tun in [0, 1]:
     risk = np.exp(np.array([0, 1, tun, 0]) @ fit_b.params)
-    print("tunneled", tun, [round(float(np.exp(-bch[1][bch[0] <= day][-1] * risk)), 3) for day in [90, 180, 365]])
+    print("tunneled", tun, [round(float(np.exp(-H0_all[infection_days <= day][-1] * risk)), 3) for day in [90, 180, 365]])
 ''')
 ex(6, "Schoenfeld test", "Teste de Schoenfeld", '''
 # 1. ⟦Slope of the scaled residual of neutropenia on log time (cell of Section 8.4)|Inclinação do resíduo escalado da neutropenia sobre o log do tempo (célula da Seção 8.4)⟧
@@ -444,7 +456,7 @@ print(round(np.exp(fit_male.params[-1]), 3), np.round(np.exp(fit_male.conf_int()
 ''')
 ex(18, "Subsets of the file", "Subconjuntos do arquivo", '''
 # 1. ⟦Standard deviation and middle 95% of the tunneled coefficient (cell of Section 8.9)|Desvio padrão e 95% centrais do coeficiente do tunelizado (célula da Seção 8.9)⟧
-print(size, round(estimates.std(), 3), np.round(np.percentile(estimates, [2.5, 97.5]), 2))
+print(size, "⟦fits that converged:|ajustes que convergiram:⟧", len(estimates), round(estimates.std(), 3), np.round(np.percentile(estimates, [2.5, 97.5]), 2))
 ''')
 
 SECTIONS = [

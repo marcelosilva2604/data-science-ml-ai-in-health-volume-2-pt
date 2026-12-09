@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 8. O Modelo de Riscos Proporcionais de Cox</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c64aaeb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5293ea97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7814,13 +7814,13 @@ a.anchor-link {
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
 <p>A <strong>Parte A</strong> percorre o caso do capítulo, o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
-<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/catheters.csv</code>: 600 linhas, uma por cateter, e oito colunas: <code>patient_id</code>, <code>age</code>, <code>male</code>, <code>pn</code> (nutrição parenteral), <code>tunneled</code>, <code>neutropenia</code>, <code>lock_start</code> (dia em que uma trava de antibiótico foi iniciada, 0 se nenhuma), <code>time_days</code> e <code>status</code> (0 censurado, 1 infecção, 2 retirada ou óbito).</p>
+<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/catheters.csv</code>: 600 linhas, uma por cateter, e nove colunas: <code>patient_id</code>, <code>age</code>, <code>male</code>, <code>pn</code> (nutrição parenteral), <code>tunneled</code>, <code>neutropenia</code>, <code>lock_start</code> (dia em que uma trava de antibiótico foi iniciada, 0 se nenhuma), <code>time_days</code> e <code>status</code> (0 censurado, 1 infecção, 2 retirada ou óbito).</p>
 <p><strong>Métodos.</strong> O modelo de Cox é ajustado com o <code>statsmodels</code>; a verossimilhança parcial, o basal de Breslow, o teste de Schoenfeld, a estimativa de Aalen-Johansen, a divisão do seguimento e os subconjuntos são escritos em laços. Execute as células em ordem.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be3825bd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a596cda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1508bcff">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c941205">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7839,6 +7839,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Leia o arquivo: uma linha é um cateter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
@@ -7880,7 +7881,7 @@ pn 220 ; tunneled 288 ; neutropenia 109 ; trava recebida: 225 ; dia mediano de i
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0236e72d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62746ee6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7890,7 +7891,7 @@ pn 220 ; tunneled 288 ; neutropenia 109 ; trava recebida: 225 ; dia mediano de i
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d1ef698d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5eab5b63">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7920,6 +7921,8 @@ pn 220 ; tunneled 288 ; neutropenia 109 ; trava recebida: 225 ; dia mediano de i
         <span class="n">info</span> <span class="o">=</span> <span class="n">info</span> <span class="o">+</span> <span class="n">dj</span> <span class="o">*</span> <span class="p">(</span><span class="n">s2</span> <span class="o">/</span> <span class="n">s0</span> <span class="o">-</span> <span class="p">(</span><span class="n">s1</span> <span class="o">/</span> <span class="n">s0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"iteração"</span><span class="p">,</span> <span class="n">it</span><span class="p">,</span> <span class="s2">": b ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">", log-verossimilhança parcial ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">loglik</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", escore ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", informação ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
     <span class="n">b</span> <span class="o">=</span> <span class="n">b</span> <span class="o">+</span> <span class="n">score</span> <span class="o">/</span> <span class="n">info</span>
+<span class="n">newton_b</span> <span class="o">=</span> <span class="n">b</span>
+<span class="n">newton_info</span> <span class="o">=</span> <span class="n">info</span>
 
 <span class="c1"># 2. Confira com o programa</span>
 <span class="n">fit1</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"time_days"</span><span class="p">],</span> <span class="n">d</span><span class="p">[[</span><span class="s2">"tunneled"</span><span class="p">]],</span> <span class="n">status</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"breslow"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
@@ -7948,7 +7951,7 @@ statsmodels: b = -0.82465 , se = 0.17119 ; erro padrão próprio: 0.17119
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=695da6a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2712822d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7958,7 +7961,7 @@ statsmodels: b = -0.82465 , se = 0.17119 ; erro padrão próprio: 0.17119
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6dcca804">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9bccebae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7989,13 +7992,18 @@ statsmodels: b = -0.82465 , se = 0.17119 ; erro padrão próprio: 0.17119
 <span class="nb">print</span><span class="p">(</span><span class="s2">"C ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">conc</span> <span class="o">/</span> <span class="n">pairs</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 4. Basal de Breslow e a probabilidade de estar sem infecção em quatro perfis</span>
-<span class="n">bch</span> <span class="o">=</span> <span class="n">fit_b</span><span class="o">.</span><span class="n">baseline_cumulative_hazard</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">infection_days</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">weights_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">X</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">@</span> <span class="n">fit_b</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
+<span class="n">H0_all</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">infection_days</span><span class="p">:</span>
+    <span class="n">H0_all</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">T</span> <span class="o">==</span> <span class="n">u</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">weights_b</span><span class="p">[</span><span class="n">T</span> <span class="o">&gt;=</span> <span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">H0_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">H0_all</span><span class="p">)</span>
 <span class="n">profiles</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"6y, no PN, non-tunneled"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"6y, no PN, tunneled"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"6y, PN, tunneled"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="s2">"6y, PN, neutropenia, non-tunneled"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]}</span>
 <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">profiles</span><span class="p">:</span>
     <span class="n">risk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">profiles</span><span class="p">[</span><span class="n">label</span><span class="p">])</span> <span class="o">@</span> <span class="n">fit_b</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
     <span class="n">probs</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">365</span><span class="p">]:</span>
-        <span class="n">H0</span> <span class="o">=</span> <span class="n">bch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">bch</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">day</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">H0</span> <span class="o">=</span> <span class="n">H0_all</span><span class="p">[</span><span class="n">infection_days</span> <span class="o">&lt;=</span> <span class="n">day</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">probs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">H0</span> <span class="o">*</span> <span class="n">risk</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
 
@@ -8006,7 +8014,7 @@ statsmodels: b = -0.82465 , se = 0.17119 ; erro padrão próprio: 0.17119
 <span class="n">d</span><span class="p">[</span><span class="s2">"age_group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">],</span> <span class="n">right</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"&lt;2"</span><span class="p">,</span> <span class="s2">"2-5"</span><span class="p">,</span> <span class="s2">"6-11"</span><span class="p">,</span> <span class="s2">"12-17"</span><span class="p">])</span>
 <span class="n">dummies</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age_group"</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"a_&lt;2"</span><span class="p">])</span>
 <span class="n">fit_g</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"time_days"</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">dummies</span><span class="p">,</span> <span class="n">d</span><span class="p">[[</span><span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neutropenia"</span><span class="p">]]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">status</span><span class="o">=</span><span class="n">d</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"faixas etárias contra menores de 2, HR:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_g</span><span class="o">.</span><span class="n">params</span><span class="p">[:</span><span class="mi">3</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; categorias contra a reta, RV com 2 gl:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">fit_g</span><span class="o">.</span><span class="n">llf</span> <span class="o">-</span> <span class="n">fit</span><span class="o">.</span><span class="n">llf</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">fit_g</span><span class="o">.</span><span class="n">llf</span> <span class="o">-</span> <span class="n">fit</span><span class="o">.</span><span class="n">llf</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"faixas etárias contra menores de 2, HR:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_g</span><span class="o">.</span><span class="n">params</span><span class="p">[:</span><span class="mi">3</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 6. Regressão logística em vez de Cox: só seguimento completo</span>
 <span class="n">complete</span> <span class="o">=</span> <span class="n">d</span><span class="p">[(</span><span class="n">d</span><span class="p">[</span><span class="s2">"time_days"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">365</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -8038,12 +8046,12 @@ neutropenia : b = 0.147 , HR = 1.158 ( 0.771 , 1.739 ) , p = 0.4791
 log-verossimilhança parcial: -921.542 , nula: -940.95 , estatística da razão de verossimilhanças: 38.81 , p = 7.607498862190225e-08
 Efron [0.794 1.628 0.433 1.158] Breslow [0.794 1.627 0.433 1.158] ; dias distintos de infecção: 126 de 155
 C = 0.64
-6y, no PN, non-tunneled [0.911, 0.825, 0.642]
-6y, no PN, tunneled [0.96, 0.92, 0.826]
-6y, PN, tunneled [0.936, 0.873, 0.732]
-6y, PN, neutropenia, non-tunneled [0.838, 0.696, 0.434]
+6y, no PN, non-tunneled [0.907, 0.823, 0.639]
+6y, no PN, tunneled [0.958, 0.919, 0.824]
+6y, PN, tunneled [0.933, 0.872, 0.73]
+6y, PN, neutropenia, non-tunneled [0.831, 0.692, 0.431]
 age^2: -0.112 0.102 , LR = 1.26 , p = 0.262
-faixas etárias contra menores de 2, HR: [0.792 0.643 0.457] ; categorias contra a reta, RV com 2 gl: 0.96 0.618
+faixas etárias contra menores de 2, HR: [0.792 0.643 0.457]
 n = 434 , infecções: 155 , OR: {'age5': 0.767, 'pn': 2.019, 'tunneled': 0.335, 'neutropenia': 1.198}
 +age : log-verossimilhança parcial -921.785 , AIC 1849.57 , LR vs pn+tunneled 5.74
 +neutropenia : log-verossimilhança parcial -924.57 , AIC 1855.14 , LR vs pn+tunneled 0.17
@@ -8061,7 +8069,7 @@ n = 434 , infecções: 155 , OR: {'age5': 0.767, 'pn': 2.019, 'tunneled': 0.335,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=086b092a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2e8acf0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8071,7 +8079,7 @@ n = 434 , infecções: 155 , OR: {'age5': 0.767, 'pn': 2.019, 'tunneled': 0.335,
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b67d5fb6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a5f9230d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8113,11 +8121,11 @@ n = 434 , infecções: 155 , OR: {'age5': 0.767, 'pn': 2.019, 'tunneled': 0.335,
 <span class="n">split30</span><span class="p">[</span><span class="s2">"neu_early"</span><span class="p">]</span> <span class="o">=</span> <span class="n">split30</span><span class="p">[</span><span class="s2">"neutropenia"</span><span class="p">]</span> <span class="o">*</span> <span class="n">split30</span><span class="p">[</span><span class="s2">"early"</span><span class="p">]</span>
 <span class="n">split30</span><span class="p">[</span><span class="s2">"neu_late"</span><span class="p">]</span> <span class="o">=</span> <span class="n">split30</span><span class="p">[</span><span class="s2">"neutropenia"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">split30</span><span class="p">[</span><span class="s2">"early"</span><span class="p">])</span>
 <span class="n">cols_split</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neu_early"</span><span class="p">,</span> <span class="s2">"neu_late"</span><span class="p">]</span>
-<span class="n">fit_split</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">split30</span><span class="p">[</span><span class="n">cols_split</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">fit_split</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">split30</span><span class="p">[</span><span class="n">cols_split</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">ci_s</span> <span class="o">=</span> <span class="n">fit_split</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">cols_split</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">": HR ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_split</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_s</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">","</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_s</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">")"</span><span class="p">)</span>
-<span class="n">fit_same</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">split30</span><span class="p">[[</span><span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neutropenia"</span><span class="p">]],</span> <span class="n">status</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">fit_same</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">split30</span><span class="p">[[</span><span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neutropenia"</span><span class="p">]],</span> <span class="n">status</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">split30</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">lr_split</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">fit_split</span><span class="o">.</span><span class="n">llf</span> <span class="o">-</span> <span class="n">fit_same</span><span class="o">.</span><span class="n">llf</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"RV para efeitos iguais:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lr_split</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">", p ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">lr_split</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"infecções nos primeiros 30 dias:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="n">split30</span><span class="p">[</span><span class="s2">"early"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; com neutropenia:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">split30</span><span class="p">[(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"early"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">split30</span><span class="p">[</span><span class="s2">"neutropenia"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)][</span><span class="s2">"event"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
@@ -8147,9 +8155,9 @@ neutropenia : chi2 = 6.23 , p = 0.013 , inclinação por unidade de log do tempo
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>neu_early : HR = 6.08 ( 2.03 , 18.22 )
+<pre>neu_early : HR = 5.73 ( 1.92 , 17.07 )
 neu_late : HR = 0.92 ( 0.58 , 1.46 )
-RV para efeitos iguais: 9.3 , p = 0.0023
+RV para efeitos iguais: 8.79 , p = 0.003
 infecções nos primeiros 30 dias: 13 ; com neutropenia: 7
 early 1 neutropenia 1 : taxa por 1.000 cateteres-dia: 2.2
 early 1 neutropenia 0 : taxa por 1.000 cateteres-dia: 0.41
@@ -8161,7 +8169,7 @@ early 0 neutropenia 0 : taxa por 1.000 cateteres-dia: 1.06
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d203efe8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=655393a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8171,7 +8179,7 @@ early 0 neutropenia 0 : taxa por 1.000 cateteres-dia: 1.06
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=406a0516">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa81781c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8201,7 +8209,7 @@ early 0 neutropenia 0 : taxa por 1.000 cateteres-dia: 1.06
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=257f978b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e642f61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8211,7 +8219,7 @@ early 0 neutropenia 0 : taxa por 1.000 cateteres-dia: 1.06
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23e9454b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7ee7e07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8263,7 +8271,7 @@ Cox HR: [0.794 1.628 0.433 1.158] ; razões de tempo (tunelizado, PN): 2.06 0.65
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e486665f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=419ab7f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8273,7 +8281,7 @@ Cox HR: [0.794 1.628 0.433 1.158] ; razões de tempo (tunelizado, PN): 2.06 0.65
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5874272e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b8b8569e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8346,12 +8354,13 @@ Cox HR: [0.794 1.628 0.433 1.158] ; razões de tempo (tunelizado, PN): 2.06 0.65
     <span class="n">H2</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">c_inf</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">c_rem</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">S_now</span> <span class="o">=</span> <span class="mf">1.0</span>
     <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ut</span><span class="p">)):</span>
         <span class="k">if</span> <span class="n">ut</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">365</span><span class="p">:</span>
             <span class="k">break</span>
-        <span class="n">S_now</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">H1</span> <span class="o">+</span> <span class="n">H2</span><span class="p">))</span>
         <span class="n">c_inf</span> <span class="o">=</span> <span class="n">c_inf</span> <span class="o">+</span> <span class="n">S_now</span> <span class="o">*</span> <span class="n">dH1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e1</span>
         <span class="n">c_rem</span> <span class="o">=</span> <span class="n">c_rem</span> <span class="o">+</span> <span class="n">S_now</span> <span class="o">*</span> <span class="n">dH2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e2</span>
+        <span class="n">S_now</span> <span class="o">=</span> <span class="n">S_now</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">dH1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e1</span> <span class="o">-</span> <span class="n">dH2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e2</span><span class="p">)</span>
         <span class="n">H1</span> <span class="o">=</span> <span class="n">H1</span> <span class="o">+</span> <span class="n">dH1</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e1</span>
         <span class="n">H2</span> <span class="o">=</span> <span class="n">H2</span> <span class="o">+</span> <span class="n">dH2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">e2</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">": 365 dias: CIF infecção"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">c_inf</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", retirada"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">c_rem</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", 1 - S só infecção"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">H1</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
@@ -8378,7 +8387,7 @@ tunneled : HR = 0.692 ( 0.471 , 1.017 )
 neutropenia : HR = 1.147 ( 0.708 , 1.858 )
 non-tunneled, no PN : 365 dias: CIF infecção 0.324 , retirada 0.178 , 1 - S só infecção 0.361
 tunneled, no PN : 365 dias: CIF infecção 0.163 , retirada 0.144 , 1 - S só infecção 0.176
-non-tunneled, PN : 365 dias: CIF infecção 0.439 , retirada 0.243 , 1 - S só infecção 0.517
+non-tunneled, PN : 365 dias: CIF infecção 0.438 , retirada 0.242 , 1 - S só infecção 0.517
 tunneled, PN : 365 dias: CIF infecção 0.238 , retirada 0.213 , 1 - S só infecção 0.27
 </pre>
 </div>
@@ -8386,7 +8395,7 @@ tunneled, PN : 365 dias: CIF infecção 0.238 , retirada 0.213 , 1 - S só infec
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a7a9de8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a15e9a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8396,7 +8405,7 @@ tunneled, PN : 365 dias: CIF infecção 0.238 , retirada 0.213 , 1 - S só infec
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=20002a0a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c10e2db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8420,7 +8429,7 @@ tunneled, PN : 365 dias: CIF infecção 0.238 , retirada 0.213 , 1 - S só infec
     <span class="k">else</span><span class="p">:</span>
         <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">r</span><span class="o">.</span><span class="n">patient_id</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">time_days</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">age5</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pn</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tunneled</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">neutropenia</span><span class="p">))</span>
 <span class="n">long</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"lock"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neutropenia"</span><span class="p">])</span>
-<span class="n">fit_td</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">long</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">long</span><span class="p">[</span><span class="n">X</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"lock"</span><span class="p">]],</span> <span class="n">status</span><span class="o">=</span><span class="n">long</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">long</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">fit_td</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">long</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">long</span><span class="p">[</span><span class="n">X</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"lock"</span><span class="p">]],</span> <span class="n">status</span><span class="o">=</span><span class="n">long</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">long</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">ci_t</span> <span class="o">=</span> <span class="n">fit_td</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"HR da trava dependente do tempo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_td</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">","</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">") , p ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_td</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">on</span> <span class="o">=</span> <span class="n">long</span><span class="p">[</span><span class="n">long</span><span class="p">[</span><span class="s2">"lock"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
@@ -8456,15 +8465,15 @@ cateteres-dia imortais antes do início da trava: 17438
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>HR ingênua da trava: 0.474 ( 0.333 , 0.674 )
-HR da trava dependente do tempo: 0.708 ( 0.49 , 1.023 ) , p = 0.066
-com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>marco, dia 60 : n = 542 , eventos 124 , expostos 90 , HR = 0.76 ( 0.46 , 1.255 )
+<pre>HR da trava dependente do tempo: 0.713 ( 0.493 , 1.03 ) , p = 0.072
+com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
+marco, dia 60 : n = 542 , eventos 124 , expostos 90 , HR = 0.76 ( 0.46 , 1.255 )
 </pre>
 </div>
 </div>
@@ -8478,7 +8487,7 @@ com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f1a8ffc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c7ba4e0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8488,7 +8497,7 @@ com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b7a6fefa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f5d095e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8508,7 +8517,10 @@ com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
         <span class="n">sub</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
         <span class="n">n_events_sub</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">estimates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"time_days"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="n">X</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">sub</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+            <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
+                <span class="n">one_fit</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"time_days"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="n">X</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">sub</span><span class="p">[</span><span class="s2">"inf"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+            <span class="n">estimates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">one_fit</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">pass</span>
     <span class="n">estimates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">estimates</span><span class="p">)</span>
@@ -8535,24 +8547,8 @@ com trava: 43 infecções em 49447 cateteres-dia; sem trava: 112 em 106279
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/duration/hazard_regression.py:512: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
-  fit_rslts = super().fit(**args)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/duration/hazard_regression.py:512: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
-  fit_rslts = super().fit(**args)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>100 cateteres, infecções em média 25.9 , sd = 0.427 , 95% centrais: [-1.77 -0.12]
+<pre>100 cateteres, infecções em média 25.9 , sd = 0.427 , 95% centrais: [-1.78 -0.12]
 </pre>
 </div>
 </div>
@@ -8576,7 +8572,7 @@ HR 0.8 : 631 eventos
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8448af0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=caea3982">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8586,7 +8582,7 @@ HR 0.8 : 631 eventos
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4f9b874">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aea6a032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8603,7 +8599,7 @@ HR 0.8 : 631 eventos
             <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">event</span> <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="n">r</span><span class="o">.</span><span class="n">stop</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">age5</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pn</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tunneled</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">neutropenia</span> <span class="o">*</span> <span class="n">flag</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">neutropenia</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">flag</span><span class="p">),</span> <span class="n">r</span><span class="o">.</span><span class="n">lock</span><span class="p">))</span>
 <span class="n">final</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neu_early"</span><span class="p">,</span> <span class="s2">"neu_late"</span><span class="p">,</span> <span class="s2">"lock"</span><span class="p">])</span>
 <span class="n">cols_final</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"age5"</span><span class="p">,</span> <span class="s2">"pn"</span><span class="p">,</span> <span class="s2">"tunneled"</span><span class="p">,</span> <span class="s2">"neu_early"</span><span class="p">,</span> <span class="s2">"neu_late"</span><span class="p">,</span> <span class="s2">"lock"</span><span class="p">]</span>
-<span class="n">fit_final</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">final</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">final</span><span class="p">[</span><span class="n">cols_final</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">final</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">final</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">fit_final</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">PHReg</span><span class="p">(</span><span class="n">final</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">],</span> <span class="n">final</span><span class="p">[</span><span class="n">cols_final</span><span class="p">],</span> <span class="n">status</span><span class="o">=</span><span class="n">final</span><span class="p">[</span><span class="s2">"event"</span><span class="p">],</span> <span class="n">entry</span><span class="o">=</span><span class="n">final</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"efron"</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">ci_f</span> <span class="o">=</span> <span class="n">fit_final</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">cols_final</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">": HR ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_final</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_f</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">")"</span><span class="p">)</span>
@@ -8622,16 +8618,16 @@ HR 0.8 : 631 eventos
 <pre>age5 : HR = 0.79 ( 0.66 to 0.96 )
 pn : HR = 1.64 ( 1.19 to 2.26 )
 tunneled : HR = 0.43 ( 0.31 to 0.6 )
-neu_early : HR = 6.06 ( 2.02 to 18.16 )
-neu_late : HR = 0.92 ( 0.58 to 1.46 )
-lock : HR = 0.71 ( 0.49 to 1.02 )
+neu_early : HR = 5.73 ( 1.92 to 17.05 )
+neu_late : HR = 0.93 ( 0.59 to 1.46 )
+lock : HR = 0.71 ( 0.49 to 1.03 )
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75ffd479">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b4ec763">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8642,18 +8638,18 @@ lock : HR = 0.71 ( 0.49 to 1.02 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=321e11de">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e190888">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-1.-Contagens-e-taxas">8.10 Exercício 1. Contagens e taxas<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-1.-Contagens-e-taxas">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-1.-Contagens-e-taxas">8.12 Exercício 1. Contagens e taxas<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-1.-Contagens-e-taxas">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a15636b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=796ddbe7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8663,7 +8659,7 @@ lock : HR = 0.71 ( 0.49 to 1.02 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f33b793c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d5812198">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8700,18 +8696,18 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f729580">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9706983">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-2.-Incid%C3%AAncia-acumulada-e-1---Kaplan-Meier">8.10 Exercício 2. Incidência acumulada e 1 - Kaplan-Meier<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-2.-Incid%C3%AAncia-acumulada-e-1---Kaplan-Meier">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-2.-Incid%C3%AAncia-acumulada-e-1---Kaplan-Meier">8.12 Exercício 2. Incidência acumulada e 1 - Kaplan-Meier<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-2.-Incid%C3%AAncia-acumulada-e-1---Kaplan-Meier">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ded2ba9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa62b948">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8721,7 +8717,7 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4f4d8a6f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7a51efda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8751,18 +8747,18 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e05c9328">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54be4642">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-3.-Modelo-de-Cox,-empates-e-concord%C3%A2ncia">8.10 Exercício 3. Modelo de Cox, empates e concordância<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-3.-Modelo-de-Cox,-empates-e-concord%C3%A2ncia">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-3.-Modelo-de-Cox,-empates-e-concord%C3%A2ncia">8.12 Exercício 3. Modelo de Cox, empates e concordância<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-3.-Modelo-de-Cox,-empates-e-concord%C3%A2ncia">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=50c529ea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f937df72">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8772,7 +8768,7 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49e2e73d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c67d2fc7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8801,18 +8797,18 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8b1c76b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec2e6784">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-4.-Verossimilhan%C3%A7a-parcial-e-Newton">8.10 Exercício 4. Verossimilhança parcial e Newton<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-4.-Verossimilhan%C3%A7a-parcial-e-Newton">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-4.-Verossimilhan%C3%A7a-parcial-e-Newton">8.12 Exercício 4. Verossimilhança parcial e Newton<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-4.-Verossimilhan%C3%A7a-parcial-e-Newton">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=086d449d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47ae5472">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8822,7 +8818,7 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b09b99a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95f8078f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8831,7 +8827,7 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativa final e erro padrão (célula da Seção 8.2)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">info</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">newton_b</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">newton_info</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8844,35 +8840,35 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>96 0.1712
+<pre>-0.82465 0.1712
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c91b61b9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1116b87e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-5.-Basal-e-probabilidades-previstas">8.10 Exercício 5. Basal e probabilidades previstas<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-5.-Basal-e-probabilidades-previstas">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-5.-Basal-e-probabilidades-previstas">8.12 Exercício 5. Basal e probabilidades previstas<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-5.-Basal-e-probabilidades-previstas">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a825f524">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3346538">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Basal de Breslow, criança de 6 anos sem nutrição parenteral nem neutropenia: não tunelizado 0,911, 0,825, 0,642 aos 90, 180, 365 dias; tunelizado 0,960, 0,920, 0,826; com nutrição parenteral e tunelizado 0,936, 0,873, 0,732; com nutrição parenteral, neutropenia, não tunelizado 0,838, 0,696, 0,434.</p>
+<p>Basal de Breslow, criança de 6 anos sem nutrição parenteral nem neutropenia: não tunelizado 0,907, 0,823, 0,639 aos 90, 180, 365 dias; tunelizado 0,958, 0,919, 0,824; com nutrição parenteral e sem neutropenia: não tunelizado 0,852, 0,728, 0,483, tunelizado 0,933, 0,872, 0,730; com nutrição parenteral e neutropenia, não tunelizado, 0,831, 0,692, 0,431.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=947672f3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f53fca26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8883,7 +8879,7 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Probabilidades de estar sem infecção para uma criança de 6 anos com PN, com e sem cateter tunelizado</span>
 <span class="k">for</span> <span class="n">tun</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]:</span>
     <span class="n">risk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tun</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">@</span> <span class="n">fit_b</span><span class="o">.</span><span class="n">params</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"tunneled"</span><span class="p">,</span> <span class="n">tun</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">bch</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">bch</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">day</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">risk</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">365</span><span class="p">]])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"tunneled"</span><span class="p">,</span> <span class="n">tun</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">H0_all</span><span class="p">[</span><span class="n">infection_days</span> <span class="o">&lt;=</span> <span class="n">day</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">risk</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">365</span><span class="p">]])</span>
 </pre></div>
 </div>
 </div>
@@ -8896,26 +8892,26 @@ neutropenia 1 : n = 109 , infecções 29 , cateteres-dia 27721 , taxa por 1.000:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>tunneled 0 [0.859, 0.731, 0.487]
-tunneled 1 [0.936, 0.873, 0.732]
+<pre>tunneled 0 [0.852, 0.728, 0.483]
+tunneled 1 [0.933, 0.872, 0.73]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fb7f0a8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0aa18c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-6.-Teste-de-Schoenfeld">8.10 Exercício 6. Teste de Schoenfeld<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-6.-Teste-de-Schoenfeld">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-6.-Teste-de-Schoenfeld">8.12 Exercício 6. Teste de Schoenfeld<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-6.-Teste-de-Schoenfeld">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df9a513a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9537d696">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8925,7 +8921,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49799db3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be7f042c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8954,28 +8950,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6eafd7e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d76a604e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-7.-Divis%C3%A3o-no-dia-30">8.10 Exercício 7. Divisão no dia 30<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-7.-Divis%C3%A3o-no-dia-30">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-7.-Divis%C3%A3o-no-dia-30">8.12 Exercício 7. Divisão no dia 30<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-7.-Divis%C3%A3o-no-dia-30">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa85d430">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63081072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Divisão no dia 30: neutropenia 6,08 (2,03 a 18,2, $p=0{,}0013$) nos primeiros 30 dias e 0,92 (0,58 a 1,46, $p=0{,}73$) depois; as outras razões 0,795, 1,629, 0,434. Razão de verossimilhanças para efeitos iguais 9,30 ($p=0{,}0023$). Taxas de infecção por 1.000 cateteres-dia: com neutropenia 2,20 no início e 0,90 depois; sem 0,41 e 1,06. Nos primeiros 30 dias há 13 infecções, 7 com neutropenia; depois 142, 22 com neutropenia.</p>
+<p>Divisão no dia 30: neutropenia 5,73 (1,92 a 17,1, $p=0{,}0017$) nos primeiros 30 dias e 0,92 (0,58 a 1,46, $p=0{,}73$) depois; as outras razões 0,795, 1,629, 0,434. Razão de verossimilhanças para efeitos iguais 8,79 ($p=0{,}0030$). Taxas de infecção por 1.000 cateteres-dia: com neutropenia 2,20 no início e 0,90 depois; sem 0,41 e 1,06. Nos primeiros 30 dias há 13 infecções, 7 com neutropenia; depois 142, 22 com neutropenia.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94710838">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dcdeea3d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8997,25 +8993,25 @@ tunneled 1 [0.936, 0.873, 0.732]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[6.08 0.92] 9.3
+<pre>[5.73 0.92] 8.79
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42dcddfe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d27ac6ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-8.-Modelo-estratificado">8.10 Exercício 8. Modelo estratificado<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-8.-Modelo-estratificado">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-8.-Modelo-estratificado">8.12 Exercício 8. Modelo estratificado<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-8.-Modelo-estratificado">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ddba8a6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31884106">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9025,7 +9021,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f90508e1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d385ed9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9054,18 +9050,18 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5dc963ef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b70490a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-9.-Exponencial-e-Weibull">8.10 Exercício 9. Exponencial e Weibull<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-9.-Exponencial-e-Weibull">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-9.-Exponencial-e-Weibull">8.12 Exercício 9. Exponencial e Weibull<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-9.-Exponencial-e-Weibull">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ed54808">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c95be1fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9075,7 +9071,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=89a25aba">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ce8e7cb4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9104,18 +9100,18 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6044bb0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca806114">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-10.-Modelo-espec%C3%ADfico-de-causa-para-retirada">8.10 Exercício 10. Modelo específico de causa para retirada<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-10.-Modelo-espec%C3%ADfico-de-causa-para-retirada">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-10.-Modelo-espec%C3%ADfico-de-causa-para-retirada">8.12 Exercício 10. Modelo específico de causa para retirada<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-10.-Modelo-espec%C3%ADfico-de-causa-para-retirada">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dede29f0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e306971">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9125,7 +9121,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ebec0441">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ffd4ced">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9154,28 +9150,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13cb4e61">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86ed29eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-11.-Tempo-imortal-e-a-trava">8.10 Exercício 11. Tempo imortal e a trava<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-11.-Tempo-imortal-e-a-trava">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-11.-Tempo-imortal-e-a-trava">8.12 Exercício 11. Tempo imortal e a trava<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-11.-Tempo-imortal-e-a-trava">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92e1474b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25b9d5a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>225 cateteres receberam trava, em uma mediana do dia 73 (20 a 150); 17.438 cateteres-dia imortais. Infecções: 43 de 225 (19,1%) com trava e 112 de 375 (29,9%) sem. Trava como covariável fixa: 0,474 (0,333 a 0,674). Dependente do tempo: 0,708 (0,490 a 1,023, $p=0{,}066$), com 43 infecções em 49.447 cateteres-dia com trava e 112 em 106.279 sem ela; as outras razões 0,791, 1,640, 0,426, 1,160.</p>
+<p>225 cateteres receberam trava, em uma mediana do dia 73 (20 a 150); 17.438 cateteres-dia imortais. Infecções: 43 de 225 (19,1%) com trava e 112 de 375 (29,9%) sem. Trava como covariável fixa: 0,474 (0,333 a 0,674). Dependente do tempo: 0,713 (0,493 a 1,030, $p=0{,}072$), com 43 infecções em 49.447 cateteres-dia com trava e 112 em 106.279 sem ela; as outras razões 0,791, 1,640, 0,426, 1,160.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=651e8e80">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b037e469">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9197,25 +9193,25 @@ tunneled 1 [0.936, 0.873, 0.732]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>0.474 0.708
+<pre>0.474 0.713
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0b6405e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b843b03a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-12.-An%C3%A1lises-de-marco">8.10 Exercício 12. Análises de marco<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-12.-An%C3%A1lises-de-marco">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-12.-An%C3%A1lises-de-marco">8.12 Exercício 12. Análises de marco<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-12.-An%C3%A1lises-de-marco">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12560cec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33794586">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9225,7 +9221,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=205fa162">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e40de5af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9254,28 +9250,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d834e24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd2e901f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-13.-Linearidade-da-idade">8.10 Exercício 13. Linearidade da idade<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-13.-Linearidade-da-idade">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-13.-Linearidade-da-idade">8.12 Exercício 13. Linearidade da idade<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-13.-Linearidade-da-idade">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee9f3955">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7084536">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Quadrado da idade: coeficiente $-0{,}112$ (erro padrão 0,102), estatística 1,26 ($p=0{,}26$). Faixas etárias (menos de 2, 2 a 5, 6 a 11, 12 a 17: 49, 234, 214, 103 cateteres; 16, 67, 53, 19 infecções), razões contra menores de 2: 0,792 (0,458 a 1,369), 0,643 (0,366 a 1,127), 0,457 (0,233 a 0,895); categorias contra a reta, 0,96 com 2 graus de liberdade ($p=0{,}62$).</p>
+<p>Quadrado da idade: coeficiente $-0{,}112$ (erro padrão 0,102), estatística 1,26 ($p=0{,}26$). Faixas etárias (menos de 2, 2 a 5, 6 a 11, 12 a 17: 49, 234, 214, 103 cateteres; 16, 67, 53, 19 infecções), razões contra menores de 2: 0,792 (0,458 a 1,369), 0,643 (0,366 a 1,127), 0,457 (0,233 a 0,895). Reta e faixas não são aninhadas, de modo que não se dá teste.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca5072e4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9aaefe07">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9304,28 +9300,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db41b216">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b6874ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-14.-Incid%C3%AAncia-acumulada-para-quatro-perfis">8.10 Exercício 14. Incidência acumulada para quatro perfis<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-14.-Incid%C3%AAncia-acumulada-para-quatro-perfis">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-14.-Incid%C3%AAncia-acumulada-para-quatro-perfis">8.12 Exercício 14. Incidência acumulada para quatro perfis<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-14.-Incid%C3%AAncia-acumulada-para-quatro-perfis">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffa80128">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2038d32c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Incidência acumulada aos 180 e 365 dias a partir dos modelos específicos de causa (infecção, retirada ou óbito, $1-\hat S$ só do modelo da infecção): não tunelizado, sem nutrição parenteral: 0,170, 0,096, 0,177 e 0,324, 0,178, 0,361; tunelizado: 0,079, 0,072, 0,081 e 0,163, 0,144, 0,176; não tunelizado com nutrição parenteral: 0,255, 0,144, 0,272 e 0,439, 0,243, 0,517; tunelizado com nutrição parenteral: 0,122, 0,113, 0,128 e 0,238, 0,213, 0,270.</p>
+<p>Incidência acumulada aos 180 e 365 dias a partir dos modelos específicos de causa (infecção, retirada ou óbito, $1-\hat S$ só do modelo da infecção): não tunelizado, sem nutrição parenteral: 0,170, 0,096, 0,177 e 0,324, 0,178, 0,361; tunelizado: 0,079, 0,072, 0,081 e 0,163, 0,144, 0,176; não tunelizado com nutrição parenteral: 0,254, 0,144, 0,272 e 0,438, 0,242, 0,517; tunelizado com nutrição parenteral: 0,122, 0,113, 0,128 e 0,238, 0,213, 0,270.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4c4f3b5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e9aa68ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9354,18 +9350,18 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82908c96">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9862ed7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-15.-Eventos-por-coeficiente">8.10 Exercício 15. Eventos por coeficiente<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-15.-Eventos-por-coeficiente">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-15.-Eventos-por-coeficiente">8.12 Exercício 15. Eventos por coeficiente<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-15.-Eventos-por-coeficiente">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9147a2fc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5cc4df35">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9375,7 +9371,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=376f3d42">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2c8247d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9404,28 +9400,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3907fc92">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a005f49">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-16.-Regress%C3%A3o-log%C3%ADstica-em-vez-de-Cox">8.10 Exercício 16. Regressão logística em vez de Cox<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-16.-Regress%C3%A3o-log%C3%ADstica-em-vez-de-Cox">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-16.-Regress%C3%A3o-log%C3%ADstica-em-vez-de-Cox">8.12 Exercício 16. Regressão logística em vez de Cox<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-16.-Regress%C3%A3o-log%C3%ADstica-em-vez-de-Cox">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c1db06fc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a95b709">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Regressão logística da infecção até 365 dias, 434 cateteres com seguimento completo (155 infecções): tunelizado 0,335 (0,220 a 0,510), nutrição parenteral 2,019 (1,317 a 3,097), idade 0,767 (0,601 a 0,978), neutropenia 1,198 (0,699 a 2,053). Com os retirados e perdidos contados como não infectados (540 cateteres): 0,407, 1,614, 0,792, 1,096.</p>
+<p>Regressão logística da infecção até 365 dias, 434 cateteres com seguimento completo (155 infecções): tunelizado 0,335 (0,220 a 0,510), nutrição parenteral 2,019 (1,317 a 3,097), idade 0,767 (0,601 a 0,978), neutropenia 1,198 (0,699 a 2,053). Com os retirados contados como não infectados e os 60 perdidos deixados de fora (540 cateteres): 0,407, 1,614, 0,792, 1,096.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40959995">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2958aed6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9454,18 +9450,18 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a641017">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d31b026b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-17.-Modelos-aninhados">8.10 Exercício 17. Modelos aninhados<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-17.-Modelos-aninhados">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-17.-Modelos-aninhados">8.12 Exercício 17. Modelos aninhados<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-17.-Modelos-aninhados">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c691331c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4130fd0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9475,7 +9471,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23e5d820">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6cc55623">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9505,28 +9501,28 @@ tunneled 1 [0.936, 0.873, 0.732]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5b5c652">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=622f00dc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="8.10-Exerc%C3%ADcio-18.-Subconjuntos-do-arquivo">8.10 Exercício 18. Subconjuntos do arquivo<a class="anchor-link" href="#8.10-Exerc%C3%ADcio-18.-Subconjuntos-do-arquivo">¶</a></h3>
+<h3 id="8.12-Exerc%C3%ADcio-18.-Subconjuntos-do-arquivo">8.12 Exercício 18. Subconjuntos do arquivo<a class="anchor-link" href="#8.12-Exerc%C3%ADcio-18.-Subconjuntos-do-arquivo">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ac445da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30af729e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>500 subconjuntos aleatórios (semente 88): 100 cateteres (25,9 infecções em média) desvio padrão do coeficiente 0,427, 95% centrais $-1{,}77$ a $-0{,}12$; 200 (51,8) 0,260, $-1{,}40$ a $-0{,}36$; 400 (103,3) 0,118, $-1{,}08$ a $-0{,}63$; arquivo completo, erro padrão 0,172.</p>
+<p>500 subconjuntos aleatórios (semente 88): 100 cateteres (25,9 infecções em média) desvio padrão do coeficiente 0,427 (498 de 500 ajustes convergiram), 95% centrais $-1{,}78$ a $-0{,}12$; 200 (51,8) 0,260, $-1{,}40$ a $-0{,}36$; 400 (103,3) 0,118, $-1{,}08$ a $-0{,}63$; arquivo completo, erro padrão 0,172.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e86a825">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=edc78e47">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9535,7 +9531,7 @@ tunneled 1 [0.936, 0.873, 0.732]
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Desvio padrão e 95% centrais do coeficiente do tunelizado (célula da Seção 8.9)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">estimates</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">estimates</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"ajustes que convergiram:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">estimates</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">estimates</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">estimates</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -9548,14 +9544,14 @@ tunneled 1 [0.936, 0.873, 0.732]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>400 0.118 [-1.08 -0.63]
+<pre>400 ajustes que convergiram: 500 0.118 [-1.08 -0.63]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b228cb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15b9e823">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -15,8 +15,8 @@ checks = {"rows": (len(d), 600), "infections": (int(d.inf.sum()), 155), "removal
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-expected = ["Catheters: 600", "b = -0.82465", "HR = 0.433 ( 0.309 , 0.606 )", "C = 0.64", "neutropenia : chi2 = 6.23", "LR for equal effects: 9.3", "Weibull: shape 1.166", "CIF infection = 0.275", "time-dependent HR of the lock: 0.708", "naive HR of the lock: 0.474", "per 5 coefficients: 31.0"]
-expected_pt = ["Cateteres: 600", "b = -0.82465", "HR = 0.433 ( 0.309 , 0.606 )", "C = 0.64", "neutropenia : chi2 = 6.23", "RV para efeitos iguais: 9.3", "Weibull: forma 1.166", "CIF infecção = 0.275", "HR da trava dependente do tempo: 0.708", "HR ingênua da trava: 0.474", "por 5 coeficientes: 31.0"]
+expected = ["Catheters: 600", "b = -0.82465", "HR = 0.433 ( 0.309 , 0.606 )", "C = 0.64", "neutropenia : chi2 = 6.23", "LR for equal effects: 8.79", "Weibull: shape 1.166", "CIF infection = 0.275", "time-dependent HR of the lock: 0.713", "naive HR of the lock: 0.474", "per 5 coefficients: 31.0"]
+expected_pt = ["Cateteres: 600", "b = -0.82465", "HR = 0.433 ( 0.309 , 0.606 )", "C = 0.64", "neutropenia : chi2 = 6.23", "RV para efeitos iguais: 8.79", "Weibull: forma 1.166", "CIF infecção = 0.275", "HR da trava dependente do tempo: 0.713", "HR ingênua da trava: 0.474", "por 5 coeficientes: 31.0"]
 for name, items in (("ch08_cox_proportional_hazards_en.ipynb", expected), ("ch08_cox_riscos_proporcionais_pt.ipynb", expected_pt)):
     path = ROOT / "chapters/ch08" / name
     if not path.exists():
