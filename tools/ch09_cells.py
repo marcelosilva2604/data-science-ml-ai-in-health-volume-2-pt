@@ -143,7 +143,7 @@ size = clinic_table["size"].to_numpy()
 raw = clinic_table["change"].to_numpy()
 lam = tau2_null / (tau2_null + sigma2_null / size)
 shrunk = mu + lam * (raw - mu)
-print("lambda: ⟦min, max, mean:|mín, máx, média:⟧", round(lam.min(), 3), round(lam.max(), 3), round(lam.mean(), 3), "; ⟦sd of raw and shrunken means:|dp das médias brutas e encolhidas:⟧", round(raw.std(), 3), round(shrunk.std(), 3))
+print("lambda: ⟦min, max, mean:|mín, máx, média:⟧", round(lam.min(), 3), round(lam.max(), 3), round(lam.mean(), 3), "; ⟦sd of raw and shrunken means:|dp das médias brutas e encolhidas:⟧", round(raw.std(ddof=1), 3), round(shrunk.std(ddof=1), 3))
 blup = np.array([null_model.random_effects[k].iloc[0] for k in sorted(null_model.random_effects)])
 print("⟦largest difference from the software's random effects:|maior diferença dos efeitos aleatórios do programa:⟧", np.abs(blup - (shrunk - mu)).max())
 order = np.argsort(size)
@@ -154,12 +154,13 @@ residual = d["change"] - ols_adj.params["base_c"] * d["base_c"] - ols_adj.params
 adj_raw = residual.groupby(d["clinic"]).mean().to_numpy()
 true_effect = -0.20 - 0.30 * truth["program"].to_numpy() + truth["u_true"].to_numpy()
 adj_shrunk = adj_raw.mean() + lam * (adj_raw - adj_raw.mean())
-print("RMSE ⟦raw:|bruta:⟧", round(np.sqrt(np.mean((adj_raw - adj_raw.mean() - (true_effect - true_effect.mean())) ** 2)), 4), ", ⟦shrunken:|encolhida:⟧", round(np.sqrt(np.mean((adj_shrunk - adj_shrunk.mean() - (true_effect - true_effect.mean())) ** 2)), 4))
+print("RMSE ⟦raw:|bruta:⟧", round(np.sqrt(np.mean((adj_raw - adj_raw.mean() - (true_effect - true_effect.mean())) ** 2)), 3), ", ⟦shrunken:|encolhida:⟧", round(np.sqrt(np.mean((adj_shrunk - adj_shrunk.mean() - (true_effect - true_effect.mean())) ** 2)), 3))
 
 # 3. ⟦Funnel limits for a clinic mean, without and with the variance between clinics|Limites do funil para a média de uma clínica, sem e com a variância entre clínicas⟧
 out_without = (np.abs(raw - mu) > 1.96 * np.sqrt(sigma2_null / size)).sum()
 out_with = (np.abs(raw - mu) > 1.96 * np.sqrt(sigma2_null / size + tau2_null)).sum()
 print("⟦clinics outside the 95% limits without tau2:|clínicas fora dos limites de 95% sem tau2:⟧", out_without, "⟦of|de⟧", J, "; ⟦with tau2:|com tau2:⟧", out_with)
+print("⟦outside the 99.8% limits (z = 3.09) without tau2:|fora dos limites de 99,8% (z = 3,09) sem tau2:⟧", (np.abs(raw - mu) > 3.09 * np.sqrt(sigma2_null / size)).sum())
 for k in [13, 22, 28, 1, 27]:
     print("⟦clinic|clínica⟧", k + 1, ", n =", size[k], ", ⟦raw|bruta⟧", round(raw[k], 3), ", ⟦shrunken|encolhida⟧", round(shrunk[k], 3), ", lambda =", round(lam[k], 3))
 ''')
@@ -249,7 +250,7 @@ print("LR ⟦for no random effect =|para ausência de efeito aleatório =⟧", r
 
 # 5. ⟦Attenuation of the marginal coefficient: 1 / sqrt(1 + 0.346 sd^2), for baseline HbA1c|Atenuação do coeficiente marginal: 1 / raiz(1 + 0,346 dp^2), para a HbA1c basal⟧
 c2 = (16 * np.sqrt(3) / (15 * np.pi)) ** 2
-print("⟦predicted ratio:|razão prevista:⟧", round(1 / np.sqrt(1 + c2 * sd_u ** 2), 3), ", ⟦observed ratio of the marginal to the conditional coefficient of base_c:|razão observada do coeficiente marginal ao condicional de base_c:⟧", round(logit.params["base_c"] / fit_glmm.x[2], 3))
+print("⟦predicted ratio:|razão prevista:⟧", round(1 / np.sqrt(1 + c2 * sd_u ** 2), 3), ", ⟦ratio of the ordinary logistic to the conditional coefficient, base_c, age10, program:|razão da logística comum ao coeficiente condicional, base_c, age10, programa:⟧", round(logit.params["base_c"] / fit_glmm.x[2], 3), round(logit.params["age10"] / fit_glmm.x[3], 3), round(logit.params["program"] / fit_glmm.x[1], 3), ", GEE ⟦exchangeable|permutável⟧:", round(gee.params["base_c"] / fit_glmm.x[2], 3), round(gee.params["program"] / fit_glmm.x[1], 3))
 print("⟦latent-scale ICC:|ICC na escala latente:⟧", round(sd_u ** 2 / (sd_u ** 2 + np.pi ** 2 / 3), 4))
 ''')
 C["s10"] = R('''
@@ -262,6 +263,18 @@ perm = np.empty(20000)
 for i in range(20000):
     shuffled = rng.permutation(labels)
     perm[i] = means[shuffled == 1].mean() - means[shuffled == 0].mean()
+X_adj = np.column_stack([np.ones(n), d["program"], d["base_c"], d["age10"]])
+y_adj = d["change"].to_numpy()
+adj_obs = np.linalg.lstsq(X_adj, y_adj, rcond=None)[0][1]
+clinic_of = d["clinic"].to_numpy() - 1
+rng_adj = np.random.default_rng(2026)
+perm_adj = np.empty(20000)
+for i in range(20000):
+    shuffled = rng_adj.permutation(labels)
+    X_perm = X_adj.copy()
+    X_perm[:, 1] = shuffled[clinic_of]
+    perm_adj[i] = np.linalg.lstsq(X_perm, y_adj, rcond=None)[0][1]
+print("⟦adjusted program coefficient, refitted in each permutation: coefficient, p, sd:|coeficiente ajustado do programa, reajustado em cada permutação: coeficiente, p, dp:⟧", round(adj_obs, 4), round(np.mean(np.abs(perm_adj) >= abs(adj_obs) - 1e-12), 4), round(perm_adj.std(), 3))
 print("⟦observed difference:|diferença observada:⟧", round(observed, 4), ", ⟦randomization p (two-sided) =|p de aleatorização (bilateral) =⟧", round(np.mean(np.abs(perm) >= abs(observed) - 1e-12), 4), ", ⟦sd of the permutation distribution:|dp da distribuição de permutação:⟧", round(perm.std(), 4))
 
 # 2. ⟦Sample size: clinics per arm to detect 0.30 points, variance components of the random-intercept model|Tamanho da amostra: clínicas por braço para detectar 0,30 ponto, componentes de variância do modelo de intercepto aleatório⟧
@@ -286,6 +299,8 @@ between = smf.ols("change ~ I((age - 58) / 10)", clinic_table).fit()
 print("⟦patients, ignoring the clinic: slope per 10 years|pacientes, ignorando a clínica: inclinação por 10 anos⟧", round(total.params["age10"], 3), round(total.bse["age10"], 4))
 print("⟦within clinics (clinic fixed effects):|dentro das clínicas (efeitos fixos de clínica):⟧", round(within.params["age10"], 3), round(within.bse["age10"], 4))
 print("⟦between the 30 clinic means:|entre as 30 médias das clínicas:⟧", round(between.params.iloc[1], 3), round(between.bse.iloc[1], 4), ", p =", round(between.pvalues.iloc[1], 4), ", r =", round(np.corrcoef(clinic_table["age"], clinic_table["change"])[0, 1], 3))
+between_adj = smf.ols("change ~ I((age - 58) / 10) + program", clinic_table).fit()
+print("⟦between the clinic means, adjusted for the program:|entre as médias das clínicas, ajustada pelo programa:⟧", round(between_adj.params.iloc[1], 3), round(between_adj.bse.iloc[1], 3), ", p =", round(between_adj.pvalues.iloc[1], 3))
 print("⟦mixed model: within and between coefficients of age:|modelo misto: coeficientes dentro e entre da idade:⟧", round(wb.params["age_w"], 3), round(wb.params["age_bar"], 3))
 ''')
 C["s12"] = R('''
@@ -294,8 +309,9 @@ ci_ols = ols.conf_int().loc["program"].values
 ci_cl = ols_cl.conf_int().loc["program"].values
 half_t = stats.t.ppf(0.975, df_welch) * se_diff
 ci_ri = ri.conf_int().loc["program"].values
+ci_t28 = np.array([ri.params["program"] - stats.t.ppf(0.975, 28) * ri.bse["program"], ri.params["program"] + stats.t.ppf(0.975, 28) * ri.bse["program"]])
 rows = [("OLS ⟦ignoring clinics|ignorando clínicas⟧", ols.params["program"], ci_ols), ("OLS ⟦cluster-robust|robusto por conglomerado⟧", ols_cl.params["program"], ci_cl),
-        ("⟦clinic means (Welch)|médias das clínicas (Welch)⟧", a.mean() - b.mean(), np.array([a.mean() - b.mean() - half_t, a.mean() - b.mean() + half_t])), ("⟦random intercept (adjusted)|intercepto aleatório (ajustado)⟧", ri.params["program"], ci_ri)]
+        ("⟦clinic means (Welch)|médias das clínicas (Welch)⟧", a.mean() - b.mean(), np.array([a.mean() - b.mean() - half_t, a.mean() - b.mean() + half_t])), ("⟦random intercept (adjusted)|intercepto aleatório (ajustado)⟧", ri.params["program"], ci_ri), ("⟦random intercept, t on 28 df|intercepto aleatório, t com 28 gl⟧", ri.params["program"], ci_t28)]
 for label, est, ci in rows:
     print(label, ": ", round(est, 3), "(", round(ci[0], 3), "to", round(ci[1], 3), ")")
 ''')
