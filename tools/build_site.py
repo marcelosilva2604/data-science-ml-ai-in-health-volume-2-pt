@@ -34,6 +34,8 @@ ALL = [
      "Case: a primary care network of 30 clinics, 15 of which start a nurse-led diabetes program, with the intraclass correlation, the design effect, cluster-robust errors, random-intercept and random-slope models, shrinkage, GEE, a cluster-randomized trial, and the ecological fallacy.", "chapters/ch09/ch09_multilevel_clustered_data_en.ipynb"),
     ("ch10_en", "en", "Chapter 10", "Systematic Reviews and Meta-Analysis",
      "Case: 24 randomized trials of probiotics against antibiotic-associated diarrhea in children, with inverse-variance and random-effects pooling, heterogeneity, prediction intervals, meta-regression, publication bias, sensitivity analyses, and rare outcomes.", "chapters/ch10/ch10_systematic_reviews_meta_analysis_en.ipynb"),
+    ("ch11_en", "en", "Chapter 11", "Missing Data Done Right",
+     "Case: annual eGFR change against the log urinary albumin-to-creatinine ratio in 1,500 adults with chronic kidney disease, with 35% of the ratios missing: mechanisms, complete cases, single and multiple imputation, Rubin's rules, chained equations, and sensitivity analysis.", "chapters/ch11/ch11_missing_data_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -54,6 +56,8 @@ ALL = [
      "Caso: uma rede de atenção primária com 30 clínicas, 15 delas com um programa de diabetes conduzido por enfermagem, com correlação intraclasse, efeito do delineamento, erros robustos por conglomerado, modelos de intercepto e inclinação aleatórios, encolhimento, GEE, ensaio por conglomerados e falácia ecológica.", "chapters/ch09/ch09_dados_multinivel_agrupados_pt.ipynb"),
     ("ch10_pt", "pt", "Capítulo 10", "Revisões Sistemáticas e Metanálise",
      "Caso: 24 ensaios aleatorizados de probióticos contra a diarreia associada a antibióticos em crianças, com combinação por variância inversa e de efeitos aleatórios, heterogeneidade, intervalos de predição, metarregressão, viés de publicação, análises de sensibilidade e desfechos raros.", "chapters/ch10/ch10_revisoes_sistematicas_metanalise_pt.ipynb"),
+    ("ch11_pt", "pt", "Capítulo 11", "Dados Ausentes do Jeito Certo",
+     "Caso: mudança anual da eGFR contra o log da razão albumina/creatinina urinária em 1.500 adultos com doença renal crônica, com 35% das razões ausentes: mecanismos, casos completos, imputação simples e múltipla, regras de Rubin, equações encadeadas e análise de sensibilidade.", "chapters/ch11/ch11_dados_ausentes_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),

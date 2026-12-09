@@ -23,6 +23,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 | 8. O Modelo de Riscos Proporcionais de Cox | Cateteres venosos centrais em crianças: tempo até a primeira infecção em 600 cateteres, Cox, resíduos de Schoenfeld, Weibull, riscos competitivos, viés do tempo imortal | `chapters/ch08/ch08_cox_riscos_proporcionais_pt.ipynb` | `docs/ch08_pt.html` |
 | 9. Dados Multinível e Agrupados | Programa de diabetes em 30 clínicas de atenção primária: correlação intraclasse, efeito do delineamento, modelos de intercepto e inclinação aleatórios, GEE, ensaio por conglomerados | `chapters/ch09/ch09_dados_multinivel_agrupados_pt.ipynb` | `docs/ch09_pt.html` |
 | 10. Revisões Sistemáticas e Metanálise | 24 ensaios aleatorizados de probióticos contra diarreia associada a antibióticos: combinação, heterogeneidade, intervalo de predição, metarregressão, viés de publicação, desfechos raros | `chapters/ch10/ch10_revisoes_sistematicas_metanalise_pt.ipynb` | `docs/ch10_pt.html` |
+| 11. Dados Ausentes do Jeito Certo | Coorte de DRC com 35% de ACR ausente: mecanismos, casos completos, imputação simples e múltipla, regras de Rubin, equações encadeadas, análise de sensibilidade | `chapters/ch11/ch11_dados_ausentes_pt.ipynb` | `docs/ch11_pt.html` |
 
 Mais capítulos serão listados aqui à medida que forem fechados.
 
