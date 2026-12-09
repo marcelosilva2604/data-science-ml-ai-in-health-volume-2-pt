@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 5. Regressão Logística</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c457025">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78f6caf0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ddb19f71">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0814e6c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=712a2b6a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=650ab764">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7853,7 +7853,7 @@ a.anchor-link {
 <span class="n">new</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2024</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
 <span class="c1"># 2. Descreva a coorte de desenvolvimento</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Pacientes 2023:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dev</span><span class="p">),</span> <span class="s2">"; readmitidos:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% ) ; 2024:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">),</span> <span class="s2">","</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">new</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% )"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pacientes 2023:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dev</span><span class="p">),</span> <span class="s2">"; readmitidos:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% ) ; 2024:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">),</span> <span class="s2">","</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">new</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"% )"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"homens:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"male"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; fumantes:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"current_smoker"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; moram sozinhos:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"lives_alone"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; encaminhados:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"rehab_referral"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; VNI domiciliar:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"home_niv"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"fev1_pct"</span><span class="p">,</span> <span class="s2">"prior_admissions"</span><span class="p">,</span> <span class="s2">"charlson"</span><span class="p">,</span> <span class="s2">"los_days"</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">": média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", desvio padrão"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", faixa"</span><span class="p">,</span> <span class="n">dev</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">dev</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
@@ -7869,7 +7869,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Pacientes 2023: 1000 ; readmitidos: 207 ( 20.7 % ) ; 2024: 400 , 115 ( 28.7 % )
+<pre>Pacientes 2023: 1000 ; readmitidos: 207 ( 20.7 % ) ; 2024: 400 , 115 ( 28.8 % )
 homens: 556 ; fumantes: 352 ; moram sozinhos: 234 ; encaminhados: 265 ; VNI domiciliar: 14
 age : média 71.3 , desvio padrão 8.5 , faixa 45 - 95
 fev1_pct : média 50.1 , desvio padrão 15.0 , faixa 15 - 90
@@ -7882,7 +7882,7 @@ los_days : média 6.6 , desvio padrão 3.2 , faixa 2 - 24
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c69de8e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80d02dc7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7892,7 +7892,7 @@ los_days : média 6.6 , desvio padrão 3.2 , faixa 2 - 24
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1fcea277">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bad2bdea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7953,7 +7953,7 @@ proporção observada por internações (4 = 4 ou mais): {0: 0.118, 1: 0.222, 2:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a80d60d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04e095a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7963,7 +7963,7 @@ proporção observada por internações (4 = 4 ou mais): {0: 0.118, 1: 0.222, 2:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a9417a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e6e9c5aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8032,7 +8032,7 @@ Duas internações: 2.42 ; cinco dias de internação: 1.3
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38c774db">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7f6ecc2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8042,7 +8042,7 @@ Duas internações: 2.42 ; cinco dias de internação: 1.3
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=38d89165">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eef80066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8100,7 +8100,7 @@ log-verossimilhança, nula, deviance, qui-quadrado da RV (9 gl): -461.53 -509.95
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b67b4aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6232668">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8110,7 +8110,7 @@ log-verossimilhança, nula, deviance, qui-quadrado da RV (9 gl): -461.53 -509.95
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5072ea91">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3fefaf26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8163,7 +8163,7 @@ Wald: -0.929 -0.096 → 0.395 0.908
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95a9c684">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9904bb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8173,7 +8173,7 @@ Wald: -0.929 -0.096 → 0.395 0.908
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5db22171">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b6e7ffbc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8271,7 +8271,7 @@ risco basal 0.4 → RR 0.714
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73a95750">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22494959">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8281,7 +8281,7 @@ risco basal 0.4 → RR 0.714
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9921a057">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fdcd08d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8339,7 +8339,7 @@ quadrados de idade, Charlson, internação (3 gl): p 0.903
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5f28912">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f961725">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8349,7 +8349,7 @@ quadrados de idade, Charlson, internação (3 gl): p 0.903
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f53798c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e4ed7e1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8437,7 +8437,7 @@ Brier: 0.189 → após recalibração 0.1836
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30357ef4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01d10d98">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8447,7 +8447,7 @@ Brier: 0.189 → após recalibração 0.1836
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2449d5b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e461370">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8487,7 +8487,7 @@ Brier: 0.189 → após recalibração 0.1836
 <span class="n">prob</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">Xf</span> <span class="o">@</span> <span class="n">bf</span><span class="p">))</span>
 <span class="n">W</span> <span class="o">=</span> <span class="n">prob</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prob</span><span class="p">)</span>
 <span class="n">pen_max</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">yv</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">prob</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">yv</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prob</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">slogdet</span><span class="p">(</span><span class="n">Xf</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">Xf</span> <span class="o">*</span> <span class="n">W</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]))[</span><span class="mi">1</span><span class="p">]</span>
-<span class="n">inside</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">inside_niv</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">fixed</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">7.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">0.35</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.28</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">)]):</span>
     <span class="n">bg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">Xf</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
     <span class="n">bg</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed</span>
@@ -8509,14 +8509,14 @@ Brier: 0.189 → após recalibração 0.1836
     <span class="n">W</span> <span class="o">=</span> <span class="n">prob</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prob</span><span class="p">)</span>
     <span class="n">pen</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">yv</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">prob</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">yv</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prob</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">slogdet</span><span class="p">(</span><span class="n">Xf</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="p">(</span><span class="n">Xf</span> <span class="o">*</span> <span class="n">W</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]))[</span><span class="mi">1</span><span class="p">]</span>
     <span class="k">if</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">pen_max</span> <span class="o">-</span> <span class="n">pen</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">3.84</span><span class="p">:</span>
-        <span class="n">inside</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fixed</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"intervalo perfilado penalizado, razão de chances:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">inside</span><span class="p">)),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">inside</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
+        <span class="n">inside_niv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fixed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"intervalo perfilado penalizado, razão de chances:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">inside_niv</span><span class="p">)),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">inside_niv</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 4. Tamanho mínimo da amostra para 9 parâmetros (encolhimento 0,9) e para o risco geral</span>
 <span class="n">r2cs</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">llnull</span> <span class="o">-</span> <span class="n">M</span><span class="o">.</span><span class="n">llf</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">dev</span><span class="p">))</span>
 <span class="n">n_shrink</span> <span class="o">=</span> <span class="mi">9</span> <span class="o">/</span> <span class="p">((</span><span class="mf">0.9</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r2cs</span> <span class="o">/</span> <span class="mf">0.9</span><span class="p">))</span>
 <span class="n">prev</span> <span class="o">=</span> <span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Cox-Snell R2 ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r2cs</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"; n ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span><span class="p">),</span> <span class="s2">", eventos"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span> <span class="o">*</span> <span class="n">prev</span><span class="p">),</span> <span class="s2">", por parâmetro"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span> <span class="o">*</span> <span class="n">prev</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; risco geral com precisão de 0,05:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="mf">1.96</span> <span class="o">/</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">prev</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prev</span><span class="p">)),</span> <span class="s2">"; eventos por parâmetro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cox-Snell R2 ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r2cs</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"; n ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span><span class="p">),</span> <span class="s2">", eventos"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span> <span class="o">*</span> <span class="n">prev</span><span class="p">),</span> <span class="s2">", por parâmetro"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">n_shrink</span> <span class="o">*</span> <span class="n">prev</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; risco geral com precisão de 0,05:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">((</span><span class="mf">1.96</span> <span class="o">/</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">prev</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">prev</span><span class="p">))),</span> <span class="s2">"; eventos por parâmetro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">dev</span><span class="p">[</span><span class="s2">"readmit30"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 
 <span class="c1"># 5. Simulação: inclinação de calibração por eventos por preditor (dez preditores normais)</span>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2024</span><span class="p">)</span>
@@ -8556,7 +8556,7 @@ razão de chances do encaminhamento sem os 14: 0.607
 probabilidade de 14 pacientes sem readmissão ao risco da coorte, aos riscos do modelo: 0.039 0.018 ; previsto médio: 0.244
 Firth: home_niv -2.351 , se 1.494 , razão de chances 0.095 (Wald 0.005 - 1.78 ); encaminhamento: -0.4862
 intervalo perfilado penalizado, razão de chances: 0.0007 0.738
-Cox-Snell R2 = 0.0923 ; n = 832 , eventos 172 , por parâmetro 19.1 ; risco geral com precisão de 0,05: 252 ; eventos por parâmetro: 23.0
+Cox-Snell R2 = 0.0923 ; n = 832 , eventos 172 , por parâmetro 19.1 ; risco geral com precisão de 0,05: 253 ; eventos por parâmetro: 23.0
 prevalência 0.178 , AUC 0.773
 </pre>
 </div>
@@ -8606,7 +8606,7 @@ prevalência 0.178 , AUC 0.773
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae7b7638">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7ddc1e1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8616,7 +8616,7 @@ prevalência 0.178 , AUC 0.773
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b1297c3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0dcb94f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8659,7 +8659,7 @@ encaminhamento 95%: [0.317, 0.883] ; razão dos erros padrão 1.23 ; risco previ
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55df830d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75620d73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8669,7 +8669,7 @@ encaminhamento 95%: [0.317, 0.883] ; razão dos erros padrão 1.23 ; risco previ
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e9635eb5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=457651ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8711,7 +8711,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8cf225c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c4320ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8722,7 +8722,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4dba0283">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=483fdc72">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8733,7 +8733,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56c8401f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88705b0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8743,7 +8743,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c60576f9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0930bb7b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8774,7 +8774,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6963995c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc6ef80f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8785,7 +8785,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2112b679">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c955020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8795,7 +8795,7 @@ eventos por parâmetro: 23.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34ae5a3c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=794e5d6c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8831,7 +8831,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7ed5146">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a53f35a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8842,7 +8842,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4bf67ba">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89ae378d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8852,7 +8852,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60a784ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8924c18d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8883,7 +8883,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6b954a5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20b62e85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8894,7 +8894,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca77f068">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e58817c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8904,7 +8904,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e34279e7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ad427de6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8935,7 +8935,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e2deca4a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ccb5522">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8946,17 +8946,17 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9310ba82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f430b79b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$\max|X^{\top}(y-\hat p)|=4{,}2\times10^{-12}$ e $\sum\hat p_i=207{,}000$. Para o encaminhamento isolado, começando em $(0,0)$ com log-verossimilhança $-693{,}147$: passo 1, $(-1{,}0694;-0{,}3872)$, $-507{,}689$; passo 2, $(-1{,}1896;-0{,}6137)$, $-504{,}045$; passo 3, $(-1{,}1934;-0{,}6560)$, $-504{,}009$; passo 4, $(-1{,}19339;-0{,}65681)$, $-504{,}0091$; passo 5, inalterado até a sexta casa.</p>
+<p>$\max|X^{\top}(y-\hat p)|=4{,}2\times10^{-12}$ e $\sum\hat p_i=207{,}000$. Para o encaminhamento isolado, começando em $(0,0)$ com log-verossimilhança $-693{,}147$: passo 1, $(-1{,}0694;-0{,}3872)$, $-507{,}688$; passo 2, $(-1{,}1896;-0{,}6137)$, $-504{,}045$; passo 3, $(-1{,}1934;-0{,}6560)$, $-504{,}009$; passo 4, $(-1{,}19339;-0{,}65681)$, $-504{,}0091$; passo 5, inalterado até a sexta casa.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ea5bf38">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=273579ee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8997,7 +8997,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73272099">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=68e2300b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9008,7 +9008,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ad4c5b4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a097cd3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9018,7 +9018,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff6678be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=830565a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9040,14 +9040,14 @@ rehab_referral
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-2.414 0.016 ; profile -7.2 -0.304 ; Wald -0.929 -0.096
+<pre>-2.414 0.016 ; profile -0.94 -0.106 ; Wald -0.929 -0.096
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19cec7d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9e4d10d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,7 +9058,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29141cdf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d44fe59">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9068,7 +9068,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=00c3a93d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8a189a38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9106,7 +9106,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=288f316b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8520c87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9117,17 +9117,17 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9a2fd23">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=13bcc58f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Pela padronização baseada no modelo, o risco médio é 0,1534 com o encaminhamento para todos e 0,2243 para ninguém: razão de riscos 0,684, diferença $-0{,}0708$ (um bootstrap com 2.000 reamostras dá 0,489 a 0,913 e $-0{,}121$ a $-0{,}018$). A razão de chances marginal é 0,627, mais longe da bruta (0,519) que a condicional (0,599): a confusão move 0,519 em direção a 1, e a não colapsibilidade deixa o valor condicional 0,599 mais longe de 1 que o marginal. Um bootstrap com 2.000 reamostras dá 0,489 a 0,913 e $-0{,}121$ a $-0{,}018$.</p>
+<p>Pela padronização baseada no modelo, o risco médio é 0,1534 com o encaminhamento para todos e 0,2243 para ninguém: razão de riscos 0,684, diferença $-0{,}0708$ (um bootstrap com 2.000 reamostras dá 0,489 a 0,913 e $-0{,}121$ a $-0{,}018$). A razão de chances marginal é 0,627, mais longe da bruta (0,519) que a condicional (0,599): o ajuste move 0,519 em direção a 1, e a não colapsibilidade deixa o valor condicional 0,599 mais longe de 1 que o marginal.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8ae3d773">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=42ac2309">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9156,7 +9156,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5731f155">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9df3e56">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9167,7 +9167,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=57109b8a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=08871f0c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9177,7 +9177,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1a33a50b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1f820c2e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9206,7 +9206,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2395090e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f848c05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9217,7 +9217,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7668d7ea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=64adbdc2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9227,7 +9227,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eec3ccae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=27452282">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9256,7 +9256,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e75075b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=488f069c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9267,7 +9267,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75f87389">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad028b17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9277,7 +9277,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=15b3bf26">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16751f54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9306,7 +9306,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e90ec00a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e59e68b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9317,7 +9317,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a40b2f1d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b582a14c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9327,7 +9327,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b01356f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7962d8b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9356,7 +9356,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54c0ee3f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f80c7984">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9367,7 +9367,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6ac22fd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32d4cef7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9377,7 +9377,7 @@ rehab_referral
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=efe2c235">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11a659f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9408,7 +9408,7 @@ rehab_referral
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2046f3d5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d6a7fd4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

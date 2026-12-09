@@ -51,7 +51,7 @@ dev = df[df["year"] == 2023].copy()
 new = df[df["year"] == 2024].copy()
 
 # 2. ⟦Describe the development cohort|Descreva a coorte de desenvolvimento⟧
-print("⟦Patients 2023:|Pacientes 2023:⟧", len(dev), "; ⟦readmitted:|readmitidos:⟧", int(dev["readmit30"].sum()), "(", round(100 * dev["readmit30"].mean(), 1), "% ) ; 2024:", len(new), ",", int(new["readmit30"].sum()), "(", round(100 * new["readmit30"].mean(), 1), "% )")
+print("⟦Patients 2023:|Pacientes 2023:⟧", len(dev), "; ⟦readmitted:|readmitidos:⟧", int(dev["readmit30"].sum()), "(", round(100 * dev["readmit30"].mean(), 1), "% ) ; 2024:", len(new), ",", int(new["readmit30"].sum()), "(", round(100 * new["readmit30"].mean() + 1e-9, 1), "% )")
 print("⟦men:|homens:⟧", int(dev["male"].sum()), "; ⟦smokers:|fumantes:⟧", int(dev["current_smoker"].sum()), "; ⟦lives alone:|moram sozinhos:⟧", int(dev["lives_alone"].sum()), "; ⟦referred:|encaminhados:⟧", int(dev["rehab_referral"].sum()), "; ⟦home NIV:|VNI domiciliar:⟧", int(dev["home_niv"].sum()))
 for c in ["age", "fev1_pct", "prior_admissions", "charlson", "los_days"]:
     print(c, ": ⟦mean|média⟧", round(dev[c].mean(), 1), ", ⟦standard deviation|desvio padrão⟧", round(dev[c].std(), 1), ", ⟦range|faixa⟧", dev[c].min(), "-", dev[c].max())
@@ -302,7 +302,7 @@ print("Firth: home_niv", round(bf[-1], 3), ", se", round(se_f[-1], 3), ", ⟦odd
 prob = 1 / (1 + np.exp(-Xf @ bf))
 W = prob * (1 - prob)
 pen_max = np.sum(yv * np.log(prob) + (1 - yv) * np.log(1 - prob)) + 0.5 * np.linalg.slogdet(Xf.T @ (Xf * W[:, None]))[1]
-inside = []
+inside_niv = []
 for fixed in np.concatenate([np.arange(-7.5, -6.5, 0.02), np.arange(-0.35, -0.28, 0.001)]):
     bg = np.zeros(Xf.shape[1])
     bg[-1] = fixed
@@ -324,14 +324,14 @@ for fixed in np.concatenate([np.arange(-7.5, -6.5, 0.02), np.arange(-0.35, -0.28
     W = prob * (1 - prob)
     pen = np.sum(yv * np.log(prob) + (1 - yv) * np.log(1 - prob)) + 0.5 * np.linalg.slogdet(Xf.T @ (Xf * W[:, None]))[1]
     if 2 * (pen_max - pen) < 3.84:
-        inside.append(fixed)
-print("⟦penalized profile interval, odds ratio:|intervalo perfilado penalizado, razão de chances:⟧", round(np.exp(min(inside)), 4), round(np.exp(max(inside)), 3))
+        inside_niv.append(fixed)
+print("⟦penalized profile interval, odds ratio:|intervalo perfilado penalizado, razão de chances:⟧", round(np.exp(min(inside_niv)), 4), round(np.exp(max(inside_niv)), 3))
 
 # 4. ⟦Minimum sample size for 9 parameters (shrinkage 0.9) and for the overall risk|Tamanho mínimo da amostra para 9 parâmetros (encolhimento 0,9) e para o risco geral⟧
 r2cs = 1 - np.exp(2 * (M.llnull - M.llf) / len(dev))
 n_shrink = 9 / ((0.9 - 1) * np.log(1 - r2cs / 0.9))
 prev = dev["readmit30"].mean()
-print("Cox-Snell R2 =", round(r2cs, 4), "; n =", round(n_shrink), ", ⟦events|eventos⟧", round(n_shrink * prev), ", ⟦per parameter|por parâmetro⟧", round(n_shrink * prev / 9, 1), "; ⟦overall risk within 0.05:|risco geral com precisão de 0,05:⟧", round((1.96 / 0.05) ** 2 * prev * (1 - prev)), "; ⟦events per parameter:|eventos por parâmetro:⟧", round(dev["readmit30"].sum() / 9, 1))
+print("Cox-Snell R2 =", round(r2cs, 4), "; n =", round(n_shrink), ", ⟦events|eventos⟧", round(n_shrink * prev), ", ⟦per parameter|por parâmetro⟧", round(n_shrink * prev / 9, 1), "; ⟦overall risk within 0.05:|risco geral com precisão de 0,05:⟧", int(np.ceil((1.96 / 0.05) ** 2 * prev * (1 - prev))), "; ⟦events per parameter:|eventos por parâmetro:⟧", round(dev["readmit30"].sum() / 9, 1))
 
 # 5. ⟦Simulation: calibration slope by events per predictor (ten normal predictors)|Simulação: inclinação de calibração por eventos por preditor (dez preditores normais)⟧
 rng = np.random.default_rng(2024)
