@@ -12,7 +12,7 @@ checks = {"patients": (len(d), 6000), "treated": (int(d.steroid.sum()), 2840), "
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["Patients, treated, deaths: 6000 2840", "risk if all treated, if none; effect (difference, ratio): 0.1578 0.188 -0.0302 0.84", "oracle: difference, ratio, odds ratio: -0.0327 0.826 0.737", "interaction coefficient, p value: -0.018 0.852", "with hyperglycemia: odds ratio, difference, ratio: 0.515 -0.0741 0.65", "E-value for the limit closest to 1; crude RR, E-value: 0.715 2.15 1.77"]
+en = ["Patients, treated, deaths: 6000 2840", "risk if all treated, if none; effect (difference, ratio): 0.1578 0.188 -0.0302 0.84", "oracle: difference, ratio, odds ratio: -0.0327 0.826 0.737", "interaction coefficient, p value: -0.018 0.852", "with hyperglycemia: odds ratio, difference, ratio: 0.515 -0.0741 0.65", "E-value for the limit closest to 1; crude RR, E-value: 0.715 2.15 1.8"]
 pt = ["Pacientes, tratados, óbitos: 6000 2840", "risco se todos tratados, se nenhum; efeito (diferença, razão): 0.1578 0.188 -0.0302 0.84", "oráculo: diferença, razão, razão de chances: -0.0327 0.826 0.737", "coeficiente de interação, valor p: -0.018 0.852", "com hiperglicemia: razão de chances, diferença, razão: 0.515 -0.0741 0.65"]
 for name, items in (("ch13_confounding_causal_diagrams_en.ipynb", en), ("ch13_confusao_diagramas_causais_pt.ipynb", pt)):
     path = ROOT / "chapters/ch13" / name

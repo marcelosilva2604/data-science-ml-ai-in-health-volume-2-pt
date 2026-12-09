@@ -94,7 +94,7 @@ d["sev_q"] = q
 d["age_g"] = pd.cut(d["age"], [0, 60, 75, 120], labels=False, right=False)
 cells = d.groupby(["sev_q", "age_g"])["steroid"].agg(["size", "sum"])
 cells["untreated"] = cells["size"] - cells["sum"]
-print("⟦fewest treated, fewest untreated in a cell:|menos tratados, menos não tratados em uma célula:⟧", int(cells["sum"].min()), int(cells["untreated"].min()), "(", len(cells), "⟦cells⟩|células⟩", ")")
+print("⟦fewest treated, fewest untreated in a cell:|menos tratados, menos não tratados em uma célula:⟧", int(cells["sum"].min()), int(cells["untreated"].min()), "(", len(cells), "⟦cells|células⟧", ")")
 ''')
 C["s4"] = R('''
 # 1. ⟦Association of the treatment with measured variables and with the unmeasured frailty (the open backdoor paths)|Associação do tratamento com variáveis medidas e com a fragilidade não medida (os caminhos de porta dos fundos abertos)⟧
@@ -131,14 +131,14 @@ for label, keys in [("⟦severity fifths|quintos de gravidade⟧", ["sev_q"]), (
         den = den + c * n1 / len(g)
     print(label, ":", round(num / den, 3))
 
-# 3. ⟦Standardization (g-formula) with the measured confounders, and its bootstrap interval (300 samples)|Padronização (fórmula g) com os confundidores medidos e seu intervalo bootstrap (300 amostras)⟧
+# 3. ⟦Standardization (g-formula) with the measured confounders, and its bootstrap interval (2,000 samples)|Padronização (fórmula g) com os confundidores medidos e seu intervalo bootstrap (2.000 amostras)⟧
 rd, rr, p1, p0, model = gformula(d, f_full)
 print("⟦odds ratio of the drug, interval:|razão de chances do medicamento, intervalo:⟧", round(np.exp(model.params["steroid"]), 3), np.round(np.exp(model.conf_int().loc["steroid"]).to_numpy(), 3))
 print("⟦standardized risk if treated, if untreated; difference; ratio:|risco padronizado se tratados, se não tratados; diferença; razão:⟧", round(p1, 4), round(p0, 4), round(rd, 4), round(rr, 3))
 rng = np.random.default_rng(3)
 boot_rd = []
 boot_rr = []
-for b in range(300):
+for b in range(2000):
     sample = d.iloc[rng.integers(0, n, n)]
     r_ = gformula(sample, f_full)
     boot_rd.append(r_[0])
@@ -193,7 +193,7 @@ def evalue(rr_):
     return rr_ + np.sqrt(rr_ * (rr_ - 1))
 ci_rr = np.percentile(boot_rr, [2.5, 97.5])
 print("⟦adjusted RR, E-value; E-value for the limit closest to 1; crude RR, E-value:|RR ajustada, E-value; E-value do limite mais próximo de 1; RR bruta, E-value:⟧", round(rr, 3), round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(r1 / r0, 3), round(evalue(r1 / r0), 2))
-print("⟦frailty (odds ratios as an approximation): with treatment inverse, with death:|fragilidade (razões de chances como aproximação): inverso com o tratamento, com o óbito:⟧", round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2), "⟦; the curve at x = 1.56 requires y of|; a curva em x = 1,56 exige y de⟧", round((1 / rr) * (1.56 - 1) / (1.56 - 1 / rr), 2))
+print("⟦frailty (odds ratios as an approximation; 1 SD contrast): with treatment inverse, with death:|fragilidade (razões de chances como aproximação): inverso com o tratamento, com o óbito:⟧", round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2), "⟦; the curve at x = 1.56 requires y of|; a curva em x = 1,56 exige y de⟧", round((1 / rr) * (1.56 - 1) / (1.56 - 1 / rr), 2))
 ''')
 C["s9"] = R('''
 # 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
@@ -250,7 +250,7 @@ ex(9, "Standardization", "Padronização", '''
 print(round(p1, 4), round(p0, 4), round(rd, 4), round(rr, 3))
 ''')
 ex(10, "Bootstrap interval", "Intervalo bootstrap", '''
-# 1. ⟦Bootstrap intervals (300 samples)|Intervalos bootstrap (300 amostras)⟧
+# 1. ⟦Bootstrap intervals (2,000 samples)|Intervalos bootstrap (2.000 amostras)⟧
 print(np.round(np.percentile(boot_rd, [2.5, 97.5]), 4), np.round(np.percentile(boot_rr, [2.5, 97.5]), 3))
 ''')
 ex(11, "Truth and oracle", "Verdade e oráculo", '''

@@ -27,6 +27,7 @@ CHAPTERS = {
     "11": ("ch11_missing_data_en.ipynb", "ch11_dados_ausentes_pt.ipynb", "11.13"),
     "12": ("ch12_complex_surveys_weighting_en.ipynb", "ch12_inqueritos_complexos_ponderacao_pt.ipynb", "12.12"),
     "13": ("ch13_confounding_causal_diagrams_en.ipynb", "ch13_confusao_diagramas_causais_pt.ipynb", "13.10"),
+    "14": ("ch14_propensity_scores_did_en.ipynb", "ch14_escores_propensao_did_pt.ipynb", "14.10"),
 }
 
 

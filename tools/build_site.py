@@ -40,6 +40,8 @@ ALL = [
      "Case: coverage of full vaccination by 24 months in a stratified two-stage survey of 218,020 children (1,800 sampled in 120 census areas): design and nonresponse weights, calibration, Taylor linearization, replicate weights, design effects, domains, weighted regression, and repeated sampling.", "chapters/ch12/ch12_complex_surveys_weighting_en.ipynb"),
     ("ch13_en", "en", "Chapter 13", "Confounding and Causal Diagrams",
      "Case: early corticosteroid and death by 30 days in 6,000 adults hospitalized with pneumonia, with the true effect known by construction: counterfactual outcomes, causal diagrams, stratification, standardization (g-formula), mediators and colliders, effect modification, and the E-value.", "chapters/ch13/ch13_confounding_causal_diagrams_en.ipynb"),
+    ("ch14_en", "en", "Chapter 14", "Propensity Scores and Difference-in-Differences",
+     "Case: a community health worker program for type 2 diabetes in 40 clinics, with the true effects known by construction: propensity score, matching, weighting, doubly robust estimation, overlap, and difference-in-differences with event study and placebo.", "chapters/ch14/ch14_propensity_scores_did_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -66,6 +68,8 @@ ALL = [
      "Caso: cobertura de vacinação completa aos 24 meses em um inquérito estratificado em dois estágios de 218.020 crianças (1.800 amostradas em 120 setores censitários): pesos de desenho e de não resposta, calibração, linearização de Taylor, pesos replicados, efeitos de desenho, domínios, regressão ponderada e amostragem repetida.", "chapters/ch12/ch12_inqueritos_complexos_ponderacao_pt.ipynb"),
     ("ch13_pt", "pt", "Capítulo 13", "Confusão e Diagramas Causais",
      "Caso: corticoide precoce e óbito em 30 dias em 6.000 adultos hospitalizados com pneumonia, com o efeito verdadeiro conhecido por construção: desfechos contrafactuais, diagramas causais, estratificação, padronização (fórmula g), mediadores e colisores, modificação do efeito e E-value.", "chapters/ch13/ch13_confusao_diagramas_causais_pt.ipynb"),
+    ("ch14_pt", "pt", "Capítulo 14", "Escores de Propensão e Diferença em Diferenças",
+     "Caso: um programa de agentes comunitários de saúde para diabetes tipo 2 em 40 clínicas, com os efeitos verdadeiros conhecidos por construção: escore de propensão, pareamento, ponderação, estimação duplamente robusta, sobreposição e diferença em diferenças com estudo de eventos e placebo.", "chapters/ch14/ch14_escores_propensao_did_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
