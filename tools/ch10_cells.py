@@ -254,10 +254,10 @@ for label, idx in [("⟦most precise|mais precisos⟧", order[:12]), ("⟦least 
 
 # 3. ⟦Published against all trials, known only by construction|Publicados contra todos os ensaios, conhecidos só por construção⟧
 u = pd.read_csv("data/unpublished_by_construction.csv")
-ua = u["events_prob"] + 0.5
-ub = u["n_prob"] - u["events_prob"] + 0.5
-uc = u["events_ctrl"] + 0.5
-ue = u["n_ctrl"] - u["events_ctrl"] + 0.5
+ua = u["events_prob"]
+ub = u["n_prob"] - u["events_prob"]
+uc = u["events_ctrl"]
+ue = u["n_ctrl"] - u["events_ctrl"]
 u_lor = np.log(ua * ue / (ub * uc)).to_numpy()
 u_se = np.sqrt(1 / ua + 1 / ub + 1 / uc + 1 / ue).to_numpy()
 for label, ys, ss in [("⟦all 43|todos os 43⟧", np.r_[y, u_lor], np.r_[se, u_se]), ("⟦19 unpublished|19 não publicados⟧", u_lor, u_se)]:
@@ -275,6 +275,38 @@ for label, ys, ss in [("⟦all 43|todos os 43⟧", np.r_[y, u_lor], np.r_[se, u_
     se_a = np.sqrt(1 / wt.sum())
     print(label, ": OR =", round(np.exp(mu_a), 3), "(", round(np.exp(mu_a - 1.96 * se_a), 3), ",", round(np.exp(mu_a + 1.96 * se_a), 3), ") , tau2 =", round(t2a, 3))
 print("⟦unpublished: trials, median size per arm, with a significant benefit:|não publicados: ensaios, tamanho mediano por braço, com benefício significativo:⟧", len(u), u["n_ctrl"].median(), int((u_lor / u_se < -1.96).sum()))
+
+# 4. ⟦Trim-and-fill (L0 estimator, fixed-effect centre), looking for missing trials on the side of harm|Trim-and-fill (estimador L0, centro de efeito fixo), procurando ensaios ausentes do lado do dano⟧
+y_flip = -y
+k0 = 0
+for it in range(50):
+    order_tf = np.argsort(y_flip)
+    keep_tf = order_tf[:k - k0]
+    w_tf = 1 / se[keep_tf] ** 2
+    mu_tf = (w_tf * y_flip[keep_tf]).sum() / w_tf.sum()
+    dev = y_flip - mu_tf
+    ranks = stats.rankdata(np.abs(dev))
+    T_n = ranks[dev > 0].sum()
+    L0 = (4 * T_n - k * (k + 1)) / (2 * k - 1)
+    new_k0 = max(0, int(round(L0)))
+    if new_k0 == k0:
+        break
+    k0 = new_k0
+trimmed = np.argsort(y_flip)[k - k0:]
+y_fill = np.r_[y, -(2 * mu_tf - y_flip[trimmed])]
+se_fill = np.r_[se, se[trimmed]]
+
+def neg_reml_fill(log_t2):
+    t2 = np.exp(log_t2)
+    wt = 1 / (se_fill ** 2 + t2)
+    mu_t = (wt * y_fill).sum() / wt.sum()
+    return 0.5 * (np.log(se_fill ** 2 + t2).sum() + np.log(wt.sum()) + (wt * (y_fill - mu_t) ** 2).sum())
+
+t2_fill = float(np.exp(optimize.minimize_scalar(neg_reml_fill, bounds=(-12, 3), method="bounded").x))
+wt = 1 / (se_fill ** 2 + t2_fill)
+mu_fill = (wt * y_fill).sum() / wt.sum()
+se_fill_pooled = np.sqrt(1 / wt.sum())
+print("L0 =", round(L0, 3), ", ⟦missing trials:|ensaios ausentes:⟧", k0, ", ⟦trimmed trials:|ensaios aparados:⟧", d["study"].to_numpy()[trimmed], ", ⟦pooled OR with the filled trials:|RC agrupada com os ensaios preenchidos:⟧", round(np.exp(mu_fill), 3), "(", round(np.exp(mu_fill - 1.96 * se_fill_pooled), 3), ",", round(np.exp(mu_fill + 1.96 * se_fill_pooled), 3), ")")
 ''')
 C["s11"] = R('''
 # 1. ⟦Cumulative random-effects meta-analysis by year (REML)|Metanálise cumulativa de efeitos aleatórios por ano (REML)⟧
@@ -362,7 +394,7 @@ nt = d["n_prob"].to_numpy()
 nc = d["n_ctrl"].to_numpy()
 sb = nt - sa
 se_ = nc - sc
-print("⟦events: probiotic, control:|eventos: probiótico, controle:⟧", sa.sum(), sc.sum(), ", ⟦trials with a zero in one arm, in both arms:|ensaios com zero em um braço, nos dois braços:⟧", int(((sa == 0) | (sc == 0)).sum()), int(((sa == 0) & (sc == 0)).sum()))
+print("⟦events: probiotic, control:|eventos: probiótico, controle:⟧", sa.sum(), sc.sum(), ", ⟦trials with a zero in exactly one arm, in both arms:|ensaios com zero em exatamente um braço, nos dois braços:⟧", int(((sa == 0) ^ (sc == 0)).sum()), int(((sa == 0) & (sc == 0)).sum()))
 
 # 2. ⟦Peto and Mantel-Haenszel odds ratios|Razões de chances de Peto e de Mantel-Haenszel⟧
 expected = (sa + sc) * nt / (nt + nc)
@@ -484,7 +516,7 @@ print(np.round(beta, 3), round(t2_reg, 4))
 ''')
 ex(11, "Egger and the two halves", "Egger e as duas metades", '''
 # 1. ⟦Egger intercept and p (cell of Section 10.10)|Intercepto de Egger e p (célula da Seção 10.10)⟧
-print(round(egger.params[0], 3), round(egger.pvalues[0], 3), round(egger.params[1], 3))
+print(round(egger.params[0], 3), round(egger.pvalues[0], 3), round(egger.params[1], 3), round(tau_b, 3), k0, round(np.exp(mu_fill), 3))
 ''')
 ex(12, "Cumulative and leave-one-out", "Cumulativa e omitir um", '''
 # 1. ⟦Leave-one-out range (cell of Section 10.11)|Faixa de omitir um (célula da Seção 10.11)⟧
@@ -496,7 +528,7 @@ print(round(np.exp(rr_mu), 3), round(mu_m, 4), round(t2m, 5))
 ''')
 ex(14, "Rare outcome", "Desfecho raro", '''
 # 1. ⟦Peto and Mantel-Haenszel (cell of Section 10.12)|Peto e Mantel-Haenszel (célula da Seção 10.12)⟧
-print(round(np.exp(log_peto), 3), round(R_ / S_, 3), round(glm.params["arm"], 3))
+print(round(np.exp(log_peto), 3), round(R_ / S_, 3), round(np.exp(glm.params["arm"]), 3))
 ''')
 ex(15, "Number needed to treat", "Número necessário para tratar", '''
 # 1. ⟦NNT for three baseline risks|NNT para três riscos basais⟧
