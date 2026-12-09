@@ -14,7 +14,7 @@ HEAD = R("""
 
 ## Part A. The case
 
-**Data.** `data/nephrotic.csv`: 260 rows, one per child, and seven columns: `patient_id`, `arm` (`weeks8` or `weeks12`), `age_onset`, `male`, `entry_day`, `time_days` and `relapse` (1 = relapse observed, 0 = censored), plus `end_reason`.
+**Data.** `data/nephrotic.csv`: 260 rows, one per child, and eight columns: `patient_id`, `arm` (`weeks8` or `weeks12`), `age_onset`, `male`, `entry_day`, `time_days` and `relapse` (1 = relapse observed, 0 = censored) (`end_reason` is the last).
 
 **Methods.** The Kaplan-Meier estimator, Greenwood's variance, the log-rank test and its weighted and stratified versions are written out in loops, and checked against `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
@@ -27,7 +27,7 @@ A **Parte A** percorre o caso do capítulo, o tempo até a primeira recidiva em 
 
 ## Parte A. O caso
 
-**Dados.** `data/nephrotic.csv`: 260 linhas, uma por criança, e sete colunas: `patient_id`, `arm` (`weeks8` ou `weeks12`), `age_onset`, `male`, `entry_day`, `time_days` e `relapse` (1 = recidiva observada, 0 = censurado), mais `end_reason`.
+**Dados.** `data/nephrotic.csv`: 260 linhas, uma por criança, e oito colunas: `patient_id`, `arm` (`weeks8` ou `weeks12`), `age_onset`, `male`, `entry_day`, `time_days` e `relapse` (1 = recidiva observada, 0 = censurado) (`end_reason` é a última).
 
 **Métodos.** O estimador de Kaplan-Meier, a variância de Greenwood, o teste de log-rank e suas versões ponderada e estratificada são escritos em laços e conferidos com o `statsmodels`. Execute as células em ordem.
 """)

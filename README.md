@@ -20,6 +20,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 | 5. Regressão Logística | Hospital: readmissão em 30 dias após exacerbação de DPOC em 1.400 pacientes, máxima verossimilhança, razões de chances, não colapsibilidade, calibração em um novo ano, separação e amostragem de caso-controle | `chapters/ch05/ch05_regressao_logistica_pt.ipynb` | `docs/ch05_pt.html` |
 | 6. Regressão Ordinal, Multinomial e de Contagem | Unidade de reabilitação de AVC: escore de Rankin, destino da alta e quedas em 900 pacientes, modelos de chances proporcionais, multinomial, de Poisson e binomial negativo | `chapters/ch06/ch06_regressao_ordinal_contagem_pt.ipynb` | `docs/ch06_pt.html` |
 | 7. Análise de Sobrevida: Kaplan-Meier e o Teste de Log-Rank | Síndrome nefrótica: tempo até a primeira recidiva em 260 crianças, 8 contra 12 semanas de prednisolona, censura, Kaplan-Meier, tempo médio restrito, log-rank | `chapters/ch07/ch07_sobrevida_km_logrank_pt.ipynb` | `docs/ch07_pt.html` |
+| 8. O Modelo de Riscos Proporcionais de Cox | Cateteres venosos centrais em crianças: tempo até a primeira infecção em 600 cateteres, Cox, resíduos de Schoenfeld, Weibull, riscos competitivos, viés do tempo imortal | `chapters/ch08/ch08_cox_riscos_proporcionais_pt.ipynb` | `docs/ch08_pt.html` |
 
 Mais capítulos serão listados aqui à medida que forem fechados.
 

@@ -7,7 +7,7 @@ n = 260
 arm = np.repeat([0, 1], n // 2); rng.shuffle(arm)
 age = np.clip(np.round(rng.gamma(4.0, 1.25, n) + 1.5, 1), 1.5, 12.5)          # age at onset, years
 male = rng.binomial(1, 0.62, n)
-entry = rng.integers(0, 540, n)                                                  # days after the first enrollment
+entry = rng.integers(0, 540, n)                                                  # days after day 0 of the study calendar, when the course ended
 cap = 1095 - entry                                                               # administrative closure at day 1095
 # relapse time: Weibull, shape 0.9, proportional hazards, hazard ratio 0.62 for the 12-week course, higher hazard under age 5
 lp = np.log(0.62) * arm + 0.35 * (age < 5)

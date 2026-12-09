@@ -28,6 +28,8 @@ ALL = [
      "Case: a stroke rehabilitation unit models the Rankin score at discharge, the discharge destination, and falls during the stay in 900 patients, with proportional-odds, multinomial, Poisson, and negative binomial models.", "chapters/ch06/ch06_ordinal_count_regression_en.ipynb"),
     ("ch07_en", "en", "Chapter 7", "Survival Analysis: Kaplan-Meier and the Log-Rank Test",
      "Case: a pediatric nephrology unit compares 8 and 12 weeks of prednisolone by the time to first relapse in 260 children, with censoring, Kaplan-Meier curves, Greenwood intervals, restricted mean survival time, and the log-rank test.", "chapters/ch07/ch07_survival_km_logrank_en.ipynb"),
+    ("ch08_en", "en", "Chapter 8", "The Cox Proportional-Hazards Model",
+     "Case: a pediatric hospital models the time to the first catheter-related bloodstream infection in 600 central venous catheters, with the Cox model, Schoenfeld residuals, a Weibull model, competing risks, and immortal time bias.", "chapters/ch08/ch08_cox_proportional_hazards_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -42,6 +44,8 @@ ALL = [
      "Caso: uma unidade de reabilitação de AVC modela o escore de Rankin na alta, o destino da alta e as quedas durante a internação em 900 pacientes, com modelos de chances proporcionais, multinomial, de Poisson e binomial negativo.", "chapters/ch06/ch06_regressao_ordinal_contagem_pt.ipynb"),
     ("ch07_pt", "pt", "Capítulo 7", "Análise de Sobrevida: Kaplan-Meier e o Teste de Log-Rank",
      "Caso: uma unidade de nefrologia pediátrica compara 8 e 12 semanas de prednisolona pelo tempo até a primeira recidiva em 260 crianças, com censura, curvas de Kaplan-Meier, intervalos de Greenwood, tempo médio de sobrevida restrito e teste de log-rank.", "chapters/ch07/ch07_sobrevida_km_logrank_pt.ipynb"),
+    ("ch08_pt", "pt", "Capítulo 8", "O Modelo de Riscos Proporcionais de Cox",
+     "Caso: um hospital pediátrico modela o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, com o modelo de Cox, resíduos de Schoenfeld, modelo de Weibull, riscos competitivos e viés do tempo imortal.", "chapters/ch08/ch08_cox_riscos_proporcionais_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),

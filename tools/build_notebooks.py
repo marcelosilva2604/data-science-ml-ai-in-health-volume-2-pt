@@ -21,6 +21,7 @@ CHAPTERS = {
     "05": ("ch05_logistic_regression_en.ipynb", "ch05_regressao_logistica_pt.ipynb", "5.13"),
     "06": ("ch06_ordinal_count_regression_en.ipynb", "ch06_regressao_ordinal_contagem_pt.ipynb", "6.10"),
     "07": ("ch07_survival_km_logrank_en.ipynb", "ch07_sobrevida_km_logrank_pt.ipynb", "7.10"),
+    "08": ("ch08_cox_proportional_hazards_en.ipynb", "ch08_cox_riscos_proporcionais_pt.ipynb", "8.10"),
 }
 
 
