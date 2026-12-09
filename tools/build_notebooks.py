@@ -18,6 +18,7 @@ CHAPTERS = {
     "02": ("ch02_bayesian_models_computation_en.ipynb", "ch02_modelos_bayesianos_calculo_pt.ipynb", "2.14"),
     "03": ("ch03_linear_regression_en.ipynb", "ch03_regressao_linear_pt.ipynb", "3.14"),
     "04": ("ch04_regression_diagnostics_en.ipynb", "ch04_diagnostico_regressao_pt.ipynb", "4.12"),
+    "05": ("ch05_logistic_regression_en.ipynb", "ch05_regressao_logistica_pt.ipynb", "5.13"),
 }
 
 
