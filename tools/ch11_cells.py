@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 11 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; the imputation, Rubin's rules, predictive mean matching, the simulation and the delta adjustment are written out in loops
 (one small function only, the regression fit that every cell reuses, because the imputation needs it many times).
 The case: annual change in eGFR against log urinary ACR in 1,500 adults with chronic kidney disease, ACR missing in 35%."""
@@ -6,7 +6,7 @@ from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 11 · Missing Data Done Right: companion notebook
+# Chapter 13 · Missing Data Done Right: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -19,7 +19,7 @@ HEAD = R("""
 
 **Methods.** The complete-case analysis, mean, regression and stochastic imputation, the missing-indicator method, multiple imputation with proper draws and Rubin's rules, predictive mean matching, the simulation of bias and coverage, chained equations (statsmodels `MICE`), and the delta adjustment are computed with loops and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 11 · Dados Ausentes do Jeito Certo: caderno complementar
+# Capítulo 13 · Dados Ausentes do Jeito Certo: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -380,34 +380,34 @@ print([round(100 * d_["log_acr"].isna().mean(), 1) for d_ in [mcar, mar, mnar]],
 print(three.isna().value_counts().to_dict())
 ''')
 ex(2, "Comparison and model of the missingness", "Comparação e modelo da ausência", '''
-# 1. ⟦Odds ratios, C statistic and missingness by tertile (cell of Section 11.3)|Razões de chances, estatística C e ausência por tercil (célula da Seção 11.3)⟧
+# 1. ⟦Odds ratios, C statistic and missingness by tertile (cell of Section 13.3)|Razões de chances, estatística C e ausência por tercil (célula da Seção 13.3)⟧
 print(np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict(), round(c_stat, 3))
 ''')
 ex(3, "Complete data and complete cases", "Dados completos e casos completos", '''
-# 1. ⟦Truth and complete-case coefficients (cells of Sections 11.1 and 11.4)|Coeficientes da verdade e de casos completos (células das Seções 11.1 e 11.4)⟧
+# 1. ⟦Truth and complete-case coefficients (cells of Sections 13.1 and 11.4)|Coeficientes da verdade e de casos completos (células das Seções 13.1 e 11.4)⟧
 print(np.round(b_truth, 4), round(np.sqrt(V_truth[1, 1]), 3))
 for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
     b_x, V_x = fit_ols(data.dropna(subset=["log_acr"]), ana)
     print(name, round(b_x[1], 3), round(np.sqrt(V_x[1, 1]), 3))
 ''')
 ex(4, "Single imputation methods", "Métodos de imputação simples", '''
-# 1. ⟦Coefficients and standard errors of the four methods (cell of Section 11.5)|Coeficientes e erros padrão dos quatro métodos (célula da Seção 11.5)⟧
+# 1. ⟦Coefficients and standard errors of the four methods (cell of Section 13.5)|Coeficientes e erros padrão dos quatro métodos (célula da Seção 13.5)⟧
 print(round(b_m[1], 3), round(b_r[1], 3), round(b_s[1], 3), round(b_i[1], 3), round(b_no[1], 3))
 ''')
 ex(5, "One proper imputation", "Uma imputação própria", '''
-# 1. ⟦Imputation model: residual sd and R2 (cell of Section 11.6)|Modelo de imputação: dp residual e R2 (célula da Seção 11.6)⟧
+# 1. ⟦Imputation model: residual sd and R2 (cell of Section 13.6)|Modelo de imputação: dp residual e R2 (célula da Seção 13.6)⟧
 print(round(np.sqrt(s2_imp), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3), len(estimates))
 ''')
 ex(6, "Rubin's rules", "Regras de Rubin", '''
-# 1. ⟦Pooled estimate with its components (cell of Section 11.6)|Estimativa combinada com seus componentes (célula da Seção 11.6)⟧
+# 1. ⟦Pooled estimate with its components (cell of Section 13.6)|Estimativa combinada com seus componentes (célula da Seção 13.6)⟧
 print(round(q_bar, 3), round(u_bar, 5), round(b_between, 5), round(t_total, 5), round(df_rubin, 1), round(fmi, 3))
 ''')
 ex(7, "Number of imputations", "Número de imputações", '''
-# 1. ⟦Efficiency for FMI 0.456 (cell of Section 11.7)|Eficiência para FIA 0,456 (célula da Seção 11.7)⟧
+# 1. ⟦Efficiency for FMI 0.456 (cell of Section 13.7)|Eficiência para FIA 0,456 (célula da Seção 13.7)⟧
 print([round(1 / (1 + 0.456 / m_), 4) for m_ in [5, 20, 100]])
 ''')
 ex(8, "Pitfalls of imputation", "Armadilhas da imputação", '''
-# 1. ⟦Without the outcome and improper imputation (cell of Section 11.6)|Sem o desfecho e imputação imprópria (célula da Seção 11.6)⟧
+# 1. ⟦Without the outcome and improper imputation (cell of Section 13.6)|Sem o desfecho e imputação imprópria (célula da Seção 13.6)⟧
 print(round(np.mean(est_no), 3), round(np.mean(est_imp2), 3), round(np.var(est_imp2, ddof=1), 5), round(b_between, 5))
 ''')
 ex(9, "Multiple imputation under MCAR and MNAR", "Imputação múltipla sob MCAR e MNAR", '''
@@ -433,25 +433,25 @@ for name, data in [("mcar", mcar), ("mnar", mnar)]:
     print(name, round(np.mean(est_d), 3), round(np.sqrt(np.mean(var_d) + 1.05 * np.var(est_d, ddof=1)), 3))
 ''')
 ex(10, "Simulation of bias and coverage", "Simulação de viés e cobertura", '''
-# 1. ⟦MAR rows of the simulation (cell of Section 11.8)|Linhas MAR da simulação (célula da Seção 11.8)⟧
+# 1. ⟦MAR rows of the simulation (cell of Section 13.8)|Linhas MAR da simulação (célula da Seção 13.8)⟧
 for method in ["cc", "mean", "mi"]:
     arr = np.array(results["mar"][method])
     print(method, round(arr[:, 0].mean(), 3), round(np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1]), 3))
 ''')
 ex(11, "Chained equations", "Equações encadeadas", '''
-# 1. ⟦Log ACR coefficient by chained equations and in the complete cases (cell of Section 11.9)|Coeficiente do log ACR por equações encadeadas e nos casos completos (célula da Seção 11.9)⟧
+# 1. ⟦Log ACR coefficient by chained equations and in the complete cases (cell of Section 13.9)|Coeficiente do log ACR por equações encadeadas e nos casos completos (célula da Seção 13.9)⟧
 print(round(res3.params[1], 3), round(res3.bse[1], 3), len(cc3), round(b_cc3[1], 3))
 ''')
 ex(12, "Missing outcome", "Desfecho ausente", '''
-# 1. ⟦Complete cases when the outcome is missing (cell of Section 11.10)|Casos completos quando o desfecho está ausente (célula da Seção 11.10)⟧
+# 1. ⟦Complete cases when the outcome is missing (cell of Section 13.10)|Casos completos quando o desfecho está ausente (célula da Seção 13.10)⟧
 print(len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3))
 ''')
 ex(13, "Delta adjustment", "Ajuste delta", '''
-# 1. ⟦Last delta analysis (delta = -3) (cell of Section 11.10)|Última análise delta (delta = -3) (célula da Seção 11.10)⟧
+# 1. ⟦Last delta analysis (delta = -3) (cell of Section 13.10)|Última análise delta (delta = -3) (célula da Seção 13.10)⟧
 print(round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3))
 ''')
 ex(14, "Missing rates of the three variables", "Taxas de ausência das três variáveis", '''
-# 1. ⟦Percent missing and complete cases (cell of Section 11.3)|Porcentagem ausente e casos completos (célula da Seção 11.3)⟧
+# 1. ⟦Percent missing and complete cases (cell of Section 13.3)|Porcentagem ausente e casos completos (célula da Seção 13.3)⟧
 print(np.round(100 * three.isna().mean().to_numpy(), 1), int(three.notna().all(axis=1).sum()))
 ''')
 ex(15, "Observed and hidden values under MNAR", "Valores observados e ocultos sob MNAR", '''
@@ -461,16 +461,16 @@ print(round(mnar["log_acr"].mean(), 3), round(comp["log_acr"][hidden].mean(), 3)
 ''')
 
 SECTIONS = [
-    ("11.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("11.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
-    ("11.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
-    ("11.5", "Single imputation", "Imputação simples", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
-    ("11.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
-    ("11.7", "How many imputations", "Quantas imputações", "How many imputations are needed?", "Quantas imputações são necessárias?", "s7"),
-    ("11.8", "Bias and coverage under the mechanisms", "Viés e cobertura sob os mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
-    ("11.9", "Chained equations and the imputation model", "Equações encadeadas e o modelo de imputação", "What if several variables are incomplete?", "E se várias variáveis estão incompletas?", "s9"),
-    ("11.10", "Missing not at random and sensitivity analysis", "Ausência não ao acaso e análise de sensibilidade", "What if the values are missing for a reason related to the value itself?", "E se os valores faltam por uma razão relacionada ao próprio valor?", "s10"),
-    ("11.11", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("13.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("13.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
+    ("13.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
+    ("13.5", "Single imputation", "Imputação simples", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
+    ("13.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
+    ("13.7", "How many imputations", "Quantas imputações", "How many imputations are needed?", "Quantas imputações são necessárias?", "s7"),
+    ("13.8", "Bias and coverage under the mechanisms", "Viés e cobertura sob os mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
+    ("13.9", "Chained equations and the imputation model", "Equações encadeadas e o modelo de imputação", "What if several variables are incomplete?", "E se várias variáveis estão incompletas?", "s9"),
+    ("13.10", "Missing not at random and sensitivity analysis", "Ausência não ao acaso e análise de sensibilidade", "What if the values are missing for a reason related to the value itself?", "E se os valores faltam por uma razão relacionada ao próprio valor?", "s10"),
+    ("13.11", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 

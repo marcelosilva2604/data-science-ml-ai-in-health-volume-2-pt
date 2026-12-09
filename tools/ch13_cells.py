@@ -1,11 +1,11 @@
-"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the standardization by a logistic outcome model, g-formula), because several sections reuse it.
 The case: early corticosteroid and death by 30 days in 6,000 adults hospitalized with pneumonia; the truth is known by construction."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 13 · Confounding and Causal Diagrams: companion notebook
+# Chapter 15 · Confounding and Causal Diagrams: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -18,7 +18,7 @@ HEAD = R("""
 
 **Methods.** Counterfactual contrasts, stratification and Mantel-Haenszel, standardization by a logistic outcome model (g-formula), the bootstrap, subgroup effects, and the E-value are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 13 · Confusão e Diagramas Causais: caderno complementar
+# Capítulo 15 · Confusão e Diagramas Causais: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -206,7 +206,7 @@ for label, est in table:
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Cohort and Table 1", "Coorte e Tabela 1", '''
-# 1. ⟦Treated, deaths, means by group (cell of Section 13.3)|Tratados, óbitos, médias por grupo (célula da Seção 13.3)⟧
+# 1. ⟦Treated, deaths, means by group (cell of Section 15.3)|Tratados, óbitos, médias por grupo (célula da Seção 15.3)⟧
 print(int(A.sum()), round(d["death"].mean(), 3))
 print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
 ''')
@@ -219,7 +219,7 @@ ex(3, "The truth by construction", "A verdade por construção", '''
 print(round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3), round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4), int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
 ''')
 ex(4, "Treatment and death by severity", "Tratamento e óbito por gravidade", '''
-# 1. ⟦By fifth of severity (cell of Section 13.3)|Por quinto de gravidade (célula da Seção 13.3)⟧
+# 1. ⟦By fifth of severity (cell of Section 15.3)|Por quinto de gravidade (célula da Seção 15.3)⟧
 print(d.groupby("sev_q")["steroid"].mean().round(3).tolist(), d.groupby("sev_q")["death"].mean().round(3).tolist(), round(np.corrcoef(d["severity"], A)[0, 1], 3))
 ''')
 ex(5, "Positivity", "Positividade", '''
@@ -232,7 +232,7 @@ for r_ in rows:
     print(r_)
 ''')
 ex(7, "Mantel-Haenszel", "Mantel-Haenszel", '''
-# 1. ⟦Mantel-Haenszel ratios (cell of Section 13.5)|Razões de Mantel-Haenszel (célula da Seção 13.5)⟧
+# 1. ⟦Mantel-Haenszel ratios (cell of Section 15.5)|Razões de Mantel-Haenszel (célula da Seção 15.5)⟧
 for keys in [["sev_q"], ["sev_q", "age_g"]]:
     num = 0.0
     den = 0.0
@@ -258,7 +258,7 @@ ex(11, "Truth and oracle", "Verdade e oráculo", '''
 print(round(rd - (Y1 - Y0).mean(), 4), round(rdo, 4), round(rro, 3), round(np.exp(mo.params["steroid"]), 3))
 ''')
 ex(12, "Adjusting for the mediator", "Ajustando para o mediador", '''
-# 1. ⟦With hyperglycemia in the model (cell of Section 13.6)|Com hiperglicemia no modelo (célula da Seção 13.6)⟧
+# 1. ⟦With hyperglycemia in the model (cell of Section 15.6)|Com hiperglicemia no modelo (célula da Seção 15.6)⟧
 print(round(np.exp(mm.params["steroid"]), 3), round(rdm, 4), round(rrm, 3))
 ''')
 ex(13, "Adjusting for the collider", "Ajustando para o colisor", '''
@@ -273,13 +273,13 @@ ex(14, "One regression with everything", "Uma regressão com tudo", '''
 print(np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict(), round(rd_both, 4))
 ''')
 ex(15, "Subgroups and interaction", "Subgrupos e interação", '''
-# 1. ⟦Interaction coefficient (cell of Section 13.7)|Coeficiente de interação (célula da Seção 13.7)⟧
+# 1. ⟦Interaction coefficient (cell of Section 15.7)|Coeficiente de interação (célula da Seção 15.7)⟧
 print(round(m_int.params["steroid:severity"], 3), round(m_int.pvalues["steroid:severity"], 3))
 for lev, g in dd.groupby("age_g"):
     print(lev, len(g), round(gformula(g, f_full)[0], 3), round((g["death_if_treated"] - g["death_if_untreated"]).mean(), 3))
 ''')
 ex(16, "E-values", "E-values", '''
-# 1. ⟦E-values (cell of Section 13.8)|E-values (célula da Seção 13.8)⟧
+# 1. ⟦E-values (cell of Section 15.8)|E-values (célula da Seção 15.8)⟧
 print(round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(evalue(r1 / r0), 2))
 ''')
 ex(17, "Frailty and the E-value diagram", "Fragilidade e o diagrama do E-value", '''
@@ -288,15 +288,15 @@ print(round(np.exp(m_t.params["frailty"]), 2), round(1 / np.exp(m_t.params["frai
 ''')
 
 SECTIONS = [
-    ("13.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
-    ("13.2", "Counterfactual outcomes and the causal effect", "Desfechos contrafactuais e o efeito causal", "What does it mean for the drug to have an effect?", "O que significa o medicamento ter efeito?", "s2"),
-    ("13.3", "Consistency, exchangeability, and positivity", "Consistência, permutabilidade e positividade", "Why does comparing treated and untreated patients not answer it?", "Por que comparar tratados e não tratados não responde a isso?", "s3"),
-    ("13.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment?", "Que variáveis precisam de ajuste?", "s4"),
-    ("13.5", "Adjusting for confounding", "Ajustar para a confusão", "How is the adjustment done?", "Como o ajuste é feito?", "s5"),
-    ("13.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
-    ("13.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
-    ("13.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What if a variable that matters was not measured?", "E se uma variável que importa não foi medida?", "s8"),
-    ("13.9", "Reporting a causal analysis", "Relatar uma análise causal", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("15.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
+    ("15.2", "Counterfactual outcomes and the causal effect", "Desfechos contrafactuais e o efeito causal", "What does it mean for the drug to have an effect?", "O que significa o medicamento ter efeito?", "s2"),
+    ("15.3", "Consistency, exchangeability, and positivity", "Consistência, permutabilidade e positividade", "Why does comparing treated and untreated patients not answer it?", "Por que comparar tratados e não tratados não responde a isso?", "s3"),
+    ("15.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment?", "Que variáveis precisam de ajuste?", "s4"),
+    ("15.5", "Adjusting for confounding", "Ajustar para a confusão", "How is the adjustment done?", "Como o ajuste é feito?", "s5"),
+    ("15.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
+    ("15.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
+    ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What if a variable that matters was not measured?", "E se uma variável que importa não foi medida?", "s8"),
+    ("15.9", "Reporting a causal analysis", "Relatar uma análise causal", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 

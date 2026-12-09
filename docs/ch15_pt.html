@@ -3,7 +3,7 @@
 <html lang="pt">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Capítulo 15. Séries Temporais, Vigilância e Previsão</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Capítulo 18. Séries Temporais, Vigilância e Previsão</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 15. Séries Temporais, Vigilância e Previsão</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 18. Séries Temporais, Vigilância e Previsão</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4dd68bef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Cap%C3%ADtulo-15-%C2%B7-S%C3%A9ries-Temporais,-Vigil%C3%A2ncia-e-Previs%C3%A3o:-caderno-complementar">Capítulo 15 · Séries Temporais, Vigilância e Previsão: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-15-%C2%B7-S%C3%A9ries-Temporais,-Vigil%C3%A2ncia-e-Previs%C3%A3o:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
+<h1 id="Cap%C3%ADtulo-18-%C2%B7-S%C3%A9ries-Temporais,-Vigil%C3%A2ncia-e-Previs%C3%A3o:-caderno-complementar">Capítulo 18 · Séries Temporais, Vigilância e Previsão: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-18-%C2%B7-S%C3%A9ries-Temporais,-Vigil%C3%A2ncia-e-Previs%C3%A3o:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.1-Introdu%C3%A7%C3%A3o">15.1 Introdução<a class="anchor-link" href="#15.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz oito perguntas; os dados são lidos abaixo.</em></p>
+<h3 id="18.1-Introdu%C3%A7%C3%A3o">18.1 Introdução<a class="anchor-link" href="#18.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz oito perguntas; os dados são lidos abaixo.</em></p>
 </div>
 </div>
 </div>
@@ -7912,7 +7912,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.2-Tend%C3%AAncia,-sazonalidade-e-ru%C3%ADdo">15.2 Tendência, sazonalidade e ruído<a class="anchor-link" href="#15.2-Tend%C3%AAncia,-sazonalidade-e-ru%C3%ADdo">¶</a></h3><p><em>De que se compõe a série?</em></p>
+<h3 id="18.2-Tend%C3%AAncia,-sazonalidade-e-ru%C3%ADdo">18.2 Tendência, sazonalidade e ruído<a class="anchor-link" href="#18.2-Tend%C3%AAncia,-sazonalidade-e-ru%C3%ADdo">¶</a></h3><p><em>De que se compõe a série?</em></p>
 </div>
 </div>
 </div>
@@ -7966,7 +7966,7 @@ inclinação da tendência logarítmica por ano, em porcentagem; tendência loga
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.3-Autocorrela%C3%A7%C3%A3o-e-estacionariedade">15.3 Autocorrelação e estacionariedade<a class="anchor-link" href="#15.3-Autocorrela%C3%A7%C3%A3o-e-estacionariedade">¶</a></h3><p><em>Quão correlacionadas são as semanas?</em></p>
+<h3 id="18.3-Autocorrela%C3%A7%C3%A3o-e-estacionariedade">18.3 Autocorrelação e estacionariedade<a class="anchor-link" href="#18.3-Autocorrela%C3%A7%C3%A3o-e-estacionariedade">¶</a></h3><p><em>Quão correlacionadas são as semanas?</em></p>
 </div>
 </div>
 </div>
@@ -8012,13 +8012,13 @@ sazonal e primeira : estatística, valor p -8.46 0.0
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/1806114684.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
 </pre>
 </div>
@@ -8032,7 +8032,7 @@ sazonal e primeira : estatística, valor p -8.46 0.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.4-Uma-regress%C3%A3o-para-contagens">15.4 Uma regressão para contagens<a class="anchor-link" href="#15.4-Uma-regress%C3%A3o-para-contagens">¶</a></h3><p><em>Uma regressão para contagens pode descrever a série?</em></p>
+<h3 id="18.4-Uma-regress%C3%A3o-para-contagens">18.4 Uma regressão para contagens<a class="anchor-link" href="#18.4-Uma-regress%C3%A3o-para-contagens">¶</a></h3><p><em>Uma regressão para contagens pode descrever a série?</em></p>
 </div>
 </div>
 </div>
@@ -8094,7 +8094,7 @@ mudança com erros padrão HAC: razão de taxas, intervalo: 0.864 [0.82 0.91]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.5-Suaviza%C3%A7%C3%A3o-exponencial-e-ARIMA">15.5 Suavização exponencial e ARIMA<a class="anchor-link" href="#15.5-Suaviza%C3%A7%C3%A3o-exponencial-e-ARIMA">¶</a></h3><p><em>Qual método de previsão é o melhor?</em></p>
+<h3 id="18.5-Suaviza%C3%A7%C3%A3o-exponencial-e-ARIMA">18.5 Suavização exponencial e ARIMA<a class="anchor-link" href="#18.5-Suaviza%C3%A7%C3%A3o-exponencial-e-ARIMA">¶</a></h3><p><em>Qual método de previsão é o melhor?</em></p>
 </div>
 </div>
 </div>
@@ -8145,7 +8145,7 @@ mudança com erros padrão HAC: razão de taxas, intervalo: 0.864 [0.82 0.91]
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.6-Avaliar-previs%C3%B5es">15.6 Avaliar previsões<a class="anchor-link" href="#15.6-Avaliar-previs%C3%B5es">¶</a></h3><p><em>Como as previsões devem ser avaliadas?</em></p>
+<h3 id="18.6-Avaliar-previs%C3%B5es">18.6 Avaliar previsões<a class="anchor-link" href="#18.6-Avaliar-previs%C3%B5es">¶</a></h3><p><em>Como as previsões devem ser avaliadas?</em></p>
 </div>
 </div>
 </div>
@@ -8235,7 +8235,7 @@ horizonte 12 : n 35 , MAE regressão, ingênua sazonal, razão: 32.0 43.7 0.73
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.7-A-cl%C3%ADnica-reduziu-as-visitas?">15.7 A clínica reduziu as visitas?<a class="anchor-link" href="#15.7-A-cl%C3%ADnica-reduziu-as-visitas?">¶</a></h3><p><em>Qual é o efeito da clínica?</em></p>
+<h3 id="18.7-A-cl%C3%ADnica-reduziu-as-visitas?">18.7 A clínica reduziu as visitas?<a class="anchor-link" href="#18.7-A-cl%C3%ADnica-reduziu-as-visitas?">¶</a></h3><p><em>Qual é o efeito da clínica?</em></p>
 </div>
 </div>
 </div>
@@ -8273,7 +8273,13 @@ horizonte 12 : n 35 , MAE regressão, ingênua sazonal, razão: 32.0 43.7 0.73
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>semanas 1-394 : razão de taxas, intervalo (verdadeira 0,88): 0.873 0.83 0.917
+<pre>semanas 1-394</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> : razão de taxas, intervalo (verdadeira 0,88): 0.873 0.83 0.917
 todas as 416 semanas, sem termo do surto : razão de taxas, intervalo (verdadeira 0,88): 0.883 0.84 0.928
 semanas de treino 1-364 : razão de taxas, intervalo (verdadeira 0,88): 0.864 0.819 0.911
 semanas 313-394: visitas observadas, esperadas sem a clínica, diferença em porcentagem: 20042 22998 -12.9
@@ -8289,7 +8295,7 @@ semanas 313-394: visitas observadas, esperadas sem a clínica, diferença em por
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.8-Vigil%C3%A2ncia:-detectar-um-surto">15.8 Vigilância: detectar um surto<a class="anchor-link" href="#15.8-Vigil%C3%A2ncia:-detectar-um-surto">¶</a></h3><p><em>Como a contagem deve ser monitorada?</em></p>
+<h3 id="18.8-Vigil%C3%A2ncia:-detectar-um-surto">18.8 Vigilância: detectar um surto<a class="anchor-link" href="#18.8-Vigil%C3%A2ncia:-detectar-um-surto">¶</a></h3><p><em>Como a contagem deve ser monitorada?</em></p>
 </div>
 </div>
 </div>
@@ -8666,26 +8672,6 @@ observado sobre esperado nas semanas do surto: [1.69, 1.84, 1.71, 1.33, 1.47, 1.
   wls_results = wls_model.fit(method=wls_method2)
 /Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
 </pre>
 </div>
 </div>
@@ -8693,6 +8679,26 @@ observado sobre esperado nas semanas do surto: [1.69, 1.84, 1.71, 1.33, 1.47, 1.
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
 <pre>/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   wls_results = wls_model.fit(method=wls_method2)
 /Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   wls_results = wls_model.fit(method=wls_method2)
@@ -8877,7 +8883,7 @@ limite do EWMA; semanas de sinal; fora do surto: 1.0 [395, 396, 397, 398, 399, 4
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.9-Planejar-os-pr%C3%B3ximos-tr%C3%AAs-meses">15.9 Planejar os próximos três meses<a class="anchor-link" href="#15.9-Planejar-os-pr%C3%B3ximos-tr%C3%AAs-meses">¶</a></h3><p><em>O que planejar?</em></p>
+<h3 id="18.9-Planejar-os-pr%C3%B3ximos-tr%C3%AAs-meses">18.9 Planejar os próximos três meses<a class="anchor-link" href="#18.9-Planejar-os-pr%C3%B3ximos-tr%C3%AAs-meses">¶</a></h3><p><em>O que planejar?</em></p>
 </div>
 </div>
 </div>
@@ -8933,7 +8939,7 @@ número esperado de semanas acima de 400; probabilidade de pelo menos uma: 0.8 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.10-Relato">15.10 Relato<a class="anchor-link" href="#15.10-Relato">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
+<h3 id="18.10-Relato">18.10 Relato<a class="anchor-link" href="#18.10-Relato">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
 </div>
 </div>
 </div>
@@ -8987,7 +8993,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-1.-Descrevendo-a-s%C3%A9rie">15.11 Exercício 1. Descrevendo a série<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-1.-Descrevendo-a-s%C3%A9rie">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-1.-Descrevendo-a-s%C3%A9rie">18.11 Exercício 1. Descrevendo a série<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-1.-Descrevendo-a-s%C3%A9rie">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9010,7 +9016,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Semanas, média, dp, faixa, totais dos blocos (células das Seções 15.1 e 15.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Semanas, média, dp, faixa, totais dos blocos (células das Seções 18.1 e 15.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">blocks</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -9037,7 +9043,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-2.-Decomposi%C3%A7%C3%A3o-STL">15.11 Exercício 2. Decomposição STL<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-2.-Decomposi%C3%A7%C3%A3o-STL">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-2.-Decomposi%C3%A7%C3%A3o-STL">18.11 Exercício 2. Decomposição STL<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-2.-Decomposi%C3%A7%C3%A3o-STL">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9087,7 +9093,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-3.-Autocorrela%C3%A7%C3%B5es">15.11 Exercício 3. Autocorrelações<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-3.-Autocorrela%C3%A7%C3%B5es">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-3.-Autocorrela%C3%A7%C3%B5es">18.11 Exercício 3. Autocorrelações<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-3.-Autocorrela%C3%A7%C3%B5es">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9137,7 +9143,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-4.-Testes-de-Dickey-Fuller">15.11 Exercício 4. Testes de Dickey-Fuller<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-4.-Testes-de-Dickey-Fuller">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-4.-Testes-de-Dickey-Fuller">18.11 Exercício 4. Testes de Dickey-Fuller<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-4.-Testes-de-Dickey-Fuller">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9186,13 +9192,13 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_89723/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_285/916070609.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
   res = adfuller(series, autolag="AIC")
 </pre>
 </div>
@@ -9206,7 +9212,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-5.-Regress%C3%A3o-de-Poisson-e-superdispers%C3%A3o">15.11 Exercício 5. Regressão de Poisson e superdispersão<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-5.-Regress%C3%A3o-de-Poisson-e-superdispers%C3%A3o">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-5.-Regress%C3%A3o-de-Poisson-e-superdispers%C3%A3o">18.11 Exercício 5. Regressão de Poisson e superdispersão<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-5.-Regress%C3%A3o-de-Poisson-e-superdispers%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9256,7 +9262,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-6.-Regress%C3%A3o-binomial-negativa">15.11 Exercício 6. Regressão binomial negativa<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-6.-Regress%C3%A3o-binomial-negativa">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-6.-Regress%C3%A3o-binomial-negativa">18.11 Exercício 6. Regressão binomial negativa<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-6.-Regress%C3%A3o-binomial-negativa">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9306,7 +9312,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-7.-Checagem-dos-res%C3%ADduos">15.11 Exercício 7. Checagem dos resíduos<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-7.-Checagem-dos-res%C3%ADduos">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-7.-Checagem-dos-res%C3%ADduos">18.11 Exercício 7. Checagem dos resíduos<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-7.-Checagem-dos-res%C3%ADduos">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9356,7 +9362,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-8.-Sem-a-mudan%C3%A7a;-erros-padr%C3%A3o-robustos">15.11 Exercício 8. Sem a mudança; erros padrão robustos<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-8.-Sem-a-mudan%C3%A7a;-erros-padr%C3%A3o-robustos">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-8.-Sem-a-mudan%C3%A7a;-erros-padr%C3%A3o-robustos">18.11 Exercício 8. Sem a mudança; erros padrão robustos<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-8.-Sem-a-mudan%C3%A7a;-erros-padr%C3%A3o-robustos">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9406,7 +9412,7 @@ alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: méd
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-9.-Previs%C3%B5es-de-refer%C3%AAncia">15.11 Exercício 9. Previsões de referência<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-9.-Previs%C3%B5es-de-refer%C3%AAncia">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-9.-Previs%C3%B5es-de-refer%C3%AAncia">18.11 Exercício 9. Previsões de referência<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-9.-Previs%C3%B5es-de-refer%C3%AAncia">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9460,7 +9466,7 @@ seasonal naive + drift 1.258 54.2 68.2
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-10.-Holt-Winters-e-ARIMA">15.11 Exercício 10. Holt-Winters e ARIMA<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-10.-Holt-Winters-e-ARIMA">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-10.-Holt-Winters-e-ARIMA">18.11 Exercício 10. Holt-Winters e ARIMA<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-10.-Holt-Winters-e-ARIMA">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9515,7 +9521,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-11.-Previs%C3%A3o-da-regress%C3%A3o">15.11 Exercício 11. Previsão da regressão<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-11.-Previs%C3%A3o-da-regress%C3%A3o">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-11.-Previs%C3%A3o-da-regress%C3%A3o">18.11 Exercício 11. Previsão da regressão<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-11.-Previs%C3%A3o-da-regress%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9566,7 +9572,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-12.-Cobertura-dos-intervalos-de-predi%C3%A7%C3%A3o">15.11 Exercício 12. Cobertura dos intervalos de predição<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-12.-Cobertura-dos-intervalos-de-predi%C3%A7%C3%A3o">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-12.-Cobertura-dos-intervalos-de-predi%C3%A7%C3%A3o">18.11 Exercício 12. Cobertura dos intervalos de predição<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-12.-Cobertura-dos-intervalos-de-predi%C3%A7%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9621,7 +9627,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-13.-Origem-m%C3%B3vel">15.11 Exercício 13. Origem móvel<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-13.-Origem-m%C3%B3vel">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-13.-Origem-m%C3%B3vel">18.11 Exercício 13. Origem móvel<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-13.-Origem-m%C3%B3vel">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9644,7 +9650,7 @@ ARIMA 0.962 41.4 52.0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. MAE por horizonte (célula da Seção 15.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. MAE por horizonte (célula da Seção 18.6)</span>
 <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">h</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">h</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">h</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">h</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="n">h</span><span class="p">][</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
@@ -9674,7 +9680,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-14.-A-mudan%C3%A7a-e-o-contrafactual">15.11 Exercício 14. A mudança e o contrafactual<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-14.-A-mudan%C3%A7a-e-o-contrafactual">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-14.-A-mudan%C3%A7a-e-o-contrafactual">18.11 Exercício 14. A mudança e o contrafactual<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-14.-A-mudan%C3%A7a-e-o-contrafactual">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9697,7 +9703,7 @@ ARIMA 0.962 41.4 52.0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Visitas observadas e esperadas nas semanas 313-394 (célula da Seção 15.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Visitas observadas e esperadas nas semanas 313-394 (célula da Seção 18.7)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">observed</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">expected_without</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">observed</span> <span class="o">/</span> <span class="n">expected_without</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">m394</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"shift"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9724,7 +9730,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-15.-Alarmes-por-limiar">15.11 Exercício 15. Alarmes por limiar<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-15.-Alarmes-por-limiar">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-15.-Alarmes-por-limiar">18.11 Exercício 15. Alarmes por limiar<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-15.-Alarmes-por-limiar">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9747,7 +9753,7 @@ ARIMA 0.962 41.4 52.0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Alarmes, taxas de falsos alarmes, observado sobre esperado (célula da Seção 15.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Alarmes, taxas de falsos alarmes, observado sobre esperado (célula da Seção 18.8)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">alarm</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="n">weeks_test</span><span class="p">[</span><span class="n">alarm</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">alarm</span><span class="p">[</span><span class="o">~</span><span class="n">outbreak</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">y_test</span><span class="p">[</span><span class="n">outbreak</span><span class="p">]</span> <span class="o">/</span> <span class="n">expected</span><span class="p">[</span><span class="n">outbreak</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -9774,7 +9780,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-16.-CUSUM-e-EWMA">15.11 Exercício 16. CUSUM e EWMA<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-16.-CUSUM-e-EWMA">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-16.-CUSUM-e-EWMA">18.11 Exercício 16. CUSUM e EWMA<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-16.-CUSUM-e-EWMA">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9824,7 +9830,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-17.-Comprimento-m%C3%A9dio-de-corrida">15.11 Exercício 17. Comprimento médio de corrida<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-17.-Comprimento-m%C3%A9dio-de-corrida">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-17.-Comprimento-m%C3%A9dio-de-corrida">18.11 Exercício 17. Comprimento médio de corrida<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-17.-Comprimento-m%C3%A9dio-de-corrida">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9874,7 +9880,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.11-Exerc%C3%ADcio-18.-Previs%C3%A3o-para-o-planejamento">15.11 Exercício 18. Previsão para o planejamento<a class="anchor-link" href="#15.11-Exerc%C3%ADcio-18.-Previs%C3%A3o-para-o-planejamento">¶</a></h3>
+<h3 id="18.11-Exerc%C3%ADcio-18.-Previs%C3%A3o-para-o-planejamento">18.11 Exercício 18. Previsão para o planejamento<a class="anchor-link" href="#18.11-Exerc%C3%ADcio-18.-Previs%C3%A3o-para-o-planejamento">¶</a></h3>
 </div>
 </div>
 </div>

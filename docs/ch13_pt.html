@@ -3,7 +3,7 @@
 <html lang="pt">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Capítulo 13. Confusão e Diagramas Causais</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Capítulo 15. Confusão e Diagramas Causais</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 13. Confusão e Diagramas Causais</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 15. Confusão e Diagramas Causais</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c6425a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Cap%C3%ADtulo-13-%C2%B7-Confus%C3%A3o-e-Diagramas-Causais:-caderno-complementar">Capítulo 13 · Confusão e Diagramas Causais: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-13-%C2%B7-Confus%C3%A3o-e-Diagramas-Causais:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
+<h1 id="Cap%C3%ADtulo-15-%C2%B7-Confus%C3%A3o-e-Diagramas-Causais:-caderno-complementar">Capítulo 15 · Confusão e Diagramas Causais: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-15-%C2%B7-Confus%C3%A3o-e-Diagramas-Causais:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.1-Introdu%C3%A7%C3%A3o">13.1 Introdução<a class="anchor-link" href="#13.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz sete perguntas; os dados são lidos abaixo.</em></p>
+<h3 id="15.1-Introdu%C3%A7%C3%A3o">15.1 Introdução<a class="anchor-link" href="#15.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz sete perguntas; os dados são lidos abaixo.</em></p>
 </div>
 </div>
 </div>
@@ -7892,7 +7892,7 @@ idade média, dp: 67.6 13.7 ; diabetes: 27.9 % ; hiperglicemia: 42.3 % ; ICU 22.
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.2-Desfechos-contrafactuais-e-o-efeito-causal">13.2 Desfechos contrafactuais e o efeito causal<a class="anchor-link" href="#13.2-Desfechos-contrafactuais-e-o-efeito-causal">¶</a></h3><p><em>O que significa o medicamento ter efeito?</em></p>
+<h3 id="15.2-Desfechos-contrafactuais-e-o-efeito-causal">15.2 Desfechos contrafactuais e o efeito causal<a class="anchor-link" href="#15.2-Desfechos-contrafactuais-e-o-efeito-causal">¶</a></h3><p><em>O que significa o medicamento ter efeito?</em></p>
 </div>
 </div>
 </div>
@@ -7946,7 +7946,7 @@ viés bruto contra a verdade: 0.0427
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.3-Consist%C3%AAncia,-permutabilidade-e-positividade">13.3 Consistência, permutabilidade e positividade<a class="anchor-link" href="#13.3-Consist%C3%AAncia,-permutabilidade-e-positividade">¶</a></h3><p><em>Por que comparar tratados e não tratados não responde a isso?</em></p>
+<h3 id="15.3-Consist%C3%AAncia,-permutabilidade-e-positividade">15.3 Consistência, permutabilidade e positividade<a class="anchor-link" href="#15.3-Consist%C3%AAncia,-permutabilidade-e-positividade">¶</a></h3><p><em>Por que comparar tratados e não tratados não responde a isso?</em></p>
 </div>
 </div>
 </div>
@@ -8006,7 +8006,7 @@ menos tratados, menos não tratados em uma célula: 35 45 ( 15 células )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.4-Diagramas-causais">13.4 Diagramas causais<a class="anchor-link" href="#13.4-Diagramas-causais">¶</a></h3><p><em>Que variáveis precisam de ajuste?</em></p>
+<h3 id="15.4-Diagramas-causais">15.4 Diagramas causais<a class="anchor-link" href="#15.4-Diagramas-causais">¶</a></h3><p><em>Que variáveis precisam de ajuste?</em></p>
 </div>
 </div>
 </div>
@@ -8054,7 +8054,7 @@ fragilidade, razão de chances por DP com o tratamento, com o óbito: 0.64 2.05
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.5-Ajustar-para-a-confus%C3%A3o">13.5 Ajustar para a confusão<a class="anchor-link" href="#13.5-Ajustar-para-a-confus%C3%A3o">¶</a></h3><p><em>Como o ajuste é feito?</em></p>
+<h3 id="15.5-Ajustar-para-a-confus%C3%A3o">15.5 Ajustar para a confusão<a class="anchor-link" href="#15.5-Ajustar-para-a-confus%C3%A3o">¶</a></h3><p><em>Como o ajuste é feito?</em></p>
 </div>
 </div>
 </div>
@@ -8151,7 +8151,7 @@ oráculo: diferença, razão, razão de chances: -0.0327 0.826 0.737
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.6-O-que-n%C3%A3o-ajustar:-mediadores-e-colisores">13.6 O que não ajustar: mediadores e colisores<a class="anchor-link" href="#13.6-O-que-n%C3%A3o-ajustar:-mediadores-e-colisores">¶</a></h3><p><em>Por que não ajustar para tudo que foi medido?</em></p>
+<h3 id="15.6-O-que-n%C3%A3o-ajustar:-mediadores-e-colisores">15.6 O que não ajustar: mediadores e colisores<a class="anchor-link" href="#15.6-O-que-n%C3%A3o-ajustar:-mediadores-e-colisores">¶</a></h3><p><em>Por que não ajustar para tudo que foi medido?</em></p>
 </div>
 </div>
 </div>
@@ -8214,7 +8214,7 @@ vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colis
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.7-Modifica%C3%A7%C3%A3o-do-efeito">13.7 Modificação do efeito<a class="anchor-link" href="#13.7-Modifica%C3%A7%C3%A3o-do-efeito">¶</a></h3><p><em>O efeito difere entre os pacientes?</em></p>
+<h3 id="15.7-Modifica%C3%A7%C3%A3o-do-efeito">15.7 Modificação do efeito<a class="anchor-link" href="#15.7-Modifica%C3%A7%C3%A3o-do-efeito">¶</a></h3><p><em>O efeito difere entre os pacientes?</em></p>
 </div>
 </div>
 </div>
@@ -8269,7 +8269,7 @@ coeficiente de interação, valor p: -0.018 0.852
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">13.8 Confusão não medida e o E-value<a class="anchor-link" href="#13.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">¶</a></h3><p><em>E se uma variável que importa não foi medida?</em></p>
+<h3 id="15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">15.8 Confusão não medida e o E-value<a class="anchor-link" href="#15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">¶</a></h3><p><em>E se uma variável que importa não foi medida?</em></p>
 </div>
 </div>
 </div>
@@ -8315,7 +8315,7 @@ fragilidade (razões de chances como aproximação): inverso com o tratamento, c
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.9-Relatar-uma-an%C3%A1lise-causal">13.9 Relatar uma análise causal<a class="anchor-link" href="#13.9-Relatar-uma-an%C3%A1lise-causal">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
+<h3 id="15.9-Relatar-uma-an%C3%A1lise-causal">15.9 Relatar uma análise causal<a class="anchor-link" href="#15.9-Relatar-uma-an%C3%A1lise-causal">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
 </div>
 </div>
 </div>
@@ -8374,7 +8374,7 @@ confundidores medidos (fórmula g) : -5.7 pontos; viés -2.7
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-1.-Coorte-e-Tabela-1">13.10 Exercício 1. Coorte e Tabela 1<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-1.-Coorte-e-Tabela-1">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-1.-Coorte-e-Tabela-1">15.10 Exercício 1. Coorte e Tabela 1<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-1.-Coorte-e-Tabela-1">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8397,7 +8397,7 @@ confundidores medidos (fórmula g) : -5.7 pontos; viés -2.7
 <div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Tratados, óbitos, médias por grupo (célula da Seção 13.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Tratados, óbitos, médias por grupo (célula da Seção 15.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"death"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"steroid"</span><span class="p">)[[</span><span class="s2">"severity"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">,</span> <span class="s2">"diabetes"</span><span class="p">,</span> <span class="s2">"comorbidity"</span><span class="p">,</span> <span class="s2">"hyperglycemia"</span><span class="p">,</span> <span class="s2">"icu"</span><span class="p">,</span> <span class="s2">"death"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
 </pre></div>
@@ -8429,7 +8429,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-2.-Compara%C3%A7%C3%A3o-bruta">13.10 Exercício 2. Comparação bruta<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-2.-Compara%C3%A7%C3%A3o-bruta">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-2.-Compara%C3%A7%C3%A3o-bruta">15.10 Exercício 2. Comparação bruta<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-2.-Compara%C3%A7%C3%A3o-bruta">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8479,7 +8479,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-3.-A-verdade-por-constru%C3%A7%C3%A3o">13.10 Exercício 3. A verdade por construção<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-3.-A-verdade-por-constru%C3%A7%C3%A3o">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-3.-A-verdade-por-constru%C3%A7%C3%A3o">15.10 Exercício 3. A verdade por construção<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-3.-A-verdade-por-constru%C3%A7%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8529,7 +8529,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-4.-Tratamento-e-%C3%B3bito-por-gravidade">13.10 Exercício 4. Tratamento e óbito por gravidade<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-4.-Tratamento-e-%C3%B3bito-por-gravidade">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-4.-Tratamento-e-%C3%B3bito-por-gravidade">15.10 Exercício 4. Tratamento e óbito por gravidade<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-4.-Tratamento-e-%C3%B3bito-por-gravidade">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8552,7 +8552,7 @@ steroid
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Por quinto de gravidade (célula da Seção 13.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Por quinto de gravidade (célula da Seção 15.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sev_q"</span><span class="p">)[</span><span class="s2">"steroid"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">d</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sev_q"</span><span class="p">)[</span><span class="s2">"death"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"severity"</span><span class="p">],</span> <span class="n">A</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8579,7 +8579,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-5.-Positividade">13.10 Exercício 5. Positividade<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-5.-Positividade">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-5.-Positividade">15.10 Exercício 5. Positividade<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-5.-Positividade">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8629,7 +8629,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-6.-Riscos-estratificados">13.10 Exercício 6. Riscos estratificados<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-6.-Riscos-estratificados">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-6.-Riscos-estratificados">15.10 Exercício 6. Riscos estratificados<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-6.-Riscos-estratificados">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8684,7 +8684,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-7.-Mantel-Haenszel">13.10 Exercício 7. Mantel-Haenszel<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-7.-Mantel-Haenszel">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-7.-Mantel-Haenszel">15.10 Exercício 7. Mantel-Haenszel<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-7.-Mantel-Haenszel">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8707,7 +8707,7 @@ steroid
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Razões de Mantel-Haenszel (célula da Seção 13.5)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Razões de Mantel-Haenszel (célula da Seção 15.5)</span>
 <span class="k">for</span> <span class="n">keys</span> <span class="ow">in</span> <span class="p">[[</span><span class="s2">"sev_q"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"sev_q"</span><span class="p">,</span> <span class="s2">"age_g"</span><span class="p">]]:</span>
     <span class="n">num</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="n">den</span> <span class="o">=</span> <span class="mf">0.0</span>
@@ -8741,7 +8741,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-8.-Modelo-log%C3%ADstico-de-desfecho">13.10 Exercício 8. Modelo logístico de desfecho<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-8.-Modelo-log%C3%ADstico-de-desfecho">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-8.-Modelo-log%C3%ADstico-de-desfecho">15.10 Exercício 8. Modelo logístico de desfecho<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-8.-Modelo-log%C3%ADstico-de-desfecho">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8791,7 +8791,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-9.-Padroniza%C3%A7%C3%A3o">13.10 Exercício 9. Padronização<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-9.-Padroniza%C3%A7%C3%A3o">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-9.-Padroniza%C3%A7%C3%A3o">15.10 Exercício 9. Padronização<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-9.-Padroniza%C3%A7%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8841,7 +8841,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-10.-Intervalo-bootstrap">13.10 Exercício 10. Intervalo bootstrap<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-10.-Intervalo-bootstrap">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-10.-Intervalo-bootstrap">15.10 Exercício 10. Intervalo bootstrap<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-10.-Intervalo-bootstrap">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8891,7 +8891,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-11.-Verdade-e-or%C3%A1culo">13.10 Exercício 11. Verdade e oráculo<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-11.-Verdade-e-or%C3%A1culo">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-11.-Verdade-e-or%C3%A1culo">15.10 Exercício 11. Verdade e oráculo<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-11.-Verdade-e-or%C3%A1culo">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8941,7 +8941,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-12.-Ajustando-para-o-mediador">13.10 Exercício 12. Ajustando para o mediador<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-12.-Ajustando-para-o-mediador">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-12.-Ajustando-para-o-mediador">15.10 Exercício 12. Ajustando para o mediador<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-12.-Ajustando-para-o-mediador">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8964,7 +8964,7 @@ steroid
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Com hiperglicemia no modelo (célula da Seção 13.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Com hiperglicemia no modelo (célula da Seção 15.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"steroid"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdm</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rrm</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8991,7 +8991,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-13.-Ajustando-para-o-colisor">13.10 Exercício 13. Ajustando para o colisor<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-13.-Ajustando-para-o-colisor">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-13.-Ajustando-para-o-colisor">15.10 Exercício 13. Ajustando para o colisor<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-13.-Ajustando-para-o-colisor">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9046,7 +9046,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-14.-Uma-regress%C3%A3o-com-tudo">13.10 Exercício 14. Uma regressão com tudo<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-14.-Uma-regress%C3%A3o-com-tudo">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-14.-Uma-regress%C3%A3o-com-tudo">15.10 Exercício 14. Uma regressão com tudo<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-14.-Uma-regress%C3%A3o-com-tudo">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9096,7 +9096,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-15.-Subgrupos-e-intera%C3%A7%C3%A3o">13.10 Exercício 15. Subgrupos e interação<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-15.-Subgrupos-e-intera%C3%A7%C3%A3o">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-15.-Subgrupos-e-intera%C3%A7%C3%A3o">15.10 Exercício 15. Subgrupos e interação<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-15.-Subgrupos-e-intera%C3%A7%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9119,7 +9119,7 @@ steroid
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coeficiente de interação (célula da Seção 13.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coeficiente de interação (célula da Seção 15.7)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">m_int</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"steroid:severity"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">m_int</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="s2">"steroid:severity"</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">lev</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">dd</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"age_g"</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">lev</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">gformula</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">f_full</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">g</span><span class="p">[</span><span class="s2">"death_if_treated"</span><span class="p">]</span> <span class="o">-</span> <span class="n">g</span><span class="p">[</span><span class="s2">"death_if_untreated"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
@@ -9136,13 +9136,7 @@ steroid
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>-0.018 0.852
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;60 1707 -0.041 -0.015
+&lt;60 1707 -0.041 -0.015
 60-74 2398 -0.066 -0.031
 &gt;=75 1895 -0.064 -0.043
 </pre>
@@ -9157,7 +9151,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-16.-E-values">13.10 Exercício 16. E-values<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-16.-E-values">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-16.-E-values">15.10 Exercício 16. E-values<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-16.-E-values">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9180,7 +9174,7 @@ steroid
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. E-values (célula da Seção 13.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. E-values (célula da Seção 15.8)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">evalue</span><span class="p">(</span><span class="n">rr</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">evalue</span><span class="p">(</span><span class="n">ci_rr</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">evalue</span><span class="p">(</span><span class="n">r1</span> <span class="o">/</span> <span class="n">r0</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9207,7 +9201,7 @@ steroid
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.10-Exerc%C3%ADcio-17.-Fragilidade-e-o-diagrama-do-E-value">13.10 Exercício 17. Fragilidade e o diagrama do E-value<a class="anchor-link" href="#13.10-Exerc%C3%ADcio-17.-Fragilidade-e-o-diagrama-do-E-value">¶</a></h3>
+<h3 id="15.10-Exerc%C3%ADcio-17.-Fragilidade-e-o-diagrama-do-E-value">15.10 Exercício 17. Fragilidade e o diagrama do E-value<a class="anchor-link" href="#15.10-Exerc%C3%ADcio-17.-Fragilidade-e-o-diagrama-do-E-value">¶</a></h3>
 </div>
 </div>
 </div>

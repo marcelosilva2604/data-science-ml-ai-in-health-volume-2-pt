@@ -1,11 +1,11 @@
-"""All code cells of the Chapter 10 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; the pooling, the heterogeneity estimators, the funnel tests and the rare-event methods are written out in loops (two small functions only, the REML likelihood and the Paule-Mandel equation, because scipy needs them).
 The case: 24 randomized trials of probiotics to prevent antibiotic-associated diarrhea in children."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 10 · Systematic Reviews and Meta-Analysis: companion notebook
+# Chapter 12 · Systematic Reviews and Meta-Analysis: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -14,11 +14,11 @@ HEAD = R("""
 
 ## Part A. The case
 
-**Data.** `data/probiotic_trials.csv`: 24 rows, one per trial, and ten columns: `study`, `year`, `high_dose`, `risk_of_bias`, `n_prob`, `events_prob`, `n_ctrl`, `events_ctrl`, `severe_prob`, `severe_ctrl`. `data/unpublished_by_construction.csv` holds the 19 trials that the simulator did not publish (the reviewers could not see them; used only in Section 10.10 and Exercise 16).
+**Data.** `data/probiotic_trials.csv`: 24 rows, one per trial, and ten columns: `study`, `year`, `high_dose`, `risk_of_bias`, `n_prob`, `events_prob`, `n_ctrl`, `events_ctrl`, `severe_prob`, `severe_ctrl`. `data/unpublished_by_construction.csv` holds the 19 trials that the simulator did not publish (the reviewers could not see them; used only in Section 12.10 and Exercise 16).
 
 **Methods.** The inverse-variance pooling, Cochran's Q, the estimators of tau-squared, the random-effects and Hartung-Knapp intervals, the prediction interval, the meta-regression, the funnel tests, the cumulative and leave-one-out analyses, and the rare-event methods are written out in loops, and checked against the book. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 10 · Revisões Sistemáticas e Metanálise: caderno complementar
+# Capítulo 12 · Revisões Sistemáticas e Metanálise: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -27,7 +27,7 @@ A **Parte A** percorre o caso do capítulo, 24 ensaios aleatorizados de probiót
 
 ## Parte A. O caso
 
-**Dados.** `data/probiotic_trials.csv`: 24 linhas, uma por ensaio, e dez colunas: `study`, `year`, `high_dose`, `risk_of_bias`, `n_prob`, `events_prob`, `n_ctrl`, `events_ctrl`, `severe_prob`, `severe_ctrl`. `data/unpublished_by_construction.csv` guarda os 19 ensaios que o simulador não publicou (os revisores não podiam vê-los; usado só na Seção 10.10 e no Exercício 16).
+**Dados.** `data/probiotic_trials.csv`: 24 linhas, uma por ensaio, e dez colunas: `study`, `year`, `high_dose`, `risk_of_bias`, `n_prob`, `events_prob`, `n_ctrl`, `events_ctrl`, `severe_prob`, `severe_ctrl`. `data/unpublished_by_construction.csv` guarda os 19 ensaios que o simulador não publicou (os revisores não podiam vê-los; usado só na Seção 12.10 e no Exercício 16).
 
 **Métodos.** A combinação por variância inversa, o Q de Cochran, os estimadores de tau ao quadrado, os intervalos de efeitos aleatórios e de Hartung-Knapp, o intervalo de predição, a metarregressão, os testes de funil, as análises cumulativa e de omitir um e os métodos para eventos raros são escritos em laços e conferidos com o livro. Execute as células em ordem.
 """)
@@ -473,7 +473,7 @@ for base_risk in [0.15, 0.25, 0.35]:
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Totals and ranges", "Totais e faixas", '''
-# 1. ⟦Totals, crude risks and ranges (cell of Section 10.1)|Totais, riscos brutos e faixas (célula da Seção 10.1)⟧
+# 1. ⟦Totals, crude risks and ranges (cell of Section 12.1)|Totais, riscos brutos e faixas (célula da Seção 12.1)⟧
 print(d["n_prob"].sum(), d["events_prob"].sum(), d["n_ctrl"].sum(), d["events_ctrl"].sum(), round((d["events_ctrl"] / d["n_ctrl"]).min(), 3), round((d["events_ctrl"] / d["n_ctrl"]).max(), 3))
 ''')
 ex(2, "Effect measures of three trials", "Medidas de efeito de três ensaios", '''
@@ -483,15 +483,15 @@ for s in [1, 4, 17]:
     print(s, round(np.exp(r["lrr"] - 1.96 * r["se_lrr"]), 2), round(np.exp(r["lrr"] + 1.96 * r["se_lrr"]), 2), round(r["rd"] - 1.96 * r["se_rd"], 3), round(r["rd"] + 1.96 * r["se_rd"], 3))
 ''')
 ex(3, "Common-effect estimate", "Estimativa de efeito comum", '''
-# 1. ⟦Pooled estimate and weights (cell of Section 10.4)|Estimativa agrupada e pesos (célula da Seção 10.4)⟧
+# 1. ⟦Pooled estimate and weights (cell of Section 12.4)|Estimativa agrupada e pesos (célula da Seção 12.4)⟧
 print(round(pooled, 4), round(se_pooled, 4), round(np.exp(pooled), 3), round(100 * share.max(), 1), round(100 * share.min(), 1))
 ''')
 ex(4, "Q, I-squared and the DL tau-squared", "Q, I ao quadrado e o tau ao quadrado de DL", '''
-# 1. ⟦Q, H, I-squared and tau-squared (cells of Sections 10.5 and 10.6)|Q, H, I ao quadrado e tau ao quadrado (células das Seções 10.5 e 10.6)⟧
+# 1. ⟦Q, H, I-squared and tau-squared (cells of Sections 12.5 and 10.6)|Q, H, I ao quadrado e tau ao quadrado (células das Seções 12.5 e 10.6)⟧
 print(round(q, 2), round(np.sqrt(q / (k - 1)), 2), round(100 * (q - (k - 1)) / q, 1), round(c_dl, 2), round(tau2_dl, 4))
 ''')
 ex(5, "REML and Paule-Mandel", "REML e Paule-Mandel", '''
-# 1. ⟦Three estimates of tau-squared (cell of Section 10.6)|Três estimativas de tau ao quadrado (célula da Seção 10.6)⟧
+# 1. ⟦Three estimates of tau-squared (cell of Section 12.6)|Três estimativas de tau ao quadrado (célula da Seção 12.6)⟧
 print(round(tau2_dl, 4), round(tau2_reml, 4), round(tau2_pm, 4), round(lo, 3), round(hi, 3))
 ''')
 ex(6, "Random-effects weights", "Pesos de efeitos aleatórios", '''
@@ -499,35 +499,35 @@ ex(6, "Random-effects weights", "Pesos de efeitos aleatórios", '''
 print(round(100 * share_re[16], 1), round(100 * share[16], 1), round(100 * share_re[12], 1), round(100 * share[12], 1))
 ''')
 ex(7, "Hartung-Knapp-Sidik-Jonkman", "Hartung-Knapp-Sidik-Jonkman", '''
-# 1. ⟦HKSJ standard error and interval (cell of Section 10.7)|Erro padrão e intervalo de HKSJ (célula da Seção 10.7)⟧
+# 1. ⟦HKSJ standard error and interval (cell of Section 12.7)|Erro padrão e intervalo de HKSJ (célula da Seção 12.7)⟧
 print(round(se_hk, 4), round(se_reml, 4), round(q_hk, 3), round(np.exp(mu_reml - t_crit * se_hk), 3), round(np.exp(mu_reml + t_crit * se_hk), 3))
 ''')
 ex(8, "Prediction interval", "Intervalo de predição", '''
-# 1. ⟦Prediction interval and probability above 1 (cell of Section 10.8)|Intervalo de predição e probabilidade acima de 1 (célula da Seção 10.8)⟧
+# 1. ⟦Prediction interval and probability above 1 (cell of Section 12.8)|Intervalo de predição e probabilidade acima de 1 (célula da Seção 12.8)⟧
 print(round(np.exp(mu_reml - half_pred), 3), round(np.exp(mu_reml + half_pred), 3), round(1 - stats.norm.cdf((0 - mu_reml) / np.sqrt(tau2_reml + se_reml ** 2)), 3))
 ''')
 ex(9, "Subgroup by dose", "Subgrupo por dose", '''
-# 1. ⟦Pooled odds ratio by dose and the test between subgroups (cell of Section 10.9)|Razão de chances agrupada por dose e o teste entre subgrupos (célula da Seção 10.9)⟧
+# 1. ⟦Pooled odds ratio by dose and the test between subgroups (cell of Section 12.9)|Razão de chances agrupada por dose e o teste entre subgrupos (célula da Seção 12.9)⟧
 print(round(np.exp(sub_est[0][0]), 3), round(np.exp(sub_est[1][0]), 3), round(q_between, 2), round(stats.chi2.sf(q_between, 1), 3))
 ''')
 ex(10, "Meta-regression", "Metarregressão", '''
-# 1. ⟦Last meta-regression fitted: dose and high risk of bias (cell of Section 10.9)|Última metarregressão ajustada: dose e alto risco de viés (célula da Seção 10.9)⟧
+# 1. ⟦Last meta-regression fitted: dose and high risk of bias (cell of Section 12.9)|Última metarregressão ajustada: dose e alto risco de viés (célula da Seção 12.9)⟧
 print(np.round(beta, 3), round(t2_reg, 4))
 ''')
 ex(11, "Egger and the two halves", "Egger e as duas metades", '''
-# 1. ⟦Egger intercept and p (cell of Section 10.10)|Intercepto de Egger e p (célula da Seção 10.10)⟧
+# 1. ⟦Egger intercept and p (cell of Section 12.10)|Intercepto de Egger e p (célula da Seção 12.10)⟧
 print(round(egger.params[0], 3), round(egger.pvalues[0], 3), round(egger.params[1], 3), round(tau_b, 3), k0, round(np.exp(mu_fill), 3))
 ''')
 ex(12, "Cumulative and leave-one-out", "Cumulativa e omitir um", '''
-# 1. ⟦Leave-one-out range (cell of Section 10.11)|Faixa de omitir um (célula da Seção 10.11)⟧
+# 1. ⟦Leave-one-out range (cell of Section 12.11)|Faixa de omitir um (célula da Seção 12.11)⟧
 print(round(loo[:, 0].min(), 3), round(loo[:, 0].max(), 3), round(loo[:, 1].max(), 3))
 ''')
 ex(13, "Risk ratio and risk difference", "Razão de riscos e diferença de riscos", '''
-# 1. ⟦See the last cell of Section 10.11|Veja a última célula da Seção 10.11⟧
+# 1. ⟦See the last cell of Section 12.11|Veja a última célula da Seção 12.11⟧
 print(round(np.exp(rr_mu), 3), round(mu_m, 4), round(t2m, 5))
 ''')
 ex(14, "Rare outcome", "Desfecho raro", '''
-# 1. ⟦Peto and Mantel-Haenszel (cell of Section 10.12)|Peto e Mantel-Haenszel (célula da Seção 10.12)⟧
+# 1. ⟦Peto and Mantel-Haenszel (cell of Section 12.12)|Peto e Mantel-Haenszel (célula da Seção 12.12)⟧
 print(round(np.exp(log_peto), 3), round(R_ / S_, 3), round(np.exp(glm.params["arm"]), 3))
 ''')
 ex(15, "Number needed to treat", "Número necessário para tratar", '''
@@ -537,23 +537,23 @@ for base_risk in [0.15, 0.25, 0.35]:
     print(base_risk, round(1 / (base_risk - odds_new / (1 + odds_new)), 1))
 ''')
 ex(16, "Unpublished trials", "Ensaios não publicados", '''
-# 1. ⟦All 43 trials and the 19 alone (cell of Section 10.10)|Os 43 ensaios e os 19 sozinhos (célula da Seção 10.10)⟧
+# 1. ⟦All 43 trials and the 19 alone (cell of Section 12.10)|Os 43 ensaios e os 19 sozinhos (célula da Seção 12.10)⟧
 print(len(u), round(np.exp(mu_a), 3), round(t2a, 3))
 ''')
 
 SECTIONS = [
-    ("10.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("10.3", "Effect sizes and their standard errors", "Tamanhos de efeito e seus erros padrão", "On what scale should each trial be summarized?", "Em que escala cada ensaio deve ser resumido?", "s3"),
-    ("10.4", "The common-effect model", "O modelo de efeito comum", "What does the pooled estimate say if all trials estimate the same effect?", "O que a estimativa agrupada diz se todos os ensaios estimam o mesmo efeito?", "s4"),
-    ("10.5", "Heterogeneity: Q and I-squared", "Heterogeneidade: Q e I ao quadrado", "Do the trials agree with each other?", "Os ensaios concordam entre si?", "s5"),
-    ("10.6", "The between-study variance", "A variância entre estudos", "How large are the differences between the trials?", "Quão grandes são as diferenças entre os ensaios?", "s6"),
-    ("10.7", "The random-effects model", "O modelo de efeitos aleatórios", "What if the effect differs between trials?", "E se o efeito difere entre ensaios?", "s7"),
-    ("10.8", "The prediction interval", "O intervalo de predição", "What will happen in a new setting?", "O que acontecerá em um cenário novo?", "s8"),
-    ("10.9", "Subgroups and meta-regression", "Subgrupos e metarregressão", "Can the differences be explained?", "As diferenças podem ser explicadas?", "s9"),
-    ("10.10", "Small-study effects and publication bias", "Efeitos de estudos pequenos e viés de publicação", "Are small or unpublished studies distorting the result?", "Estudos pequenos ou não publicados distorcem o resultado?", "s10"),
-    ("10.11", "Cumulative and sensitivity analyses", "Análises cumulativa e de sensibilidade", "How sensitive is the result?", "Quão sensível é o resultado?", "s11"),
-    ("10.12", "Rare outcomes and zero cells", "Desfechos raros e células zero", "What about the rare outcome?", "E o desfecho raro?", "s12"),
-    ("10.13", "From a pooled estimate to a recommendation", "Da estimativa agrupada a uma recomendação", "What should the committee be told?", "O que o comitê deve ouvir?", "s13"),
+    ("12.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("12.3", "Effect sizes and their standard errors", "Tamanhos de efeito e seus erros padrão", "On what scale should each trial be summarized?", "Em que escala cada ensaio deve ser resumido?", "s3"),
+    ("12.4", "The common-effect model", "O modelo de efeito comum", "What does the pooled estimate say if all trials estimate the same effect?", "O que a estimativa agrupada diz se todos os ensaios estimam o mesmo efeito?", "s4"),
+    ("12.5", "Heterogeneity: Q and I-squared", "Heterogeneidade: Q e I ao quadrado", "Do the trials agree with each other?", "Os ensaios concordam entre si?", "s5"),
+    ("12.6", "The between-study variance", "A variância entre estudos", "How large are the differences between the trials?", "Quão grandes são as diferenças entre os ensaios?", "s6"),
+    ("12.7", "The random-effects model", "O modelo de efeitos aleatórios", "What if the effect differs between trials?", "E se o efeito difere entre ensaios?", "s7"),
+    ("12.8", "The prediction interval", "O intervalo de predição", "What will happen in a new setting?", "O que acontecerá em um cenário novo?", "s8"),
+    ("12.9", "Subgroups and meta-regression", "Subgrupos e metarregressão", "Can the differences be explained?", "As diferenças podem ser explicadas?", "s9"),
+    ("12.10", "Small-study effects and publication bias", "Efeitos de estudos pequenos e viés de publicação", "Are small or unpublished studies distorting the result?", "Estudos pequenos ou não publicados distorcem o resultado?", "s10"),
+    ("12.11", "Cumulative and sensitivity analyses", "Análises cumulativa e de sensibilidade", "How sensitive is the result?", "Quão sensível é o resultado?", "s11"),
+    ("12.12", "Rare outcomes and zero cells", "Desfechos raros e células zero", "What about the rare outcome?", "E o desfecho raro?", "s12"),
+    ("12.13", "From a pooled estimate to a recommendation", "Da estimativa agrupada a uma recomendação", "What should the committee be told?", "O que o comitê deve ouvir?", "s13"),
 ]
 
 

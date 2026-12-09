@@ -1,11 +1,11 @@
-"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 18 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; two helpers only (the design matrix of the seasonal regression and the negative binomial fit), because every section reuses them.
 The case: weekly ED visits for influenza-like illness, 416 weeks (training weeks 1-364, test weeks 365-416); truth known by construction."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 15 · Time Series, Surveillance, and Forecasting: companion notebook
+# Chapter 18 · Time Series, Surveillance, and Forecasting: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -18,7 +18,7 @@ HEAD = R("""
 
 **Methods.** Decomposition (STL), autocorrelation, the negative binomial regression with seasonal terms, Holt-Winters, seasonal ARIMA, forecast evaluation (benchmarks, MASE, rolling origin, interval coverage), the interrupted time series, and surveillance (threshold, CUSUM, EWMA) are computed with `pandas`, `numpy`, `scipy`, and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 15 · Séries Temporais, Vigilância e Previsão: caderno complementar
+# Capítulo 18 · Séries Temporais, Vigilância e Previsão: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -300,7 +300,7 @@ print("⟦alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: me
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Describing the series", "Descrevendo a série", '''
-# 1. ⟦Weeks, mean, sd, range, block totals (cells of Sections 15.1 and 15.2)|Semanas, média, dp, faixa, totais dos blocos (células das Seções 15.1 e 15.2)⟧
+# 1. ⟦Weeks, mean, sd, range, block totals (cells of Sections 18.1 and 15.2)|Semanas, média, dp, faixa, totais dos blocos (células das Seções 18.1 e 15.2)⟧
 print(n, round(d["visits"].mean(), 1), round(d["visits"].std(), 1), d["visits"].min(), d["visits"].max(), blocks.tolist())
 ''')
 ex(2, "STL decomposition", "Decomposição STL", '''
@@ -359,16 +359,16 @@ for level in [0.80, 0.95]:
 print(round(in_sar.mean(), 3), round(in_sar[no_outbreak].mean(), 3), round(in_hw.mean(), 3), round(in_hw[no_outbreak].mean(), 3))
 ''')
 ex(13, "Rolling origin", "Origem móvel", '''
-# 1. ⟦MAE by horizon (cell of Section 15.6)|MAE por horizonte (célula da Seção 15.6)⟧
+# 1. ⟦MAE by horizon (cell of Section 18.6)|MAE por horizonte (célula da Seção 18.6)⟧
 for h in [1, 4, 12]:
     print(h, len(errors[h][0]), round(np.mean(errors[h][0]), 1), round(np.mean(errors[h][1]), 1), round(np.mean(errors[h][0]) / np.mean(errors[h][1]), 2))
 ''')
 ex(14, "The shift and the counterfactual", "A mudança e o contrafactual", '''
-# 1. ⟦Observed and expected visits in weeks 313-394 (cell of Section 15.7)|Visitas observadas e esperadas nas semanas 313-394 (célula da Seção 15.7)⟧
+# 1. ⟦Observed and expected visits in weeks 313-394 (cell of Section 18.7)|Visitas observadas e esperadas nas semanas 313-394 (célula da Seção 18.7)⟧
 print(int(observed), round(expected_without), round(100 * (observed / expected_without - 1), 1), round(np.exp(m394.params["shift"]), 3))
 ''')
 ex(15, "Threshold alarms", "Alarmes por limiar", '''
-# 1. ⟦Alarms, false alarm rates, observed over expected (cell of Section 15.8)|Alarmes, taxas de falsos alarmes, observado sobre esperado (célula da Seção 15.8)⟧
+# 1. ⟦Alarms, false alarm rates, observed over expected (cell of Section 18.8)|Alarmes, taxas de falsos alarmes, observado sobre esperado (célula da Seção 18.8)⟧
 print(int(alarm.sum()), weeks_test[alarm].tolist(), round(alarm[~outbreak].mean(), 3), round(np.mean(false_alarms), 3), np.round(y_test[outbreak] / expected[outbreak], 2).tolist())
 ''')
 ex(16, "CUSUM and EWMA", "CUSUM e EWMA", '''
@@ -385,16 +385,16 @@ print(np.round(mu_future).astype(int).tolist(), upper95.astype(int).tolist(), np
 ''')
 
 SECTIONS = [
-    ("15.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("15.2", "Trend, seasonality, and noise", "Tendência, sazonalidade e ruído", "What does the series consist of?", "De que se compõe a série?", "s2"),
-    ("15.3", "Autocorrelation and stationarity", "Autocorrelação e estacionariedade", "How correlated are the weeks?", "Quão correlacionadas são as semanas?", "s3"),
-    ("15.4", "A regression for counts", "Uma regressão para contagens", "Can a regression for counts describe the series?", "Uma regressão para contagens pode descrever a série?", "s4"),
-    ("15.5", "Exponential smoothing and ARIMA", "Suavização exponencial e ARIMA", "Which forecasting method is best?", "Qual método de previsão é o melhor?", "s5"),
-    ("15.6", "Evaluating forecasts", "Avaliar previsões", "How should forecasts be evaluated?", "Como as previsões devem ser avaliadas?", "s6"),
-    ("15.7", "Did the clinic reduce the visits?", "A clínica reduziu as visitas?", "What is the effect of the clinic?", "Qual é o efeito da clínica?", "s7"),
-    ("15.8", "Surveillance: detecting an outbreak", "Vigilância: detectar um surto", "How should the count be monitored?", "Como a contagem deve ser monitorada?", "s8"),
-    ("15.9", "Planning the next three months", "Planejar os próximos três meses", "What should be planned?", "O que planejar?", "s9"),
-    ("15.10", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s10"),
+    ("18.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("18.2", "Trend, seasonality, and noise", "Tendência, sazonalidade e ruído", "What does the series consist of?", "De que se compõe a série?", "s2"),
+    ("18.3", "Autocorrelation and stationarity", "Autocorrelação e estacionariedade", "How correlated are the weeks?", "Quão correlacionadas são as semanas?", "s3"),
+    ("18.4", "A regression for counts", "Uma regressão para contagens", "Can a regression for counts describe the series?", "Uma regressão para contagens pode descrever a série?", "s4"),
+    ("18.5", "Exponential smoothing and ARIMA", "Suavização exponencial e ARIMA", "Which forecasting method is best?", "Qual método de previsão é o melhor?", "s5"),
+    ("18.6", "Evaluating forecasts", "Avaliar previsões", "How should forecasts be evaluated?", "Como as previsões devem ser avaliadas?", "s6"),
+    ("18.7", "Did the clinic reduce the visits?", "A clínica reduziu as visitas?", "What is the effect of the clinic?", "Qual é o efeito da clínica?", "s7"),
+    ("18.8", "Surveillance: detecting an outbreak", "Vigilância: detectar um surto", "How should the count be monitored?", "Como a contagem deve ser monitorada?", "s8"),
+    ("18.9", "Planning the next three months", "Planejar os próximos três meses", "What should be planned?", "O que planejar?", "s9"),
+    ("18.10", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s10"),
 ]
 
 

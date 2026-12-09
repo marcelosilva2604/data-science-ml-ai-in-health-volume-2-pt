@@ -3,7 +3,7 @@
 <html lang="pt">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Capítulo 12. Inquéritos Complexos e Ponderação</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Capítulo 14. Inquéritos Complexos e Ponderação</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 12. Inquéritos Complexos e Ponderação</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 14. Inquéritos Complexos e Ponderação</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d35decb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Cap%C3%ADtulo-12-%C2%B7-Inqu%C3%A9ritos-Complexos-e-Pondera%C3%A7%C3%A3o:-caderno-complementar">Capítulo 12 · Inquéritos Complexos e Ponderação: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-12-%C2%B7-Inqu%C3%A9ritos-Complexos-e-Pondera%C3%A7%C3%A3o:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
+<h1 id="Cap%C3%ADtulo-14-%C2%B7-Inqu%C3%A9ritos-Complexos-e-Pondera%C3%A7%C3%A3o:-caderno-complementar">Capítulo 14 · Inquéritos Complexos e Ponderação: caderno complementar<a class="anchor-link" href="#Cap%C3%ADtulo-14-%C2%B7-Inqu%C3%A9ritos-Complexos-e-Pondera%C3%A7%C3%A3o:-caderno-complementar">¶</a></h1><p><em>Ciência de Dados e Inteligência Artificial em Saúde, Volume 2</em></p>
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.1-Introdu%C3%A7%C3%A3o">12.1 Introdução<a class="anchor-link" href="#12.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz oito perguntas; os dados são lidos abaixo.</em></p>
+<h3 id="14.1-Introdu%C3%A7%C3%A3o">14.1 Introdução<a class="anchor-link" href="#14.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz oito perguntas; os dados são lidos abaixo.</em></p>
 </div>
 </div>
 </div>
@@ -7894,7 +7894,7 @@ Cobertura verdadeira na população (conhecida por construção): 0.5092 , por r
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.2-Por-que-um-inqu%C3%A9rito-n%C3%A3o-%C3%A9-uma-amostra-aleat%C3%B3ria-simples">12.2 Por que um inquérito não é uma amostra aleatória simples<a class="anchor-link" href="#12.2-Por-que-um-inqu%C3%A9rito-n%C3%A3o-%C3%A9-uma-amostra-aleat%C3%B3ria-simples">¶</a></h3><p><em>O que cada criança amostrada representa?</em></p>
+<h3 id="14.2-Por-que-um-inqu%C3%A9rito-n%C3%A3o-%C3%A9-uma-amostra-aleat%C3%B3ria-simples">14.2 Por que um inquérito não é uma amostra aleatória simples<a class="anchor-link" href="#14.2-Por-que-um-inqu%C3%A9rito-n%C3%A3o-%C3%A9-uma-amostra-aleat%C3%B3ria-simples">¶</a></h3><p><em>O que cada criança amostrada representa?</em></p>
 </div>
 </div>
 </div>
@@ -7957,7 +7957,7 @@ maior diferença para o peso do arquivo: 0.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.3-Pesos:-desenho,-n%C3%A3o-resposta,-calibra%C3%A7%C3%A3o">12.3 Pesos: desenho, não resposta, calibração<a class="anchor-link" href="#12.3-Pesos:-desenho,-n%C3%A3o-resposta,-calibra%C3%A7%C3%A3o">¶</a></h3><p><em>Como os pesos são corrigidos para a não resposta?</em></p>
+<h3 id="14.3-Pesos:-desenho,-n%C3%A3o-resposta,-calibra%C3%A7%C3%A3o">14.3 Pesos: desenho, não resposta, calibração<a class="anchor-link" href="#14.3-Pesos:-desenho,-n%C3%A3o-resposta,-calibra%C3%A7%C3%A3o">¶</a></h3><p><em>Como os pesos são corrigidos para a não resposta?</em></p>
 </div>
 </div>
 </div>
@@ -8055,7 +8055,7 @@ raking : 0.4976 , ep 0.0162 , intervalo 0.4654 0.5297 , soma dos pesos 218020
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.4-Estimar-um-total,-uma-propor%C3%A7%C3%A3o-e-uma-raz%C3%A3o">12.4 Estimar um total, uma proporção e uma razão<a class="anchor-link" href="#12.4-Estimar-um-total,-uma-propor%C3%A7%C3%A3o-e-uma-raz%C3%A3o">¶</a></h3><p><em>Como se estimam a cobertura e o número de crianças vacinadas?</em></p>
+<h3 id="14.4-Estimar-um-total,-uma-propor%C3%A7%C3%A3o-e-uma-raz%C3%A3o">14.4 Estimar um total, uma proporção e uma razão<a class="anchor-link" href="#14.4-Estimar-um-total,-uma-propor%C3%A7%C3%A3o-e-uma-raz%C3%A3o">¶</a></h3><p><em>Como se estimam a cobertura e o número de crianças vacinadas?</em></p>
 </div>
 </div>
 </div>
@@ -8108,7 +8108,7 @@ erro padrão se os pesos fossem frequências: 0.0011 contra o baseado no desenho
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.5-Vari%C3%A2ncia-por-lineariza%C3%A7%C3%A3o-de-Taylor">12.5 Variância por linearização de Taylor<a class="anchor-link" href="#12.5-Vari%C3%A2ncia-por-lineariza%C3%A7%C3%A3o-de-Taylor">¶</a></h3><p><em>Como se calcula a incerteza?</em></p>
+<h3 id="14.5-Vari%C3%A2ncia-por-lineariza%C3%A7%C3%A3o-de-Taylor">14.5 Variância por linearização de Taylor<a class="anchor-link" href="#14.5-Vari%C3%A2ncia-por-lineariza%C3%A7%C3%A3o-de-Taylor">¶</a></h3><p><em>Como se calcula a incerteza?</em></p>
 </div>
 </div>
 </div>
@@ -8153,7 +8153,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.6-Pesos-replicados">12.6 Pesos replicados<a class="anchor-link" href="#12.6-Pesos-replicados">¶</a></h3><p><em>Há um modo que sirva para qualquer estimador?</em></p>
+<h3 id="14.6-Pesos-replicados">14.6 Pesos replicados<a class="anchor-link" href="#14.6-Pesos-replicados">¶</a></h3><p><em>Há um modo que sirva para qualquer estimador?</em></p>
 </div>
 </div>
 </div>
@@ -8242,7 +8242,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.7-O-efeito-de-desenho-e-o-tamanho-efetivo-da-amostra">12.7 O efeito de desenho e o tamanho efetivo da amostra<a class="anchor-link" href="#12.7-O-efeito-de-desenho-e-o-tamanho-efetivo-da-amostra">¶</a></h3><p><em>Quanto o desenho custou em precisão?</em></p>
+<h3 id="14.7-O-efeito-de-desenho-e-o-tamanho-efetivo-da-amostra">14.7 O efeito de desenho e o tamanho efetivo da amostra<a class="anchor-link" href="#14.7-O-efeito-de-desenho-e-o-tamanho-efetivo-da-amostra">¶</a></h3><p><em>Quanto o desenho custou em precisão?</em></p>
 </div>
 </div>
 </div>
@@ -8303,7 +8303,7 @@ ICC, n0, 1 + (n0 - 1) ICC: 0.0432 10.91 1.428
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.8-Subpopula%C3%A7%C3%B5es-(dom%C3%ADnios)">12.8 Subpopulações (domínios)<a class="anchor-link" href="#12.8-Subpopula%C3%A7%C3%B5es-(dom%C3%ADnios)">¶</a></h3><p><em>O que se pode dizer de uma região ou de um grupo de crianças?</em></p>
+<h3 id="14.8-Subpopula%C3%A7%C3%B5es-(dom%C3%ADnios)">14.8 Subpopulações (domínios)<a class="anchor-link" href="#14.8-Subpopula%C3%A7%C3%B5es-(dom%C3%ADnios)">¶</a></h3><p><em>O que se pode dizer de uma região ou de um grupo de crianças?</em></p>
 </div>
 </div>
 </div>
@@ -8374,7 +8374,7 @@ domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simpl
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.9-Regress%C3%A3o-com-dados-de-inqu%C3%A9rito">12.9 Regressão com dados de inquérito<a class="anchor-link" href="#12.9-Regress%C3%A3o-com-dados-de-inqu%C3%A9rito">¶</a></h3><p><em>Os pesos devem ser usados em uma regressão?</em></p>
+<h3 id="14.9-Regress%C3%A3o-com-dados-de-inqu%C3%A9rito">14.9 Regressão com dados de inquérito<a class="anchor-link" href="#14.9-Regress%C3%A3o-com-dados-de-inqu%C3%A9rito">¶</a></h3><p><em>Os pesos devem ser usados em uma regressão?</em></p>
 </div>
 </div>
 </div>
@@ -8452,7 +8452,7 @@ coeficiente da escolaridade com região, ponderado e sem pesos: 0.246 0.316
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.10-Inqu%C3%A9ritos-repetidos:-vi%C3%A9s-e-cobertura">12.10 Inquéritos repetidos: viés e cobertura<a class="anchor-link" href="#12.10-Inqu%C3%A9ritos-repetidos:-vi%C3%A9s-e-cobertura">¶</a></h3><p><em>Como os métodos se comportam em muitos inquéritos?</em></p>
+<h3 id="14.10-Inqu%C3%A9ritos-repetidos:-vi%C3%A9s-e-cobertura">14.10 Inquéritos repetidos: viés e cobertura<a class="anchor-link" href="#14.10-Inqu%C3%A9ritos-repetidos:-vi%C3%A9s-e-cobertura">¶</a></h3><p><em>Como os métodos se comportam em muitos inquéritos?</em></p>
 </div>
 </div>
 </div>
@@ -8541,7 +8541,7 @@ não resposta + pós-estratificação : média 0.5155 , viés 0.0063 , dp 0.0179
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.11-Relatar-uma-an%C3%A1lise-de-inqu%C3%A9rito">12.11 Relatar uma análise de inquérito<a class="anchor-link" href="#12.11-Relatar-uma-an%C3%A1lise-de-inqu%C3%A9rito">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
+<h3 id="14.11-Relatar-uma-an%C3%A1lise-de-inqu%C3%A9rito">14.11 Relatar uma análise de inquérito<a class="anchor-link" href="#14.11-Relatar-uma-an%C3%A1lise-de-inqu%C3%A9rito">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
 </div>
 </div>
 </div>
@@ -8595,7 +8595,7 @@ valor populacional (conhecido por construção): 50.9  (não é validação do m
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-1.-Respondentes-e-fra%C3%A7%C3%B5es-de-amostragem-por-regi%C3%A3o">12.12 Exercício 1. Respondentes e frações de amostragem por região<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-1.-Respondentes-e-fra%C3%A7%C3%B5es-de-amostragem-por-regi%C3%A3o">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-1.-Respondentes-e-fra%C3%A7%C3%B5es-de-amostragem-por-regi%C3%A3o">14.12 Exercício 1. Respondentes e frações de amostragem por região<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-1.-Respondentes-e-fra%C3%A7%C3%B5es-de-amostragem-por-regi%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8618,7 +8618,7 @@ valor populacional (conhecido por construção): 50.9  (não é validação do m
 <div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Tabela por região (célula da Seção 12.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Tabela por região (célula da Seção 14.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">by</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8659,7 +8659,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-2.-Soma-e-distribui%C3%A7%C3%A3o-dos-pesos">12.12 Exercício 2. Soma e distribuição dos pesos<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-2.-Soma-e-distribui%C3%A7%C3%A3o-dos-pesos">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-2.-Soma-e-distribui%C3%A7%C3%A3o-dos-pesos">14.12 Exercício 2. Soma e distribuição dos pesos<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-2.-Soma-e-distribui%C3%A7%C3%A3o-dos-pesos">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8709,7 +8709,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-3.-M%C3%A9dias-sem-pesos-e-com-pesos-de-desenho">12.12 Exercício 3. Médias sem pesos e com pesos de desenho<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-3.-M%C3%A9dias-sem-pesos-e-com-pesos-de-desenho">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-3.-M%C3%A9dias-sem-pesos-e-com-pesos-de-desenho">14.12 Exercício 3. Médias sem pesos e com pesos de desenho<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-3.-M%C3%A9dias-sem-pesos-e-com-pesos-de-desenho">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8759,7 +8759,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-4.-Ajuste-de-n%C3%A3o-resposta">12.12 Exercício 4. Ajuste de não resposta<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-4.-Ajuste-de-n%C3%A3o-resposta">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-4.-Ajuste-de-n%C3%A3o-resposta">14.12 Exercício 4. Ajuste de não resposta<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-4.-Ajuste-de-n%C3%A3o-resposta">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8782,7 +8782,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Fatores e soma dos pesos ajustados (célula da Seção 12.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Fatores e soma dos pesos ajustados (célula da Seção 14.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">((</span><span class="n">r</span><span class="p">[</span><span class="s2">"w_nr"</span><span class="p">]</span> <span class="o">/</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_design"</span><span class="p">])</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">r</span><span class="p">[</span><span class="s2">"w_nr"</span><span class="p">]</span> <span class="o">/</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_design"</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"w_nr"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"w_design"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 </pre></div>
 </div>
@@ -8809,7 +8809,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-5.-P%C3%B3s-estratifica%C3%A7%C3%A3o">12.12 Exercício 5. Pós-estratificação<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-5.-P%C3%B3s-estratifica%C3%A7%C3%A3o">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-5.-P%C3%B3s-estratifica%C3%A7%C3%A3o">14.12 Exercício 5. Pós-estratificação<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-5.-P%C3%B3s-estratifica%C3%A7%C3%A3o">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8859,7 +8859,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-6.-Raking">12.12 Exercício 6. Raking<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-6.-Raking">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-6.-Raking">14.12 Exercício 6. Raking<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-6.-Raking">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8909,7 +8909,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-7.-Total-de-crian%C3%A7as-vacinadas">12.12 Exercício 7. Total de crianças vacinadas<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-7.-Total-de-crian%C3%A7as-vacinadas">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-7.-Total-de-crian%C3%A7as-vacinadas">14.12 Exercício 7. Total de crianças vacinadas<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-7.-Total-de-crian%C3%A7as-vacinadas">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8932,7 +8932,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Total e seu erro padrão (célula da Seção 12.4)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Total e seu erro padrão (célula da Seção 14.4)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">total</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_total</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">-</span> <span class="n">half_total</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">+</span> <span class="n">half_total</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8959,7 +8959,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-8.-Vari%C3%A2ncia-linearizada-da-cobertura">12.12 Exercício 8. Variância linearizada da cobertura<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-8.-Vari%C3%A2ncia-linearizada-da-cobertura">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-8.-Vari%C3%A2ncia-linearizada-da-cobertura">14.12 Exercício 8. Variância linearizada da cobertura<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-8.-Vari%C3%A2ncia-linearizada-da-cobertura">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8982,7 +8982,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativa, variância, graus de liberdade, intervalo (célula da Seção 12.5)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativa, variância, graus de liberdade, intervalo (célula da Seção 14.5)</span>
 <span class="n">est</span><span class="p">,</span> <span class="n">var</span><span class="p">,</span> <span class="n">dfree</span> <span class="o">=</span> <span class="n">ratio_se</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"vaccinated"</span><span class="p">],</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">est</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">var</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">dfree</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">est</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="n">dfree</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">est</span> <span class="o">+</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="n">dfree</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
@@ -9010,7 +9010,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-9.-Efeito-de-desenho">12.12 Exercício 9. Efeito de desenho<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-9.-Efeito-de-desenho">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-9.-Efeito-de-desenho">14.12 Exercício 9. Efeito de desenho<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-9.-Efeito-de-desenho">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9060,7 +9060,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-10.-Efeito-de-Kish-e-correla%C3%A7%C3%A3o-intraclasse">12.12 Exercício 10. Efeito de Kish e correlação intraclasse<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-10.-Efeito-de-Kish-e-correla%C3%A7%C3%A3o-intraclasse">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-10.-Efeito-de-Kish-e-correla%C3%A7%C3%A3o-intraclasse">14.12 Exercício 10. Efeito de Kish e correlação intraclasse<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-10.-Efeito-de-Kish-e-correla%C3%A7%C3%A3o-intraclasse">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9083,7 +9083,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Kish, ICC e efeito de desenho do conglomerado (célula da Seção 12.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Kish, ICC e efeito de desenho do conglomerado (célula da Seção 14.7)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">kish</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">icc</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">n0</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">icc</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9110,7 +9110,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-11.-Jackknife">12.12 Exercício 11. Jackknife<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-11.-Jackknife">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-11.-Jackknife">14.12 Exercício 11. Jackknife<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-11.-Jackknife">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9133,7 +9133,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Erro padrão do jackknife (célula da Seção 12.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Erro padrão do jackknife (célula da Seção 14.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var_jk</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9160,7 +9160,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-12.-Bootstrap">12.12 Exercício 12. Bootstrap<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-12.-Bootstrap">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-12.-Bootstrap">14.12 Exercício 12. Bootstrap<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-12.-Bootstrap">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9210,7 +9210,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-13.-Dom%C3%ADnios-por-regi%C3%A3o,-escolaridade-e-riqueza">12.12 Exercício 13. Domínios por região, escolaridade e riqueza<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-13.-Dom%C3%ADnios-por-regi%C3%A3o,-escolaridade-e-riqueza">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-13.-Dom%C3%ADnios-por-regi%C3%A3o,-escolaridade-e-riqueza">14.12 Exercício 13. Domínios por região, escolaridade e riqueza<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-13.-Dom%C3%ADnios-por-regi%C3%A3o,-escolaridade-e-riqueza">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9233,7 +9233,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativas dos domínios de região (célula da Seção 12.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativas dos domínios de região (célula da Seção 14.8)</span>
 <span class="k">for</span> <span class="n">lev</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
     <span class="n">ind</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="n">lev</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">e</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">df_</span> <span class="o">=</span> <span class="n">ratio_se</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"vaccinated"</span><span class="p">]</span> <span class="o">*</span> <span class="n">ind</span><span class="p">,</span> <span class="n">ind</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">])</span>
@@ -9267,7 +9267,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-14.-Um-dom%C3%ADnio-pequeno">12.12 Exercício 14. Um domínio pequeno<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-14.-Um-dom%C3%ADnio-pequeno">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-14.-Um-dom%C3%ADnio-pequeno">14.12 Exercício 14. Um domínio pequeno<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-14.-Um-dom%C3%ADnio-pequeno">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9290,7 +9290,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Desenho inteiro, subconjunto e fórmula simples (célula da Seção 12.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Desenho inteiro, subconjunto e fórmula simples (célula da Seção 14.8)</span>
 <span class="n">ind</span> <span class="o">=</span> <span class="p">((</span><span class="n">r</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">5</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"urban"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"mother_edu"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
 <span class="n">e</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">df_</span> <span class="o">=</span> <span class="n">ratio_se</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"vaccinated"</span><span class="p">]</span> <span class="o">*</span> <span class="n">ind</span><span class="p">,</span> <span class="n">ind</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">])</span>
 <span class="n">sub</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">ind</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
@@ -9321,7 +9321,7 @@ stratum
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-15.-Regress%C3%A3o-log%C3%ADstica-ponderada">12.12 Exercício 15. Regressão logística ponderada<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-15.-Regress%C3%A3o-log%C3%ADstica-ponderada">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-15.-Regress%C3%A3o-log%C3%ADstica-ponderada">14.12 Exercício 15. Regressão logística ponderada<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-15.-Regress%C3%A3o-log%C3%ADstica-ponderada">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9344,7 +9344,7 @@ stratum
 <div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 12.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 14.9)</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">index</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_u</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ses</span><span class="p">[</span><span class="s2">"unweighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pop</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
@@ -9376,7 +9376,7 @@ urban -0.071 0.169 -0.081 0.148 -0.21
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="12.12-Exerc%C3%ADcio-16.-Inqu%C3%A9ritos-repetidos">12.12 Exercício 16. Inquéritos repetidos<a class="anchor-link" href="#12.12-Exerc%C3%ADcio-16.-Inqu%C3%A9ritos-repetidos">¶</a></h3>
+<h3 id="14.12-Exerc%C3%ADcio-16.-Inqu%C3%A9ritos-repetidos">14.12 Exercício 16. Inquéritos repetidos<a class="anchor-link" href="#14.12-Exerc%C3%ADcio-16.-Inqu%C3%A9ritos-repetidos">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9399,7 +9399,7 @@ urban -0.071 0.169 -0.081 0.148 -0.21
 <div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Viés e cobertura do estimador ponderado (célula da Seção 12.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Viés e cobertura do estimador ponderado (célula da Seção 14.10)</span>
 <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">est_sim</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">T</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">hit</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">/</span> <span class="n">n_sim</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>

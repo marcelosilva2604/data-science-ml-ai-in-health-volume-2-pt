@@ -1,11 +1,11 @@
-"""All code cells of the Chapter 9 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 10 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; the ANOVA estimator of the intraclass correlation, the shrinkage, the randomization test and the sample size are written out in loops.
 The case: change in HbA1c at 6 months in 1,445 adults with type 2 diabetes in 30 primary care clinics, 15 of which started a nurse-led program."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 9 · Multilevel and Clustered Data: companion notebook
+# Chapter 10 · Multilevel and Clustered Data: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -18,7 +18,7 @@ HEAD = R("""
 
 **Methods.** The intraclass correlation, the design effect, the cluster-level analysis, the cluster-robust standard errors, the random-intercept and random-slope models, the shrinkage, the generalized estimating equations, a random-intercept logistic model by Gauss-Hermite quadrature, a randomization test and the sample size are computed with `statsmodels`, `scipy` and loops. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 9 · Dados Multinível e Agrupados: caderno complementar
+# Capítulo 10 · Dados Multinível e Agrupados: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -323,7 +323,7 @@ ex(1, "Clinic sizes and raw summaries", "Tamanhos das clínicas e resumos brutos
 print(by_clinic.size().describe().round(1).to_dict(), d.groupby("program").size().to_dict(), d.groupby("program")["change"].mean().round(3).to_dict())
 ''')
 ex(2, "ANOVA estimator of the intraclass correlation", "Estimador de ANOVA da correlação intraclasse", '''
-# 1. ⟦SSB, SSW, mean squares, n0, ICC and F (cell of Section 9.2)|SSB, SSW, quadrados médios, n0, ICC e F (célula da Seção 9.2)⟧
+# 1. ⟦SSB, SSW, mean squares, n0, ICC and F (cell of Section 10.2)|SSB, SSW, quadrados médios, n0, ICC e F (célula da Seção 10.2)⟧
 print(round(ssb, 2), round(ssw, 2), round(msb, 3), round(msw, 3), round(n0, 2), round(icc, 4), round(F, 3))
 ''')
 ex(3, "Design effect and effective sample size", "Efeito do delineamento e tamanho efetivo", '''
@@ -331,73 +331,73 @@ ex(3, "Design effect and effective sample size", "Efeito do delineamento e taman
 print(round(1 + (m_bar - 1) * icc, 3), round(1 + (n0 - 1) * icc, 3), round(n / (1 + (m_bar - 1) * icc)))
 ''')
 ex(4, "Naive and cluster-robust standard errors", "Erros padrão ingênuo e robusto", '''
-# 1. ⟦Program effect, naive and cluster-robust (cell of Section 9.3)|Efeito do programa, ingênuo e robusto (célula da Seção 9.3)⟧
+# 1. ⟦Program effect, naive and cluster-robust (cell of Section 10.3)|Efeito do programa, ingênuo e robusto (célula da Seção 10.3)⟧
 print(round(ols.params["program"], 3), round(ols.bse["program"], 4), round(ols_cl.bse["program"], 4))
 ''')
 ex(5, "Analysis of the clinic means", "Análise das médias das clínicas", '''
-# 1. ⟦Difference, standard error, Welch df and p (cell of Section 9.4)|Diferença, erro padrão, gl de Welch e p (célula da Seção 9.4)⟧
+# 1. ⟦Difference, standard error, Welch df and p (cell of Section 10.4)|Diferença, erro padrão, gl de Welch e p (célula da Seção 10.4)⟧
 print(round(a.mean() - b.mean(), 3), round(se_diff, 4), round(df_welch, 1), round(stats.ttest_ind(a, b, equal_var=False).pvalue, 4), round(np.average(a, weights=clinic_table[clinic_table["program"] == 1]["size"]) - np.average(b, weights=clinic_table[clinic_table["program"] == 0]["size"]), 3))
 ''')
 ex(6, "Random-intercept model and the test of tau2", "Modelo de intercepto aleatório e o teste de tau2", '''
-# 1. ⟦Estimates, variance components and LR test (cell of Section 9.5)|Estimativas, componentes de variância e teste RV (célula da Seção 9.5)⟧
+# 1. ⟦Estimates, variance components and LR test (cell of Section 10.5)|Estimativas, componentes de variância e teste RV (célula da Seção 10.5)⟧
 print(np.round(ri.params.values, 3), round(tau2, 4), round(sigma2, 4), round(lr, 2))
 ''')
 ex(7, "Shrinkage factors", "Fatores de encolhimento", '''
-# 1. ⟦Shrinkage factors and the table of five clinics (cell of Section 9.6)|Fatores de encolhimento e a tabela de cinco clínicas (célula da Seção 9.6)⟧
+# 1. ⟦Shrinkage factors and the table of five clinics (cell of Section 10.6)|Fatores de encolhimento e a tabela de cinco clínicas (célula da Seção 10.6)⟧
 print(np.round(lam[order[:5]], 2), np.round(lam[order[-5:]], 2), round(lam.mean(), 3))
 ''')
 ex(8, "Funnel limits", "Limites do funil", '''
-# 1. ⟦Clinics outside the funnel limits (cell of Section 9.6)|Clínicas fora dos limites do funil (célula da Seção 9.6)⟧
+# 1. ⟦Clinics outside the funnel limits (cell of Section 10.6)|Clínicas fora dos limites do funil (célula da Seção 10.6)⟧
 print(out_without, out_with)
 ''')
 ex(9, "Within and between effects", "Efeitos dentro e entre", '''
-# 1. ⟦Fixed-effects and within-between estimates (cell of Section 9.7)|Estimativas de efeitos fixos e dentro-entre (célula da Seção 9.7)⟧
+# 1. ⟦Fixed-effects and within-between estimates (cell of Section 10.7)|Estimativas de efeitos fixos e dentro-entre (célula da Seção 10.7)⟧
 print(round(fixed.params["age10"], 3), round(wb.params["age_w"], 3), round(wb.params["age_bar"], 3), round(diff_wb, 3))
 ''')
 ex(10, "Random slope", "Inclinação aleatória", '''
-# 1. ⟦LR test and variance components of the slope model (cell of Section 9.8)|Teste RV e componentes de variância do modelo de inclinação (célula da Seção 9.8)⟧
+# 1. ⟦LR test and variance components of the slope model (cell of Section 10.8)|Teste RV e componentes de variância do modelo de inclinação (célula da Seção 10.8)⟧
 print(round(lr_slope, 2), np.round(cov_re, 4).tolist(), round(slope.scale, 4))
 ''')
 ex(11, "GEE and logistic regression", "GEE e regressão logística", '''
-# 1. ⟦Odds ratios of the logistic model, cluster-robust errors and GEE (cell of Section 9.9)|Razões de chances do modelo logístico, erros robustos e GEE (célula da Seção 9.9)⟧
+# 1. ⟦Odds ratios of the logistic model, cluster-robust errors and GEE (cell of Section 10.9)|Razões de chances do modelo logístico, erros robustos e GEE (célula da Seção 10.9)⟧
 print(np.round(np.exp(logit.params.values), 3), np.round(np.exp(gee.params.values), 3), round(float(gee.cov_struct.dep_params), 4))
 ''')
 ex(12, "Random-intercept logistic model", "Modelo logístico de intercepto aleatório", '''
-# 1. ⟦Estimates and standard deviation of the random intercept (cell of Section 9.9)|Estimativas e desvio padrão do intercepto aleatório (célula da Seção 9.9)⟧
+# 1. ⟦Estimates and standard deviation of the random intercept (cell of Section 10.9)|Estimativas e desvio padrão do intercepto aleatório (célula da Seção 10.9)⟧
 print(np.round(fit_glmm.x[:4], 3), round(sd_u, 3), round(-fit_glmm.fun, 3))
 ''')
 ex(13, "Randomization test", "Teste de aleatorização", '''
-# 1. ⟦Randomization p of the difference of clinic means (cell of Section 9.10)|p de aleatorização da diferença das médias das clínicas (célula da Seção 9.10)⟧
+# 1. ⟦Randomization p of the difference of clinic means (cell of Section 10.10)|p de aleatorização da diferença das médias das clínicas (célula da Seção 10.10)⟧
 print(round(observed, 4), round(np.mean(np.abs(perm) >= abs(observed) - 1e-12), 4))
 ''')
 ex(14, "Sample size", "Tamanho da amostra", '''
-# 1. ⟦Clinics per arm for clinic sizes 20, 48, 100, 1000 and the floor (cell of Section 9.10)|Clínicas por braço para tamanhos 20, 48, 100, 1000 e o piso (célula da Seção 9.10)⟧
+# 1. ⟦Clinics per arm for clinic sizes 20, 48, 100, 1000 and the floor (cell of Section 10.10)|Clínicas por braço para tamanhos 20, 48, 100, 1000 e o piso (célula da Seção 10.10)⟧
 for m in [20, 48, 100, 1000]:
     print(m, int(np.ceil(2 * z ** 2 * (tau2 + sigma2 / m) / 0.30 ** 2)))
 print(round(2 * z ** 2 * tau2 / 0.30 ** 2, 2), round(z * se_arm, 3))
 ''')
 ex(15, "The ecological fallacy", "A falácia ecológica", '''
-# 1. ⟦The age slope at three levels (cell of Section 9.11)|A inclinação da idade em três níveis (célula da Seção 9.11)⟧
+# 1. ⟦The age slope at three levels (cell of Section 10.11)|A inclinação da idade em três níveis (célula da Seção 10.11)⟧
 print(round(total.params["age10"], 3), round(within.params["age10"], 3), round(between.params.iloc[1], 3))
 ''')
 ex(16, "Attenuation of the marginal coefficient", "Atenuação do coeficiente marginal", '''
-# 1. ⟦Predicted and observed attenuation for baseline HbA1c (cell of Section 9.9)|Atenuação prevista e observada para a HbA1c basal (célula da Seção 9.9)⟧
+# 1. ⟦Predicted and observed attenuation for baseline HbA1c (cell of Section 10.9)|Atenuação prevista e observada para a HbA1c basal (célula da Seção 10.9)⟧
 print(round(1 / np.sqrt(1 + c2 * sd_u ** 2), 3), round(logit.params["base_c"] / fit_glmm.x[2], 3))
 ''')
 
 SECTIONS = [
-    ("9.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("9.2", "Clustered data and the intraclass correlation", "Dados agrupados e a correlação intraclasse", "How much of the variation lies between clinics?", "Quanto da variação está entre as clínicas?", "s2"),
-    ("9.3", "What ignoring the clustering does", "O que ignorar o agrupamento faz", "What happens to the program effect and its standard error if the clinics are ignored?", "O que acontece com o efeito do programa e seu erro padrão se as clínicas forem ignoradas?", "s3"),
-    ("9.4", "Honoring the clustering: clinic means and cluster-robust errors", "Respeitar o agrupamento: médias das clínicas e erros robustos", "How can the clustering be honored without a new model?", "Como respeitar o agrupamento sem um modelo novo?", "s4"),
-    ("9.5", "The random-intercept model", "O modelo de intercepto aleatório", "What does a model with a random clinic effect give?", "O que dá um modelo com efeito aleatório de clínica?", "s5"),
-    ("9.6", "Shrinkage and the profiling of clinics", "Encolhimento e a classificação de clínicas", "How should the clinics be compared with each other?", "Como comparar as clínicas entre si?", "s6"),
-    ("9.7", "Fixed or random effects: within and between", "Efeitos fixos ou aleatórios: dentro e entre", "Should the clinic effects be fixed or random?", "Os efeitos de clínica devem ser fixos ou aleatórios?", "s7"),
-    ("9.8", "Random slopes and tests of variance components", "Inclinações aleatórias e testes de componentes de variância", "Does the effect of baseline HbA1c differ between clinics?", "O efeito da HbA1c basal difere entre as clínicas?", "s8"),
-    ("9.9", "Binary outcomes: marginal and conditional coefficients", "Desfechos binários: coeficientes marginais e condicionais", "What changes for the proportion with controlled HbA1c?", "O que muda para a proporção com HbA1c controlada?", "s9"),
-    ("9.10", "Cluster-randomized trials and sample size", "Ensaios aleatorizados por conglomerados e tamanho da amostra", "How is a trial that randomizes clinics analyzed and planned?", "Como se analisa e se planeja um ensaio que aleatoriza clínicas?", "s10"),
-    ("9.11", "The ecological fallacy", "A falácia ecológica", "Does what holds between clinics hold within them?", "O que vale entre as clínicas vale dentro delas?", "s11"),
-    ("9.12", "Reporting a multilevel analysis", "Relatar uma análise multinível", "What must the report state?", "O que o relatório deve informar?", "s12"),
+    ("10.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("10.2", "Clustered data and the intraclass correlation", "Dados agrupados e a correlação intraclasse", "How much of the variation lies between clinics?", "Quanto da variação está entre as clínicas?", "s2"),
+    ("10.3", "What ignoring the clustering does", "O que ignorar o agrupamento faz", "What happens to the program effect and its standard error if the clinics are ignored?", "O que acontece com o efeito do programa e seu erro padrão se as clínicas forem ignoradas?", "s3"),
+    ("10.4", "Honoring the clustering: clinic means and cluster-robust errors", "Respeitar o agrupamento: médias das clínicas e erros robustos", "How can the clustering be honored without a new model?", "Como respeitar o agrupamento sem um modelo novo?", "s4"),
+    ("10.5", "The random-intercept model", "O modelo de intercepto aleatório", "What does a model with a random clinic effect give?", "O que dá um modelo com efeito aleatório de clínica?", "s5"),
+    ("10.6", "Shrinkage and the profiling of clinics", "Encolhimento e a classificação de clínicas", "How should the clinics be compared with each other?", "Como comparar as clínicas entre si?", "s6"),
+    ("10.7", "Fixed or random effects: within and between", "Efeitos fixos ou aleatórios: dentro e entre", "Should the clinic effects be fixed or random?", "Os efeitos de clínica devem ser fixos ou aleatórios?", "s7"),
+    ("10.8", "Random slopes and tests of variance components", "Inclinações aleatórias e testes de componentes de variância", "Does the effect of baseline HbA1c differ between clinics?", "O efeito da HbA1c basal difere entre as clínicas?", "s8"),
+    ("10.9", "Binary outcomes: marginal and conditional coefficients", "Desfechos binários: coeficientes marginais e condicionais", "What changes for the proportion with controlled HbA1c?", "O que muda para a proporção com HbA1c controlada?", "s9"),
+    ("10.10", "Cluster-randomized trials and sample size", "Ensaios aleatorizados por conglomerados e tamanho da amostra", "How is a trial that randomizes clinics analyzed and planned?", "Como se analisa e se planeja um ensaio que aleatoriza clínicas?", "s10"),
+    ("10.11", "The ecological fallacy", "A falácia ecológica", "Does what holds between clinics hold within them?", "O que vale entre as clínicas vale dentro delas?", "s11"),
+    ("10.12", "Reporting a multilevel analysis", "Relatar uma análise multinível", "What must the report state?", "O que o relatório deve informar?", "s12"),
 ]
 
 

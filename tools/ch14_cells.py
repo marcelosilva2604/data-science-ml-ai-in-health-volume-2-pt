@@ -1,11 +1,11 @@
-"""All code cells of the Chapter 14 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the propensity score fit), because every section reuses it; matching, weighting, the doubly robust estimator, the bootstrap, and the difference-in-differences are written out.
 The case: a community health worker (CHW) program for type 2 diabetes in 40 clinics; a patient file (5,000 patients) and a clinic panel (40 clinics x 24 months); the true effects are known by construction."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 14 · Propensity Scores and Difference-in-Differences: companion notebook
+# Chapter 16 · Propensity Scores and Difference-in-Differences: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -18,7 +18,7 @@ HEAD = R("""
 
 **Methods.** The propensity score, balance, matching, weighting, the doubly robust (AIPW) estimator, the bootstrap, and the difference-in-differences with an event study and a placebo are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 14 · Escores de Propensão e Diferença em Diferenças: caderno complementar
+# Capítulo 16 · Escores de Propensão e Diferença em Diferenças: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -340,7 +340,7 @@ print("⟦true: average, in the enrolled, clinic program:|verdadeiros: médio, n
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Enrollment and covariate balance", "Inscrição e balanço das covariáveis", '''
-# 1. ⟦Enrolled and SMD of each covariate (cell of Section 14.2)|Inscritos e DPM de cada covariável (célula da Seção 14.2)⟧
+# 1. ⟦Enrolled and SMD of each covariate (cell of Section 16.2)|Inscritos e DPM de cada covariável (célula da Seção 16.2)⟧
 print(int(a.sum()), {c: round(smd(d, c, ones), 3) for c in cov})
 ''')
 ex(2, "Crude comparison", "Comparação bruta", '''
@@ -384,7 +384,7 @@ ex(11, "Effect in the enrolled", "Efeito nos inscritos", '''
 print(round(weighted_diff(w_att), 3), round(np.std(boot_att, ddof=1), 3), np.round(np.percentile(boot_att, [2.5, 97.5]), 3), round(np.std(boot_ate, ddof=1), 3), np.round(np.percentile(boot_ate, [2.5, 97.5]), 3))
 ''')
 ex(12, "A wrong score model", "Um modelo de escore errado", '''
-# 1. ⟦Weighting with a score from age only (cell of Section 14.4)|Ponderação com um escore só da idade (célula da Seção 14.4)⟧
+# 1. ⟦Weighting with a score from age only (cell of Section 16.4)|Ponderação com um escore só da idade (célula da Seção 16.4)⟧
 s2, m2 = add_score(d, "program ~ age")
 p2 = s2["ps"].to_numpy()
 w2 = np.where(a == 1, a.mean() / p2, (1 - a.mean()) / (1 - p2))
@@ -415,14 +415,14 @@ print(round(did_t, 3), round(b_t, 3), round(b_t + 0.35, 3), round(p_t, 4), np.ro
 ''')
 
 SECTIONS = [
-    ("14.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("14.2", "The crude comparison fails; the propensity score", "A comparação bruta falha; o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
-    ("14.3", "Matching", "Pareamento", "Can the patients be made comparable by matching?", "Os pacientes podem ser tornados comparáveis por pareamento?", "s3"),
-    ("14.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornados comparáveis por ponderação?", "s4"),
-    ("14.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
-    ("14.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
-    ("14.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
-    ("14.9", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("16.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("16.2", "The crude comparison fails; the propensity score", "A comparação bruta falha; o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
+    ("16.3", "Matching", "Pareamento", "Can the patients be made comparable by matching?", "Os pacientes podem ser tornados comparáveis por pareamento?", "s3"),
+    ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornados comparáveis por ponderação?", "s4"),
+    ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
+    ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
+    ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
+    ("16.9", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 

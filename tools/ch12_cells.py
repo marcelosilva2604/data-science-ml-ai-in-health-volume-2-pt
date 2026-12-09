@@ -1,4 +1,4 @@
-"""All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+"""All code cells of the Chapter 14 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; the weights, the linearization, the jackknife, the bootstrap and the simulation are written out with groupby and loops
 (one helper only, the linearized variance of a weighted ratio, because every section reuses it).
 The case: full vaccination for age in a synthetic survey of 218,020 children in five regions, 1,800 sampled in 120 census areas, 1,310 responders."""
@@ -6,7 +6,7 @@ from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 12 · Complex Surveys and Weighting: companion notebook
+# Chapter 14 · Complex Surveys and Weighting: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
@@ -19,7 +19,7 @@ HEAD = R("""
 
 **Methods.** Weights, nonresponse adjustment, post-stratification, raking, the Horvitz-Thompson total, Taylor linearization, jackknife, bootstrap, design effects, domains, weighted regression, and repeated sampling are computed with `pandas` and `numpy`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 12 · Inquéritos Complexos e Ponderação: caderno complementar
+# Capítulo 14 · Inquéritos Complexos e Ponderação: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
@@ -337,7 +337,7 @@ print("⟦population value (known by construction):|valor populacional (conhecid
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Responders and sampling fractions by region", "Respondentes e frações de amostragem por região", '''
-# 1. ⟦Table by region (cell of Section 12.2)|Tabela por região (célula da Seção 12.2)⟧
+# 1. ⟦Table by region (cell of Section 14.2)|Tabela por região (célula da Seção 14.2)⟧
 print(by)
 ''')
 ex(2, "Weights sum and distribution", "Soma e distribuição dos pesos", '''
@@ -349,7 +349,7 @@ ex(3, "Unweighted and design-weighted means", "Médias sem pesos e com pesos de 
 print(round(r["vaccinated"].mean(), 4), round((r["w_design"] * r["vaccinated"]).sum() / r["w_design"].sum(), 4))
 ''')
 ex(4, "Nonresponse adjustment", "Ajuste de não resposta", '''
-# 1. ⟦Factors and the sum of the adjusted weights (cell of Section 12.3)|Fatores e soma dos pesos ajustados (célula da Seção 12.3)⟧
+# 1. ⟦Factors and the sum of the adjusted weights (cell of Section 14.3)|Fatores e soma dos pesos ajustados (célula da Seção 14.3)⟧
 print(round((r["w_nr"] / r["w_design"]).min(), 3), round((r["w_nr"] / r["w_design"]).max(), 3), round(r["w_nr"].sum()), round(d["w_design"].sum()))
 ''')
 ex(5, "Post-stratification", "Pós-estratificação", '''
@@ -361,11 +361,11 @@ ex(6, "Raking", "Raking", '''
 print(round((r["w_rake"] * r["vaccinated"]).sum() / r["w_rake"].sum(), 4), round((r["w_ps"] * r["vaccinated"]).sum() / r["w_ps"].sum(), 4))
 ''')
 ex(7, "Total of vaccinated children", "Total de crianças vacinadas", '''
-# 1. ⟦Total and its standard error (cell of Section 12.4)|Total e seu erro padrão (célula da Seção 12.4)⟧
+# 1. ⟦Total and its standard error (cell of Section 14.4)|Total e seu erro padrão (célula da Seção 14.4)⟧
 print(round(total), round(se_total), round(total - half_total), round(total + half_total))
 ''')
 ex(8, "Linearized variance of the coverage", "Variância linearizada da cobertura", '''
-# 1. ⟦Estimate, variance, degrees of freedom, interval (cell of Section 12.5)|Estimativa, variância, graus de liberdade, intervalo (célula da Seção 12.5)⟧
+# 1. ⟦Estimate, variance, degrees of freedom, interval (cell of Section 14.5)|Estimativa, variância, graus de liberdade, intervalo (célula da Seção 14.5)⟧
 est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
 print(round(est, 4), round(var, 6), dfree, round(est - stats.t.ppf(0.975, dfree) * np.sqrt(var), 4), round(est + stats.t.ppf(0.975, dfree) * np.sqrt(var), 4))
 ''')
@@ -374,11 +374,11 @@ ex(9, "Design effect", "Efeito de desenho", '''
 print(round(var / var_srs, 3), round(len(r) / (var / var_srs)))
 ''')
 ex(10, "Kish effect and intraclass correlation", "Efeito de Kish e correlação intraclasse", '''
-# 1. ⟦Kish, ICC and cluster design effect (cell of Section 12.7)|Kish, ICC e efeito de desenho do conglomerado (célula da Seção 12.7)⟧
+# 1. ⟦Kish, ICC and cluster design effect (cell of Section 14.7)|Kish, ICC e efeito de desenho do conglomerado (célula da Seção 14.7)⟧
 print(round(kish, 3), round(icc, 4), round(1 + (n0 - 1) * icc, 3))
 ''')
 ex(11, "Jackknife", "Jackknife", '''
-# 1. ⟦Jackknife standard error (cell of Section 12.6)|Erro padrão do jackknife (célula da Seção 12.6)⟧
+# 1. ⟦Jackknife standard error (cell of Section 14.6)|Erro padrão do jackknife (célula da Seção 14.6)⟧
 print(round(np.sqrt(var_jk), 4))
 ''')
 ex(12, "Bootstrap", "Bootstrap", '''
@@ -386,14 +386,14 @@ ex(12, "Bootstrap", "Bootstrap", '''
 print(round(np.std(boot, ddof=1), 4), round(np.mean(boot), 4))
 ''')
 ex(13, "Domains by region, education and wealth", "Domínios por região, escolaridade e riqueza", '''
-# 1. ⟦Estimates of the region domains (cell of Section 12.8)|Estimativas dos domínios de região (célula da Seção 12.8)⟧
+# 1. ⟦Estimates of the region domains (cell of Section 14.8)|Estimativas dos domínios de região (célula da Seção 14.8)⟧
 for lev in range(1, 6):
     ind = (r["stratum"] == lev).astype(float)
     e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
     print(lev, round(e, 3), round(np.sqrt(v), 3), round(truth.loc[str(lev), "coverage"], 3))
 ''')
 ex(14, "A small domain", "Um domínio pequeno", '''
-# 1. ⟦Whole design, subset and simple formula (cell of Section 12.8)|Desenho inteiro, subconjunto e fórmula simples (célula da Seção 12.8)⟧
+# 1. ⟦Whole design, subset and simple formula (cell of Section 14.8)|Desenho inteiro, subconjunto e fórmula simples (célula da Seção 14.8)⟧
 ind = ((r["stratum"] == 5) & (r["urban"] == 0) & (r["mother_edu"] >= 3)).astype(float)
 e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
 sub = r[ind == 1]
@@ -401,28 +401,28 @@ e2, v2, df2 = ratio_se(sub, sub["vaccinated"], pd.Series(1.0, index=sub.index), 
 print(len(sub), sub["psu_id"].nunique(), round(e, 3), round(np.sqrt(v), 3), round(np.sqrt(v2), 3))
 ''')
 ex(15, "Weighted logistic regression", "Regressão logística ponderada", '''
-# 1. ⟦Weighted, design standard error, unweighted and population coefficients (cell of Section 12.9)|Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 12.9)⟧
+# 1. ⟦Weighted, design standard error, unweighted and population coefficients (cell of Section 14.9)|Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 14.9)⟧
 for i, name in enumerate(fit_w.params.index):
     print(name, round(fit_w.params.iloc[i], 3), round(ses["weighted"][i], 3), round(fit_u.params.iloc[i], 3), round(ses["unweighted"][i], 3), round(pop[name], 3))
 ''')
 ex(16, "Repeated surveys", "Inquéritos repetidos", '''
-# 1. ⟦Bias and coverage of the weighted estimator (cell of Section 12.10)|Viés e cobertura do estimador ponderado (célula da Seção 12.10)⟧
+# 1. ⟦Bias and coverage of the weighted estimator (cell of Section 14.10)|Viés e cobertura do estimador ponderado (célula da Seção 14.10)⟧
 x = np.array(est_sim["ps"])
 print(round(x.mean() - T, 4), round(hit["ps"] / n_sim, 3))
 ''')
 
 SECTIONS = [
-    ("12.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("12.2", "Why a survey is not a simple random sample", "Por que um inquérito não é uma amostra aleatória simples", "What does each sampled child represent?", "O que cada criança amostrada representa?", "s2"),
-    ("12.3", "Weights: design, nonresponse, calibration", "Pesos: desenho, não resposta, calibração", "How are the weights corrected for nonresponse?", "Como os pesos são corrigidos para a não resposta?", "s3"),
-    ("12.4", "Estimating a total, a proportion, and a ratio", "Estimar um total, uma proporção e uma razão", "How are the coverage and the number of vaccinated children estimated?", "Como se estimam a cobertura e o número de crianças vacinadas?", "s4"),
-    ("12.5", "Variance by Taylor linearization", "Variância por linearização de Taylor", "How is the uncertainty computed?", "Como se calcula a incerteza?", "s5"),
-    ("12.6", "Replicate weights", "Pesos replicados", "Is there a way that works for any estimator?", "Há um modo que sirva para qualquer estimador?", "s6"),
-    ("12.7", "The design effect and the effective sample size", "O efeito de desenho e o tamanho efetivo da amostra", "How much did the design cost in precision?", "Quanto o desenho custou em precisão?", "s7"),
-    ("12.8", "Subpopulations (domains)", "Subpopulações (domínios)", "What can be said about a region or a group of children?", "O que se pode dizer de uma região ou de um grupo de crianças?", "s8"),
-    ("12.9", "Regression with survey data", "Regressão com dados de inquérito", "Should the weights be used in a regression?", "Os pesos devem ser usados em uma regressão?", "s9"),
-    ("12.10", "Repeated surveys: bias and coverage", "Inquéritos repetidos: viés e cobertura", "How do the methods perform over many surveys?", "Como os métodos se comportam em muitos inquéritos?", "s10"),
-    ("12.11", "Reporting a survey analysis", "Relatar uma análise de inquérito", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("14.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("14.2", "Why a survey is not a simple random sample", "Por que um inquérito não é uma amostra aleatória simples", "What does each sampled child represent?", "O que cada criança amostrada representa?", "s2"),
+    ("14.3", "Weights: design, nonresponse, calibration", "Pesos: desenho, não resposta, calibração", "How are the weights corrected for nonresponse?", "Como os pesos são corrigidos para a não resposta?", "s3"),
+    ("14.4", "Estimating a total, a proportion, and a ratio", "Estimar um total, uma proporção e uma razão", "How are the coverage and the number of vaccinated children estimated?", "Como se estimam a cobertura e o número de crianças vacinadas?", "s4"),
+    ("14.5", "Variance by Taylor linearization", "Variância por linearização de Taylor", "How is the uncertainty computed?", "Como se calcula a incerteza?", "s5"),
+    ("14.6", "Replicate weights", "Pesos replicados", "Is there a way that works for any estimator?", "Há um modo que sirva para qualquer estimador?", "s6"),
+    ("14.7", "The design effect and the effective sample size", "O efeito de desenho e o tamanho efetivo da amostra", "How much did the design cost in precision?", "Quanto o desenho custou em precisão?", "s7"),
+    ("14.8", "Subpopulations (domains)", "Subpopulações (domínios)", "What can be said about a region or a group of children?", "O que se pode dizer de uma região ou de um grupo de crianças?", "s8"),
+    ("14.9", "Regression with survey data", "Regressão com dados de inquérito", "Should the weights be used in a regression?", "Os pesos devem ser usados em uma regressão?", "s9"),
+    ("14.10", "Repeated surveys: bias and coverage", "Inquéritos repetidos: viés e cobertura", "How do the methods perform over many surveys?", "Como os métodos se comportam em muitos inquéritos?", "s10"),
+    ("14.11", "Reporting a survey analysis", "Relatar uma análise de inquérito", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 
