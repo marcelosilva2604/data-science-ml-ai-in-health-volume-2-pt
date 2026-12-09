@@ -274,14 +274,14 @@ for rep in range(200):
 for mech in ["mcar", "mar", "mnar", "mnaro"]:
     for method in ["cc", "mean", "mi"]:
         arr = np.array(results[mech][method])
-        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1])
+        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1])  # normal interval; the book's table uses t for multiple imputation
         print(mech, method, ": ⟦mean estimate:|estimativa média:⟧", round(arr[:, 0].mean(), 3), ", ⟦bias:|viés:⟧", round(arr[:, 0].mean() + 0.60, 3), ", ⟦coverage:|cobertura:⟧", round(coverage, 3))
 ''')
 C["s9"] = R('''
 # 1. ⟦Chained equations with three incomplete variables (statsmodels MICE), 20 imputations of 10 cycles|Equações encadeadas com três variáveis incompletas (MICE do statsmodels), 20 imputações de 10 ciclos⟧
 np.random.seed(11)
 data3 = mar3.drop(columns=["patient_id"])
-imp3 = mice.MICEData(data3, perturbation_method="gaussian")
+imp3 = mice.MICEData(data3, perturbation_method="gaussian", rng=11)
 imp3.set_imputer("log_acr", "age + male + diabetes + sbp + egfr0 + slope")
 imp3.set_imputer("sbp", "age + male + diabetes + log_acr + egfr0 + slope")
 imp3.set_imputer("egfr0", "age + male + diabetes + sbp + log_acr + slope")
@@ -350,25 +350,26 @@ b_oimp = XtXi_o @ Xo[obs_o].T @ yo[obs_o]
 s2_o = np.sum((yo[obs_o] - Xo[obs_o] @ b_oimp) ** 2) / (obs_o.sum() - Xo.shape[1])
 for delta in [0.0, -0.5, -1.0, -1.5, -2.0, -2.5, -3.0]:
     rng = np.random.default_rng(11)
-    est_d = []
-    var_d = []
+    est_delta = []
+    var_delta = []
     for j in range(20):
         s2_draw = s2_o * (obs_o.sum() - Xo.shape[1]) / rng.chisquare(obs_o.sum() - Xo.shape[1])
         b_draw = rng.multivariate_normal(b_oimp, XtXi_o * s2_draw)
         completed = mnaro.copy()
         completed.loc[~obs_o, "slope"] = Xo[~obs_o] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs_o).sum()) + delta
         b_j, V_j = fit_ols(completed, ana)
-        est_d.append(b_j[1])
-        var_d.append(V_j[1, 1])
-    t_d = np.mean(var_d) + 1.05 * np.var(est_d, ddof=1)
-    print("delta =", delta, ": ⟦coefficient, se, interval:|coeficiente, erro padrão, intervalo:⟧", round(np.mean(est_d), 3), round(np.sqrt(t_d), 3), round(np.mean(est_d) - 1.96 * np.sqrt(t_d), 3), round(np.mean(est_d) + 1.96 * np.sqrt(t_d), 3))
+        est_delta.append(b_j[1])
+        var_delta.append(V_j[1, 1])
+    t_delta = np.mean(var_delta) + 1.05 * np.var(est_delta, ddof=1)
+    print("delta =", delta, ": ⟦coefficient, se, interval:|coeficiente, erro padrão, intervalo:⟧", round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3), round(np.mean(est_delta) - 1.96 * np.sqrt(t_delta), 3), round(np.mean(est_delta) + 1.96 * np.sqrt(t_delta), 3))
 ''')
 C["s11"] = R('''
 # 1. ⟦The table of the report: coefficient by method|A tabela do relatório: coeficiente por método⟧
 rows = [("⟦complete data (truth)|dados completos (verdade)⟧", b_truth[1], np.sqrt(V_truth[1, 1])), ("⟦complete cases|casos completos⟧", fit_ols(cc_mar, ana)[0][1], np.sqrt(fit_ols(cc_mar, ana)[1][1, 1])),
         ("⟦mean imputation|imputação pela média⟧", b_m[1], np.sqrt(V_m[1, 1])), ("⟦regression imputation|imputação por regressão⟧", b_r[1], np.sqrt(V_r[1, 1])), ("⟦multiple imputation, m = 20|imputação múltipla, m = 20⟧", q_bar, np.sqrt(t_total))]
 for label, est, se in rows:
-    print(label, ":", round(est, 3), "(", round(est - 1.96 * se, 3), "to", round(est + 1.96 * se, 3), ")")
+    crit = stats.t.ppf(0.975, df_rubin) if label.startswith(("multiple", "imputação múltipla")) else 1.96
+    print(label, ":", round(est, 3), "(", round(est - crit * se, 3), "to", round(est + crit * se, 3), ")")
 ''')
 
 EX = {}
@@ -447,7 +448,7 @@ print(len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3))
 ''')
 ex(13, "Delta adjustment", "Ajuste delta", '''
 # 1. ⟦Last delta analysis (delta = -3) (cell of Section 11.10)|Última análise delta (delta = -3) (célula da Seção 11.10)⟧
-print(round(np.mean(est_d), 3), round(np.sqrt(t_d), 3))
+print(round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3))
 ''')
 ex(14, "Missing rates of the three variables", "Taxas de ausência das três variáveis", '''
 # 1. ⟦Percent missing and complete cases (cell of Section 11.3)|Porcentagem ausente e casos completos (célula da Seção 11.3)⟧
