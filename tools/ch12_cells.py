@@ -126,12 +126,11 @@ for label, col in [("⟦design weights|pesos de desenho⟧", "w_design"), ("⟦+
 C["s4"] = R('''
 # 1. ⟦Horvitz-Thompson total of vaccinated children (post-stratified weights)|Total de Horvitz-Thompson de crianças vacinadas (pesos pós-estratificados)⟧
 total = (r["w_ps"] * r["vaccinated"]).sum()
-tab = pd.DataFrame({"s": r["stratum"].to_numpy(), "p": r["psu_id"].to_numpy(), "z": (r["w_ps"] * r["vaccinated"]).to_numpy()}).groupby(["s", "p"])["z"].sum().reset_index()
-var_total = 0.0
-for s, g in tab.groupby("s"):
-    n_h = len(g)
-    var_total = var_total + n_h / (n_h - 1) * ((g["z"] - g["z"].mean()) ** 2).sum()
-print("⟦total of vaccinated children, se, interval:|total de crianças vacinadas, ep, intervalo:⟧", round(total), round(np.sqrt(var_total)), round(total - 1.96 * np.sqrt(var_total)), round(total + 1.96 * np.sqrt(var_total)), "; ⟦true total (known by construction):|total verdadeiro (conhecido por construção):⟧", round(T * N))
+# the post-stratified weights sum to N, so the total is N times the proportion and its standard error is N times that of the proportion
+p_ps, var_p, df_p = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+se_total = N * np.sqrt(var_p)
+half_total = stats.t.ppf(0.975, df_p) * se_total
+print("⟦total of vaccinated children, se, interval (t, 115 df):|total de crianças vacinadas, ep, intervalo (t, 115 gl):⟧", round(total), round(se_total), round(total - half_total), round(total + half_total), "; ⟦true total (known by construction):|total verdadeiro (conhecido por construção):⟧", round(T * N))
 
 # 2. ⟦The ratio: total of vaccinated divided by the estimated number of children|A razão: total de vacinadas dividido pelo número estimado de crianças⟧
 print("⟦estimated number of children:|número estimado de crianças:⟧", round(r["w_ps"].sum()), ", ⟦coverage:|cobertura:⟧", round(total / r["w_ps"].sum(), 4))
@@ -361,7 +360,7 @@ print(round((r["w_rake"] * r["vaccinated"]).sum() / r["w_rake"].sum(), 4), round
 ''')
 ex(7, "Total of vaccinated children", "Total de crianças vacinadas", '''
 # 1. ⟦Total and its standard error (cell of Section 12.4)|Total e seu erro padrão (célula da Seção 12.4)⟧
-print(round(total), round(np.sqrt(var_total)), round(total - 1.96 * np.sqrt(var_total)), round(total + 1.96 * np.sqrt(var_total)))
+print(round(total), round(se_total), round(total - half_total), round(total + half_total))
 ''')
 ex(8, "Linearized variance of the coverage", "Variância linearizada da cobertura", '''
 # 1. ⟦Estimate, variance, degrees of freedom, interval (cell of Section 12.5)|Estimativa, variância, graus de liberdade, intervalo (célula da Seção 12.5)⟧

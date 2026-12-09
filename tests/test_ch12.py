@@ -12,8 +12,8 @@ checks = {"sampled": (len(d), 1800), "responders": (len(r), 1310), "psus": (d.ps
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["Sampled children, PSUs, responders: 1800 120 1310", "post-stratification : 0.4968 , se 0.0162", "total of vaccinated children, se, interval: 108316 5156 98210 118422", "DEFF, effective n: 0.000264 0.000191 1.384 947", "jackknife se: 0.4968 0.0159", "bootstrap: mean, se: 0.4975 0.0162", "odds ratio per level of education, interval: 1.27 1.12 1.45", "population value (known by construction): 50.9"]
-pt = ["Crianças amostradas, UPAs, respondentes: 1800 120 1310", "+ pós-estratificação : 0.4968 , ep 0.0162", "total de crianças vacinadas, ep, intervalo: 108316 5156 98210 118422", "ep do jackknife: 0.4968 0.0159", "bootstrap: média, ep: 0.4975 0.0162", "razão de chances por nível de escolaridade, intervalo: 1.27 1.12 1.45", "valor populacional (conhecido por construção): 50.9"]
+en = ["Sampled children, PSUs, responders: 1800 120 1310", "post-stratification : 0.4968 , se 0.0162", "total of vaccinated children, se, interval (t, 115 df): 108316 3543 101299 115333", "DEFF, effective n: 0.000264 0.000191 1.384 947", "jackknife se: 0.4968 0.0159", "bootstrap: mean, se: 0.4975 0.0162", "odds ratio per level of education, interval: 1.27 1.12 1.45", "population value (known by construction): 50.9"]
+pt = ["Crianças amostradas, UPAs, respondentes: 1800 120 1310", "+ pós-estratificação : 0.4968 , ep 0.0162", "total de crianças vacinadas, ep, intervalo (t, 115 gl): 108316 3543 101299 115333", "ep do jackknife: 0.4968 0.0159", "bootstrap: média, ep: 0.4975 0.0162", "razão de chances por nível de escolaridade, intervalo: 1.27 1.12 1.45", "valor populacional (conhecido por construção): 50.9"]
 for name, items in (("ch12_complex_surveys_weighting_en.ipynb", en), ("ch12_inqueritos_complexos_ponderacao_pt.ipynb", pt)):
     path = ROOT / "chapters/ch12" / name
     if not path.exists():
