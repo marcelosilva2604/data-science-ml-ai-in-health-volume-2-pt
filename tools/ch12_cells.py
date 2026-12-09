@@ -1,7 +1,7 @@
 """All code cells of the Chapter 12 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; the weights, the linearization, the jackknife, the bootstrap and the simulation are written out with groupby and loops
 (one helper only, the linearized variance of a weighted ratio, because every section reuses it).
-The case: full vaccination by 24 months in a synthetic survey of 218,020 children in five regions, 1,800 sampled in 120 census areas, 1,310 responders."""
+The case: full vaccination for age in a synthetic survey of 218,020 children in five regions, 1,800 sampled in 120 census areas, 1,310 responders."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
@@ -11,7 +11,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the coverage of full vaccination by 24 months in a stratified two-stage survey, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the coverage of full vaccination for age in a stratified two-stage survey, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -24,7 +24,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a cobertura de vacinação completa aos 24 meses em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a cobertura de vacinação completa para a idade em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -244,28 +244,30 @@ form = "vaccinated ~ mother_edu + wealth + distance_km + urban"
 fit_u = smf.logit(form, r).fit(disp=0)
 fit_w = smf.glm(form, r, family=sm.families.Binomial(), freq_weights=r["w_ps"]).fit()
 
-# 2. ⟦Design-based (sandwich) variance: scores summed by PSU, variance within strata|Variância baseada no desenho (sanduíche): escores somados por UPA, variância dentro dos estratos⟧
+# 2. ⟦Design-based (sandwich) variance for both fits: scores summed by PSU, variance within strata; unit weights for the unweighted fit|Variância baseada no desenho (sanduíche) nos dois ajustes: escores somados por UPA, variância dentro dos estratos; pesos unitários no ajuste sem pesos⟧
 X = fit_w.model.exog
-mu = np.asarray(fit_w.predict())
-wts = r["w_ps"].to_numpy()
-scores = pd.DataFrame((wts * (r["vaccinated"].to_numpy() - mu))[:, None] * X)
-scores["s"] = r["stratum"].to_numpy()
-scores["p"] = r["psu_id"].to_numpy()
-by_psu = scores.groupby(["s", "p"]).sum().reset_index()
-meat = np.zeros((X.shape[1], X.shape[1]))
-for s, g in by_psu.groupby("s"):
-    a = g.iloc[:, 2:].to_numpy()
-    n_h = len(g)
-    a = a - a.mean(axis=0)
-    meat = meat + n_h / (n_h - 1) * a.T @ a
-bread = np.linalg.inv((X * (wts * mu * (1 - mu))[:, None]).T @ X)
-V = bread @ meat @ bread
 pop = pd.read_csv("data/population_coefs.csv", index_col=0)["coef"]
-print("%-12s %9s %9s %9s %10s %10s" % ("term", "weighted", "se_design", "se_freq", "unweighted", "population"))
+ses = {}
+for label, fit, wts in [("weighted", fit_w, r["w_ps"].to_numpy()), ("unweighted", fit_u, np.ones(len(r)))]:
+    mu = np.asarray(fit.predict())
+    scores = pd.DataFrame((wts * (r["vaccinated"].to_numpy() - mu))[:, None] * X)
+    scores["s"] = r["stratum"].to_numpy()
+    scores["p"] = r["psu_id"].to_numpy()
+    by_psu = scores.groupby(["s", "p"]).sum().reset_index()
+    meat = np.zeros((X.shape[1], X.shape[1]))
+    for s, g in by_psu.groupby("s"):
+        a = g.iloc[:, 2:].to_numpy()
+        n_h = len(g)
+        a = a - a.mean(axis=0)
+        meat = meat + n_h / (n_h - 1) * a.T @ a
+    bread = np.linalg.inv((X * (wts * mu * (1 - mu))[:, None]).T @ X)
+    ses[label] = np.sqrt(np.diag(bread @ meat @ bread))
+V = np.diag(ses["weighted"] ** 2)
+print("%-12s %9s %9s %9s %10s %10s %10s" % ("term", "weighted", "se_design", "se_freq", "unweighted", "se_design", "population"))
 for i, name in enumerate(fit_w.params.index):
-    print("%-12s %9.3f %9.3f %9.3f %10.3f %10.3f" % (name, fit_w.params.iloc[i], np.sqrt(V[i, i]), fit_w.bse.iloc[i], fit_u.params.iloc[i], pop[name]))
+    print("%-12s %9.3f %9.3f %9.3f %10.3f %10.3f %10.3f" % (name, fit_w.params.iloc[i], ses["weighted"][i], fit_w.bse.iloc[i], fit_u.params.iloc[i], ses["unweighted"][i], pop[name]))
 i = list(fit_w.params.index).index("mother_edu")
-print("⟦odds ratio per level of education, interval:|razão de chances por nível de escolaridade, intervalo:⟧", round(np.exp(fit_w.params.iloc[i]), 2), round(np.exp(fit_w.params.iloc[i] - 1.96 * np.sqrt(V[i, i])), 2), round(np.exp(fit_w.params.iloc[i] + 1.96 * np.sqrt(V[i, i])), 2))
+print("⟦odds ratio per level of education, interval:|razão de chances por nível de escolaridade, intervalo:⟧", round(np.exp(fit_w.params.iloc[i]), 2), round(np.exp(fit_w.params.iloc[i] - 1.96 * ses["weighted"][i]), 2), round(np.exp(fit_w.params.iloc[i] + 1.96 * ses["weighted"][i]), 2))
 
 # 3. ⟦Adding the region|Acrescentando a região⟧
 fit_u2 = smf.logit(form + " + C(stratum)", r).fit(disp=0)
@@ -401,7 +403,7 @@ print(len(sub), sub["psu_id"].nunique(), round(e, 3), round(np.sqrt(v), 3), roun
 ex(15, "Weighted logistic regression", "Regressão logística ponderada", '''
 # 1. ⟦Weighted, design standard error, unweighted and population coefficients (cell of Section 12.9)|Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 12.9)⟧
 for i, name in enumerate(fit_w.params.index):
-    print(name, round(fit_w.params.iloc[i], 3), round(np.sqrt(V[i, i]), 3), round(fit_u.params.iloc[i], 3), round(pop[name], 3))
+    print(name, round(fit_w.params.iloc[i], 3), round(ses["weighted"][i], 3), round(fit_u.params.iloc[i], 3), round(ses["unweighted"][i], 3), round(pop[name], 3))
 ''')
 ex(16, "Repeated surveys", "Inquéritos repetidos", '''
 # 1. ⟦Bias and coverage of the weighted estimator (cell of Section 12.10)|Viés e cobertura do estimador ponderado (célula da Seção 12.10)⟧

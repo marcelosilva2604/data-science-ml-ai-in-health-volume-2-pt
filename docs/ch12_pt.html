@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 12. Inquéritos Complexos e Ponderação</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5922d0c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d35decb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,14 +7813,14 @@ a.anchor-link {
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
-<p>A <strong>Parte A</strong> percorre o caso do capítulo, a cobertura de vacinação completa aos 24 meses em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
+<p>A <strong>Parte A</strong> percorre o caso do capítulo, a cobertura de vacinação completa para a idade em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
 <h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/survey_children.csv</code> é o arquivo do inquérito (1.800 crianças amostradas; vacinação conhecida só para os 1.310 respondentes). <code>data/population_totals.csv</code> tem as contagens do censo por região e área urbana. A própria população (<code>data/population_children.csv.gz</code>, 218.020 crianças) e <code>data/population_truth.csv</code> existem <strong>por construção</strong>; um analista real nunca os tem. Colunas do arquivo do inquérito: <code>child_id</code>, <code>stratum</code> (região), <code>psu_id</code> (setor censitário), <code>urban</code>, <code>age_months</code>, <code>mother_edu</code>, <code>wealth</code>, <code>distance_km</code>, <code>responded</code>, <code>vaccinated</code>, <code>n_psu_region</code>, <code>psu_size</code>, <code>w_design</code>.</p>
 <p><strong>Métodos.</strong> Pesos, ajuste de não resposta, pós-estratificação, raking, o total de Horvitz-Thompson, linearização de Taylor, jackknife, bootstrap, efeitos de desenho, domínios, regressão ponderada e amostragem repetida são calculados com <code>pandas</code> e <code>numpy</code>. Execute as células em ordem.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=898289a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fbe55d01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0d6775ea">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb806da2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7888,7 +7888,7 @@ Cobertura verdadeira na população (conhecida por construção): 0.5092 , por r
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bad8ca6a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2804f5c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7898,7 +7898,7 @@ Cobertura verdadeira na população (conhecida por construção): 0.5092 , por r
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0048168">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=304a3451">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7951,7 +7951,7 @@ maior diferença para o peso do arquivo: 0.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=856d8177">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=10a1b325">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7961,7 +7961,7 @@ maior diferença para o peso do arquivo: 0.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ffb8a09">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=681d9ae5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8049,7 +8049,7 @@ raking : 0.4976 , ep 0.0162 , intervalo 0.4654 0.5297 , soma dos pesos 218020
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=91eed74c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f00a71d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8059,7 +8059,7 @@ raking : 0.4976 , ep 0.0162 , intervalo 0.4654 0.5297 , soma dos pesos 218020
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=93069356">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61ce3cf9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8102,7 +8102,7 @@ erro padrão se os pesos fossem frequências: 0.0011 contra o baseado no desenho
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f16ce94">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c7e0073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8112,7 +8112,7 @@ erro padrão se os pesos fossem frequências: 0.0011 contra o baseado no desenho
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f47e5e4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ffbd1a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8147,7 +8147,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0c132425">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27b4ec1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8157,7 +8157,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=41a25913">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a873d8c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8236,7 +8236,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=128e7fbf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1218992c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8246,7 +8246,7 @@ ep da proporção sem pesos pela fórmula simples: 0.0138 ; baseado no desenho /
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da9b1166">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5bdc44fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8297,7 +8297,7 @@ ICC, n0, 1 + (n0 - 1) ICC: 0.0432 10.91 1.428
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ecc2f77">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e387bced">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8307,7 +8307,7 @@ ICC, n0, 1 + (n0 - 1) ICC: 0.0432 10.91 1.428
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff694dc1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcacafe7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8368,7 +8368,7 @@ domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simpl
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63244cd4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d9ce30c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8378,7 +8378,7 @@ domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simpl
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68f2b337">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b51599a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8391,28 +8391,30 @@ domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simpl
 <span class="n">fit_u</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">logit</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">fit_w</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">glm</span><span class="p">(</span><span class="n">form</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Binomial</span><span class="p">(),</span> <span class="n">freq_weights</span><span class="o">=</span><span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 
-<span class="c1"># 2. Variância baseada no desenho (sanduíche): escores somados por UPA, variância dentro dos estratos</span>
+<span class="c1"># 2. Variância baseada no desenho (sanduíche) nos dois ajustes: escores somados por UPA, variância dentro dos estratos; pesos unitários no ajuste sem pesos</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">fit_w</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">exog</span>
-<span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">predict</span><span class="p">())</span>
-<span class="n">wts</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">scores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">((</span><span class="n">wts</span> <span class="o">*</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"vaccinated"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="n">mu</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">X</span><span class="p">)</span>
-<span class="n">scores</span><span class="p">[</span><span class="s2">"s"</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">scores</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"psu_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">by_psu</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"s"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-<span class="n">meat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
-<span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">by_psu</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"s"</span><span class="p">):</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-    <span class="n">n_h</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
-    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-    <span class="n">meat</span> <span class="o">=</span> <span class="n">meat</span> <span class="o">+</span> <span class="n">n_h</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">a</span>
-<span class="n">bread</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">((</span><span class="n">X</span> <span class="o">*</span> <span class="p">(</span><span class="n">wts</span> <span class="o">*</span> <span class="n">mu</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">mu</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span>
-<span class="n">V</span> <span class="o">=</span> <span class="n">bread</span> <span class="o">@</span> <span class="n">meat</span> <span class="o">@</span> <span class="n">bread</span>
 <span class="n">pop</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/population_coefs.csv"</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="s2">"coef"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%-12s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%10s</span><span class="s2"> </span><span class="si">%10s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="s2">"term"</span><span class="p">,</span> <span class="s2">"weighted"</span><span class="p">,</span> <span class="s2">"se_design"</span><span class="p">,</span> <span class="s2">"se_freq"</span><span class="p">,</span> <span class="s2">"unweighted"</span><span class="p">,</span> <span class="s2">"population"</span><span class="p">))</span>
+<span class="n">ses</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">wts</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"weighted"</span><span class="p">,</span> <span class="n">fit_w</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"w_ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span> <span class="p">(</span><span class="s2">"unweighted"</span><span class="p">,</span> <span class="n">fit_u</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)))]:</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">())</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">((</span><span class="n">wts</span> <span class="o">*</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"vaccinated"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="n">mu</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">X</span><span class="p">)</span>
+    <span class="n">scores</span><span class="p">[</span><span class="s2">"s"</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">scores</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"psu_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">by_psu</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"s"</span><span class="p">,</span> <span class="s2">"p"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">meat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">by_psu</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"s"</span><span class="p">):</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">n_h</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">meat</span> <span class="o">=</span> <span class="n">meat</span> <span class="o">+</span> <span class="n">n_h</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_h</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">a</span>
+    <span class="n">bread</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">((</span><span class="n">X</span> <span class="o">*</span> <span class="p">(</span><span class="n">wts</span> <span class="o">*</span> <span class="n">mu</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">mu</span><span class="p">))[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span>
+    <span class="n">ses</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">bread</span> <span class="o">@</span> <span class="n">meat</span> <span class="o">@</span> <span class="n">bread</span><span class="p">))</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">]</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%-12s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%9s</span><span class="s2"> </span><span class="si">%10s</span><span class="s2"> </span><span class="si">%10s</span><span class="s2"> </span><span class="si">%10s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="s2">"term"</span><span class="p">,</span> <span class="s2">"weighted"</span><span class="p">,</span> <span class="s2">"se_design"</span><span class="p">,</span> <span class="s2">"se_freq"</span><span class="p">,</span> <span class="s2">"unweighted"</span><span class="p">,</span> <span class="s2">"se_design"</span><span class="p">,</span> <span class="s2">"population"</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">index</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%-12s</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%10.3f</span><span class="s2"> </span><span class="si">%10.3f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]),</span> <span class="n">fit_w</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">fit_u</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pop</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%-12s</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%9.3f</span><span class="s2"> </span><span class="si">%10.3f</span><span class="s2"> </span><span class="si">%10.3f</span><span class="s2"> </span><span class="si">%10.3f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">fit_w</span><span class="o">.</span><span class="n">bse</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">fit_u</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">ses</span><span class="p">[</span><span class="s2">"unweighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="n">pop</span><span class="p">[</span><span class="n">name</span><span class="p">]))</span>
 <span class="n">i</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"mother_edu"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"razão de chances por nível de escolaridade, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">])),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">])),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"razão de chances por nível de escolaridade, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">][</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">][</span><span class="n">i</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
 
 <span class="c1"># 3. Acrescentando a região</span>
 <span class="n">fit_u2</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">logit</span><span class="p">(</span><span class="n">form</span> <span class="o">+</span> <span class="s2">" + C(stratum)"</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -8430,12 +8432,12 @@ domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simpl
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>term          weighted se_design   se_freq unweighted population
-Intercept       -0.731     0.243     0.018     -0.847     -0.629
-mother_edu       0.241     0.066     0.004      0.317      0.290
-wealth           0.108     0.058     0.004      0.125      0.112
-distance_km     -0.028     0.017     0.001     -0.037     -0.042
-urban           -0.071     0.169     0.010     -0.081     -0.210
+<pre>term          weighted se_design   se_freq unweighted  se_design population
+Intercept       -0.731     0.243     0.018     -0.847      0.216     -0.629
+mother_edu       0.241     0.066     0.004      0.317      0.053      0.290
+wealth           0.108     0.058     0.004      0.125      0.052      0.112
+distance_km     -0.028     0.017     0.001     -0.037      0.013     -0.042
+urban           -0.071     0.169     0.010     -0.081      0.148     -0.210
 razão de chances por nível de escolaridade, intervalo: 1.27 1.12 1.45
 coeficiente da escolaridade com região, ponderado e sem pesos: 0.246 0.316
 </pre>
@@ -8444,7 +8446,7 @@ coeficiente da escolaridade com região, ponderado e sem pesos: 0.246 0.316
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e583c55">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f235eb70">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8454,7 +8456,7 @@ coeficiente da escolaridade com região, ponderado e sem pesos: 0.246 0.316
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=02392ec7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=51925550">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8533,7 +8535,7 @@ não resposta + pós-estratificação : média 0.5155 , viés 0.0063 , dp 0.0179
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=709d9029">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e969210f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8543,7 +8545,7 @@ não resposta + pós-estratificação : média 0.5155 , viés 0.0063 , dp 0.0179
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7bc99927">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2fa2de9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,7 +8578,7 @@ valor populacional (conhecido por construção): 50.9  (não é validação do m
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=61c2cdde">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96579483">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8587,7 +8589,7 @@ valor populacional (conhecido por construção): 50.9  (não é validação do m
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9760dcc5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0640a42c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8598,17 +8600,17 @@ valor populacional (conhecido por construção): 50.9  (não é validação do m
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a843bcc0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32f0819f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Cada região tem 360 crianças amostradas (24 setores de 15). Respondentes: 252, 254, 251, 268, 285; taxas de resposta 0,700, 0,706, 0,697, 0,744, 0,792. Crianças na população: 47.481, 31.514, 78.724, 41.622, 18.679, de modo que as frações de amostragem são 0,00758, 0,01142, 0,00457, 0,00865, 0,01927 (7,6, 11,4, 4,6, 8,7, 19,3 por 1.000), e os pesos de desenho médios 123,3, 92,9, 225,1, 113,8, 51,4.</p>
+<p>Cada região tem 360 crianças amostradas (24 setores de 15). Respondentes: 252, 254, 251, 268, 285; taxas de resposta 0,700, 0,706, 0,697, 0,744, 0,792. Crianças na população: 47.481, 31.514, 78.724, 41.622, 18.679, de modo que as frações de amostragem são 0,00758, 0,01142, 0,00457, 0,00865, 0,01927 (7,6, 11,4, 4,6, 8,6, 19,3 por 1.000), e os pesos de desenho médios 123,3, 92,9, 225,1, 113,8, 51,4.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3c5578e3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97323568">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8651,7 +8653,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=efd4fc4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ff1e87b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8662,17 +8664,17 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8bda5fa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3d27283">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Os pesos somam 218.308 contra 218.020 crianças; mínimo 20,8, máximo 583,3, coeficiente de variação 0,645 (0,65).</p>
+<p>Os pesos somam 218.308 contra 218.020 crianças; mínimo 20,8, máximo 583,3, coeficiente de variação 0,645 (0,64).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0ada268">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49c49989">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8701,7 +8703,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6704bf9d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d448486">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8712,7 +8714,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cd837c14">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75d0e808">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8722,7 +8724,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87dbea52">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26706b4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8751,7 +8753,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d273d24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63d4b6a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8762,7 +8764,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e6e2aa6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=418f7c61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8772,7 +8774,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee7560ee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea701c5c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8801,7 +8803,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1eacdd3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b0a2ed7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8812,7 +8814,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=388bc67f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d84d2e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8822,7 +8824,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c3b9802a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e5719705">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8851,7 +8853,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aaf1888e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0071e1d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8862,7 +8864,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7054d41b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b02dfba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8872,7 +8874,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09c3f4ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8a1037a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8901,7 +8903,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62e02002">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf223440">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8912,7 +8914,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc74a7ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f23a1f4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8922,7 +8924,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7341815e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=14d8bf5a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8951,7 +8953,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b7ca5f2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6736620">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8962,7 +8964,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89408c8f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a5afa9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8972,7 +8974,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e053264">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=72bb1368">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9002,7 +9004,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79168a13">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f2f0bdf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9013,7 +9015,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31297ac2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23a20104">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9023,7 +9025,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8f35ba3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cf7f3082">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9052,7 +9054,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fda4135e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=338881a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9063,7 +9065,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51843136">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4337740d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9073,7 +9075,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c772c236">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5ec38c90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9102,7 +9104,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14b92ec1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9130a7b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9113,7 +9115,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f42e5f2f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46402b1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9123,7 +9125,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=342b1263">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fa704404">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9152,7 +9154,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d62150da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4c68b73">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9163,7 +9165,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18b060a1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12062df6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9173,7 +9175,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5bb56e2d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23686e0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9202,7 +9204,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4aee04cd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=002ff17a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9213,7 +9215,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff31cf81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd7d3903">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9223,7 +9225,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0e09067">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58465a3d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9259,7 +9261,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b63d99f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40c5ac9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9270,7 +9272,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00d78e0a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9827b16e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9280,7 +9282,7 @@ stratum
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7acf94f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e797d48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9313,7 +9315,7 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69d730ed">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=309a0603">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9324,17 +9326,17 @@ stratum
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32f2f8cf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9784181">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Ponderado: intercepto $-0{,}731$ (erro padrão do desenho 0,243), escolaridade 0,241 (0,066), riqueza 0,108 (0,058), distância $-0{,}028$ (0,017), urbana $-0{,}071$ (0,169); erros padrão com pesos de frequência 0,018, 0,004, 0,004, 0,001, 0,010. Sem pesos: $-0{,}847$, 0,317, 0,125, $-0{,}037$, $-0{,}081$. População (conhecida por construção): $-0{,}629$, 0,290, 0,112, $-0{,}042$, $-0{,}210$.</p>
+<p>Ponderado: intercepto $-0{,}731$ (erro padrão do desenho 0,243), escolaridade 0,241 (0,066), riqueza 0,108 (0,058), distância $-0{,}028$ (0,017), urbana $-0{,}071$ (0,169); erros padrão com pesos de frequência 0,018, 0,004, 0,004, 0,001, 0,010. Sem pesos: $-0{,}847$ (erro padrão do desenho 0,216), 0,317 (0,053), 0,125 (0,052), $-0{,}037$ (0,013), $-0{,}081$ (0,148). População (conhecida por construção): $-0{,}629$, 0,290, 0,112, $-0{,}042$, $-0{,}210$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f7894748">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a0a9fe6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9344,7 +9346,7 @@ stratum
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 12.9)</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">index</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_u</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pop</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_w</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ses</span><span class="p">[</span><span class="s2">"weighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">fit_u</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ses</span><span class="p">[</span><span class="s2">"unweighted"</span><span class="p">][</span><span class="n">i</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pop</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -9357,18 +9359,18 @@ stratum
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Intercept -0.731 0.243 -0.847 -0.629
-mother_edu 0.241 0.066 0.317 0.29
-wealth 0.108 0.058 0.125 0.112
-distance_km -0.028 0.017 -0.037 -0.042
-urban -0.071 0.169 -0.081 -0.21
+<pre>Intercept -0.731 0.243 -0.847 0.216 -0.629
+mother_edu 0.241 0.066 0.317 0.053 0.29
+wealth 0.108 0.058 0.125 0.052 0.112
+distance_km -0.028 0.017 -0.037 0.013 -0.042
+urban -0.071 0.169 -0.081 0.148 -0.21
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4a723b3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c6ca679">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9379,7 +9381,7 @@ urban -0.071 0.169 -0.081 -0.21
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec3e6a0e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de8f1b3b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9389,7 +9391,7 @@ urban -0.071 0.169 -0.081 -0.21
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c8fb3da8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c60e5ae4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9419,7 +9421,7 @@ urban -0.071 0.169 -0.081 -0.21
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26534200">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b32adee2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

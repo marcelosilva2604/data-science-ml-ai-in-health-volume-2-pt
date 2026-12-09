@@ -2,7 +2,7 @@
 Finite population (known by construction): children aged 12-23 months in five regions; census areas (PSUs) within regions.
   region sizes (PSUs): 400, 250, 600, 300, 150; PSU size (children 12-23 months) ~ lognormal(mean 120) with an urban/rural type per PSU (urban PSUs larger).
   child: age 12-23 months, mother's education (1 none/primary, 2 lower secondary, 3 upper secondary, 4 tertiary), wealth quintile (1-5),
-         distance to the nearest clinic (km); fully vaccinated by 24 months (0/1) from a logistic model:
+         distance to the nearest clinic (km); fully vaccinated for age (0/1; all doses due at the age at the interview) from a logistic model:
   logit p = 0.55 + region effect (-0.50, 0.00, 0.30, -0.20, 0.45) + 0.30 (education - 2.5) + 0.12 (wealth - 3) - 0.045 distance - 0.35 urban + PSU random effect N(0, 0.35^2).
 Sample (stratified two-stage): 24 PSUs per region by simple random sampling, then 15 children per sampled PSU by simple random sampling -> 1,800 children; PSU sizes and regions differ, so the design weights differ.
 Unit nonresponse: probability of responding depends on region, urban area, and education (planted logistic model), so the nonresponse adjustment matters.
