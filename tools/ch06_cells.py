@@ -153,7 +153,7 @@ start = np.concatenate([thresholds, om.params[others].to_numpy(), np.full(5, om.
 res = minimize(neg_loglik, start, method="BFGS", options={"maxiter": 2000, "gtol": 1e-6})
 res = minimize(neg_loglik, res.x, method="Nelder-Mead", options={"maxiter": 20000, "xatol": 1e-7, "fatol": 1e-9})
 res = minimize(neg_loglik, res.x, method="BFGS", options={"maxiter": 2000})
-print("⟦log-likelihood, partial and proportional:|log-verossimilhança, parcial e proporcional:⟧", round(-res.fun, 3), round(om.llf, 3), "; LR =", round(2 * (-res.fun - om.llf), 2), ", p =", round(stats.chi2.sf(2 * (-res.fun - om.llf), 4), 4))
+print("⟦log-likelihood, partial and proportional:|log-verossimilhança, parcial e proporcional:⟧", round(-res.fun, 3), round(om.llf, 3), "; LR =", round(2 * (-res.fun - om.llf), 2), ", p =", round(stats.chi2.sf(2 * (-res.fun - om.llf), 4), 4), "; AIC", round(30 + 2 * res.fun, 1), round(om.aic, 1))
 print("⟦aphasia odds ratios by cut point:|razões de chances da afasia por ponto de corte:⟧", np.exp(res.x[10:15]).round(2))
 for ap in [0, 1]:
     cum = 1 / (1 + np.exp(-(res.x[:5] - np.dot([0, 0, 0, 0, 1], res.x[5:10]) - res.x[10:15] * ap)))
@@ -227,7 +227,7 @@ y = rng.poisson(0.4 * frailty)
 print("⟦simulation: mean, variance, zeros|simulação: média, variância, zeros⟧", round(y.mean(), 4), round(y.var(), 4), round((y == 0).mean(), 4), "; ⟦formulas|fórmulas⟧", 0.4 + 1.4 * 0.4 ** 2, round((1 + 1.4 * 0.4) ** (-1 / 1.4), 4))
 
 # 5. ⟦Predicted rates in the negative binomial model|Taxas previstas no modelo binomial negativo⟧
-for name, prof in [("NIHSS 8", dict(age10=0, nih5=0, aphasia=0, sedative=0, thr=0)), ("NIHSS 8, sedative|NIHSS 8, sedativo", dict(age10=0, nih5=0, aphasia=0, sedative=1, thr=0)), ("NIHSS 18, sedative, aphasia|NIHSS 18, sedativo, afasia", dict(age10=0, nih5=2, aphasia=1, sedative=1, thr=0))]:
+for name, prof in [("NIHSS 8", dict(age10=0, nih5=0, aphasia=0, sedative=0, thr=0)), ("⟦NIHSS 8, sedative|NIHSS 8, sedativo⟧", dict(age10=0, nih5=0, aphasia=0, sedative=1, thr=0)), ("⟦NIHSS 18, sedative, aphasia|NIHSS 18, sedativo, afasia⟧", dict(age10=0, nih5=2, aphasia=1, sedative=1, thr=0))]:
     xb = nb.params["Intercept"] + sum(nb.params[k] * v for k, v in prof.items())
     print(name, ": ⟦rate per 1,000 days|taxa por 1.000 dias⟧", round(1000 * np.exp(xb), 1), ", ⟦expected falls in 26 days|quedas esperadas em 26 dias⟧", round(26 * np.exp(xb), 2))
 ''')
