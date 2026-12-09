@@ -28,6 +28,7 @@ CHAPTERS = {
     "12": ("ch12_complex_surveys_weighting_en.ipynb", "ch12_inqueritos_complexos_ponderacao_pt.ipynb", "12.12"),
     "13": ("ch13_confounding_causal_diagrams_en.ipynb", "ch13_confusao_diagramas_causais_pt.ipynb", "13.10"),
     "14": ("ch14_propensity_scores_did_en.ipynb", "ch14_escores_propensao_did_pt.ipynb", "14.10"),
+    "15": ("ch15_time_series_surveillance_forecasting_en.ipynb", "ch15_series_temporais_vigilancia_previsao_pt.ipynb", "15.11"),
 }
 
 

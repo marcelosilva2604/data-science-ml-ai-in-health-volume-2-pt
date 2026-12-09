@@ -27,6 +27,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 | 12. Inquéritos Complexos e Ponderação | Inquérito de vacinação infantil: pesos de desenho e de não resposta, calibração, linearização, pesos replicados, efeitos de desenho, domínios, regressão ponderada, amostragem repetida | `chapters/ch12/ch12_inqueritos_complexos_ponderacao_pt.ipynb` | `docs/ch12_pt.html` |
 | 13. Confusão e Diagramas Causais | Coorte de pneumonia com verdade conhecida: desfechos contrafactuais, diagramas causais, estratificação, fórmula g, mediadores e colisores, modificação do efeito, E-value | `chapters/ch13/ch13_confusao_diagramas_causais_pt.ipynb` | `docs/ch13_pt.html` |
 | 14. Escores de Propensão e Diferença em Diferenças | Programa de ACS para diabetes com verdade conhecida: escore de propensão, pareamento, ponderação, duplamente robusto, sobreposição, diferença em diferenças com estudo de eventos | `chapters/ch14/ch14_escores_propensao_did_pt.ipynb` | `docs/ch14_pt.html` |
+| 15. Séries Temporais, Vigilância e Previsão | Visitas semanais ao PS por SG: decomposição, regressão binomial negativa, previsão e avaliação, série temporal interrompida, vigilância por limiar, CUSUM e EWMA | `chapters/ch15/ch15_series_temporais_vigilancia_previsao_pt.ipynb` | `docs/ch15_pt.html` |
 
 Mais capítulos serão listados aqui à medida que forem fechados.
 
