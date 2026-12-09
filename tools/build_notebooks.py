@@ -23,6 +23,7 @@ CHAPTERS = {
     "07": ("ch07_survival_km_logrank_en.ipynb", "ch07_sobrevida_km_logrank_pt.ipynb", "7.10"),
     "08": ("ch08_cox_proportional_hazards_en.ipynb", "ch08_cox_riscos_proporcionais_pt.ipynb", "8.12"),
     "09": ("ch09_multilevel_clustered_data_en.ipynb", "ch09_dados_multinivel_agrupados_pt.ipynb", "9.14"),
+    "10": ("ch10_systematic_reviews_meta_analysis_en.ipynb", "ch10_revisoes_sistematicas_metanalise_pt.ipynb", "10.14"),
 }
 
 

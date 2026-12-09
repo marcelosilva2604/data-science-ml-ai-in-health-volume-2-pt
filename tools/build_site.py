@@ -32,6 +32,8 @@ ALL = [
      "Case: a pediatric hospital models the time to the first catheter-related bloodstream infection in 600 central venous catheters, with the Cox model, Schoenfeld residuals, a Weibull model, competing risks, and immortal time bias.", "chapters/ch08/ch08_cox_proportional_hazards_en.ipynb"),
     ("ch09_en", "en", "Chapter 9", "Multilevel and Clustered Data",
      "Case: a primary care network of 30 clinics, 15 of which start a nurse-led diabetes program, with the intraclass correlation, the design effect, cluster-robust errors, random-intercept and random-slope models, shrinkage, GEE, a cluster-randomized trial, and the ecological fallacy.", "chapters/ch09/ch09_multilevel_clustered_data_en.ipynb"),
+    ("ch10_en", "en", "Chapter 10", "Systematic Reviews and Meta-Analysis",
+     "Case: 24 randomized trials of probiotics against antibiotic-associated diarrhea in children, with inverse-variance and random-effects pooling, heterogeneity, prediction intervals, meta-regression, publication bias, sensitivity analyses, and rare outcomes.", "chapters/ch10/ch10_systematic_reviews_meta_analysis_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -50,6 +52,8 @@ ALL = [
      "Caso: um hospital pediátrico modela o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, com o modelo de Cox, resíduos de Schoenfeld, modelo de Weibull, riscos competitivos e viés do tempo imortal.", "chapters/ch08/ch08_cox_riscos_proporcionais_pt.ipynb"),
     ("ch09_pt", "pt", "Capítulo 9", "Dados Multinível e Agrupados",
      "Caso: uma rede de atenção primária com 30 clínicas, 15 delas com um programa de diabetes conduzido por enfermagem, com correlação intraclasse, efeito do delineamento, erros robustos por conglomerado, modelos de intercepto e inclinação aleatórios, encolhimento, GEE, ensaio por conglomerados e falácia ecológica.", "chapters/ch09/ch09_dados_multinivel_agrupados_pt.ipynb"),
+    ("ch10_pt", "pt", "Capítulo 10", "Revisões Sistemáticas e Metanálise",
+     "Caso: 24 ensaios aleatorizados de probióticos contra a diarreia associada a antibióticos em crianças, com combinação por variância inversa e de efeitos aleatórios, heterogeneidade, intervalos de predição, metarregressão, viés de publicação, análises de sensibilidade e desfechos raros.", "chapters/ch10/ch10_revisoes_sistematicas_metanalise_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
