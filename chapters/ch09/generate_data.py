@@ -1,35 +1,48 @@
-"""Chapter 9 (Volume 2): synthetic diabetes-program file. Seed 11. Run from any directory.
-Case: a primary care network of 30 clinics; 15 clinics, chosen by lot, start a nurse-led diabetes program; for each of 1,3xx adults with type 2 diabetes, the change in HbA1c from baseline to 6 months.
-Planted truth (kept in truth.csv for checking, not for the reader's analysis):
-- change_ij = b0 + b1 (base_ij - 8.5) + b2 (age_ij - 58)/10 + bp * program_j + u_j + v_j (base_ij - 8.5) + e_ij
-- b0 = -0.20, b1 = -0.35, b2 = -0.10, bp = -0.30; residual SD 1.0; clinic random intercept SD 0.25 around a mean that grows with the clinic's mean age
-  (u_j = 0.045 (agebar_j - 58) + N(0, 0.25^2)), random slope SD of baseline 0.08.
-- controlled = 1 if baseline + change < 7.5.
-"""
+"""Chapter 16 (Volume 2, new): recurrent hospitalizations in heart failure with death as a terminal event.
+Synthetic data. 800 outpatients randomized 1:1 to a nurse-led telemonitoring program or usual care, enrolled over 12 months and
+followed to the end of the study (administrative censoring), so potential follow-up ranges from 365 to 730 days.
+Hospitalizations recur with a patient-level gamma frailty shared with the death hazard; the death hazard rises after each admission.
+Run: python3 generate_data.py   (seed 20). Writes data/*.csv; the 'by construction' truth is NOT used in the analysis."""
 from pathlib import Path
-import numpy as np
-import pandas as pd
+import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
-rng = np.random.default_rng(11)
-J = 30
-size = rng.integers(15, 81, J)
-agebar = rng.normal(58, 4, J)
-prog = rng.permutation(np.r_[np.ones(15, int), np.zeros(15, int)])
-u = 0.045 * (agebar - 58) + rng.normal(0, 0.25, J)
-v = rng.normal(0, 0.08, J)
-rows = []
-for j in range(J):
-    n = size[j]
-    age = np.clip(np.round(rng.normal(agebar[j], 10, n)), 25, 90)
-    base = np.clip(np.round(rng.normal(8.6, 1.2, n), 1), 6.5, 13.5)
-    ch = -0.20 - 0.35 * (base - 8.5) - 0.10 * (age - 58) / 10 - 0.30 * prog[j] + u[j] + v[j] * (base - 8.5) + rng.normal(0, 1.0, n)
-    ch = np.round(ch, 2)
-    for i in range(n):
-        rows.append((j + 1, prog[j], age[i], base[i], ch[i]))
-d = pd.DataFrame(rows, columns=["clinic", "program", "age", "hba1c_base", "change"])
-d.insert(0, "patient_id", np.arange(1, len(d) + 1))
-d["controlled"] = ((d.hba1c_base + d.change) < 7.5).astype(int)
-(HERE / "data").mkdir(exist_ok=True)
-d.to_csv(HERE / "data/diabetes_clinics.csv", index=False)
-pd.DataFrame({"clinic": np.arange(1, J + 1), "size": size, "program": prog, "u_true": u, "v_true": v, "agebar_design": agebar}).to_csv(HERE / "data/truth.csv", index=False)
-print(len(d), d.groupby("program").size().to_dict())
+THETA = 0.7          # gamma frailty variance
+B_HOSP = dict(program=np.log(0.72), nyha=np.log(1.9), lvef=np.log(1.4), dm=np.log(1.3), age10=np.log(1.2))
+B_DEATH = dict(program=np.log(0.85), nyha=np.log(1.7), lvef=np.log(1.3), dm=np.log(1.2), age10=np.log(1.5))
+H0, D0, GAP, AFTER = 0.00085, 0.00016, 14, 1.3
+def covariates(rng, n):
+    age = np.clip(rng.normal(70, 10, n), 40, 95).round(); nyha = rng.binomial(1, 0.45, n); lvef = rng.binomial(1, 0.5, n)
+    dm = rng.binomial(1, 0.35, n); prog = rng.permutation(np.r_[np.ones(n // 2), np.zeros(n - n // 2)]).astype(int)
+    return pd.DataFrame({"program": prog, "age": age, "nyha34": nyha, "lvef_low": lvef, "diabetes": dm})
+def simulate(rng, c, follow):
+    n = len(c); z = rng.gamma(1 / THETA, THETA, n); a10 = (c.age.values - 70) / 10
+    lh = (B_HOSP["program"] * c.program + B_HOSP["nyha"] * c.nyha34 + B_HOSP["lvef"] * c.lvef_low + B_HOSP["dm"] * c.diabetes + B_HOSP["age10"] * a10)
+    ld = (B_DEATH["program"] * c.program + B_DEATH["nyha"] * c.nyha34 + B_DEATH["lvef"] * c.lvef_low + B_DEATH["dm"] * c.diabetes + B_DEATH["age10"] * a10)
+    hh = H0 * np.exp(lh) * z; dd = D0 * np.exp(ld) * z
+    alive = np.ones(n, bool); death = np.full(n, np.nan); k = np.zeros(n, int); last = np.full(n, -999); ev = []
+    for t in range(1, int(follow.max()) + 1):
+        on = alive & (t <= follow)
+        if not on.any(): break
+        dies = on & (rng.random(n) < dd * AFTER ** k); death[dies] = t; alive &= ~dies
+        can = on & ~dies & (t - last > GAP); hosp = can & (rng.random(n) < hh)
+        for i in np.where(hosp)[0]: ev.append((i, t))
+        k += hosp; last = np.where(hosp, t, last)
+    return death, pd.DataFrame(ev, columns=["i", "day"]), z
+if __name__ == "__main__":
+    rng = np.random.default_rng(20); n = 800; c = covariates(rng, n)
+    follow = rng.integers(365, 731, n)           # administrative end of follow-up (days from randomization)
+    death, ev, z = simulate(rng, c, follow)
+    c.insert(0, "patient_id", np.arange(1, n + 1)); c["end_day"] = np.where(np.isnan(death), follow, death).astype(int); c["died"] = (~np.isnan(death)).astype(int)
+    c["potential_followup"] = follow
+    ev["patient_id"] = ev.i + 1; ev = ev[["patient_id", "day"]]
+    (HERE / "data").mkdir(exist_ok=True); c.to_csv(HERE / "data/patients.csv", index=False); ev.to_csv(HERE / "data/admissions.csv", index=False)
+    # truth by construction (never shown to the analysis): 20,000 patients per arm followed 730 days with no censoring
+    rng2 = np.random.default_rng(99); big = covariates(rng2, 40000); d2, e2, z2 = simulate(rng2, big, np.full(40000, 730))
+    rows = []
+    for a in (0, 1):
+        idx = np.where(big.program.values == a)[0]; m = len(idx)
+        for day in (180, 365, 545, 730):
+            cnt = ((e2.i.isin(idx)) & (e2.day <= day)).sum() / m; sv = np.mean(np.isnan(d2[idx]) | (d2[idx] > day)); rows.append((a, day, cnt, sv))
+    pd.DataFrame(rows, columns=["program", "day", "true_mean_admissions", "true_survival"]).to_csv(HERE / "data/unpublished_by_construction.csv", index=False)
+    print(c.describe().T[["mean", "min", "max"]]); print("admissions", len(ev), "died", c.died.mean(), "per patient", len(ev) / n)
+    print(pd.read_csv(HERE / "data/unpublished_by_construction.csv"))

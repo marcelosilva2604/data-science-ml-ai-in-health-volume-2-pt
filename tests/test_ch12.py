@@ -1,24 +1,24 @@
-"""Check the key numbers quoted in the Chapter 12 notebook against the data. Run: python tests/test_ch12.py"""
+"""Check the key numbers quoted in the Chapter 10 notebook against the data. Run: python tests/test_ch12.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "chapters/ch12/data/survey_children.csv"); truth = pd.read_csv(ROOT / "chapters/ch12/data/population_truth.csv", index_col=0)
-r = d[d.responded == 1]
-checks = {"sampled": (len(d), 1800), "responders": (len(r), 1310), "psus": (d.psu_id.nunique(), 120), "weight sum": (round(d.w_design.sum()), 218308), "true coverage": (round(float(truth.loc["all", "coverage"]), 4), 0.5092),
-          "unweighted mean": (round(r.vaccinated.mean(), 4), 0.5099), "design-weighted mean": (round((r.w_design * r.vaccinated).sum() / r.w_design.sum(), 4), 0.5)}
+d = pd.read_csv(ROOT / "chapters/ch12/data/probiotic_trials.csv")
+a, b, c, e = d.events_prob, d.n_prob - d.events_prob, d.events_ctrl, d.n_ctrl - d.events_ctrl
+y = np.log(a * e / (b * c)); se = np.sqrt(1 / a + 1 / b + 1 / c + 1 / e); w = 1 / se ** 2; m = (w * y).sum() / w.sum(); q = (w * (y - m) ** 2).sum()
+checks = {"trials": (len(d), 24), "children": (int(d.n_prob.sum() + d.n_ctrl.sum()), 6627), "pooled OR": (round(float(np.exp(m)), 3), 0.722), "Q": (round(float(q), 2), 63.90)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["Sampled children, PSUs, responders: 1800 120 1310", "post-stratification : 0.4968 , se 0.0162", "total of vaccinated children, se, interval (t, 115 df): 108316 3543 101299 115333", "DEFF, effective n: 0.000264 0.000191 1.384 947", "jackknife se: 0.4968 0.0159", "bootstrap: mean, se: 0.4975 0.0162", "odds ratio per level of education, interval: 1.27 1.12 1.45", "population value (known by construction): 50.9"]
-pt = ["Crianças amostradas, UPAs, respondentes: 1800 120 1310", "+ pós-estratificação : 0.4968 , ep 0.0162", "total de crianças vacinadas, ep, intervalo (t, 115 gl): 108316 3543 101299 115333", "ep do jackknife: 0.4968 0.0159", "bootstrap: média, ep: 0.4975 0.0162", "razão de chances por nível de escolaridade, intervalo: 1.27 1.12 1.45", "valor populacional (conhecido por construção): 50.9"]
-for name, items in (("ch12_complex_surveys_weighting_en.ipynb", en), ("ch12_inqueritos_complexos_ponderacao_pt.ipynb", pt)):
+expected = ["Trials: 24", "pooled log OR = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "prediction interval for the odds ratio: 0.315", "Egger: intercept = -0.351", "NNT = 17.6", "Peto: OR = 0.753"]
+expected_pt = ["Ensaios: 24", "log da RC agrupado = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "intervalo de predição para a razão de chances: 0.315", "Egger: intercepto = -0.351", "NNT = 17.6", "Peto: OR = 0.753"]
+for name, items in (("ch12_systematic_reviews_meta_analysis_en.ipynb", expected), ("ch12_revisoes_sistematicas_metanalise_pt.ipynb", expected_pt)):
     path = ROOT / "chapters/ch12" / name
     if not path.exists():
         continue
-    text = " ".join("".join(o.get("text", "")) if isinstance(o.get("text", ""), list) else o.get("text", "") for c in json.load(open(path))["cells"] if c["cell_type"] == "code" for o in c.get("outputs", []))
+    text = " ".join("".join(o.get("text", "")) for c in json.load(open(path))["cells"] if c["cell_type"] == "code" for o in c.get("outputs", []))
     missing = [i for i in items if i not in text]
     assert not missing, (name, missing)
 print("notebook outputs carry the expected numbers")

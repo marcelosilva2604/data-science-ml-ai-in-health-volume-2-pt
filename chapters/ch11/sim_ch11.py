@@ -1,10 +1,10 @@
 """Repeated-trial simulation for the longitudinal chapter: bias of complete-case, LOCF, GEE (independence), random-slope mixed model, and MMRM (unstructured) for the program effect at month 24.
-Usage: python3 sim_ch17.py START COUNT  -> data/sim_START.csv (60 trials of 420 children in total, run as four processes)."""
+Usage: python3 sim_ch11.py START COUNT  -> data/sim_START.csv (60 trials of 420 children in total, run as four processes)."""
 import sys, warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 import statsmodels.api as sm, statsmodels.formula.api as smf
 import generate_data as G
-from common17 import *
+from common11 import *
 start, count = int(sys.argv[1]), int(sys.argv[2]); rows = []
 for r in range(start, start + count):
   try:

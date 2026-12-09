@@ -1,25 +1,31 @@
-"""Chapter 15 (Volume 2): synthetic weekly emergency department (ED) visits for influenza-like illness (ILI) in a region, 8 years (416 weeks starting 2018-01-01). Seed 19. Run from any directory.
-Truth (known by construction), expected visits mu_t = 230 x trend x season x holiday x shift x outbreak:
-  trend   exp(0.025 t / 52): +2.5% per year;
-  season  1 + 0.35 cos(2 pi (w - 5) / 52.18): winter peak near week 5, +-35%;
-  holiday weeks 52 and 1: x0.90 (fewer visits), the week after (week 2): x1.05;
-  shift   x0.88 from week 313 (2024-01-01): a walk-in respiratory clinic diverts 12% of ED visits (an intervention for the interrupted time series);
-  outbreak weeks 395-400 (2025-07 to 2025-08, a summer outbreak): x1.55, x1.80, x1.90, x1.70, x1.45, x1.25.
-Counts are negative binomial (gamma-Poisson) with size 60, so the variance exceeds the mean (variance = mu + mu^2 / 60).
-Files: ili_weekly.csv (what an analyst sees: week, week_start, visits, holiday_week), ili_truth.csv (mu, outbreak factor, shift factor: by construction).
+"""Chapter 13 (Volume 2): synthetic cohort of adults hospitalized with pneumonia; early corticosteroid (exposure) and 30-day death (outcome). Seed 16. Run from any directory.
+The data are generated from a known causal structure, with both potential outcomes (known by construction):
+  z  = severity score at admission (standardized), age, diabetes, comorbidity count (0-3), u = frailty (UNMEASURED, N(0,1)), correlated with age.
+  A  = early corticosteroid: logit = -0.30 + 1.30 z - 0.02 (age - 68) - 0.50 u + 0.25 diabetes
+  M  = hyperglycemia on day 2 (mediator): logit = -1.00 + 1.20 A + 0.40 diabetes
+  Y  = death by 30 days: logit = -2.40 + 1.00 z + 0.040 (age - 68) + 0.70 u + 0.35 comorbidity - 0.45 A + 0.50 M   (so the total effect of A is the direct -0.45 plus the path through M)
+  ICU = intensive care admission (collider of A and u): logit = -2.60 + 0.90 z + 1.60 A + 1.30 u
+Potential outcomes: M(a), Y(a) = Y(a, M(a)) with the same uniform draws; the true average causal effect (risk difference of death) is the mean of Y(1) - Y(0) in the 6,000 patients.
+Files: pneumonia_cohort.csv (what an analyst sees: z, age, diabetes, comorb, steroid, hyperglycemia, icu, death; frailty u is NOT included), pneumonia_truth.csv (u, Y0, Y1, M0, M1: known by construction).
 """
 from pathlib import Path
 import numpy as np
 import pandas as pd
 HERE = Path(__file__).resolve().parent
-rng = np.random.default_rng(19); n = 416; t = np.arange(1, n + 1); start = pd.Timestamp("2018-01-01"); dates = start + pd.to_timedelta((t - 1) * 7, unit="D")
-woy = np.minimum(((dates.dayofyear.to_numpy() - 1) // 7) + 1, 52)  # week of year 1..52
-trend = np.exp(0.025 * t / 52); season = 1 + 0.35 * np.cos(2 * np.pi * (woy - 5) / 52.18)
-hol = np.where((woy == 52) | (woy == 1), 0.90, np.where(woy == 2, 1.05, 1.0)); shift = np.where(t >= 313, 0.88, 1.0)
-out = np.ones(n); out[394:400] = [1.55, 1.80, 1.90, 1.70, 1.45, 1.25]
-mu = 230 * trend * season * hol * shift * out
-size = 60.0; lam = rng.gamma(size, mu / size); y = rng.poisson(lam)
-pd.DataFrame({"week": t, "week_start": dates.strftime("%Y-%m-%d"), "week_of_year": woy, "visits": y, "holiday_week": ((woy == 52) | (woy == 1)).astype(int)}).to_csv(HERE / "data/ili_weekly.csv", index=False)
-pd.DataFrame({"week": t, "mu": np.round(mu, 2), "outbreak_factor": out, "shift_factor": shift}).to_csv(HERE / "data/ili_truth.csv", index=False)
-print("weeks", n, "mean visits", y.mean().round(1), "max", y.max(), "week of max", int(t[np.argmax(y)]), "peak seasonal weeks mean", y[woy <= 8].mean().round(1), "summer mean", y[(woy >= 24) & (woy <= 36)].mean().round(1))
-print("last 12 weeks truth mean", mu[-12:].round(0), "outbreak weeks y", y[394:400])
+expit = lambda x: 1 / (1 + np.exp(-x))
+rng = np.random.default_rng(16); n = 6000
+age = np.clip(np.round(rng.normal(68, 14, n)), 25, 98); u = 0.5 * (age - 68) / 14 + np.sqrt(1 - 0.25) * rng.normal(size=n); z = rng.normal(size=n)
+diab = (rng.random(n) < expit(-1.0 + 0.02 * (age - 68))).astype(int); comorb = np.clip(rng.poisson(0.7 + 0.4 * diab + 0.01 * (age - 68), n), 0, 3)
+A = (rng.random(n) < expit(-0.30 + 1.30 * z - 0.02 * (age - 68) - 0.50 * u + 0.25 * diab)).astype(int)
+uM = rng.random(n); uY = rng.random(n)
+M = {a: (uM < expit(-1.0 + 1.2 * a + 0.4 * diab)).astype(int) for a in (0, 1)}
+Y = {a: (uY < expit(-2.4 + 1.0 * z + 0.04 * (age - 68) + 0.7 * u + 0.35 * comorb - 0.45 * a + 0.5 * M[a])).astype(int) for a in (0, 1)}
+Aobs = A; Mobs = np.where(A == 1, M[1], M[0]); Yobs = np.where(A == 1, Y[1], Y[0])
+icu = (rng.random(n) < expit(-2.6 + 0.9 * z + 1.6 * A + 1.3 * u)).astype(int)
+ids = np.arange(1, n + 1)
+obs = pd.DataFrame({"patient_id": ids, "severity": np.round(z, 3), "age": age.astype(int), "diabetes": diab, "comorbidity": comorb, "steroid": Aobs, "hyperglycemia": Mobs, "icu": icu, "death": Yobs})
+tru = pd.DataFrame({"patient_id": ids, "frailty": np.round(u, 3), "death_if_untreated": Y[0], "death_if_treated": Y[1], "hyperglycemia_if_untreated": M[0], "hyperglycemia_if_treated": M[1]})
+(HERE / "data").mkdir(exist_ok=True); obs.to_csv(HERE / "data/pneumonia_cohort.csv", index=False); tru.to_csv(HERE / "data/pneumonia_truth.csv", index=False)
+print("treated", Aobs.mean().round(3), "death", Yobs.mean().round(3), "crude RD", (Yobs[Aobs == 1].mean() - Yobs[Aobs == 0].mean()).round(4))
+print("TRUE ATE risk difference", (Y[1] - Y[0]).mean().round(4), "risks", Y[1].mean().round(4), Y[0].mean().round(4), "ATT", (Y[1] - Y[0])[A == 1].mean().round(4), "direct RD (M fixed at M(0))")
+print("hyperglycemia if treated/untreated", M[1].mean().round(3), M[0].mean().round(3), "ICU", icu.mean().round(3))

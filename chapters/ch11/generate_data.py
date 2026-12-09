@@ -1,50 +1,45 @@
-"""Chapter 11 (Volume 2): synthetic chronic kidney disease cohort with planted missing data. Seed 13. Run from any directory.
-Case: 1,500 adults with chronic kidney disease followed for two years; outcome = annual change in eGFR (mL/min/1.73 m2 per year, negative = decline);
-exposure of interest = log urinary albumin-to-creatinine ratio (log ACR, mg/g) at baseline, which is not measured in every patient.
-Complete data (the truth, known by construction):
-  age ~ N(62, 12) clipped to 25-90; male ~ Bernoulli(0.55); diabetes ~ Bernoulli(expit(-0.9 + 0.03 (age-62)));
-  sbp ~ N(132 + 0.3 (age-62) + 4 diabetes, 16); egfr0 ~ N(52 - 0.35 (age-62) - 4 diabetes, 15) clipped to 15-89;
-  log_acr ~ N(3.2 + 0.9 diabetes + 0.015 (sbp-132) - 0.012 (egfr0-52), 0.8^2);
-  slope = -1.0 - 0.60 (log_acr - 3.2) - 0.020 (age-62) - 0.50 diabetes - 0.010 (sbp-132) + 0.020 (egfr0-52) + N(0, 1.6^2).
-The planted coefficient of log ACR is -0.60 per log unit.
-Missing log ACR (three incomplete copies of the same complete file):
-  mcar: every patient has probability 0.35 of a missing ACR;
-  mar : the probability depends on observed variables only (lower for diabetics and for older age, higher for higher eGFR, and it depends on the OUTCOME: lower when the decline is steeper);
-  mnar: the probability depends on the hidden ACR itself (normal, low values are more often not recorded).
-Missing OUTCOME (a fourth file, mnaro): the annual change in eGFR is missing with a probability that rises with the steepness of the decline itself (patients who decline faster leave follow-up),
-  logit p = -1.2 - 0.55 (slope + 1.0); ACR and the other covariates are complete.
-A fourth file, mar3, hides three variables at once (log_acr, sbp, egfr0) under MAR, for chained equations.
-"""
+"""Chapter 17 folder (Volume 2, new book chapter 11): FEV1 in children with asthma, repeated measures.
+Synthetic data. 420 children aged 6 to 12 with persistent asthma, randomized 1:1 to a school-based self-management program or usual care, FEV1 (% predicted)
+measured at months 0, 3, ..., 24 (nine scheduled visits). Random intercept and slope, serially correlated errors, an exacerbation (oral corticosteroid course)
+in the previous interval that lowers FEV1 at the visit, monotone dropout that depends on the last observed FEV1 (missing at random) and 4% isolated missed visits.
+Run: python3 generate_data.py  (seed 21). The truth by construction (no dropout, 100,000 children) goes to data/unpublished_by_construction.csv."""
 from pathlib import Path
-import numpy as np
-import pandas as pd
+import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
-expit = lambda x: 1 / (1 + np.exp(-x))
-
-def complete(rng, n=1500):
-    age = np.clip(rng.normal(62, 12, n), 25, 90); male = rng.binomial(1, 0.55, n)
-    diab = rng.binomial(1, expit(-0.9 + 0.03 * (age - 62)))
-    sbp = rng.normal(132 + 0.3 * (age - 62) + 4 * diab, 16); egfr0 = np.clip(rng.normal(52 - 0.35 * (age - 62) - 4 * diab, 15), 15, 89)
-    lacr = rng.normal(3.2 + 0.9 * diab + 0.015 * (sbp - 132) - 0.012 * (egfr0 - 52), 0.8)
-    slope = -1.0 - 0.60 * (lacr - 3.2) - 0.020 * (age - 62) - 0.50 * diab - 0.010 * (sbp - 132) + 0.020 * (egfr0 - 52) + rng.normal(0, 1.6, n)
-    return pd.DataFrame({"age": np.round(age, 1), "male": male, "diabetes": diab, "sbp": np.round(sbp), "egfr0": np.round(egfr0, 1), "log_acr": np.round(lacr, 3), "slope": np.round(slope, 2)})
-
-def p_mar(d): return expit(-0.45 - 0.9 * d.diabetes - 0.02 * (d.age - 62) + 0.03 * (d.egfr0 - 52) + 0.55 * (d.slope + 1.0))
-def p_mnar(d): return expit(-0.65 - 0.85 * (d.log_acr - 3.2))
-def impose(d, kind, rng):
-    p = {"mcar": np.full(len(d), 0.35), "mar": p_mar(d), "mnar": p_mnar(d)}[kind]
-    out = d.copy(); out.loc[rng.random(len(d)) < p, "log_acr"] = np.nan; return out
-def impose_outcome(d, rng):
-    out = d.copy(); out.loc[rng.random(len(d)) < expit(-1.2 - 0.55 * (d.slope + 1.0)), "slope"] = np.nan; return out
-
+MONTHS = np.arange(0, 25, 3); J = len(MONTHS)
+B = dict(b0=84.0, age=0.8, atopy=-2.0, slope0=-0.12, slope_prog=0.20, exac=-4.5)
+DROP0 = -4.3
+DROP1 = {0: 0.12, 1: 0.05}   # dropout depends more on the last FEV1 in usual care than in the program
+SD_U0, SD_U1, RHO_U, SD_AR, RHO_AR, SD_E = 9.0, 0.30, -0.15, 4.0, 0.5, 2.5
+def simulate(rng, n, dropout=True):
+    arm = rng.permutation(np.r_[np.ones(n // 2), np.zeros(n - n // 2)]).astype(int)
+    age = np.clip(rng.normal(9, 1.8, n), 6, 12).round(1); male = rng.binomial(1, 0.55, n); atopy = rng.binomial(1, 0.6, n)
+    cov = np.array([[SD_U0 ** 2, RHO_U * SD_U0 * SD_U1], [RHO_U * SD_U0 * SD_U1, SD_U1 ** 2]]); u = rng.multivariate_normal([0, 0], cov, n)
+    mu0 = B["b0"] + B["age"] * (age - 9) + B["atopy"] * atopy + u[:, 0]; slope = B["slope0"] + B["slope_prog"] * arm + u[:, 1]
+    ar = np.zeros((n, J)); ar[:, 0] = rng.normal(0, SD_AR, n)
+    for j in range(1, J): ar[:, j] = RHO_AR * ar[:, j - 1] + np.sqrt(1 - RHO_AR ** 2) * rng.normal(0, SD_AR, n)
+    exac = np.zeros((n, J), int); y = np.zeros((n, J)); obs = np.ones((n, J), bool); alive = np.ones(n, bool); last = None
+    for j in range(J):
+        trend = mu0 + slope * MONTHS[j]
+        if j > 0:
+            lp = -1.6 - 0.045 * (trend - 84.0) - 0.6 * arm; exac[:, j] = rng.random(n) < 1 / (1 + np.exp(-lp))
+        y[:, j] = trend + B["exac"] * exac[:, j] + ar[:, j] + rng.normal(0, SD_E, n)
+    if dropout:
+        stay = np.ones(n, bool)
+        for j in range(1, J):
+            # monotone dropout before visit j, depending on the FEV1 observed at visit j-1 and on the arm (missing at random)
+            lp = DROP0 - np.where(arm == 1, DROP1[1], DROP1[0]) * (y[:, j - 1] - 84.0) + 0.45 * (1 - arm); drop = stay & (rng.random(n) < 1 / (1 + np.exp(-lp))); stay &= ~drop; obs[:, j] &= stay
+        miss = rng.random((n, J)) < 0.04; miss[:, 0] = False; obs &= ~miss
+    return arm, age, male, atopy, y, exac, obs
 if __name__ == "__main__":
-    rng = np.random.default_rng(13); d = complete(rng); (HERE / "data").mkdir(exist_ok=True)
-    d.insert(0, "patient_id", np.arange(1, len(d) + 1)); d.to_csv(HERE / "data/ckd_complete.csv", index=False)
-    for kind in ("mcar", "mar", "mnar"):
-        o = impose(d, kind, np.random.default_rng({"mcar": 1, "mar": 2, "mnar": 3}[kind])); o.to_csv(HERE / f"data/ckd_{kind}.csv", index=False); print(kind, round(o.log_acr.isna().mean(), 3))
-    o = impose_outcome(d, np.random.default_rng(9)); o.to_csv(HERE / "data/ckd_mnaro.csv", index=False); print("mnaro missing slope", round(o.slope.isna().mean(), 3))
-    r = np.random.default_rng(4); o = d.copy(); pm = expit(-0.5 - 0.5 * (d.diabetes) + 0.5 * (d.slope + 1.0) + 0.02 * (d.age - 62))
-    for col, shift in (("log_acr", 0.0), ("sbp", -0.4), ("egfr0", -0.8)):
-        pcol = expit(np.log(pm / (1 - pm)) + shift - 0.3 * (col == "sbp") * 0); o.loc[r.random(len(d)) < pcol * 0.85, col] = np.nan
-    o.to_csv(HERE / "data/ckd_mar3.csv", index=False); print("mar3 missing", o[["log_acr", "sbp", "egfr0"]].isna().mean().round(3).to_dict())
-    print(d.describe().round(2).T[["mean", "std", "min", "max"]])
+    rng = np.random.default_rng(21); n = 420; arm, age, male, atopy, y, exac, obs = simulate(rng, n)
+    pat = pd.DataFrame({"patient_id": np.arange(1, n + 1), "program": arm, "age": age, "male": male, "atopy": atopy})
+    rows = [(i + 1, MONTHS[j], round(float(y[i, j]), 1), int(exac[i, j])) for i in range(n) for j in range(J) if obs[i, j]]
+    vis = pd.DataFrame(rows, columns=["patient_id", "month", "fev1", "exacerbation"])
+    (HERE / "data").mkdir(exist_ok=True); pat.to_csv(HERE / "data/patients.csv", index=False); vis.to_csv(HERE / "data/visits.csv", index=False)
+    rng2 = np.random.default_rng(99); N = 100000; a2, g2, m2, t2, y2, e2, o2 = simulate(rng2, N, dropout=False)
+    tr = pd.DataFrame({"month": np.tile(MONTHS, 2), "program": np.repeat([0, 1], J), "true_mean_fev1": [y2[a2 == a, j].mean() for a in (0, 1) for j in range(J)]})
+    tr.to_csv(HERE / "data/unpublished_by_construction.csv", index=False)
+    print("children", n, "visits recorded", len(vis), "of", n * J, "; visits at month 24:", int(obs[:, -1].sum()), "; last visit distribution:", np.bincount(obs.cumsum(1).argmax(1) if False else [np.where(obs[i])[0].max() for i in range(n)], minlength=J))
+    print(vis.groupby("month").fev1.agg(["count", "mean", "std"]).round(1).T); print(tr.pivot(index="month", columns="program", values="true_mean_fev1").round(2).T)
+    print("exacerbations", vis.exacerbation.sum(), "by arm", vis.merge(pat, on="patient_id").groupby("program").exacerbation.mean().round(3).to_dict())

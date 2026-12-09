@@ -1,21 +1,20 @@
-"""Check the key numbers quoted in the Chapter 14 notebook against the data. Run: python tests/test_ch14.py"""
+"""Check the key numbers quoted in the Chapter 12 notebook against the data. Run: python tests/test_ch14.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "chapters/ch14/data/patients.csv"); t = pd.read_csv(ROOT / "chapters/ch14/data/patients_truth.csv"); p = pd.read_csv(ROOT / "chapters/ch14/data/clinic_panel.csv")
-a = d.program.to_numpy()
-m = p.groupby(["treated_clinic", "after"]).mean_hba1c.mean()
-checks = {"patients": (len(d), 5000), "enrolled": (int(a.sum()), 2778), "true ATE": (round(float(t.effect.mean()), 4), -0.5433), "true ATT": (round(float(t.effect[a == 1].mean()), 4), -0.5872),
-          "crude": (round(float(d.hba1c12[a == 1].mean() - d.hba1c12[a == 0].mean()), 3), -0.21), "DiD": (round(float((m[1][1] - m[1][0]) - (m[0][1] - m[0][0])), 3), -0.343)}
+d = pd.read_csv(ROOT / "chapters/ch14/data/survey_children.csv"); truth = pd.read_csv(ROOT / "chapters/ch14/data/population_truth.csv", index_col=0)
+r = d[d.responded == 1]
+checks = {"sampled": (len(d), 1800), "responders": (len(r), 1310), "psus": (d.psu_id.nunique(), 120), "weight sum": (round(d.w_design.sum()), 218308), "true coverage": (round(float(truth.loc["all", "coverage"]), 4), 0.5092),
+          "unweighted mean": (round(r.vaccinated.mean(), 4), 0.5099), "design-weighted mean": (round((r.w_design * r.vaccinated).sum() / r.w_design.sum(), 4), 0.5)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["patients, clinics, enrolled: 5000 40 2778", "true average effect, in the enrolled, in the not enrolled: -0.5433 -0.5872 -0.4885", "AIPW average effect; error against the truth: -0.545", "two-way fixed effects: estimate, se, interval (t, 39 df): -0.343 0.015 -0.373 -0.313", "difference-in-differences, two-way (se): -0.487 -0.487 0.015"]
-pt = ["pacientes, clínicas, inscritos: 5000 40 2778", "efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.4885", "efeito médio AIPW; erro contra a verdade: -0.545", "efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): -0.343 0.015 -0.373 -0.313", "diferença em diferenças, bidirecional (ep): -0.487 -0.487 0.015"]
-for name, items in (("ch14_propensity_scores_did_en.ipynb", en), ("ch14_escores_propensao_did_pt.ipynb", pt)):
+en = ["Sampled children, PSUs, responders: 1800 120 1310", "post-stratification : 0.4968 , se 0.0162", "total of vaccinated children, se, interval (t, 115 df): 108316 3543 101299 115333", "DEFF, effective n: 0.000264 0.000191 1.384 947", "jackknife se: 0.4968 0.0159", "bootstrap: mean, se: 0.4975 0.0162", "odds ratio per level of education, interval: 1.27 1.12 1.45", "population value (known by construction): 50.9"]
+pt = ["Crianças amostradas, UPAs, respondentes: 1800 120 1310", "+ pós-estratificação : 0.4968 , ep 0.0162", "total de crianças vacinadas, ep, intervalo (t, 115 gl): 108316 3543 101299 115333", "ep do jackknife: 0.4968 0.0159", "bootstrap: média, ep: 0.4975 0.0162", "razão de chances por nível de escolaridade, intervalo: 1.27 1.12 1.45", "valor populacional (conhecido por construção): 50.9"]
+for name, items in (("ch14_complex_surveys_weighting_en.ipynb", en), ("ch14_inqueritos_complexos_ponderacao_pt.ipynb", pt)):
     path = ROOT / "chapters/ch14" / name
     if not path.exists():
         continue

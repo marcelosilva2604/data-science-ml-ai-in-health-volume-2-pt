@@ -1,25 +1,21 @@
-"""Check the key numbers quoted in the notebook of the recurrent-events chapter (folder ch16) against the data. Run: python tests/test_ch16.py"""
+"""Check the key numbers quoted in the Chapter 14 notebook against the data. Run: python tests/test_ch16.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-p = pd.read_csv(ROOT / "chapters/ch16/data/patients.csv"); a = pd.read_csv(ROOT / "chapters/ch16/data/admissions.csv")
-cnt = a.groupby("patient_id").size().reindex(p.patient_id, fill_value=0)
-checks = {"patients": (len(p), 800), "admissions": (len(a), 497), "deaths": (int(p.died.sum()), 114), "patients with an admission": (int((cnt > 0).sum()), 329),
-          "max admissions": (int(cnt.max()), 7), "person-years": (round(float((p.end_day / 365.25).sum()), 1), 1126.1), "admissions by day 365": (int((a.day <= 365).sum()), 344),
-          "at risk at 545": (int((p.end_day >= 545).sum()), 361)}
+d = pd.read_csv(ROOT / "chapters/ch16/data/patients.csv"); t = pd.read_csv(ROOT / "chapters/ch16/data/patients_truth.csv"); p = pd.read_csv(ROOT / "chapters/ch16/data/clinic_panel.csv")
+a = d.program.to_numpy()
+m = p.groupby(["treated_clinic", "after"]).mean_hba1c.mean()
+checks = {"patients": (len(d), 5000), "enrolled": (int(a.sum()), 2778), "true ATE": (round(float(t.effect.mean()), 4), -0.5433), "true ATT": (round(float(t.effect[a == 1].mean()), 4), -0.5872),
+          "crude": (round(float(d.hba1c12[a == 1].mean() - d.hba1c12[a == 0].mean()), 3), -0.21), "DiD": (round(float((m[1][1] - m[1][0]) - (m[0][1] - m[0][0])), 3), -0.343)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["patients, admissions, deaths, patient-years: 800 497 114 1126.1", "rows of the counting-process file; events: 1295 497", "rate ratios: [0.683, 1.233, 1.732, 1.307, 1.385]",
-      "robust standard errors: [0.104, 0.0481, 0.1021, 0.1056, 0.1037]", "total time: program rate ratio, interval: 0.721 [0.603, 0.863]", "variance at the maximum; log-likelihood difference to the generator value 0.7; twice the difference: 0.4 2.01 4.0",
-      "composite: events, hazard ratio of the program, interval: 378 0.752 0.614 0.922", "first admission or death 365 282.77 297.62 14.85 [-1.04, 30.08]"]
-pt = ["pacientes, internações, óbitos, pessoas-ano: 800 497 114 1126.1", "linhas do arquivo de processo de contagem; eventos: 1295 497", "razões de taxas: [0.683, 1.233, 1.732, 1.307, 1.385]",
-      "erros padrão robustos: [0.104, 0.0481, 0.1021, 0.1056, 0.1037]", "tempo total: razão de taxas do programa, intervalo: 0.721 [0.603, 0.863]", "variância no máximo; diferença de log-verossimilhança para o valor do gerador 0,7; o dobro da diferença: 0.4 2.01 4.0",
-      "composto: eventos, razão de riscos instantâneos do programa, intervalo: 378 0.752 0.614 0.922", "primeira internação ou óbito 365 282.77 297.62 14.85 [-1.04, 30.08]"]
-for name, items in (("ch16_recurrent_events_frailty_rmst_en.ipynb", en), ("ch16_eventos_recorrentes_fragilidade_rmst_pt.ipynb", pt)):
+en = ["patients, clinics, enrolled: 5000 40 2778", "true average effect, in the enrolled, in the not enrolled: -0.5433 -0.5872 -0.4885", "AIPW average effect; error against the truth: -0.545", "two-way fixed effects: estimate, se, interval (t, 39 df): -0.343 0.015 -0.373 -0.313", "difference-in-differences, two-way (se): -0.487 -0.487 0.015"]
+pt = ["pacientes, clínicas, inscritos: 5000 40 2778", "efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.4885", "efeito médio AIPW; erro contra a verdade: -0.545", "efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): -0.343 0.015 -0.373 -0.313", "diferença em diferenças, bidirecional (ep): -0.487 -0.487 0.015"]
+for name, items in (("ch16_propensity_scores_did_en.ipynb", en), ("ch16_escores_propensao_did_pt.ipynb", pt)):
     path = ROOT / "chapters/ch16" / name
     if not path.exists():
         continue

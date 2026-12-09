@@ -1,7 +1,7 @@
 """Repeated-sampling evaluation for Chapter 12: draw 500 surveys from the finite population (known by construction) with the same design and nonresponse model, and compare estimators. Seed 15."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-from common12 import *
+from common14 import *
 pop = pd.read_csv(HERE / "data/population_children.csv.gz"); _, tot, truth = load(); T = pop.vaccinated.mean()
 psu = pop.groupby("psu").agg(region=("region", "first"), urban=("urban", "first"), size=("vaccinated", "size")).reset_index(); idx = pop.groupby("psu").indices; rng = np.random.default_rng(15)
 expit = lambda x: 1 / (1 + np.exp(-x)); M = psu.groupby("region").size()

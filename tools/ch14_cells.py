@@ -1,428 +1,428 @@
-"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
-Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the propensity score fit), because every section reuses it; matching, weighting, the doubly robust estimator, the bootstrap, and the difference-in-differences are written out.
-The case: a community health worker (CHW) program for type 2 diabetes in 40 clinics; a patient file (5,000 patients) and a clinic panel (40 clinics x 24 months); the true effects are known by construction."""
+"""All code cells of the Chapter 14 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+Beginner-friendly Python: print with commas, round(), no f-strings; the weights, the linearization, the jackknife, the bootstrap and the simulation are written out with groupby and loops
+(one helper only, the linearized variance of a weighted ratio, because every section reuses it).
+The case: full vaccination for age in a synthetic survey of 218,020 children in five regions, 1,800 sampled in 120 census areas, 1,310 responders."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 16 · Propensity Scores and Difference-in-Differences: companion notebook
+# Chapter 14 · Complex Surveys and Weighting: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the CHW program for type 2 diabetes, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the coverage of full vaccination for age in a stratified two-stage survey, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
-**Data.** `data/patients.csv` (5,000 patients: covariates, `program`, `hba1c12`), `data/clinic_panel.csv` and `data/clinic_panel_trend.csv` (40 clinics x 24 months; the second has an extra pre-trend). `data/patients_truth.csv` has both potential outcomes and the individual effect: it exists **by construction**; a real analyst never has it.
+**Data.** `data/survey_children.csv` is the survey file (1,800 sampled children; vaccination known only for the 1,310 responders). `data/population_totals.csv` has the census counts by region and urban area. The population itself (`data/population_children.csv.gz`, 218,020 children) and `data/population_truth.csv` exist **by construction**; a real analyst never has them. Columns of the survey file: `child_id`, `stratum` (region), `psu_id` (census area), `urban`, `age_months`, `mother_edu`, `wealth`, `distance_km`, `responded`, `vaccinated`, `n_psu_region`, `psu_size`, `w_design`.
 
-**Methods.** The propensity score, balance, matching, weighting, the doubly robust (AIPW) estimator, the bootstrap, and the difference-in-differences with an event study and a placebo are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
+**Methods.** Weights, nonresponse adjustment, post-stratification, raking, the Horvitz-Thompson total, Taylor linearization, jackknife, bootstrap, design effects, domains, weighted regression, and repeated sampling are computed with `pandas` and `numpy`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 16 · Escores de Propensão e Diferença em Diferenças: caderno complementar
+# Capítulo 14 · Inquéritos Complexos e Ponderação: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o programa de ACS para o diabetes tipo 2, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a cobertura de vacinação completa para a idade em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
-**Dados.** `data/patients.csv` (5.000 pacientes: covariáveis, `program`, `hba1c12`), `data/clinic_panel.csv` e `data/clinic_panel_trend.csv` (40 clínicas x 24 meses; o segundo tem uma pré-tendência extra). `data/patients_truth.csv` tem os dois desfechos potenciais e o efeito individual: existe **por construção**; um analista real nunca o tem.
+**Dados.** `data/survey_children.csv` é o arquivo do inquérito (1.800 crianças amostradas; vacinação conhecida só para os 1.310 respondentes). `data/population_totals.csv` tem as contagens do censo por região e área urbana. A própria população (`data/population_children.csv.gz`, 218.020 crianças) e `data/population_truth.csv` existem **por construção**; um analista real nunca os tem. Colunas do arquivo do inquérito: `child_id`, `stratum` (região), `psu_id` (setor censitário), `urban`, `age_months`, `mother_edu`, `wealth`, `distance_km`, `responded`, `vaccinated`, `n_psu_region`, `psu_size`, `w_design`.
 
-**Métodos.** O escore de propensão, o balanço, o pareamento, a ponderação, o estimador duplamente robusto (AIPW), o bootstrap e a diferença em diferenças com estudo de eventos e placebo são calculados com `pandas`, `numpy` e `statsmodels`. Execute as células em ordem.
+**Métodos.** Pesos, ajuste de não resposta, pós-estratificação, raking, o total de Horvitz-Thompson, linearização de Taylor, jackknife, bootstrap, efeitos de desenho, domínios, regressão ponderada e amostragem repetida são calculados com `pandas` e `numpy`. Execute as células em ordem.
 """)
-FOOT = R("---\n*⟦Synthetic data (seed 17, `generate_data.py`). Teaching values only; nothing here evaluates a real CHW program.|Dados sintéticos (semente 17, `generate_data.py`). Valores de ensino; nada aqui avalia um programa real de ACS.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 14, `generate_data.py`). Teaching values only; nothing here describes a real immunization program.|Dados sintéticos (semente 14, `generate_data.py`). Valores de ensino; nada aqui descreve um programa de imunização real.⟧*")
 
 C = {}
 C["load"] = R('''
-# 1. ⟦Read the files and define the one helper: the propensity score (logistic regression)|Leia os arquivos e defina o único auxiliar: o escore de propensão (regressão logística)⟧
+# 1. ⟦Read the files and define the one helper: linearized standard error of a weighted ratio|Leia os arquivos e defina o único auxiliar: erro padrão linearizado de uma razão ponderada⟧
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from scipy import stats
-from sklearn.metrics import roc_auc_score
 
-d = pd.read_csv("data/patients.csv")
-truth = pd.read_csv("data/patients_truth.csv")
-panel = pd.read_csv("data/clinic_panel.csv")
-panel_trend = pd.read_csv("data/clinic_panel_trend.csv")
-n = len(d)
-a = d["program"].to_numpy()
-cov = ["age", "female", "duration", "bmi", "insured", "hba1c0"]
-ps_formula = "program ~ age + female + duration + bmi + insured + hba1c0"
-effect = truth["effect"]
+d = pd.read_csv("data/survey_children.csv")
+tot = pd.read_csv("data/population_totals.csv")
+truth = pd.read_csv("data/population_truth.csv", index_col=0)
+N = int(truth.loc["all", "children"])
+T = float(truth.loc["all", "coverage"])
 
-def add_score(data, formula):
-    # fit the logistic model of enrollment and add the score and its logit
-    model = smf.logit(formula, data).fit(disp=0)
-    out = data.copy()
-    out["ps"] = model.predict(data)
-    out["lps"] = np.log(out["ps"] / (1 - out["ps"]))
-    return out, model
+def ratio_se(df, y, x, w):
+    # linearized variable z = w (y - ratio) / total of x; totals per PSU; variance within strata (PSUs as ultimate clusters)
+    ratio = (w * y).sum() / (w * x).sum()
+    z = w * (y - ratio * x) / (w * x).sum()
+    tab = pd.DataFrame({"s": df["stratum"].to_numpy(), "p": df["psu_id"].to_numpy(), "z": z.to_numpy()}).groupby(["s", "p"])["z"].sum().reset_index()
+    var = 0.0
+    n_psu = 0
+    for s, g in tab.groupby("s"):
+        n_h = len(g)
+        var = var + n_h / (n_h - 1) * ((g["z"] - g["z"].mean()) ** 2).sum()
+        n_psu = n_psu + n_h
+    return ratio, var, n_psu - tab["s"].nunique()
 
-def smd(data, col, w):
-    # standardized mean difference, weighted if w is given (w = array of ones for no weights)
-    g1 = data["program"].to_numpy() == 1
-    x = data[col].to_numpy().astype(float)
-    m1 = np.sum(w[g1] * x[g1]) / np.sum(w[g1])
-    m0 = np.sum(w[~g1] * x[~g1]) / np.sum(w[~g1])
-    v1 = np.sum(w[g1] * (x[g1] - m1) ** 2) / np.sum(w[g1])
-    v0 = np.sum(w[~g1] * (x[~g1] - m0) ** 2) / np.sum(w[~g1])
-    return (m1 - m0) / np.sqrt((v1 + v0) / 2)
-
-# 2. ⟦Describe the cohort and the truth known by construction|Descreva a coorte e a verdade conhecida por construção⟧
-print("⟦patients, clinics, enrolled:|pacientes, clínicas, inscritos:⟧", n, d["clinic"].nunique(), int(a.sum()), "(", round(100 * a.mean(), 1), "%)")
-print("⟦age, female %, duration, BMI, insured %, baseline HbA1c (mean, sd):|idade, % feminino, duração, IMC, % segurado, HbA1c basal (média, dp):⟧", round(d["age"].mean(), 1), round(100 * d["female"].mean(), 1), round(d["duration"].mean(), 1), round(d["bmi"].mean(), 1), round(100 * d["insured"].mean(), 1), round(d["hba1c0"].mean(), 2), round(d["hba1c0"].std(), 2))
-true_ate = effect.mean()
-true_att = effect[a == 1].mean()
-print("⟦true average effect, in the enrolled, in the not enrolled:|efeito médio verdadeiro, nos inscritos, nos não inscritos:⟧", round(true_ate, 4), round(true_att, 4), round(effect[a == 0].mean(), 4), "; ⟦sd of individual effects:|dp dos efeitos individuais:⟧", round(effect.std(), 3))
+# 2. ⟦Describe the survey|Descreva o inquérito⟧
+r = d[d["responded"] == 1].copy()
+print("⟦Sampled children, PSUs, responders:|Crianças amostradas, UPAs, respondentes:⟧", len(d), d["psu_id"].nunique(), len(r), "(", round(100 * len(r) / len(d), 1), "%) ; ⟦population children:|crianças na população:⟧", N)
+print("⟦True coverage in the population (known by construction):|Cobertura verdadeira na população (conhecida por construção):⟧", round(T, 4), ", ⟦by region:|por região:⟧", truth["coverage"][:5].round(4).to_dict())
 ''')
 C["s2"] = R('''
-# 1. ⟦Table 1: means and standardized mean differences|Tabela 1: médias e diferenças padronizadas de médias⟧
-ones = np.ones(n)
-for c in cov:
-    print(c, ": ⟦not enrolled|não inscritos⟧", round(d[d["program"] == 0][c].mean(), 2), ", ⟦enrolled|inscritos⟧", round(d[d["program"] == 1][c].mean(), 2), ", SMD", round(smd(d, c, ones), 3))
+# 1. ⟦Design weights: sum, range, coefficient of variation, mean by region|Pesos de desenho: soma, faixa, coeficiente de variação, média por região⟧
+w = d["w_design"]
+print("⟦sum of design weights, population:|soma dos pesos de desenho, população:⟧", round(w.sum()), N, "; ⟦min, max, CV:|mín, máx, CV:⟧", round(w.min(), 1), round(w.max(), 1), round(w.std(ddof=0) / w.mean(), 3))
+by = pd.DataFrame({"sampled": d.groupby("stratum").size(), "responders": r.groupby("stratum").size(), "rate": d.groupby("stratum")["responded"].mean().round(3), "pop_children": truth["children"][:5].astype(int).to_numpy(), "mean_weight": d.groupby("stratum")["w_design"].mean().round(1)})
+by["sampling_fraction"] = (by["sampled"] / by["pop_children"]).round(5)
+print(by)
 
-# 2. ⟦Crude comparison and regression adjustment|Comparação bruta e ajuste por regressão⟧
-y1 = d["hba1c12"][a == 1]
-y0 = d["hba1c12"][a == 0]
-se = np.sqrt(y1.var() / len(y1) + y0.var() / len(y0))
-print("⟦mean HbA1c at 12 months, enrolled, not enrolled; difference, interval:|HbA1c média em 12 meses, inscritos, não inscritos; diferença, intervalo:⟧", round(y1.mean(), 3), round(y0.mean(), 3), round(y1.mean() - y0.mean(), 3), round(y1.mean() - y0.mean() - 1.96 * se, 3), round(y1.mean() - y0.mean() + 1.96 * se, 3))
-print("⟦bias against the true average effect; change from baseline:|viés contra o efeito médio verdadeiro; mudança desde a linha de base:⟧", round(y1.mean() - y0.mean() - true_ate, 3), round((d["hba1c12"] - d["hba1c0"])[a == 1].mean(), 3), round((d["hba1c12"] - d["hba1c0"])[a == 0].mean(), 3))
-reg = smf.ols("hba1c12 ~ program + age + female + duration + bmi + insured + hba1c0", d).fit()
-print("⟦regression adjustment: coefficient, se:|ajuste por regressão: coeficiente, ep:⟧", round(reg.params["program"], 3), round(reg.bse["program"], 3))
-
-# 3. ⟦The propensity score: coefficients, AUC, overlap, quintiles, stratification|O escore de propensão: coeficientes, AUC, sobreposição, quintos, estratificação⟧
-dp, ps_model = add_score(d, ps_formula)
-print("⟦coefficients:|coeficientes:⟧", ps_model.params.round(3).to_dict(), "; AUC", round(roc_auc_score(a, dp["ps"]), 3))
-print("⟦score range, enrolled and not enrolled:|faixa do escore, inscritos e não inscritos:⟧", round(dp["ps"][a == 1].min(), 3), round(dp["ps"][a == 1].max(), 3), round(dp["ps"][a == 0].min(), 3), round(dp["ps"][a == 0].max(), 3))
-top = dp["ps"][a == 0].max()
-print("⟦enrolled above the maximum of the not enrolled; above 0.95; patients above 0.99:|inscritos acima do máximo dos não inscritos; acima de 0,95; pacientes acima de 0,99:⟧", int(((dp["ps"] > top) & (a == 1)).sum()), int(((dp["ps"] > 0.95) & (a == 1)).sum()), int((dp["ps"] > 0.99).sum()))
-q = pd.qcut(dp["ps"], 5, labels=False)
-print("⟦enrolled share by fifth:|proporção inscrita por quinto:⟧", dp.groupby(q)["program"].mean().round(3).tolist(), "; ⟦mean baseline HbA1c:|HbA1c basal média:⟧", dp.groupby(q)["hba1c0"].mean().round(2).tolist())
-diffs = []
-for k, g in dp.groupby(q):
-    diffs.append(g["hba1c12"][g["program"] == 1].mean() - g["hba1c12"][g["program"] == 0].mean())
-print("⟦differences by fifth; average:|diferenças por quinto; média:⟧", np.round(diffs, 3), round(np.mean(diffs), 3))
+# 2. ⟦The design weight from the design: (M_h / 24) x (N_hj / 15)|O peso de desenho pelo desenho: (M_h / 24) x (N_hj / 15)⟧
+check = (d["n_psu_region"] / 24) * (d["psu_size"] / 15)
+print("⟦largest difference to the file's weight:|maior diferença para o peso do arquivo:⟧", round((check - w).abs().max(), 6))
 ''')
 C["s3"] = R('''
-# 1. ⟦Matching one to one on the logit of the score, without replacement, random order, caliper 0.2 sd|Pareamento um a um no logit do escore, sem reposição, ordem aleatória, calibre 0,2 dp⟧
-def match(data, caliper_sd, seed):
-    rng = np.random.default_rng(seed)
-    treated = data[data["program"] == 1]
-    controls = data[data["program"] == 0]
-    caliper = caliper_sd * data["lps"].std()
-    available = np.ones(len(controls), dtype=bool)
-    control_lps = controls["lps"].to_numpy()
-    pairs = []
-    for i in rng.permutation(len(treated)):
-        dist = np.abs(control_lps - treated["lps"].iloc[i])
-        dist[~available] = np.inf
-        j = int(np.argmin(dist))
-        if dist[j] <= caliper:
-            available[j] = False
-            pairs.append((treated.index[i], controls.index[j]))
-    t_idx = [p[0] for p in pairs]
-    c_idx = [p[1] for p in pairs]
-    return t_idx, c_idx
+# 1. ⟦Response by group among the sampled children|Resposta por grupo entre as crianças amostradas⟧
+print("⟦response by education:|resposta por escolaridade:⟧", d.groupby("mother_edu")["responded"].mean().round(3).to_dict(), "; ⟦by urban:|por área urbana:⟧", d.groupby("urban")["responded"].mean().round(3).to_dict())
 
-t_idx, c_idx = match(dp, 0.2, 0)
-effect_match = d.loc[t_idx, "hba1c12"].mean() - d.loc[c_idx, "hba1c12"].mean()
-print("⟦pairs, enrolled unmatched; effect; true effect in the matched enrolled; true effect in all the enrolled:|pares, inscritos sem par; efeito; efeito verdadeiro nos inscritos pareados; efeito verdadeiro em todos os inscritos:⟧", len(t_idx), int(a.sum()) - len(t_idx), round(effect_match, 3), round(effect[t_idx].mean(), 3), round(true_att, 3))
+# 2. ⟦Nonresponse adjustment: weighting classes region x urban|Ajuste de não resposta: classes de ponderação região x urbano⟧
+d["w_nr"] = np.nan
+cells = []
+for key, g in d.groupby(["stratum", "urban"]):
+    factor = g["w_design"].sum() / g.loc[g["responded"] == 1, "w_design"].sum()
+    d.loc[g.index[g["responded"] == 1], "w_nr"] = g.loc[g["responded"] == 1, "w_design"] * factor
+    cells.append([key[0], key[1], len(g), int(g["responded"].sum()), round(g["responded"].mean(), 3), round(factor, 3)])
+print(pd.DataFrame(cells, columns=["region", "urban", "sampled", "responders", "rate", "factor"]).to_string(index=False))
+r = d[d["responded"] == 1].copy()
+print("⟦sum of adjusted weights, sum of design weights of the sample:|soma dos pesos ajustados, soma dos pesos de desenho da amostra:⟧", round(r["w_nr"].sum()), round(d["w_design"].sum()))
 
-# 2. ⟦Balance after matching|Balanço depois do pareamento⟧
-matched = pd.concat([dp.loc[t_idx], dp.loc[c_idx]])
-before = {c: round(smd(dp, c, np.ones(n)), 3) for c in cov}
-after = {c: round(smd(matched, c, np.ones(len(matched))), 3) for c in cov}
-print("⟦SMD before:|DPM antes:⟧", before, "\\n⟦SMD after:|DPM depois:⟧", after)
+# 3. ⟦Post-stratification to the census counts (region x urban)|Pós-estratificação às contagens do censo (região x urbano)⟧
+r["w_ps"] = r["w_nr"]
+for i in range(len(tot)):
+    m = (r["stratum"] == tot.loc[i, "region"]) & (r["urban"] == tot.loc[i, "urban"])
+    r.loc[m, "w_ps"] = r.loc[m, "w_nr"] * tot.loc[i, "children"] / r.loc[m, "w_nr"].sum()
+ratio_ps = r["w_ps"] / r["w_nr"]
+print("⟦post-stratification factors, range:|fatores de pós-estratificação, faixa:⟧", round(ratio_ps.min(), 3), round(ratio_ps.max(), 3), "; ⟦sum of weights:|soma dos pesos:⟧", round(r["w_ps"].sum()), "; ⟦CV, max weight:|CV, peso máximo:⟧", round(r["w_ps"].std(ddof=0) / r["w_ps"].mean(), 3), round(r["w_ps"].max(), 1))
 
-# 3. ⟦Bootstrap interval, refitting the score in each of 100 samples|Intervalo bootstrap, reajustando o escore em cada uma de 100 amostras⟧
-rng = np.random.default_rng(5)
-boot_match = []
-for b in range(100):
-    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
-    sp, m_ = add_score(s, ps_formula)
-    ti, ci = match(sp, 0.2, 0)
-    boot_match.append(s.loc[ti, "hba1c12"].mean() - s.loc[ci, "hba1c12"].mean())
-print("⟦bootstrap se, 95% percentile interval:|ep bootstrap, intervalo percentil de 95%:⟧", round(np.std(boot_match, ddof=1), 3), np.round(np.percentile(boot_match, [2.5, 97.5]), 3))
+# 4. ⟦Raking to the margins by region and by urban area|Raking às margens por região e por área urbana⟧
+w_rake = r["w_nr"].to_numpy().copy()
+margin_region = tot.groupby("region")["children"].sum()
+margin_urban = tot.groupby("urban")["children"].sum()
+for it in range(50):
+    for lev in margin_region.index:
+        m = (r["stratum"] == lev).to_numpy()
+        w_rake[m] = w_rake[m] * margin_region[lev] / w_rake[m].sum()
+    for lev in margin_urban.index:
+        m = (r["urban"] == lev).to_numpy()
+        w_rake[m] = w_rake[m] * margin_urban[lev] / w_rake[m].sum()
+r["w_rake"] = w_rake
+print("⟦raked weights by region:|pesos com raking por região:⟧", r.groupby("stratum")["w_rake"].sum().round(0).to_dict(), "⟦by urban:|por urbano:⟧", r.groupby("urban")["w_rake"].sum().round(0).to_dict())
 
-# 4. ⟦Calipers and matching with replacement|Calibres e pareamento com reposição⟧
-for cal in [0.05, 0.1, 0.2, 0.5, 100]:
-    ti, ci = match(dp, cal, 0)
-    mm = pd.concat([dp.loc[ti], dp.loc[ci]])
-    print("⟦caliper|calibre⟧", cal, ": ⟦pairs|pares⟧", len(ti), ", ⟦estimate|estimativa⟧", round(d.loc[ti, "hba1c12"].mean() - d.loc[ci, "hba1c12"].mean(), 3), ", ⟦true in matched|verdadeiro nos pareados⟧", round(effect[ti].mean(), 3), ", ⟦largest SMD|maior DPM⟧", round(max(abs(smd(mm, c, np.ones(len(mm)))) for c in cov), 3))
-treated = dp[dp["program"] == 1]
-controls = dp[dp["program"] == 0]
-cal = 0.2 * dp["lps"].std()
-ti = []
-ci = []
-for i in range(len(treated)):
-    dist = np.abs(controls["lps"].to_numpy() - treated["lps"].iloc[i])
-    j = int(np.argmin(dist))
-    if dist[j] <= cal:
-        ti.append(treated.index[i])
-        ci.append(controls.index[j])
-print("⟦with replacement: pairs, distinct controls, estimate, true in matched:|com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados:⟧", len(ti), len(set(ci)), round(d.loc[ti, "hba1c12"].mean() - d.loc[ci, "hba1c12"].mean(), 3), round(effect[ti].mean(), 3))
+# 5. ⟦Estimates of the coverage at each step|Estimativas da cobertura em cada etapa⟧
+print("⟦unweighted mean:|média sem pesos:⟧", round(r["vaccinated"].mean(), 4))
+for label, col in [("⟦design weights|pesos de desenho⟧", "w_design"), ("⟦+ nonresponse|+ não resposta⟧", "w_nr"), ("⟦+ post-stratification|+ pós-estratificação⟧", "w_ps"), ("raking", "w_rake")]:
+    est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r[col])
+    half = stats.t.ppf(0.975, dfree) * np.sqrt(var)
+    print(label, ":", round(est, 4), ", ⟦se|ep⟧", round(np.sqrt(var), 4), ", ⟦interval|intervalo⟧", round(est - half, 4), round(est + half, 4), ", ⟦sum of weights|soma dos pesos⟧", round(r[col].sum()))
 ''')
 C["s4"] = R('''
-# 1. ⟦Inverse probability weights: stabilized and unstabilized, average effect|Pesos pelo inverso da probabilidade: estabilizados e não estabilizados, efeito médio⟧
-ps = dp["ps"].to_numpy()
-y = d["hba1c12"].to_numpy()
-w_un = np.where(a == 1, 1 / ps, 1 / (1 - ps))
-w = np.where(a == 1, a.mean() / ps, (1 - a.mean()) / (1 - ps))
-def weighted_diff(wts):
-    return np.sum(wts[a == 1] * y[a == 1]) / np.sum(wts[a == 1]) - np.sum(wts[a == 0] * y[a == 0]) / np.sum(wts[a == 0])
-print("⟦average effect, stabilized and unstabilized:|efeito médio, estabilizado e não estabilizado:⟧", round(weighted_diff(w), 3), round(weighted_diff(w_un), 3))
-print("⟦stabilized weights: min, max, mean; unstabilized max, mean:|pesos estabilizados: mín, máx, média; não estabilizados máx, média:⟧", round(w.min(), 2), round(w.max(), 2), round(w.mean(), 3), round(w_un.max(), 2), round(w_un.mean(), 2))
-print("⟦weight percentiles, unstabilized (0, 1, 25, 50, 75, 99, 100):|percentis dos pesos, não estabilizados (0, 1, 25, 50, 75, 99, 100):⟧", np.round(np.percentile(w_un, [0, 1, 25, 50, 75, 99, 100]), 2))
-ess1 = w[a == 1].sum() ** 2 / (w[a == 1] ** 2).sum()
-ess0 = w[a == 0].sum() ** 2 / (w[a == 0] ** 2).sum()
-print("⟦effective sample size, enrolled, not enrolled:|tamanho efetivo da amostra, inscritos, não inscritos:⟧", round(ess1), round(ess0))
+# 1. ⟦Horvitz-Thompson total of vaccinated children (post-stratified weights)|Total de Horvitz-Thompson de crianças vacinadas (pesos pós-estratificados)⟧
+total = (r["w_ps"] * r["vaccinated"]).sum()
+# the post-stratified weights sum to N, so the total is N times the proportion and its standard error is N times that of the proportion
+p_ps, var_p, df_p = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+se_total = N * np.sqrt(var_p)
+half_total = stats.t.ppf(0.975, df_p) * se_total
+print("⟦total of vaccinated children, se, interval (t, 115 df):|total de crianças vacinadas, ep, intervalo (t, 115 gl):⟧", round(total), round(se_total), round(total - half_total), round(total + half_total), "; ⟦true total (known by construction):|total verdadeiro (conhecido por construção):⟧", round(T * N))
 
-# 2. ⟦Balance after weighting; truncation at the 1st and 99th percentiles|Balanço depois da ponderação; aparação nos percentis 1 e 99⟧
-print("⟦SMD after weighting:|DPM depois da ponderação:⟧", {c: round(smd(dp, c, w), 3) for c in cov})
-lo, hi = np.percentile(w, [1, 99])
-print("⟦truncated:|aparado:⟧", round(weighted_diff(np.clip(w, lo, hi)), 3))
+# 2. ⟦The ratio: total of vaccinated divided by the estimated number of children|A razão: total de vacinadas dividido pelo número estimado de crianças⟧
+print("⟦estimated number of children:|número estimado de crianças:⟧", round(r["w_ps"].sum()), ", ⟦coverage:|cobertura:⟧", round(total / r["w_ps"].sum(), 4))
 
-# 3. ⟦Effect in the enrolled: weight 1 for the enrolled and e/(1-e) for the not enrolled|Efeito nos inscritos: peso 1 para os inscritos e e/(1-e) para os não inscritos⟧
-w_att = np.where(a == 1, 1.0, ps / (1 - ps))
-print("⟦effect in the enrolled by weighting:|efeito nos inscritos por ponderação:⟧", round(weighted_diff(w_att), 3))
-
-# 4. ⟦Bootstrap (200 samples, score refitted): average effect and effect in the enrolled|Bootstrap (200 amostras, escore reajustado): efeito médio e efeito nos inscritos⟧
-rng = np.random.default_rng(5)
-boot_ate = []
-boot_att = []
-for b in range(200):
-    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
-    sp, m_ = add_score(s, ps_formula)
-    p_ = sp["ps"].to_numpy()
-    a_ = sp["program"].to_numpy()
-    y_ = sp["hba1c12"].to_numpy()
-    w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
-    boot_ate.append(np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0]))
-    wa_ = np.where(a_ == 1, 1.0, p_ / (1 - p_))
-    boot_att.append(np.sum(wa_[a_ == 1] * y_[a_ == 1]) / np.sum(wa_[a_ == 1]) - np.sum(wa_[a_ == 0] * y_[a_ == 0]) / np.sum(wa_[a_ == 0]))
-print("⟦average effect: bootstrap se, interval:|efeito médio: ep bootstrap, intervalo:⟧", round(np.std(boot_ate, ddof=1), 3), np.round(np.percentile(boot_ate, [2.5, 97.5]), 3), "; ⟦in the enrolled:|nos inscritos:⟧", round(np.std(boot_att, ddof=1), 3), np.round(np.percentile(boot_att, [2.5, 97.5]), 3))
-
-# 5. ⟦A richer score (squares), and a wrong score (age only)|Um escore mais rico (quadrados) e um escore errado (só idade)⟧
-for label, formula in [("⟦squares|quadrados⟧", ps_formula + " + I(hba1c0**2) + I(duration**2)"), ("⟦age only|só idade⟧", "program ~ age")]:
-    s2, m2 = add_score(d, formula)
-    p2 = s2["ps"].to_numpy()
-    w2 = np.where(a == 1, a.mean() / p2, (1 - a.mean()) / (1 - p2))
-    print(label, ": ⟦average effect|efeito médio⟧", round(weighted_diff(w2), 3), ", ⟦largest SMD|maior DPM⟧", round(max(abs(smd(s2, c, w2)) for c in cov), 3))
+# 3. ⟦Pitfall: weights as frequency weights|Armadilha: pesos como pesos de frequência⟧
+p_hat = total / r["w_ps"].sum()
+print("⟦standard error if the weights were frequencies:|erro padrão se os pesos fossem frequências:⟧", round(np.sqrt(p_hat * (1 - p_hat) / r["w_ps"].sum()), 4), "⟦ against the design-based|contra o baseado no desenho⟧", round(np.sqrt(ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])[1]), 4))
 ''')
 C["s5"] = R('''
-# 1. ⟦Doubly robust (AIPW): outcome models by arm plus the propensity score|Duplamente robusto (AIPW): modelos de desfecho por braço mais o escore de propensão⟧
-out_formula = "hba1c12 ~ age + female + duration + bmi + insured + hba1c0"
-m1 = smf.ols(out_formula, d[d["program"] == 1]).fit()
-m0 = smf.ols(out_formula, d[d["program"] == 0]).fit()
-mu1 = m1.predict(d).to_numpy()
-mu0 = m0.predict(d).to_numpy()
-aipw = np.mean(mu1 - mu0 + a * (y - mu1) / ps - (1 - a) * (y - mu0) / (1 - ps))
-print("⟦AIPW average effect; error against the truth:|efeito médio AIPW; erro contra a verdade:⟧", round(aipw, 3), round(aipw - true_ate, 3))
+# 1. ⟦Linearized variance, degrees of freedom, interval|Variância linearizada, graus de liberdade, intervalo⟧
+est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+half = stats.t.ppf(0.975, dfree) * np.sqrt(var)
+print("⟦coverage, variance, se, degrees of freedom:|cobertura, variância, ep, graus de liberdade:⟧", round(est, 4), round(var, 6), round(np.sqrt(var), 4), dfree, "; ⟦interval:|intervalo:⟧", round(est - half, 4), round(est + half, 4))
 
-# 2. ⟦Bootstrap of AIPW, 200 samples|Bootstrap do AIPW, 200 amostras⟧
-rng = np.random.default_rng(5)
-boot_aipw = []
-for b in range(200):
-    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
-    sp, m_ = add_score(s, ps_formula)
-    a_ = sp["program"].to_numpy()
-    y_ = sp["hba1c12"].to_numpy()
-    p_ = sp["ps"].to_numpy()
-    f1 = smf.ols(out_formula, sp[sp["program"] == 1]).fit()
-    f0 = smf.ols(out_formula, sp[sp["program"] == 0]).fit()
-    u1 = f1.predict(sp).to_numpy()
-    u0 = f0.predict(sp).to_numpy()
-    boot_aipw.append(np.mean(u1 - u0 + a_ * (y_ - u1) / p_ - (1 - a_) * (y_ - u0) / (1 - p_)))
-print("⟦bootstrap se, interval:|ep bootstrap, intervalo:⟧", round(np.std(boot_aipw, ddof=1), 3), np.round(np.percentile(boot_aipw, [2.5, 97.5]), 3))
+# 2. ⟦What a simple random sample formula would give|O que daria a fórmula da amostra aleatória simples⟧
+print("⟦se of the unweighted proportion by the simple formula:|ep da proporção sem pesos pela fórmula simples:⟧", round(np.sqrt(r["vaccinated"].mean() * (1 - r["vaccinated"].mean()) / len(r)), 4), "; ⟦design-based / simple:|baseado no desenho / simples:⟧", round(np.sqrt(var) / np.sqrt(r["vaccinated"].mean() * (1 - r["vaccinated"].mean()) / len(r)), 3))
 ''')
 C["s6"] = R('''
-# 1. ⟦Poor overlap: restrict to baseline HbA1c <= 11 and refit the score|Sobreposição pobre: restringir a HbA1c basal <= 11 e reajustar o escore⟧
-print("⟦patients above 11, share enrolled:|pacientes acima de 11, proporção inscrita:⟧", int((d["hba1c0"] > 11).sum()), round(a[d["hba1c0"] > 11].mean(), 3))
-sub = d[d["hba1c0"] <= 11].reset_index(drop=True)
-sp, m_ = add_score(sub, ps_formula)
-p_ = sp["ps"].to_numpy()
-a_ = sp["program"].to_numpy()
-y_ = sp["hba1c12"].to_numpy()
-w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
-est_sub = np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0])
-print("⟦restricted: patients, effect by weighting, true average effect in the subset:|restrito: pacientes, efeito por ponderação, efeito médio verdadeiro no subconjunto:⟧", len(sub), round(est_sub, 3), round(effect[d["hba1c0"] <= 11].mean(), 3))
+# 1. ⟦One function that repeats the whole weighting (nonresponse adjustment and post-stratification) and returns the weighted mean|Uma função que repete toda a ponderação (ajuste de não resposta e pós-estratificação) e devolve a média ponderada⟧
+def full_estimate(dd):
+    dd = dd.copy()
+    dd["w_a"] = np.nan
+    for key, g in dd.groupby(["stratum", "urban"]):
+        factor = g["w_design"].sum() / g.loc[g["responded"] == 1, "w_design"].sum()
+        dd.loc[g.index[g["responded"] == 1], "w_a"] = g.loc[g["responded"] == 1, "w_design"] * factor
+    rr = dd[dd["responded"] == 1].copy()
+    rr["w_b"] = rr["w_a"]
+    for i in range(len(tot)):
+        m = (rr["stratum"] == tot.loc[i, "region"]) & (rr["urban"] == tot.loc[i, "urban"])
+        rr.loc[m, "w_b"] = rr.loc[m, "w_a"] * tot.loc[i, "children"] / rr.loc[m, "w_a"].sum()
+    return (rr["w_b"] * rr["vaccinated"]).sum() / rr["w_b"].sum()
 
-# 2. ⟦Effect by baseline HbA1c: weighting against the truth|Efeito por HbA1c basal: ponderação contra a verdade⟧
-for lo_, hi_ in [(0, 8), (8, 9.5), (9.5, 20)]:
-    m = ((d["hba1c0"] > lo_) & (d["hba1c0"] <= hi_)).to_numpy()
-    est_g = np.sum(w[m & (a == 1)] * y[m & (a == 1)]) / np.sum(w[m & (a == 1)]) - np.sum(w[m & (a == 0)] * y[m & (a == 0)]) / np.sum(w[m & (a == 0)])
-    print("(", lo_, ",", hi_, "] : n", int(m.sum()), ", ⟦enrolled|inscritos⟧", int((m & (a == 1)).sum()), ", ⟦weighted|ponderado⟧", round(est_g, 3), ", ⟦true|verdadeiro⟧", round(effect[m].mean(), 3))
+# 2. ⟦Delete-one-PSU jackknife (JKn): 120 replicates|Jackknife com exclusão de uma UPA (JKn): 120 réplicas⟧
+est0 = full_estimate(d)
+var_jk = 0.0
+for s, gs in d.groupby("stratum"):
+    psus = gs["psu_id"].unique()
+    n_h = len(psus)
+    for p in psus:
+        dd = d[~((d["stratum"] == s) & (d["psu_id"] == p))].copy()
+        m = dd["stratum"] == s
+        dd.loc[m, "w_design"] = dd.loc[m, "w_design"] * n_h / (n_h - 1)
+        var_jk = var_jk + (n_h - 1) / n_h * (full_estimate(dd) - est0) ** 2
+print("⟦estimate, jackknife se:|estimativa, ep do jackknife:⟧", round(est0, 4), round(np.sqrt(var_jk), 4))
 
-# 3. ⟦Clinic in the score, and a bootstrap that resamples clinics|Clínica no escore e um bootstrap que reamostra clínicas⟧
-sc, mc = add_score(d, ps_formula + " + C(clinic)")
-pc = sc["ps"].to_numpy()
-wc = np.where(a == 1, a.mean() / pc, (1 - a.mean()) / (1 - pc))
-print("⟦effect with the clinic in the score:|efeito com a clínica no escore:⟧", round(np.sum(wc[a == 1] * y[a == 1]) / np.sum(wc[a == 1]) - np.sum(wc[a == 0] * y[a == 0]) / np.sum(wc[a == 0]), 3), "; ⟦share enrolled by clinic, min, max:|proporção inscrita por clínica, mín, máx:⟧", round(d.groupby("clinic")["program"].mean().min(), 3), round(d.groupby("clinic")["program"].mean().max(), 3))
+# 3. ⟦Rescaled bootstrap: n_h - 1 PSUs drawn with replacement in each stratum, 500 replicates|Bootstrap reescalonado: n_h - 1 UPAs sorteadas com reposição em cada estrato, 500 réplicas⟧
 rng = np.random.default_rng(5)
-clinics = d["clinic"].unique()
-boot_cl = []
-for b in range(200):
-    pick = rng.choice(clinics, len(clinics), replace=True)
-    s = pd.concat([d[d["clinic"] == c] for c in pick], ignore_index=True)
-    sp, m_ = add_score(s, ps_formula)
-    p_ = sp["ps"].to_numpy()
-    a_ = sp["program"].to_numpy()
-    y_ = sp["hba1c12"].to_numpy()
-    w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
-    boot_cl.append(np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0]))
-print("⟦clinic bootstrap se, interval:|ep do bootstrap de clínicas, intervalo:⟧", round(np.std(boot_cl, ddof=1), 3), np.round(np.percentile(boot_cl, [2.5, 97.5]), 3))
+psu_by = {}
+for s, g in d.groupby("stratum"):
+    psu_by[s] = g["psu_id"].unique()
+boot = []
+for b in range(500):
+    parts = []
+    for s, psus in psu_by.items():
+        n_h = len(psus)
+        pick = rng.choice(psus, n_h - 1, replace=True)
+        counts = pd.Series(pick).value_counts()
+        gs = d[d["stratum"] == s].copy()
+        f = (n_h / (n_h - 1)) * gs["psu_id"].map(counts).fillna(0).to_numpy()
+        gs["w_design"] = gs["w_design"] * f
+        parts.append(gs[f > 0])
+    boot.append(full_estimate(pd.concat(parts)))
+print("⟦bootstrap: mean, se:|bootstrap: média, ep:⟧", round(np.mean(boot), 4), round(np.std(boot, ddof=1), 4))
 ''')
 C["s7"] = R('''
-# 1. ⟦The 2 x 2 table of means and the difference-in-differences|A tabela 2 x 2 de médias e a diferença em diferenças⟧
-means = panel.groupby(["treated_clinic", "after"])["mean_hba1c"].mean()
-c_before, c_after = means[0][0], means[0][1]
-t_before, t_after = means[1][0], means[1][1]
-did = (t_after - t_before) - (c_after - c_before)
-print("⟦control before, after; treated before, after:|controle antes, depois; tratadas antes, depois:⟧", round(c_before, 3), round(c_after, 3), round(t_before, 3), round(t_after, 3))
-print("⟦changes (other, program clinics); difference-in-differences; before and after in program clinics; program minus other after; difference of level before:|mudanças (outras, clínicas do programa); diferença em diferenças; antes e depois nas clínicas do programa; programa menos outras depois; diferença de nível antes:⟧", round(c_after - c_before, 3), round(t_after - t_before, 3), round(did, 3), round(t_after - t_before, 3), round(t_after - c_after, 3), round(t_before - c_before, 3))
+# 1. ⟦Design effect and effective sample size|Efeito de desenho e tamanho efetivo da amostra⟧
+p = r["vaccinated"].mean()
+est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+var_srs = est * (1 - est) / len(r)
+print("⟦design variance, simple random sample variance, DEFF, effective n:|variância do desenho, variância da amostra aleatória simples, DEFF, n efetivo:⟧", round(var, 6), round(var_srs, 6), round(var / var_srs, 3), round(len(r) / (var / var_srs)))
 
-# 2. ⟦Two-way fixed effects, clustered by clinic|Efeitos fixos bidirecionais, agrupados por clínica⟧
-def twfe(data):
-    model = smf.ols("mean_hba1c ~ program_on + C(clinic) + C(month)", data).fit(cov_type="cluster", cov_kwds={"groups": data["clinic"]})
-    return model.params["program_on"], model.bse["program_on"]
-b, se_b = twfe(panel)
-print("⟦two-way fixed effects: estimate, se, interval (t, 39 df):|efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl):⟧", round(b, 3), round(se_b, 3), round(b - stats.t.ppf(0.975, 39) * se_b, 3), round(b + stats.t.ppf(0.975, 39) * se_b, 3))
+# 2. ⟦Kish effect of the weights|Efeito de Kish dos pesos⟧
+kish = len(r) * (r["w_ps"] ** 2).sum() / r["w_ps"].sum() ** 2
+print("⟦Kish 1 + CV^2:|Kish 1 + CV^2:⟧", round(kish, 3))
 
-# 3. ⟦Event study relative to month 12, and the joint test of the pre-period|Estudo de eventos relativo ao mês 12 e o teste conjunto do pré-período⟧
-def event_study(data):
-    q = data.copy()
-    names = []
-    for k in range(1, 25):
-        if k != 12:
-            q["e" + str(k)] = ((q["month"] == k) & (q["treated_clinic"] == 1)).astype(int)
-            names.append("e" + str(k))
-    ev = smf.ols("mean_hba1c ~ " + " + ".join(names) + " + C(clinic) + C(month)", q).fit(cov_type="cluster", cov_kwds={"groups": q["clinic"]})
-    pre = [nm for nm in names if int(nm[1:]) < 12]
-    R_ = np.zeros((len(pre), len(ev.params)))
-    for i, nm in enumerate(pre):
-        R_[i, list(ev.params.index).index(nm)] = 1
-    p_joint = float(ev.wald_test(R_, scalar=True).pvalue)
-    return ev, names, pre, p_joint
-ev, names, pre, p_joint = event_study(panel)
-print("⟦pre-period coefficients (months 1-11):|coeficientes do pré-período (meses 1-11):⟧", [round(ev.params[nm], 3) for nm in pre])
-print("⟦post-period coefficients (months 13-24):|coeficientes do pós-período (meses 13-24):⟧", [round(ev.params[nm], 3) for nm in names if int(nm[1:]) >= 13], "; ⟦joint test of the pre-period, p:|teste conjunto do pré-período, p:⟧", round(p_joint, 3))
+# 3. ⟦Intraclass correlation (analysis of variance estimator) and the cluster design effect|Correlação intraclasse (estimador da análise de variância) e efeito de desenho do conglomerado⟧
+g = r.groupby("psu_id")["vaccinated"]
+n_j = g.size().to_numpy()
+J = len(n_j)
+ybar = r["vaccinated"].mean()
+ssb = (n_j * (g.mean().to_numpy() - ybar) ** 2).sum()
+ssw = ((r["vaccinated"] - g.transform("mean")) ** 2).sum()
+msb = ssb / (J - 1)
+msw = ssw / (len(r) - J)
+n0 = (len(r) - (n_j ** 2).sum() / len(r)) / (J - 1)
+icc = (msb - msw) / (msb + (n0 - 1) * msw)
+print("⟦ICC, n0, 1 + (n0 - 1) ICC:|ICC, n0, 1 + (n0 - 1) ICC:⟧", round(icc, 4), round(n0, 2), round(1 + (n0 - 1) * icc, 3))
+''')
+C["s8"] = R('''
+# 1. ⟦Domain estimates by region, mother's education and wealth (ratio with the domain indicator, whole design)|Estimativas de domínios por região, escolaridade da mãe e riqueza (razão com o indicador do domínio, desenho inteiro)⟧
+for var_name in ["stratum", "mother_edu", "wealth"]:
+    print(var_name)
+    for lev in sorted(r[var_name].unique()):
+        ind = (r[var_name] == lev).astype(float)
+        e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
+        extra = ""
+        if var_name == "stratum":
+            extra = "⟦ ; population value:| ; valor populacional:⟧ " + str(round(truth.loc[str(lev), "coverage"], 3))
+        print("  ", lev, ": n", int(ind.sum()), ", ⟦estimate|estimativa⟧", round(e, 3), ", ⟦se|ep⟧", round(np.sqrt(v), 3), extra)
 
-# 4. ⟦Pre-period slope and the placebo (fake start in month 7, months 1-12)|Inclinação do pré-período e o placebo (início falso no mês 7, meses 1-12)⟧
-def pre_slope(data):
-    pr = data[data["month"] <= 12]
-    sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
-    return sl.params["treated_clinic:month"], sl.bse["treated_clinic:month"]
-def placebo(data):
-    pl = data[data["month"] <= 12].copy()
-    pl["fake"] = ((pl["month"] >= 7) & (pl["treated_clinic"] == 1)).astype(int)
-    mp = smf.ols("mean_hba1c ~ fake + C(clinic) + C(month)", pl).fit(cov_type="cluster", cov_kwds={"groups": pl["clinic"]})
-    return mp.params["fake"], mp.bse["fake"]
-print("⟦pre-period slope of the group difference (estimate, se); placebo (estimate, se):|inclinação pré-período da diferença entre grupos (estimativa, ep); placebo (estimativa, ep):⟧", np.round(pre_slope(panel), 4), np.round(placebo(panel), 3))
-
-# 5. ⟦The panel with a different pre-trend|O painel com tendência prévia diferente⟧
-means_t = panel_trend.groupby(["treated_clinic", "after"])["mean_hba1c"].mean()
-did_t = (means_t[1][1] - means_t[1][0]) - (means_t[0][1] - means_t[0][0])
-b_t, se_t = twfe(panel_trend)
-ev_t, names_t, pre_t, p_t = event_study(panel_trend)
-print("⟦difference-in-differences, two-way (se):|diferença em diferenças, bidirecional (ep):⟧", round(did_t, 3), round(b_t, 3), round(se_t, 3), "; ⟦bias against the true -0.35:|viés contra o verdadeiro -0,35:⟧", round(b_t + 0.35, 3))
-print("⟦event study pre-period coefficients; joint p:|coeficientes do pré-período do estudo de eventos; p conjunto:⟧", [round(ev_t.params[nm], 3) for nm in pre_t], round(p_t, 4), "; ⟦pre-period slope; placebo:|inclinação pré-período; placebo:⟧", np.round(pre_slope(panel_trend), 4), np.round(placebo(panel_trend), 3))
+# 2. ⟦A small domain: whole design against the subset against the simple formula|Um domínio pequeno: desenho inteiro contra subconjunto contra fórmula simples⟧
+ind = ((r["stratum"] == 5) & (r["urban"] == 0) & (r["mother_edu"] >= 3)).astype(float)
+e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
+sub = r[ind == 1]
+e2, v2, df2 = ratio_se(sub, sub["vaccinated"], pd.Series(1.0, index=sub.index), sub["w_ps"])
+print("⟦domain n, PSUs; whole design se; subset se; simple formula se:|domínio n, UPAs; ep do desenho inteiro; ep do subconjunto; ep da fórmula simples:⟧", len(sub), sub["psu_id"].nunique(), round(e, 3), round(np.sqrt(v), 3), round(np.sqrt(v2), 3), round(np.sqrt(e * (1 - e) / len(sub)), 3))
 ''')
 C["s9"] = R('''
-# 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
-table = [("⟦crude|bruta⟧", y1.mean() - y0.mean()), ("⟦linear regression|regressão linear⟧", reg.params["program"]), ("⟦stratification, fifths|estratificação, quintos⟧", np.mean(diffs)), ("⟦matching (matched enrolled)|pareamento (inscritos pareados)⟧", effect_match), ("IPTW", weighted_diff(w)), ("⟦IPTW, in the enrolled|IPTW, nos inscritos⟧", weighted_diff(w_att)), ("AIPW", aipw), ("⟦difference-in-differences (clinics)|diferença em diferenças (clínicas)⟧", b)]
-for label, est in table:
-    print(label, ":", round(est, 3))
-print("⟦true: average, in the enrolled, clinic program:|verdadeiros: médio, nos inscritos, programa das clínicas:⟧", round(true_ate, 3), round(true_att, 3), -0.35)
+# 1. ⟦Weighted and unweighted logistic regression|Regressão logística ponderada e sem pesos⟧
+form = "vaccinated ~ mother_edu + wealth + distance_km + urban"
+fit_u = smf.logit(form, r).fit(disp=0)
+fit_w = smf.glm(form, r, family=sm.families.Binomial(), freq_weights=r["w_ps"]).fit()
+
+# 2. ⟦Design-based (sandwich) variance for both fits: scores summed by PSU, variance within strata; unit weights for the unweighted fit|Variância baseada no desenho (sanduíche) nos dois ajustes: escores somados por UPA, variância dentro dos estratos; pesos unitários no ajuste sem pesos⟧
+X = fit_w.model.exog
+pop = pd.read_csv("data/population_coefs.csv", index_col=0)["coef"]
+ses = {}
+for label, fit, wts in [("weighted", fit_w, r["w_ps"].to_numpy()), ("unweighted", fit_u, np.ones(len(r)))]:
+    mu = np.asarray(fit.predict())
+    scores = pd.DataFrame((wts * (r["vaccinated"].to_numpy() - mu))[:, None] * X)
+    scores["s"] = r["stratum"].to_numpy()
+    scores["p"] = r["psu_id"].to_numpy()
+    by_psu = scores.groupby(["s", "p"]).sum().reset_index()
+    meat = np.zeros((X.shape[1], X.shape[1]))
+    for s, g in by_psu.groupby("s"):
+        a = g.iloc[:, 2:].to_numpy()
+        n_h = len(g)
+        a = a - a.mean(axis=0)
+        meat = meat + n_h / (n_h - 1) * a.T @ a
+    bread = np.linalg.inv((X * (wts * mu * (1 - mu))[:, None]).T @ X)
+    ses[label] = np.sqrt(np.diag(bread @ meat @ bread))
+V = np.diag(ses["weighted"] ** 2)
+print("%-12s %9s %9s %9s %10s %10s %10s" % ("term", "weighted", "se_design", "se_freq", "unweighted", "se_design", "population"))
+for i, name in enumerate(fit_w.params.index):
+    print("%-12s %9.3f %9.3f %9.3f %10.3f %10.3f %10.3f" % (name, fit_w.params.iloc[i], ses["weighted"][i], fit_w.bse.iloc[i], fit_u.params.iloc[i], ses["unweighted"][i], pop[name]))
+i = list(fit_w.params.index).index("mother_edu")
+print("⟦odds ratio per level of education, interval:|razão de chances por nível de escolaridade, intervalo:⟧", round(np.exp(fit_w.params.iloc[i]), 2), round(np.exp(fit_w.params.iloc[i] - 1.96 * ses["weighted"][i]), 2), round(np.exp(fit_w.params.iloc[i] + 1.96 * ses["weighted"][i]), 2))
+
+# 3. ⟦Adding the region|Acrescentando a região⟧
+fit_u2 = smf.logit(form + " + C(stratum)", r).fit(disp=0)
+fit_w2 = smf.glm(form + " + C(stratum)", r, family=sm.families.Binomial(), freq_weights=r["w_ps"]).fit()
+print("⟦education coefficient with region, weighted and unweighted:|coeficiente da escolaridade com região, ponderado e sem pesos:⟧", round(fit_w2.params["mother_edu"], 3), round(fit_u2.params["mother_edu"], 3))
+''')
+C["s10"] = R('''
+# 1. ⟦Repeated surveys from the population (200 here; the book used 500): same design, same response model|Inquéritos repetidos da população (200 aqui; o livro usou 500): mesmo desenho, mesmo modelo de resposta⟧
+popu = pd.read_csv("data/population_children.csv.gz")
+psu_tab = popu.groupby("psu").agg(region=("region", "first"), size=("vaccinated", "size")).reset_index()
+rows_of = popu.groupby("psu").indices
+n_psu_region = psu_tab.groupby("region").size()
+rng = np.random.default_rng(15)
+est_sim = {"unw": [], "design": [], "ps": []}
+hit = {"unw": 0, "design": 0, "ps": 0}
+n_sim = 200
+for b in range(n_sim):
+    parts = []
+    for h in range(1, 6):
+        chosen = rng.choice(psu_tab.loc[psu_tab["region"] == h, "psu"].to_numpy(), 24, replace=False)
+        for p in chosen:
+            take = rng.choice(rows_of[p], 15, replace=False)
+            s = popu.iloc[take].copy()
+            s["n_psu_region"] = n_psu_region[h]
+            s["psu_size"] = len(rows_of[p])
+            parts.append(s)
+    sm_ = pd.concat(parts, ignore_index=True)
+    sm_["w_design"] = (sm_["n_psu_region"] / 24) * (sm_["psu_size"] / 15)
+    pr = 1 / (1 + np.exp(-(1.35 + 0.15 * (sm_["region"] - 3) - 0.55 * sm_["urban"] + 0.30 * (sm_["mother_edu"] - 2.5))))
+    sm_["responded"] = (rng.random(len(sm_)) < pr).astype(int)
+    sm_ = sm_.rename(columns={"psu": "psu_id"})
+    sm_["stratum"] = sm_["region"]
+    rr_ = sm_[sm_["responded"] == 1].copy()
+    # unweighted mean with the simple-random-sample interval
+    e1 = rr_["vaccinated"].mean()
+    est_sim["unw"].append(e1)
+    hit["unw"] = hit["unw"] + (abs(e1 - T) <= 1.96 * np.sqrt(e1 * (1 - e1) / len(rr_)))
+    # design weights, linearization
+    e2, v2, f2 = ratio_se(rr_, rr_["vaccinated"], pd.Series(1.0, index=rr_.index), rr_["w_design"])
+    est_sim["design"].append(e2)
+    hit["design"] = hit["design"] + (abs(e2 - T) <= 1.96 * np.sqrt(v2))
+    # nonresponse adjustment and post-stratification
+    sm_["w_a"] = np.nan
+    for key, g in sm_.groupby(["stratum", "urban"]):
+        factor = g["w_design"].sum() / g.loc[g["responded"] == 1, "w_design"].sum()
+        sm_.loc[g.index[g["responded"] == 1], "w_a"] = g.loc[g["responded"] == 1, "w_design"] * factor
+    rr_ = sm_[sm_["responded"] == 1].copy()
+    rr_["w_b"] = rr_["w_a"]
+    for i in range(len(tot)):
+        m = (rr_["stratum"] == tot.loc[i, "region"]) & (rr_["urban"] == tot.loc[i, "urban"])
+        rr_.loc[m, "w_b"] = rr_.loc[m, "w_a"] * tot.loc[i, "children"] / rr_.loc[m, "w_a"].sum()
+    e3, v3, f3 = ratio_se(rr_, rr_["vaccinated"], pd.Series(1.0, index=rr_.index), rr_["w_b"])
+    est_sim["ps"].append(e3)
+    hit["ps"] = hit["ps"] + (abs(e3 - T) <= 1.96 * np.sqrt(v3))
+for k, label in [("unw", "⟦unweighted, simple interval|sem pesos, intervalo simples⟧"), ("design", "⟦design weights|pesos de desenho⟧"), ("ps", "⟦nonresponse + post-stratification|não resposta + pós-estratificação⟧")]:
+    x = np.array(est_sim[k])
+    print(label, ": ⟦mean|média⟧", round(x.mean(), 4), ", ⟦bias|viés⟧", round(x.mean() - T, 4), ", ⟦sd|dp⟧", round(x.std(ddof=1), 4), ", ⟦coverage|cobertura⟧", round(hit[k] / n_sim, 3))
+''')
+C["s11"] = R('''
+# 1. ⟦The summary of the report|O resumo do relatório⟧
+est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+half = stats.t.ppf(0.975, dfree) * np.sqrt(var)
+print("⟦coverage, interval:|cobertura, intervalo:⟧", round(100 * est, 1), round(100 * (est - half), 1), round(100 * (est + half), 1), "; DEFF", round(var / (est * (1 - est) / len(r)), 2), "; ⟦effective n:|n efetivo:⟧", round(len(r) / (var / (est * (1 - est) / len(r)))))
+print("⟦population value (known by construction):|valor populacional (conhecido por construção):⟧", round(100 * T, 1), "⟦ (not a validation of the method for real data)| (não é validação do método para dados reais)⟧")
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Enrollment and covariate balance", "Inscrição e balanço das covariáveis", '''
-# 1. ⟦Enrolled and SMD of each covariate (cell of Section 16.2)|Inscritos e DPM de cada covariável (célula da Seção 16.2)⟧
-print(int(a.sum()), {c: round(smd(d, c, ones), 3) for c in cov})
+ex(1, "Responders and sampling fractions by region", "Respondentes e frações de amostragem por região", '''
+# 1. ⟦Table by region (cell of Section 14.2)|Tabela por região (célula da Seção 14.2)⟧
+print(by)
 ''')
-ex(2, "Crude comparison", "Comparação bruta", '''
-# 1. ⟦Crude difference, interval, change from baseline|Diferença bruta, intervalo, mudança desde a linha de base⟧
-print(round(y1.mean() - y0.mean(), 3), round(y1.mean() - y0.mean() - 1.96 * se, 3), round(y1.mean() - y0.mean() + 1.96 * se, 3), round((d["hba1c12"] - d["hba1c0"])[a == 1].mean(), 3), round((d["hba1c12"] - d["hba1c0"])[a == 0].mean(), 3))
+ex(2, "Weights sum and distribution", "Soma e distribuição dos pesos", '''
+# 1. ⟦Sum, minimum, maximum, CV of the design weights|Soma, mínimo, máximo, CV dos pesos de desenho⟧
+print(round(d["w_design"].sum()), round(d["w_design"].min(), 1), round(d["w_design"].max(), 1), round(d["w_design"].std(ddof=0) / d["w_design"].mean(), 3))
 ''')
-ex(3, "The truth by construction", "A verdade por construção", '''
-# 1. ⟦True effects and means if all or none enrolled|Efeitos verdadeiros e médias se todos ou ninguém se inscrevesse⟧
-print(round(true_ate, 4), round(true_att, 4), round(effect[a == 0].mean(), 4), round(truth["hba1c12_if_treated"].mean(), 3), round(truth["hba1c12_if_untreated"].mean(), 3))
+ex(3, "Unweighted and design-weighted means", "Médias sem pesos e com pesos de desenho", '''
+# 1. ⟦Unweighted and design-weighted coverage|Cobertura sem pesos e com pesos de desenho⟧
+print(round(r["vaccinated"].mean(), 4), round((r["w_design"] * r["vaccinated"]).sum() / r["w_design"].sum(), 4))
 ''')
-ex(4, "Regression adjustment", "Ajuste por regressão", '''
-# 1. ⟦Coefficient of the program and error against the truth|Coeficiente do programa e erro contra a verdade⟧
-print(round(reg.params["program"], 3), round(reg.bse["program"], 3), round(reg.params["program"] - true_ate, 3))
+ex(4, "Nonresponse adjustment", "Ajuste de não resposta", '''
+# 1. ⟦Factors and the sum of the adjusted weights (cell of Section 14.3)|Fatores e soma dos pesos ajustados (célula da Seção 14.3)⟧
+print(round((r["w_nr"] / r["w_design"]).min(), 3), round((r["w_nr"] / r["w_design"]).max(), 3), round(r["w_nr"].sum()), round(d["w_design"].sum()))
 ''')
-ex(5, "The propensity score", "O escore de propensão", '''
-# 1. ⟦Coefficients, AUC, range, enrolled above the maximum of the not enrolled|Coeficientes, AUC, faixa, inscritos acima do máximo dos não inscritos⟧
-print(ps_model.params.round(3).to_dict(), round(roc_auc_score(a, dp["ps"]), 3), round(dp["ps"][a == 1].min(), 3), round(dp["ps"][a == 1].max(), 3), round(dp["ps"][a == 0].min(), 3), round(dp["ps"][a == 0].max(), 3), int(((dp["ps"] > top) & (a == 1)).sum()))
+ex(5, "Post-stratification", "Pós-estratificação", '''
+# 1. ⟦Factors and the weighted mean|Fatores e média ponderada⟧
+print(round(ratio_ps.min(), 3), round(ratio_ps.max(), 3), round((r["w_ps"] * r["vaccinated"]).sum() / r["w_ps"].sum(), 4))
 ''')
-ex(6, "Stratification on the score", "Estratificação no escore", '''
-# 1. ⟦Differences by fifth and the average|Diferenças por quinto e a média⟧
-print(np.round(diffs, 3), round(np.mean(diffs), 3))
+ex(6, "Raking", "Raking", '''
+# 1. ⟦Raked weighted mean against post-stratified|Média ponderada com raking contra pós-estratificada⟧
+print(round((r["w_rake"] * r["vaccinated"]).sum() / r["w_rake"].sum(), 4), round((r["w_ps"] * r["vaccinated"]).sum() / r["w_ps"].sum(), 4))
 ''')
-ex(7, "Matching", "Pareamento", '''
-# 1. ⟦Pairs, effect, largest SMD after matching|Pares, efeito, maior DPM depois do pareamento⟧
-print(len(t_idx), round(effect_match, 3), max(abs(v) for v in after.values()), round(effect[t_idx].mean(), 3))
+ex(7, "Total of vaccinated children", "Total de crianças vacinadas", '''
+# 1. ⟦Total and its standard error (cell of Section 14.4)|Total e seu erro padrão (célula da Seção 14.4)⟧
+print(round(total), round(se_total), round(total - half_total), round(total + half_total))
 ''')
-ex(8, "Bootstrap of the matching effect", "Bootstrap do efeito do pareamento", '''
-# 1. ⟦Bootstrap se and interval (100 samples)|Erro padrão e intervalo bootstrap (100 amostras)⟧
-print(round(np.std(boot_match, ddof=1), 3), np.round(np.percentile(boot_match, [2.5, 97.5]), 3))
+ex(8, "Linearized variance of the coverage", "Variância linearizada da cobertura", '''
+# 1. ⟦Estimate, variance, degrees of freedom, interval (cell of Section 14.5)|Estimativa, variância, graus de liberdade, intervalo (célula da Seção 14.5)⟧
+est, var, dfree = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
+print(round(est, 4), round(var, 6), dfree, round(est - stats.t.ppf(0.975, dfree) * np.sqrt(var), 4), round(est + stats.t.ppf(0.975, dfree) * np.sqrt(var), 4))
 ''')
-ex(9, "Weights and effective sample size", "Pesos e tamanho efetivo da amostra", '''
-# 1. ⟦Weighted effect, weight range, effective sample sizes|Efeito ponderado, faixa dos pesos, tamanhos efetivos⟧
-print(round(weighted_diff(w), 3), round(weighted_diff(w_un), 3), round(w.min(), 2), round(w.max(), 2), round(w_un.max(), 2), round(ess1), round(ess0))
+ex(9, "Design effect", "Efeito de desenho", '''
+# 1. ⟦DEFF and effective sample size|DEFF e tamanho efetivo da amostra⟧
+print(round(var / var_srs, 3), round(len(r) / (var / var_srs)))
 ''')
-ex(10, "Balance and truncation", "Balanço e aparação", '''
-# 1. ⟦SMD after weighting and the truncated effect|DPM depois da ponderação e o efeito aparado⟧
-print({c: round(smd(dp, c, w), 3) for c in cov}, round(weighted_diff(np.clip(w, lo, hi)), 3))
+ex(10, "Kish effect and intraclass correlation", "Efeito de Kish e correlação intraclasse", '''
+# 1. ⟦Kish, ICC and cluster design effect (cell of Section 14.7)|Kish, ICC e efeito de desenho do conglomerado (célula da Seção 14.7)⟧
+print(round(kish, 3), round(icc, 4), round(1 + (n0 - 1) * icc, 3))
 ''')
-ex(11, "Effect in the enrolled", "Efeito nos inscritos", '''
-# 1. ⟦Effect in the enrolled by weighting and its bootstrap|Efeito nos inscritos por ponderação e seu bootstrap⟧
-print(round(weighted_diff(w_att), 3), round(np.std(boot_att, ddof=1), 3), np.round(np.percentile(boot_att, [2.5, 97.5]), 3), round(np.std(boot_ate, ddof=1), 3), np.round(np.percentile(boot_ate, [2.5, 97.5]), 3))
+ex(11, "Jackknife", "Jackknife", '''
+# 1. ⟦Jackknife standard error (cell of Section 14.6)|Erro padrão do jackknife (célula da Seção 14.6)⟧
+print(round(np.sqrt(var_jk), 4))
 ''')
-ex(12, "A wrong score model", "Um modelo de escore errado", '''
-# 1. ⟦Weighting with a score from age only (cell of Section 16.4)|Ponderação com um escore só da idade (célula da Seção 16.4)⟧
-s2, m2 = add_score(d, "program ~ age")
-p2 = s2["ps"].to_numpy()
-w2 = np.where(a == 1, a.mean() / p2, (1 - a.mean()) / (1 - p2))
-print(round(weighted_diff(w2), 3), round(max(abs(smd(s2, c, w2)) for c in cov), 3))
+ex(12, "Bootstrap", "Bootstrap", '''
+# 1. ⟦Bootstrap standard error|Erro padrão do bootstrap⟧
+print(round(np.std(boot, ddof=1), 4), round(np.mean(boot), 4))
 ''')
-ex(13, "Doubly robust estimator", "Estimador duplamente robusto", '''
-# 1. ⟦AIPW and its bootstrap|AIPW e seu bootstrap⟧
-print(round(aipw, 3), round(np.std(boot_aipw, ddof=1), 3), np.round(np.percentile(boot_aipw, [2.5, 97.5]), 3))
+ex(13, "Domains by region, education and wealth", "Domínios por região, escolaridade e riqueza", '''
+# 1. ⟦Estimates of the region domains (cell of Section 14.8)|Estimativas dos domínios de região (célula da Seção 14.8)⟧
+for lev in range(1, 6):
+    ind = (r["stratum"] == lev).astype(float)
+    e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
+    print(lev, round(e, 3), round(np.sqrt(v), 3), round(truth.loc[str(lev), "coverage"], 3))
 ''')
-ex(14, "Restricted analysis and effect by baseline", "Análise restrita e efeito por valor basal", '''
-# 1. ⟦Restricted effect and truth in the subset|Efeito restrito e verdade no subconjunto⟧
-print(len(sub), round(est_sub, 3), round(effect[d["hba1c0"] <= 11].mean(), 3))
-for lo_, hi_ in [(0, 8), (8, 9.5), (9.5, 20)]:
-    m = ((d["hba1c0"] > lo_) & (d["hba1c0"] <= hi_)).to_numpy()
-    print(lo_, hi_, int(m.sum()), round(effect[m].mean(), 3))
+ex(14, "A small domain", "Um domínio pequeno", '''
+# 1. ⟦Whole design, subset and simple formula (cell of Section 14.8)|Desenho inteiro, subconjunto e fórmula simples (célula da Seção 14.8)⟧
+ind = ((r["stratum"] == 5) & (r["urban"] == 0) & (r["mother_edu"] >= 3)).astype(float)
+e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
+sub = r[ind == 1]
+e2, v2, df2 = ratio_se(sub, sub["vaccinated"], pd.Series(1.0, index=sub.index), sub["w_ps"])
+print(len(sub), sub["psu_id"].nunique(), round(e, 3), round(np.sqrt(v), 3), round(np.sqrt(v2), 3))
 ''')
-ex(15, "The difference-in-differences table", "A tabela da diferença em diferenças", '''
-# 1. ⟦Group means, difference-in-differences, and the two wrong comparisons|Médias por grupo, diferença em diferenças e as duas comparações erradas⟧
-print(round(c_before, 3), round(c_after, 3), round(t_before, 3), round(t_after, 3), round(did, 3), round(t_after - t_before, 3), round(t_after - c_after, 3), round(t_before - c_before, 3))
+ex(15, "Weighted logistic regression", "Regressão logística ponderada", '''
+# 1. ⟦Weighted, design standard error, unweighted and population coefficients (cell of Section 14.9)|Coeficientes ponderados, erro padrão do desenho, sem pesos e populacionais (célula da Seção 14.9)⟧
+for i, name in enumerate(fit_w.params.index):
+    print(name, round(fit_w.params.iloc[i], 3), round(ses["weighted"][i], 3), round(fit_u.params.iloc[i], 3), round(ses["unweighted"][i], 3), round(pop[name], 3))
 ''')
-ex(16, "Two-way fixed effects, event study, placebo", "Efeitos fixos bidirecionais, estudo de eventos, placebo", '''
-# 1. ⟦Estimate, joint test, placebo|Estimativa, teste conjunto, placebo⟧
-print(round(b, 3), round(se_b, 3), round(p_joint, 3), np.round(placebo(panel), 3), np.round(pre_slope(panel), 4))
-''')
-ex(17, "The panel with a different pre-trend", "O painel com tendência prévia diferente", '''
-# 1. ⟦Estimate, bias, joint test, placebo in the trend file|Estimativa, viés, teste conjunto, placebo no arquivo com tendência⟧
-print(round(did_t, 3), round(b_t, 3), round(b_t + 0.35, 3), round(p_t, 4), np.round(placebo(panel_trend), 3), np.round(pre_slope(panel_trend), 4))
+ex(16, "Repeated surveys", "Inquéritos repetidos", '''
+# 1. ⟦Bias and coverage of the weighted estimator (cell of Section 14.10)|Viés e cobertura do estimador ponderado (célula da Seção 14.10)⟧
+x = np.array(est_sim["ps"])
+print(round(x.mean() - T, 4), round(hit["ps"] / n_sim, 3))
 ''')
 
 SECTIONS = [
-    ("16.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("16.2", "The crude comparison fails; the propensity score", "A comparação bruta falha; o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
-    ("16.3", "Matching", "Pareamento", "Can the patients be made comparable by matching?", "Os pacientes podem ser tornados comparáveis por pareamento?", "s3"),
-    ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornados comparáveis por ponderação?", "s4"),
-    ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
-    ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
-    ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
-    ("16.9", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("14.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("14.2", "Why a survey is not a simple random sample", "Por que um inquérito não é uma amostra aleatória simples", "What does each sampled child represent?", "O que cada criança amostrada representa?", "s2"),
+    ("14.3", "Weights: design, nonresponse, calibration", "Pesos: desenho, não resposta, calibração", "How are the weights corrected for nonresponse?", "Como os pesos são corrigidos para a não resposta?", "s3"),
+    ("14.4", "Estimating a total, a proportion, and a ratio", "Estimar um total, uma proporção e uma razão", "How are the coverage and the number of vaccinated children estimated?", "Como se estimam a cobertura e o número de crianças vacinadas?", "s4"),
+    ("14.5", "Variance by Taylor linearization", "Variância por linearização de Taylor", "How is the uncertainty computed?", "Como se calcula a incerteza?", "s5"),
+    ("14.6", "Replicate weights", "Pesos replicados", "Is there a way that works for any estimator?", "Há um modo que sirva para qualquer estimador?", "s6"),
+    ("14.7", "The design effect and the effective sample size", "O efeito de desenho e o tamanho efetivo da amostra", "How much did the design cost in precision?", "Quanto o desenho custou em precisão?", "s7"),
+    ("14.8", "Subpopulations (domains)", "Subpopulações (domínios)", "What can be said about a region or a group of children?", "O que se pode dizer de uma região ou de um grupo de crianças?", "s8"),
+    ("14.9", "Regression with survey data", "Regressão com dados de inquérito", "Should the weights be used in a regression?", "Os pesos devem ser usados em uma regressão?", "s9"),
+    ("14.10", "Repeated surveys: bias and coverage", "Inquéritos repetidos: viés e cobertura", "How do the methods perform over many surveys?", "Como os métodos se comportam em muitos inquéritos?", "s10"),
+    ("14.11", "Reporting a survey analysis", "Relatar uma análise de inquérito", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 
@@ -435,7 +435,7 @@ def cells(lang_unused=None):
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
         part_a.append(("code", C[key]))
     exs = []
-    for n_ in range(1, 18):
+    for n_ in range(1, 17):
         t_en, t_pt, code = EX[n_]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((n_, title, code, tex_to_md(items[n_ - 1], LANG)))

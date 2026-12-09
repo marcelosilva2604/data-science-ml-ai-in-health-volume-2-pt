@@ -1,476 +1,369 @@
-"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
-Beginner-friendly Python: print with commas, round(), no f-strings; the imputation, Rubin's rules, predictive mean matching, the simulation and the delta adjustment are written out in loops
-(one small function only, the regression fit that every cell reuses, because the imputation needs it many times).
-The case: annual change in eGFR against log urinary ACR in 1,500 adults with chronic kidney disease, ACR missing in 35%."""
+"""All code cells of the notebook of the longitudinal-data chapter (Volume 2, book chapter 11; folder ch11): one cell each, reasoning as numbered comments, output as plain sentences.
+Beginner-friendly Python: print with commas, round(), no f-strings; helpers only for the MMRM (design rows, covariance matrix, likelihood, fit) because several sections reuse them.
+The case: 420 children with asthma randomized to a school-based program or usual care, FEV1 at nine visits, dropout depending on the last observed FEV1; truth by construction is in generate_data.py."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 13 · Missing Data Done Right: companion notebook
+# Chapter 11 · Longitudinal Data: Repeated Measures, Mixed Models, and Dropout: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, FEV1 (% predicted) in 420 children with asthma randomized to a school-based self-management program or usual care, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
-**Data.** `data/ckd_mar.csv` is the registry (the ACR missing in 525 patients). `data/ckd_complete.csv` is the complete file from which every incomplete copy was made (the **truth known by construction**; a real analyst never has it). The other copies: `ckd_mcar.csv` and `ckd_mnar.csv` (ACR missing by two other mechanisms), `ckd_mnaro.csv` (the annual change missing) and `ckd_mar3.csv` (three incomplete variables). Columns: `patient_id`, `age`, `male`, `diabetes`, `sbp`, `egfr0`, `log_acr`, `slope`.
+**Data.** `data/patients.csv` has `patient_id`, `program`, `age`, `male`, and `atopy`; `data/visits.csv` has one row per attended visit (`patient_id`, `month`, `fev1`, `exacerbation`). `data/unpublished_by_construction.csv` holds the mean FEV1 by arm and visit generated with no missing visits (100,000 children): it exists **by construction**; a real analyst never has it, and it is used here only to compare. `data/sim_*.csv` are the results of 60 repetitions of the trial (`sim_ch11.py`).
 
-**Methods.** The complete-case analysis, mean, regression and stochastic imputation, the missing-indicator method, multiple imputation with proper draws and Rubin's rules, predictive mean matching, the simulation of bias and coverage, chained equations (statsmodels `MICE`), and the delta adjustment are computed with loops and `statsmodels`. Run the cells in order.
+**Methods.** Description of trajectories and missing visits, complete-case, change-score, analysis-of-covariance, and last-value-carried-forward comparisons, three covariance structures, the mixed model for repeated measures (MMRM) by restricted maximum likelihood, a growth-curve mixed model, GEE, a sensitivity analysis for dropout, and a time-varying covariate.
 """) if LANG == "en" else R("""
-# Capítulo 13 · Dados Ausentes do Jeito Certo: caderno complementar
+# Capítulo 11 · Dados Longitudinais: Medidas Repetidas, Modelos Mistos e Perda de Seguimento: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a mudança anual da eGFR contra o log da razão albumina/creatinina urinária (ACR), ausente em 35% de 1.500 pacientes, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, VEF1 (% do previsto) em 420 crianças com asma randomizadas para um programa escolar de autogerenciamento ou cuidado habitual, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
-**Dados.** `data/ckd_mar.csv` é o registro (a ACR ausente em 525 pacientes). `data/ckd_complete.csv` é o arquivo completo de que toda cópia incompleta foi feita (a **verdade conhecida por construção**; um analista real nunca a tem). As outras cópias: `ckd_mcar.csv` e `ckd_mnar.csv` (ACR ausente por outros dois mecanismos), `ckd_mnaro.csv` (a mudança anual ausente) e `ckd_mar3.csv` (três variáveis incompletas). Colunas: `patient_id`, `age`, `male`, `diabetes`, `sbp`, `egfr0`, `log_acr`, `slope`.
+**Dados.** `data/patients.csv` tem `patient_id`, `program`, `age`, `male` e `atopy`; `data/visits.csv` tem uma linha por visita comparecida (`patient_id`, `month`, `fev1`, `exacerbation`). `data/unpublished_by_construction.csv` traz o VEF1 médio por braço e visita gerado sem visitas perdidas (100.000 crianças): existe **por construção**; um analista real nunca o tem, e aqui serve só para comparar. `data/sim_*.csv` são os resultados de 60 repetições do ensaio (`sim_ch11.py`).
 
-**Métodos.** A análise de casos completos, a imputação pela média, por regressão e estocástica, o método do indicador de ausência, a imputação múltipla com sorteios próprios e as regras de Rubin, o pareamento pela média preditiva, a simulação de viés e cobertura, as equações encadeadas (`MICE` do statsmodels) e o ajuste delta são calculados com laços e `statsmodels`. Execute as células em ordem.
+**Métodos.** Descrição de trajetórias e visitas perdidas, comparações de casos completos, de escores de mudança, de análise de covariância e do último valor levado adiante, três estruturas de covariância, o modelo misto para medidas repetidas (MMRM) por máxima verossimilhança restrita, um modelo misto de curva de crescimento, GEE, uma análise de sensibilidade para a perda de seguimento e uma covariável que varia no tempo.
 """)
-FOOT = R("---\n*⟦Synthetic data (seed 13, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of kidney disease.|Dados sintéticos (semente 13, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de doença renal.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 21, `generate_data.py`). Teaching values only; nothing here describes a real trial.|Dados sintéticos (semente 21, `generate_data.py`). Valores de ensino; nada aqui descreve um ensaio real.⟧*")
 
 C = {}
 C["load"] = R('''
-# 1. ⟦Read the registry and the complete file|Leia o registro e o arquivo completo⟧
+# 1. ⟦Read the data and define the helpers of the mixed model for repeated measures (MMRM)|Leia os dados e defina os auxiliares do modelo misto para medidas repetidas (MMRM)⟧
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-from scipy import stats
-from statsmodels.imputation import mice
+from scipy import stats, optimize
 
-mar = pd.read_csv("data/ckd_mar.csv")
-comp = pd.read_csv("data/ckd_complete.csv")
-mcar = pd.read_csv("data/ckd_mcar.csv")
-mnar = pd.read_csv("data/ckd_mnar.csv")
-mnaro = pd.read_csv("data/ckd_mnaro.csv")
-mar3 = pd.read_csv("data/ckd_mar3.csv")
-n = len(comp)
-ana = ["log_acr", "age", "diabetes", "sbp", "egfr0"]
-imp_vars = ["age", "male", "diabetes", "sbp", "egfr0", "slope"]
+p = pd.read_csv("data/patients.csv")
+v = pd.read_csv("data/visits.csv").merge(p, on="patient_id")
+truth = pd.read_csv("data/unpublished_by_construction.csv")
+v["j"] = (v["month"] // 3).astype(int)
+v["age9"] = v["age"] - 9
+p["age9"] = p["age"] - 9
+J = 9
+n = len(p)
+COVS = ["age9", "male", "atopy"]
 
-def fit_ols(data, cols):
-    # least squares: coefficients, their covariance matrix and the residual variance
-    X = np.column_stack([np.ones(len(data))] + [data[c].to_numpy().astype(float) for c in cols])
-    y = data["slope"].to_numpy()
-    XtXi = np.linalg.inv(X.T @ X)
-    b = XtXi @ X.T @ y
-    resid = y - X @ b
-    s2 = (resid @ resid) / (len(y) - X.shape[1])
-    return b, s2 * XtXi
+def design_rows(g, tv=()):
+    # one mean per visit (9), a program effect at each follow-up visit (8), the covariates, optional time-varying covariates
+    X = np.zeros((len(g), J + (J - 1) + len(COVS) + len(tv)))
+    for r, (jj, a) in enumerate(zip(g["j"].to_numpy(), g["program"].to_numpy())):
+        X[r, jj] = 1
+        if jj > 0:
+            X[r, J + jj - 1] = a
+    for k, c in enumerate(COVS + list(tv)):
+        X[:, J + J - 1 + k] = g[c].to_numpy()
+    return X
 
-# 2. ⟦Describe the registry|Descreva o registro⟧
-print("⟦Patients:|Pacientes:⟧", n, "; ⟦age mean, sd:|idade média, dp:⟧", round(comp["age"].mean(), 1), round(comp["age"].std(), 1), "; ⟦men:|homens:⟧", round(100 * comp["male"].mean(), 1), "% ; ⟦diabetes:|diabetes:⟧", round(100 * comp["diabetes"].mean(), 1), "%")
-print("⟦log ACR mean, sd:|log ACR média, dp:⟧", round(comp["log_acr"].mean(), 2), round(comp["log_acr"].std(), 2), ", ⟦median ACR:|ACR mediana:⟧", round(np.exp(comp["log_acr"].median())), "mg/g ; ⟦annual change mean, sd:|mudança anual média, dp:⟧", round(comp["slope"].mean(), 2), round(comp["slope"].std(), 2))
-print("⟦ACR missing in the registry:|ACR ausente no registro:⟧", int(mar["log_acr"].isna().sum()), "(", round(100 * mar["log_acr"].isna().mean(), 1), "%)")
-b_truth, V_truth = fit_ols(comp, ana)
-print("⟦complete data (truth by construction): log ACR coefficient, se, interval:|dados completos (verdade por construção): coeficiente do log ACR, erro padrão, intervalo:⟧", round(b_truth[1], 3), round(np.sqrt(V_truth[1, 1]), 3), round(b_truth[1] - 1.96 * np.sqrt(V_truth[1, 1]), 3), round(b_truth[1] + 1.96 * np.sqrt(V_truth[1, 1]), 3))
+def sigma_matrix(theta, kind):
+    # covariance of the nine visits: compound symmetry (cs), AR(1) (ar1), or unstructured (un, Cholesky factor)
+    if kind == "cs":
+        return np.exp(theta[1]) * np.ones((J, J)) + np.exp(theta[0]) * np.eye(J)
+    if kind == "ar1":
+        idx = np.arange(J)
+        return np.exp(theta[0]) * np.tanh(theta[1]) ** np.abs(idx[:, None] - idx[None, :])
+    L = np.zeros((J, J))
+    L[np.tril_indices(J)] = theta
+    L[np.diag_indices(J)] = np.exp(np.diag(L))
+    return L @ L.T
+
+def start_values(kind):
+    if kind == "cs":
+        return np.log([40.0, 60.0])
+    if kind == "ar1":
+        return np.array([np.log(100.0), np.arctanh(0.7)])
+    L = np.zeros((J, J))
+    L[np.diag_indices(J)] = np.log(10.0)
+    return L[np.tril_indices(J)]
+
+def gls(subjects, S):
+    # generalized least squares for the means and the restricted log-likelihood, given the covariance S
+    p_ = subjects[0][1].shape[1]
+    A = np.zeros((p_, p_))
+    b = np.zeros(p_)
+    logdet = 0.0
+    for j, X, y in subjects:
+        Sj = S[np.ix_(j, j)]
+        Si = np.linalg.inv(Sj)
+        A = A + X.T @ Si @ X
+        b = b + X.T @ Si @ y
+        logdet = logdet + np.linalg.slogdet(Sj)[1]
+    beta = np.linalg.solve(A, b)
+    q = 0.0
+    for j, X, y in subjects:
+        r = y - X @ beta
+        q = q + r @ np.linalg.solve(S[np.ix_(j, j)], r)
+    return beta, A, -0.5 * (logdet + q + np.linalg.slogdet(A)[1])
+
+def fit_mmrm(kind, tv=()):
+    subjects = []
+    for pid, g in v.sort_values(["patient_id", "j"]).groupby("patient_id"):
+        subjects.append((g["j"].to_numpy(), design_rows(g, tv), g["fev1"].to_numpy()))
+    f = lambda th: -gls(subjects, sigma_matrix(th, kind))[2]
+    t0 = start_values(kind)
+    if kind == "un":
+        tl = np.tril_indices(J)
+        bounds = [(0.0, 5.0) if i == j else (-40.0, 40.0) for i, j in zip(tl[0], tl[1])]
+    else:
+        bounds = [(-10.0, 10.0)] * len(t0)
+    res = optimize.minimize(f, t0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 400})
+    for it in range(4):
+        # restart from the solution until the restricted log-likelihood stops changing (L-BFGS-B can stop early)
+        res2 = optimize.minimize(f, res.x, method="L-BFGS-B", bounds=bounds, options={"maxiter": 1000, "ftol": 1e-13, "gtol": 1e-7})
+        done = abs(res2.fun - res.fun) < 1e-3
+        res = res2
+        if done:
+            break
+    S = sigma_matrix(res.x, kind)
+    beta, A, ll = gls(subjects, S)
+    return beta, np.linalg.inv(A), S, ll
+
+# 2. ⟦Describe the files|Descreva os arquivos⟧
+print("⟦children, scheduled visits, attended visits:|crianças, visitas programadas, visitas comparecidas:⟧", n, n * J, len(v))
+per = v.groupby("patient_id").size()
+print("⟦children with all nine visits; observed at month 24:|crianças com as nove visitas; observadas no mês 24:⟧", int((per == J).sum()), int((v["month"] == 24).sum()))
+print("⟦follow-up visits with an exacerbation:|visitas de seguimento com exacerbação:⟧", int(v["exacerbation"].sum()), "⟦of|de⟧", int((v["month"] > 0).sum()))
+''')
+C["s2"] = R('''
+# 1. ⟦Children observed at each visit, and mean and standard deviation of FEV1, by arm|Crianças observadas em cada visita, e média e desvio padrão do VEF1, por braço⟧
+print(v.groupby(["program", "month"])["fev1"].agg(["count", "mean", "std"]).round(2).to_string())
+print("⟦truth by construction (mean FEV1 by arm and visit):|verdade por construção (VEF1 médio por braço e visita):⟧")
+print(truth.pivot(index="month", columns="program", values="true_mean_fev1").round(2).T.to_string())
+
+# 2. ⟦Who is observed at month 24: baseline FEV1 of the children observed and not observed|Quem é observado no mês 24: VEF1 basal das crianças observadas e não observadas⟧
+w = v.pivot(index="patient_id", columns="month", values="fev1").join(p.set_index("patient_id")[["program", "age9", "male", "atopy"]])
+w["obs24"] = w[24].notna()
+print("⟦baseline FEV1 of the children observed and not observed at month 24:|VEF1 basal das crianças observadas e não observadas no mês 24:⟧", round(w[w["obs24"]][0].mean(), 1), round(w[~w["obs24"]][0].mean(), 1))
+print("⟦by arm (observed, not observed):|por braço (observadas, não observadas):⟧", w.groupby(["program", "obs24"])[0].mean().round(1).to_dict())
+print("⟦observed at month 24 by arm:|observadas no mês 24 por braço:⟧", w.groupby("program")["obs24"].sum().to_dict())
+
+# 3. ⟦Logistic regression for dropping out after an attended visit|Regressão logística para a perda de seguimento depois de uma visita comparecida⟧
+rows = []
+for pid, g in v.sort_values("j").groupby("patient_id"):
+    last = g["j"].max()
+    for r_ in g.itertuples():
+        if r_.j < 8:
+            rows.append((r_.program, r_.fev1, int(r_.j == last)))
+dm = pd.DataFrame(rows, columns=["program", "fev1", "drop"])
+dm["lowfev"] = (84 - dm["fev1"]) / 5
+lg = sm.Logit(dm["drop"], sm.add_constant(dm[["lowfev", "program"]])).fit(disp=0)
+ci = np.exp(lg.conf_int())
+print("⟦visits at risk, children dropping out; odds ratio per 5 points lower FEV1 and interval; odds ratio of the program and interval:|visitas em risco, crianças que saíram; razão de chances por 5 pontos a menos de VEF1 e intervalo; razão de chances do programa e intervalo:⟧", len(dm), int(dm["drop"].sum()), round(np.exp(lg.params["lowfev"]), 2), np.round(ci.loc["lowfev"].values, 2).tolist(), round(np.exp(lg.params["program"]), 2), np.round(ci.loc["program"].values, 2).tolist())
 ''')
 C["s3"] = R('''
-# 1. ⟦Patients with and without a missing ACR: means of the always-recorded variables|Pacientes com e sem ACR ausente: médias das variáveis sempre registradas⟧
-mar["miss"] = mar["log_acr"].isna().astype(int)
-for col in ["age", "male", "diabetes", "sbp", "egfr0", "slope"]:
-    a = mar[mar["miss"] == 0][col]
-    b = mar[mar["miss"] == 1][col]
-    print(col, ": ⟦observed|observada⟧", round(a.mean(), 2), ", ⟦missing|ausente⟧", round(b.mean(), 2), ", ⟦difference|diferença⟧", round(b.mean() - a.mean(), 2), ", p =", round(stats.ttest_ind(b, a, equal_var=False).pvalue, 4))
+# 1. ⟦Complete-case comparison at month 24|Comparação de casos completos no mês 24⟧
+c24 = w[w["obs24"]]
+d = c24.groupby("program")[24].mean()
+se = np.sqrt(c24[c24["program"] == 1][24].var() / (c24["program"] == 1).sum() + c24[c24["program"] == 0][24].var() / (c24["program"] == 0).sum())
+print("⟦children observed by arm; means; difference; 95% interval:|crianças observadas por braço; médias; diferença; intervalo de 95%:⟧", c24.groupby("program").size().to_dict(), d.round(2).to_dict(), round(d[1] - d[0], 2), round(d[1] - d[0] - 1.96 * se, 2), round(d[1] - d[0] + 1.96 * se, 2))
 
-# 2. ⟦Logistic model of the missingness and its C statistic|Modelo logístico da ausência e sua estatística C⟧
-miss_model = smf.logit("miss ~ age + diabetes + egfr0 + slope + sbp + male", mar).fit(disp=0)
-print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict())
-print("⟦p values:|valores p:⟧", np.round(miss_model.pvalues.drop("Intercept"), 4).to_dict())
-pred = miss_model.predict(mar).to_numpy()
-miss_vals = mar["miss"].to_numpy()
-pos = pred[miss_vals == 1]
-neg = pred[miss_vals == 0]
-c_stat = (np.sum(pos[:, None] > neg[None, :]) + 0.5 * np.sum(pos[:, None] == neg[None, :])) / (len(pos) * len(neg))
-print("C =", round(c_stat, 3))
-print("⟦share missing by tertile of the annual change:|proporção ausente por tercil da mudança anual:⟧", np.round(mar.groupby(pd.qcut(mar["slope"], 3))["miss"].mean().to_numpy(), 3))
+# 2. ⟦Change from baseline and analysis of covariance, among the same children|Mudança desde o basal e análise de covariância, nas mesmas crianças⟧
+chg = (c24[24] - c24[0]).groupby(c24["program"]).mean()
+print("⟦change from baseline to month 24, difference between arms:|mudança do basal ao mês 24, diferença entre braços:⟧", round(chg[1] - chg[0], 2))
+dd = c24.rename(columns={0: "base", 24: "y24"})
+ancova = smf.ols("y24 ~ base + program + age9 + male + atopy", data=dd).fit()
+print("⟦analysis of covariance: program effect, interval, children:|análise de covariância: efeito do programa, intervalo, crianças:⟧", round(ancova.params["program"], 2), np.round(ancova.conf_int().loc["program"].values, 2).tolist(), int(ancova.nobs))
 
-# 3. ⟦Patterns of missingness in the file with three incomplete variables|Padrões de ausência no arquivo com três variáveis incompletas⟧
-three = mar3[["log_acr", "sbp", "egfr0"]]
-print("⟦percent missing:|porcentagem ausente:⟧", np.round(100 * three.isna().mean().to_numpy(), 1), ", ⟦complete cases:|casos completos:⟧", int(three.notna().all(axis=1).sum()), "(", round(100 * three.notna().all(axis=1).mean(), 1), "%)")
-print(three.isna().value_counts().to_dict())
+# 3. ⟦Last observation carried forward, and the value by construction|Último valor observado levado adiante, e o valor por construção⟧
+locf = w[list(range(0, 25, 3))].ffill(axis=1)[24].groupby(w["program"]).mean()
+print("⟦last value carried forward: means and difference:|último valor levado adiante: médias e diferença:⟧", locf.round(2).to_dict(), round(locf[1] - locf[0], 2))
+t = truth.pivot(index="month", columns="program", values="true_mean_fev1")
+print("⟦difference by construction at month 24:|diferença por construção no mês 24:⟧", round(t[1].iloc[-1] - t[0].iloc[-1], 2))
 ''')
 C["s4"] = R('''
-# 1. ⟦Complete-case analysis in the three files with the ACR missing|Análise de casos completos nos três arquivos com a ACR ausente⟧
-for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
-    cc = data.dropna(subset=["log_acr"])
-    b_cc, V_cc = fit_ols(cc, ana)
-    print(name, ": n =", len(cc), ", ⟦log ACR coefficient, se, interval:|coeficiente do log ACR, erro padrão, intervalo:⟧", round(b_cc[1], 3), round(np.sqrt(V_cc[1, 1]), 3), round(b_cc[1] - 1.96 * np.sqrt(V_cc[1, 1]), 3), round(b_cc[1] + 1.96 * np.sqrt(V_cc[1, 1]), 3))
-cc_mar = mar.dropna(subset=["log_acr"])
-print("⟦complete cases of the registry: mean annual change, mean log ACR, diabetes (all patients):|casos completos do registro: mudança anual média, log ACR médio, diabetes (todos os pacientes):⟧", round(cc_mar["slope"].mean(), 3), round(cc_mar["log_acr"].mean(), 3), round(cc_mar["diabetes"].mean(), 3), "(", round(comp["slope"].mean(), 3), round(comp["log_acr"].mean(), 3), round(comp["diabetes"].mean(), 3), ")")
+# 1. ⟦MMRM with three covariance structures (the unstructured fit takes about a minute)|MMRM com três estruturas de covariância (o ajuste não estruturado leva cerca de um minuto)⟧
+fits = {}
+for kind, npar in [("cs", 2), ("ar1", 2), ("un", 45)]:
+    beta, cov, S, ll = fit_mmrm(kind)
+    fits[kind] = (beta, cov, S, ll)
+    print("⟦structure, covariance parameters, REML log-likelihood, AIC, BIC, effect at month 24, standard error:|estrutura, parâmetros de covariância, log-verossimilhança REML, AIC, BIC, efeito no mês 24, erro padrão:⟧", kind, npar, round(ll, 1), round(-2 * ll + 2 * npar, 1), round(-2 * ll + np.log(n) * npar, 1), round(beta[J + 7], 2), round(np.sqrt(cov[J + 7, J + 7]), 2))
+
+# 2. ⟦Correlations of the unstructured fit|Correlações do ajuste não estruturado⟧
+S = fits["un"][2]
+sd = np.sqrt(np.diag(S))
+Rm = S / np.outer(sd, sd)
+print("⟦standard deviations by visit:|desvios padrão por visita:⟧", np.round(sd, 1).tolist())
+print("⟦correlations between consecutive visits; first to last; mean of all correlations:|correlações entre visitas consecutivas; primeira à última; média de todas as correlações:⟧", np.round([Rm[i, i + 1] for i in range(J - 1)], 2).tolist(), round(Rm[0, 8], 2), round(Rm[np.triu_indices(J, 1)].mean(), 3))
+print("⟦AR(1) correlation and compound symmetry correlation:|correlação AR(1) e correlação de simetria composta:⟧", round(fits["ar1"][2][0, 1] / fits["ar1"][2][0, 0], 3), round(fits["cs"][2][0, 1] / fits["cs"][2][0, 0], 3))
 ''')
 C["s5"] = R('''
-# 1. ⟦Mean imputation|Imputação pela média⟧
-observed = mar["log_acr"].notna().to_numpy()
-mean_imp = mar.copy()
-mean_imp.loc[~observed, "log_acr"] = mar["log_acr"].mean()
-b_m, V_m = fit_ols(mean_imp, ana)
-print("⟦mean imputation: coefficient, se:|imputação pela média: coeficiente, erro padrão:⟧", round(b_m[1], 3), round(np.sqrt(V_m[1, 1]), 3), ", ⟦variance of log ACR: imputed, observed, complete:|variância do log ACR: imputada, observada, completa:⟧", round(mean_imp["log_acr"].var(), 3), round(mar["log_acr"].var(), 3), round(comp["log_acr"].var(), 3))
-
-# 2. ⟦Regression imputation (with the outcome in the imputation model) and stochastic regression imputation|Imputação por regressão (com o desfecho no modelo de imputação) e imputação estocástica por regressão⟧
-Xi = np.column_stack([np.ones(n)] + [mar[c].to_numpy().astype(float) for c in imp_vars])
-yi = mar["log_acr"].to_numpy()
-XtXi = np.linalg.inv(Xi[observed].T @ Xi[observed])
-b_imp = XtXi @ Xi[observed].T @ yi[observed]
-res_imp = yi[observed] - Xi[observed] @ b_imp
-s2_imp = (res_imp @ res_imp) / (observed.sum() - Xi.shape[1])
-reg_imp = mar.copy()
-reg_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp
-b_r, V_r = fit_ols(reg_imp, ana)
-print("⟦regression imputation: coefficient, se, variance, R2 of the imputation model:|imputação por regressão: coeficiente, erro padrão, variância, R2 do modelo de imputação:⟧", round(b_r[1], 3), round(np.sqrt(V_r[1, 1]), 3), round(reg_imp["log_acr"].var(), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3))
-rng = np.random.default_rng(5)
-sto_imp = mar.copy()
-sto_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp + rng.normal(0, np.sqrt(s2_imp), (~observed).sum())
-b_s, V_s = fit_ols(sto_imp, ana)
-print("⟦stochastic imputation, one set: coefficient, se, variance:|imputação estocástica, um conjunto: coeficiente, erro padrão, variância:⟧", round(b_s[1], 3), round(np.sqrt(V_s[1, 1]), 3), round(sto_imp["log_acr"].var(), 3))
-
-# 3. ⟦Missing-indicator method; and regression imputation without the outcome|Método do indicador de ausência; e imputação por regressão sem o desfecho⟧
-ind = mean_imp.copy()
-ind["miss"] = (~observed).astype(int)
-b_i, V_i = fit_ols(ind, ana + ["miss"])
-print("⟦indicator method: log ACR coefficient, se, indicator:|método do indicador: coeficiente do log ACR, erro padrão, indicador:⟧", round(b_i[1], 3), round(np.sqrt(V_i[1, 1]), 3), round(b_i[-1], 3))
-Xn = Xi[:, :-1]
-b_n = np.linalg.inv(Xn[observed].T @ Xn[observed]) @ Xn[observed].T @ yi[observed]
-no_out = mar.copy()
-no_out.loc[~observed, "log_acr"] = Xn[~observed] @ b_n
-b_no, V_no = fit_ols(no_out, ana)
-print("⟦regression imputation without the outcome:|imputação por regressão sem o desfecho:⟧", round(b_no[1], 3), round(np.sqrt(V_no[1, 1]), 3))
+# 1. ⟦Program effect at each follow-up visit, unstructured covariance|Efeito do programa em cada visita de seguimento, covariância não estruturada⟧
+beta, cov = fits["un"][0], fits["un"][1]
+se = np.sqrt(np.diag(cov))
+print("⟦effects at months 3 to 24:|efeitos nos meses 3 a 24:⟧", np.round(beta[J:J + 8], 2).tolist())
+print("⟦standard errors:|erros padrão:⟧", np.round(se[J:J + 8], 2).tolist())
+print("⟦effect at month 24 and 95% interval:|efeito no mês 24 e intervalo de 95%:⟧", round(beta[J + 7], 2), round(beta[J + 7] - 1.96 * se[J + 7], 2), round(beta[J + 7] + 1.96 * se[J + 7], 2))
+print("⟦covariates (age, male, atopy) and standard errors:|covariáveis (idade, sexo masculino, atopia) e erros padrão:⟧", np.round(beta[J + 8:], 3).tolist(), np.round(se[J + 8:], 3).tolist())
 ''')
 C["s6"] = R('''
-# 1. ⟦One proper imputation, repeated m = 20 times: draw sigma2 and beta from their posterior, then impute|Uma imputação própria, repetida m = 20 vezes: sorteie sigma2 e beta de sua posterior e depois impute⟧
-rng = np.random.default_rng(6)
-n1 = observed.sum()
-p_imp = Xi.shape[1]
-estimates = []
-variances = []
-imputed_means = []
-for j in range(20):
-    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
-    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
-    completed = mar.copy()
-    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
-    imputed_means.append(completed["log_acr"][~observed].mean())
-    b_j, V_j = fit_ols(completed, ana)
-    estimates.append(b_j[1])
-    variances.append(V_j[1, 1])
+# 1. ⟦Growth-curve model with a random intercept and slope|Modelo de curva de crescimento com intercepto e inclinação aleatórios⟧
+mm = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"], re_formula="~month").fit(reml=True, method="powell")
+print("⟦fixed effects:|efeitos fixos:⟧", mm.fe_params.round(4).to_dict())
+print("⟦standard errors of the slope difference and of the baseline difference:|erros padrão da diferença de inclinação e da diferença basal:⟧", round(mm.bse["month:program"], 4), round(mm.bse["program"], 3))
+L = np.zeros(len(mm.fe_params))
+idx = list(mm.fe_params.index)
+L[idx.index("month:program")] = 24
+L[idx.index("program")] = 1
+est = L @ mm.fe_params.values
+se_ = np.sqrt(L @ mm.cov_params().values[:len(L), :len(L)] @ L)
+print("⟦effect at month 24, standard error, interval:|efeito no mês 24, erro padrão, intervalo:⟧", round(est, 2), round(se_, 2), round(est - 1.96 * se_, 2), round(est + 1.96 * se_, 2))
+print("⟦random-effects covariance (intercept, slope), correlation, residual variance:|covariância dos efeitos aleatórios (intercepto, inclinação), correlação, variância residual:⟧", np.round(mm.cov_re.values, 3).tolist(), round(mm.cov_re.values[0, 1] / np.sqrt(mm.cov_re.values[0, 0] * mm.cov_re.values[1, 1]), 3), round(mm.scale, 2))
 
-# 2. ⟦Rubin's rules|Regras de Rubin⟧
-estimates = np.array(estimates)
-variances = np.array(variances)
-m = len(estimates)
-q_bar = estimates.mean()
-u_bar = variances.mean()
-b_between = estimates.var(ddof=1)
-t_total = u_bar + (1 + 1 / m) * b_between
-r_rel = (1 + 1 / m) * b_between / u_bar
-df_rubin = (m - 1) * (1 + 1 / r_rel) ** 2
-fmi = (r_rel + 2 / (df_rubin + 3)) / (r_rel + 1)
-half = stats.t.ppf(0.975, df_rubin) * np.sqrt(t_total)
-print("m =", m, ": Qbar =", round(q_bar, 3), ", Ubar =", round(u_bar, 5), ", B =", round(b_between, 5), ", T =", round(t_total, 5), ", se =", round(np.sqrt(t_total), 3), ", df =", round(df_rubin, 1), ", FMI =", round(fmi, 3), ", ⟦interval:|intervalo:⟧", round(q_bar - half, 3), round(q_bar + half, 3))
-print("⟦relative increase in variance:|aumento relativo da variância:⟧", round(r_rel, 3), ", ⟦mean of imputed values:|média dos valores imputados:⟧", round(np.mean(imputed_means), 2), ", ⟦hidden true mean (known by construction):|média verdadeira oculta (conhecida por construção):⟧", round(comp["log_acr"][~observed].mean(), 2), ", ⟦observed mean:|média observada:⟧", round(mar["log_acr"].mean(), 2))
+# 2. ⟦Random intercept only: standard error of the slope difference|Só intercepto aleatório: erro padrão da diferença de inclinação⟧
+mi = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"]).fit(reml=True)
+print("⟦slope difference times 24 and its standard error, random intercept only:|diferença de inclinação vezes 24 e seu erro padrão, só intercepto aleatório:⟧", round(24 * mi.params["month:program"], 2), round(mi.bse["month:program"], 4))
 
-# 3. ⟦Pitfall: leave the outcome out of the imputation model, and impute without drawing the parameters|Armadilha: deixar o desfecho fora do modelo de imputação, e imputar sem sortear os parâmetros⟧
-rng = np.random.default_rng(6)
-est_no = []
-var_no = []
-s2n = np.sum((yi[observed] - Xn[observed] @ b_n) ** 2) / (n1 - Xn.shape[1])
-XtXi_n = np.linalg.inv(Xn[observed].T @ Xn[observed])
-for j in range(20):
-    s2n_draw = s2n * (n1 - Xn.shape[1]) / rng.chisquare(n1 - Xn.shape[1])
-    bn_draw = rng.multivariate_normal(b_n, XtXi_n * s2n_draw)
-    comp_b = mar.copy()
-    comp_b.loc[~observed, "log_acr"] = Xn[~observed] @ bn_draw + rng.normal(0, np.sqrt(s2n_draw), (~observed).sum())
-    b_b, V_b = fit_ols(comp_b, ana)
-    est_no.append(b_b[1])
-    var_no.append(V_b[1, 1])
-print("⟦without the outcome in the imputation model: Qbar, se:|sem o desfecho no modelo de imputação: Qbar, erro padrão:⟧", round(np.mean(est_no), 3), round(np.sqrt(np.mean(var_no) + 1.05 * np.var(est_no, ddof=1)), 3))
-rng = np.random.default_rng(6)
-est_imp2 = []
-var_imp2 = []
-for j in range(20):
-    completed = mar.copy()
-    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp + rng.normal(0, np.sqrt(s2_imp), (~observed).sum())
-    b_a, V_a = fit_ols(completed, ana)
-    est_imp2.append(b_a[1])
-    var_imp2.append(V_a[1, 1])
-print("⟦improper (no parameter draws): Qbar, se, B:|imprópria (sem sorteio de parâmetros): Qbar, erro padrão, B:⟧", round(np.mean(est_imp2), 3), round(np.sqrt(np.mean(var_imp2) + 1.05 * np.var(est_imp2, ddof=1)), 3), round(np.var(est_imp2, ddof=1), 5))
+# 3. ⟦Child-by-child slopes against the predicted random slopes|Inclinações criança a criança contra as inclinações aleatórias previstas⟧
+ols = []
+for pid, g in v.groupby("patient_id"):
+    if len(g) >= 4:
+        ols.append((pid, np.polyfit(g["month"], g["fev1"], 1)[0]))
+ols = pd.DataFrame(ols, columns=["id", "slope"])
+blup = pd.Series({k: val.iloc[1] for k, val in mm.random_effects.items()})
+print("⟦children with 4 or more visits; sd of least-squares slopes; sd of predicted slopes; sd implied by the model:|crianças com 4 ou mais visitas; dp das inclinações de mínimos quadrados; dp das inclinações previstas; dp implícito no modelo:⟧", len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3), round(np.sqrt(mm.cov_re.values[1, 1]), 3))
 ''')
 C["s7"] = R('''
-# 1. ⟦Pooling with 3, 5 and 100 imputations, and the relative efficiency|Combinação com 3, 5 e 100 imputações, e a eficiência relativa⟧
-for m_new in [3, 5, 100]:
-    rng = np.random.default_rng(6)
-    est_m = []
-    var_m = []
-    for j in range(m_new):
-        s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
-        b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
-        completed = mar.copy()
-        completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
-        b_j, V_j = fit_ols(completed, ana)
-        est_m.append(b_j[1])
-        var_m.append(V_j[1, 1])
-    u_m = np.mean(var_m)
-    b_m_between = np.var(est_m, ddof=1)
-    t_m = u_m + (1 + 1 / m_new) * b_m_between
-    r_m = (1 + 1 / m_new) * b_m_between / u_m
-    df_m = (m_new - 1) * (1 + 1 / r_m) ** 2
-    fmi_m = (r_m + 2 / (df_m + 3)) / (r_m + 1)
-    print("m =", m_new, ": Qbar =", round(np.mean(est_m), 3), ", se =", round(np.sqrt(t_m), 3), ", df =", round(df_m, 1), ", FMI =", round(fmi_m, 3))
-for m_new in [5, 20, 100]:
-    print("m =", m_new, ": ⟦efficiency (1 + FMI/m)^-1 with FMI 0.456:|eficiência (1 + FMI/m)^-1 com FMI 0,456:⟧", round(1 / (1 + 0.456 / m_new), 4))
+# 1. ⟦GEE with independence and exchangeable working matrices: effect at month 24|GEE com matrizes de trabalho de independência e permutável: efeito no mês 24⟧
+for name, cs in [("independence", sm.cov_struct.Independence()), ("exchangeable", sm.cov_struct.Exchangeable())]:
+    g = smf.gee("fev1 ~ month * program + age9 + male + atopy", groups="patient_id", data=v, cov_struct=cs).fit()
+    L = np.zeros(len(g.params))
+    L[list(g.params.index).index("month:program")] = 24
+    L[list(g.params.index).index("program")] = 1
+    print("⟦working matrix, effect at month 24, robust standard error:|matriz de trabalho, efeito no mês 24, erro padrão robusto:⟧", name, round(L @ g.params.values, 2), round(np.sqrt(L @ g.cov_params().values @ L), 2))
+print("⟦random-slope mixed model for comparison:|modelo misto de inclinação aleatória para comparação:⟧", round(est, 2), round(se_, 2))
 ''')
 C["s8"] = R('''
-# 1. ⟦Simulation: 200 registries (the chapter used 1,000) under the four mechanisms; complete cases, mean imputation, multiple imputation (m = 10)|Simulação: 200 registros (o capítulo usou 1.000) sob os quatro mecanismos; casos completos, imputação pela média, imputação múltipla (m = 10)⟧
-import generate_data as gen
-rng = np.random.default_rng(7)
-results = {}
-for mech in ["mcar", "mar", "mnar", "mnaro"]:
-    results[mech] = {"cc": [], "mean": [], "mi": []}
-for rep in range(200):
-    complete_data = gen.complete(rng)
-    for mech in ["mcar", "mar", "mnar", "mnaro"]:
-        if mech == "mnaro":
-            data = gen.impose_outcome(complete_data, rng)
-            target = "slope"
-            preds = ["age", "male", "diabetes", "sbp", "egfr0", "log_acr"]
+# 1. ⟦Replace each missing month-24 value by the prediction of the unstructured model, then shift it|Substitua cada valor perdido do mês 24 pela previsão do modelo não estruturado e depois desloque-o⟧
+beta, S = fits["un"][0], fits["un"][2]
+def completed24(delta1=0.0, delta0=0.0):
+    out = []
+    for pid, g in v.groupby("patient_id"):
+        g = g.sort_values("j")
+        arm = g["program"].iloc[0]
+        j = g["j"].to_numpy()
+        yy = g["fev1"].to_numpy()
+        if 8 in j:
+            out.append((arm, float(yy[list(j).index(8)])))
         else:
-            data = gen.impose(complete_data, mech, rng)
-            target = "log_acr"
-            preds = imp_vars
-        obs = data[target].notna().to_numpy()
-        # complete cases
-        cc = data[obs]
-        b_cc, V_cc = fit_ols(cc, ana)
-        results[mech]["cc"].append((b_cc[1], np.sqrt(V_cc[1, 1])))
-        # mean imputation
-        filled = data.copy()
-        filled.loc[~obs, target] = data[target].mean()
-        b_mm, V_mm = fit_ols(filled, ana)
-        results[mech]["mean"].append((b_mm[1], np.sqrt(V_mm[1, 1])))
-        # multiple imputation with proper draws, m = 10
-        Xd = np.column_stack([np.ones(len(data))] + [data[c].to_numpy().astype(float) for c in preds])
-        yd = data[target].to_numpy()
-        XtXi_d = np.linalg.inv(Xd[obs].T @ Xd[obs])
-        b_d = XtXi_d @ Xd[obs].T @ yd[obs]
-        s2_d = np.sum((yd[obs] - Xd[obs] @ b_d) ** 2) / (obs.sum() - Xd.shape[1])
-        est_d = []
-        var_d = []
-        for j in range(10):
-            s2_draw = s2_d * (obs.sum() - Xd.shape[1]) / rng.chisquare(obs.sum() - Xd.shape[1])
-            b_draw = rng.multivariate_normal(b_d, XtXi_d * s2_draw)
-            completed = data.copy()
-            completed.loc[~obs, target] = Xd[~obs] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs).sum())
-            b_j, V_j = fit_ols(completed, ana)
-            est_d.append(b_j[1])
-            var_d.append(V_j[1, 1])
-        t_d = np.mean(var_d) + 1.1 * np.var(est_d, ddof=1)
-        results[mech]["mi"].append((np.mean(est_d), np.sqrt(t_d)))
-for mech in ["mcar", "mar", "mnar", "mnaro"]:
-    for method in ["cc", "mean", "mi"]:
-        arr = np.array(results[mech][method])
-        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1])  # normal interval; the book's table uses t for multiple imputation
-        print(mech, method, ": ⟦mean estimate:|estimativa média:⟧", round(arr[:, 0].mean(), 3), ", ⟦bias:|viés:⟧", round(arr[:, 0].mean() + 0.60, 3), ", ⟦coverage:|cobertura:⟧", round(coverage, 3))
+            mu = design_rows(g) @ beta
+            row = g.iloc[[0]].copy()
+            row["j"] = 8
+            xm = design_rows(row)[0] @ beta
+            cond = xm + S[8, j] @ np.linalg.solve(S[np.ix_(j, j)], yy - mu)
+            out.append((arm, float(cond + (delta1 if arm == 1 else delta0))))
+    o = pd.DataFrame(out, columns=["arm", "y"])
+    m_ = o.groupby("arm")["y"].mean()
+    return m_[1] - m_[0]
+
+print("⟦difference with the missing values replaced by the model prediction (shift 0):|diferença com os valores perdidos substituídos pela previsão do modelo (deslocamento 0):⟧", round(completed24(), 2))
+print("⟦shift of the program dropouts (-2, -6, -12):|deslocamento dos que saíram do programa (-2, -6, -12):⟧", [round(completed24(d), 2) for d in [-2, -6, -12]])
+print("⟦shift of the usual-care dropouts (+2, +4, +6):|deslocamento dos que saíram do cuidado habitual (+2, +4, +6):⟧", [round(completed24(0, d), 2) for d in [2, 4, 6]])
+tip = optimize.brentq(lambda d: completed24(d), -150, 0)
+print("⟦shift of the program dropouts at which the difference disappears; children not observed at month 24 (usual care, program):|deslocamento dos que saíram do programa em que a diferença desaparece; crianças não observadas no mês 24 (cuidado habitual, programa):⟧", round(tip, 1), int((~w["obs24"] & (w["program"] == 0)).sum()), int((~w["obs24"] & (w["program"] == 1)).sum()))
+
+# 2. ⟦Results of the 60 repetitions of the trial (sim_ch11.py)|Resultados das 60 repetições do ensaio (sim_ch11.py)⟧
+import glob
+sim_all = pd.concat([pd.read_csv(f) for f in glob.glob("data/sim_*.csv")]).reset_index(drop=True)
+sim = sim_all[(sim_all["mmrm_un"].abs() < 30) & (sim_all["mmrm_un_se"] < 5)]
+print("⟦repetitions; with a converged unstructured MMRM; mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; com a MMRM não estruturada convergida; média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim_all), len(sim))
+print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].agg(["mean", "std"]).round(2).to_string())
+cov = ((sim["mmrm_un"] - 1.96 * sim["mmrm_un_se"] <= 5.22) & (sim["mmrm_un"] + 1.96 * sim["mmrm_un_se"] >= 5.22)).mean()
+print("⟦mean standard error of the MMRM; share of its 95% intervals containing 5.22:|erro padrão médio da MMRM; proporção de seus intervalos de 95% que contêm 5,22:⟧", round(sim["mmrm_un_se"].mean(), 2), round(cov, 3))
 ''')
 C["s9"] = R('''
-# 1. ⟦Chained equations with three incomplete variables (statsmodels MICE), 20 imputations of 10 cycles|Equações encadeadas com três variáveis incompletas (MICE do statsmodels), 20 imputações de 10 ciclos⟧
-np.random.seed(11)
-data3 = mar3.drop(columns=["patient_id"])
-imp3 = mice.MICEData(data3, perturbation_method="gaussian", rng=11)
-imp3.set_imputer("log_acr", "age + male + diabetes + sbp + egfr0 + slope")
-imp3.set_imputer("sbp", "age + male + diabetes + log_acr + egfr0 + slope")
-imp3.set_imputer("egfr0", "age + male + diabetes + sbp + log_acr + slope")
-mi3 = mice.MICE("slope ~ log_acr + age + diabetes + sbp + egfr0", sm.OLS, imp3)
-res3 = mi3.fit(10, 20)
-print(res3.summary())
-cc3 = data3.dropna()
-b_cc3, V_cc3 = fit_ols(cc3, ana)
-print("⟦complete cases of the three-variable file: n, log ACR coefficient, se:|casos completos do arquivo de três variáveis: n, coeficiente do log ACR, erro padrão:⟧", len(cc3), round(b_cc3[1], 3), round(np.sqrt(V_cc3[1, 1]), 3), ", ⟦truth:|verdade:⟧", round(b_truth[1], 3))
-
-# 2. ⟦Predictive mean matching for the ACR: borrow the observed value of one of the five closest donors|Pareamento pela média preditiva para a ACR: tome emprestado o valor observado de um dos cinco doadores mais próximos⟧
-rng = np.random.default_rng(13)
-est_pmm = []
-var_pmm = []
-for j in range(20):
-    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
-    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
-    pred_obs = Xi[observed] @ b_imp
-    pred_mis = Xi[~observed] @ b_draw
-    donors = yi[observed]
-    values = []
-    for pm in pred_mis:
-        closest = np.argsort(np.abs(pred_obs - pm))[:5]
-        values.append(donors[rng.choice(closest)])
-    completed = mar.copy()
-    completed.loc[~observed, "log_acr"] = values
-    b_j, V_j = fit_ols(completed, ana)
-    est_pmm.append(b_j[1])
-    var_pmm.append(V_j[1, 1])
-t_pmm = np.mean(var_pmm) + 1.05 * np.var(est_pmm, ddof=1)
-print("PMM: Qbar =", round(np.mean(est_pmm), 3), ", se =", round(np.sqrt(t_pmm), 3), ", ⟦imputed range:|faixa imputada:⟧", round(min(values), 2), round(max(values), 2))
-
-# 3. ⟦The imputation model and the other coefficients: truth, complete cases, multiple imputation|O modelo de imputação e os outros coeficientes: verdade, casos completos, imputação múltipla⟧
-print("⟦imputation model coefficients (intercept, age, male, diabetes, sbp, egfr0, slope):|coeficientes do modelo de imputação (intercepto, idade, sexo, diabetes, pressão, eGFR basal, mudança):⟧", np.round(b_imp, 4), ", ⟦residual sd:|dp residual:⟧", round(np.sqrt(s2_imp), 3))
-b_cc_all, V_cc_all = fit_ols(cc_mar, ana)
-rng = np.random.default_rng(6)
-est_all = []
-var_all = []
-for j in range(20):
-    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
-    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
-    completed = mar.copy()
-    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
-    b_j, V_j = fit_ols(completed, ana)
-    est_all.append(b_j)
-    var_all.append(np.diag(V_j))
-est_all = np.array(est_all)
-var_all = np.array(var_all)
-for i, name in enumerate(["intercept"] + ana):
-    print(name, ": ⟦truth|verdade⟧", round(b_truth[i], 4), ", ⟦complete cases|casos completos⟧", round(b_cc_all[i], 4), ", MI", round(est_all[:, i].mean(), 4), "(se", round(np.sqrt(var_all[:, i].mean() + 1.05 * est_all[:, i].var(ddof=1)), 4), ")")
+# 1. ⟦MMRM with the exacerbation of the previous three months as a covariate that varies over time|MMRM com a exacerbação dos três meses anteriores como covariável que varia no tempo⟧
+bt, ct, St, llt = fit_mmrm("un", tv=("exacerbation",))
+st = np.sqrt(np.diag(ct))
+print("⟦program effect at month 24 and standard error; exacerbation coefficient and standard error:|efeito do programa no mês 24 e erro padrão; coeficiente da exacerbação e erro padrão:⟧", round(bt[J + 7], 2), round(st[J + 7], 2), round(bt[-1], 2), round(st[-1], 2))
+ex = v[v["month"] > 0].groupby("program")["exacerbation"].agg(["sum", "count", "mean"])
+print("⟦follow-up visits with an exacerbation by arm (events, visits, proportion):|visitas de seguimento com exacerbação por braço (eventos, visitas, proporção):⟧", ex.round(3).to_dict())
 ''')
 C["s10"] = R('''
-# 1. ⟦Missing outcome (MNAR on the outcome): complete cases and multiple imputation under MAR|Desfecho ausente (MNAR no desfecho): casos completos e imputação múltipla sob MAR⟧
-obs_o = mnaro["slope"].notna().to_numpy()
-print("⟦missing annual change:|mudança anual ausente:⟧", round(100 * (~obs_o).mean(), 1), "% ; ⟦observed mean, all, lost (known by construction):|média observada, todos, perdidos (conhecida por construção):⟧", round(mnaro["slope"].mean(), 3), round(comp["slope"].mean(), 3), round(comp["slope"][~obs_o].mean(), 3))
-cc_o = mnaro[obs_o]
-b_o, V_o = fit_ols(cc_o, ana)
-print("⟦complete cases: n, coefficient, se, interval:|casos completos: n, coeficiente, erro padrão, intervalo:⟧", len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3), round(b_o[1] - 1.96 * np.sqrt(V_o[1, 1]), 3), round(b_o[1] + 1.96 * np.sqrt(V_o[1, 1]), 3))
-
-# 2. ⟦Delta adjustment: shift the imputed outcomes of the lost patients by delta|Ajuste delta: desloque os desfechos imputados dos pacientes perdidos por delta⟧
-preds_o = ["age", "male", "diabetes", "sbp", "egfr0", "log_acr"]
-Xo = np.column_stack([np.ones(n)] + [mnaro[c].to_numpy().astype(float) for c in preds_o])
-yo = mnaro["slope"].to_numpy()
-XtXi_o = np.linalg.inv(Xo[obs_o].T @ Xo[obs_o])
-b_oimp = XtXi_o @ Xo[obs_o].T @ yo[obs_o]
-s2_o = np.sum((yo[obs_o] - Xo[obs_o] @ b_oimp) ** 2) / (obs_o.sum() - Xo.shape[1])
-for delta in [0.0, -0.5, -1.0, -1.5, -2.0, -2.5, -3.0]:
-    rng = np.random.default_rng(11)
-    est_delta = []
-    var_delta = []
-    for j in range(20):
-        s2_draw = s2_o * (obs_o.sum() - Xo.shape[1]) / rng.chisquare(obs_o.sum() - Xo.shape[1])
-        b_draw = rng.multivariate_normal(b_oimp, XtXi_o * s2_draw)
-        completed = mnaro.copy()
-        completed.loc[~obs_o, "slope"] = Xo[~obs_o] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs_o).sum()) + delta
-        b_j, V_j = fit_ols(completed, ana)
-        est_delta.append(b_j[1])
-        var_delta.append(V_j[1, 1])
-    t_delta = np.mean(var_delta) + 1.05 * np.var(est_delta, ddof=1)
-    print("delta =", delta, ": ⟦coefficient, se, interval:|coeficiente, erro padrão, intervalo:⟧", round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3), round(np.mean(est_delta) - 1.96 * np.sqrt(t_delta), 3), round(np.mean(est_delta) + 1.96 * np.sqrt(t_delta), 3))
-''')
-C["s11"] = R('''
-# 1. ⟦The table of the report: coefficient by method|A tabela do relatório: coeficiente por método⟧
-rows = [("⟦complete data (truth)|dados completos (verdade)⟧", b_truth[1], np.sqrt(V_truth[1, 1])), ("⟦complete cases|casos completos⟧", fit_ols(cc_mar, ana)[0][1], np.sqrt(fit_ols(cc_mar, ana)[1][1, 1])),
-        ("⟦mean imputation|imputação pela média⟧", b_m[1], np.sqrt(V_m[1, 1])), ("⟦regression imputation|imputação por regressão⟧", b_r[1], np.sqrt(V_r[1, 1])), ("⟦multiple imputation, m = 20|imputação múltipla, m = 20⟧", q_bar, np.sqrt(t_total))]
-for label, est, se in rows:
-    crit = stats.t.ppf(0.975, df_rubin) if label.startswith(("multiple", "imputação múltipla")) else 1.96
-    print(label, ":", round(est, 3), "(", round(est - crit * se, 3), "to", round(est + crit * se, 3), ")")
+# 1. ⟦Quantities the report should state: children observed at each visit by arm|Quantidades que o relato deve informar: crianças observadas em cada visita por braço⟧
+print(v.groupby(["month", "program"]).size().unstack().T.to_string())
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Missing rates and patterns", "Taxas e padrões de ausência", '''
-# 1. ⟦Proportion of missing values in each file and the patterns of the three-variable file|Proporção de valores ausentes em cada arquivo e os padrões do arquivo de três variáveis⟧
-print([round(100 * d_["log_acr"].isna().mean(), 1) for d_ in [mcar, mar, mnar]], round(100 * mnaro["slope"].isna().mean(), 1), np.round(100 * three.isna().mean().to_numpy(), 1))
-print(three.isna().value_counts().to_dict())
+ex(1, "Counts and means by visit", "Contagens e médias por visita", '''
+# 1. ⟦Counts, means and standard deviations (cell of Section 11.2)|Contagens, médias e desvios padrão (célula da Seção 11.2)⟧
+print(n, n * J, len(v), int((per == J).sum()))
+print(v.groupby(["program", "month"])["fev1"].agg(["count", "mean", "std"]).round(1).T.to_string())
 ''')
-ex(2, "Comparison and model of the missingness", "Comparação e modelo da ausência", '''
-# 1. ⟦Odds ratios, C statistic and missingness by tertile (cell of Section 13.3)|Razões de chances, estatística C e ausência por tercil (célula da Seção 13.3)⟧
-print(np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict(), round(c_stat, 3))
+ex(2, "Dropout model", "Modelo de perda de seguimento", '''
+# 1. ⟦Odds ratios (cell of Section 11.2)|Razões de chances (célula da Seção 11.2)⟧
+print(round(np.exp(lg.params["lowfev"]), 2), round(np.exp(lg.params["program"]), 2))
 ''')
-ex(3, "Complete data and complete cases", "Dados completos e casos completos", '''
-# 1. ⟦Truth and complete-case coefficients (cells of Sections 13.1 and 11.4)|Coeficientes da verdade e de casos completos (células das Seções 13.1 e 11.4)⟧
-print(np.round(b_truth, 4), round(np.sqrt(V_truth[1, 1]), 3))
-for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
-    b_x, V_x = fit_ols(data.dropna(subset=["log_acr"]), ana)
-    print(name, round(b_x[1], 3), round(np.sqrt(V_x[1, 1]), 3))
+ex(3, "Observed and not observed", "Observadas e não observadas", '''
+# 1. ⟦Baseline FEV1 (cell of Section 11.2)|VEF1 basal (célula da Seção 11.2)⟧
+print(w.groupby(["program", "obs24"])[0].mean().round(1).to_dict())
 ''')
-ex(4, "Single imputation methods", "Métodos de imputação simples", '''
-# 1. ⟦Coefficients and standard errors of the four methods (cell of Section 13.5)|Coeficientes e erros padrão dos quatro métodos (célula da Seção 13.5)⟧
-print(round(b_m[1], 3), round(b_r[1], 3), round(b_s[1], 3), round(b_i[1], 3), round(b_no[1], 3))
+ex(4, "Complete cases, change, analysis of covariance", "Casos completos, mudança, análise de covariância", '''
+# 1. ⟦Estimates (cell of Section 11.3)|Estimativas (célula da Seção 11.3)⟧
+print(round(d[1] - d[0], 2), round(chg[1] - chg[0], 2), round(ancova.params["program"], 2))
 ''')
-ex(5, "One proper imputation", "Uma imputação própria", '''
-# 1. ⟦Imputation model: residual sd and R2 (cell of Section 13.6)|Modelo de imputação: dp residual e R2 (célula da Seção 13.6)⟧
-print(round(np.sqrt(s2_imp), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3), len(estimates))
+ex(5, "Last value carried forward", "Último valor levado adiante", '''
+# 1. ⟦Estimate (cell of Section 11.3)|Estimativa (célula da Seção 11.3)⟧
+print(locf.round(2).to_dict(), round(locf[1] - locf[0], 2))
 ''')
-ex(6, "Rubin's rules", "Regras de Rubin", '''
-# 1. ⟦Pooled estimate with its components (cell of Section 13.6)|Estimativa combinada com seus componentes (célula da Seção 13.6)⟧
-print(round(q_bar, 3), round(u_bar, 5), round(b_between, 5), round(t_total, 5), round(df_rubin, 1), round(fmi, 3))
+ex(6, "Three covariance structures", "Três estruturas de covariância", '''
+# 1. ⟦Information criteria and effect at month 24 (cell of Section 11.4)|Critérios de informação e efeito no mês 24 (célula da Seção 11.4)⟧
+for kind, npar in [("cs", 2), ("ar1", 2), ("un", 45)]:
+    print(kind, round(fits[kind][3], 1), round(-2 * fits[kind][3] + 2 * npar, 1), round(-2 * fits[kind][3] + np.log(n) * npar, 1), round(fits[kind][0][J + 7], 2), round(np.sqrt(fits[kind][1][J + 7, J + 7]), 2))
 ''')
-ex(7, "Number of imputations", "Número de imputações", '''
-# 1. ⟦Efficiency for FMI 0.456 (cell of Section 13.7)|Eficiência para FIA 0,456 (célula da Seção 13.7)⟧
-print([round(1 / (1 + 0.456 / m_), 4) for m_ in [5, 20, 100]])
+ex(7, "Standard deviations and correlations", "Desvios padrão e correlações", '''
+# 1. ⟦Unstructured fit (cell of Section 11.4)|Ajuste não estruturado (célula da Seção 11.4)⟧
+print(np.round(sd, 1).tolist(), np.round([Rm[i, i + 1] for i in range(J - 1)], 2).tolist(), round(Rm[0, 8], 2))
 ''')
-ex(8, "Pitfalls of imputation", "Armadilhas da imputação", '''
-# 1. ⟦Without the outcome and improper imputation (cell of Section 13.6)|Sem o desfecho e imputação imprópria (célula da Seção 13.6)⟧
-print(round(np.mean(est_no), 3), round(np.mean(est_imp2), 3), round(np.var(est_imp2, ddof=1), 5), round(b_between, 5))
+ex(8, "Growth-curve model", "Modelo de curva de crescimento", '''
+# 1. ⟦Slope difference, effect at month 24, random effects (cell of Section 11.6)|Diferença de inclinação, efeito no mês 24, efeitos aleatórios (célula da Seção 11.6)⟧
+print(round(mm.params["month:program"], 4), round(est, 2), np.round(mm.cov_re.values, 3).tolist(), round(mm.scale, 2))
 ''')
-ex(9, "Multiple imputation under MCAR and MNAR", "Imputação múltipla sob MCAR e MNAR", '''
-# 1. ⟦Multiple imputation (m = 20) on the MCAR and the MNAR files|Imputação múltipla (m = 20) nos arquivos MCAR e MNAR⟧
-for name, data in [("mcar", mcar), ("mnar", mnar)]:
-    obs = data["log_acr"].notna().to_numpy()
-    Xd = np.column_stack([np.ones(n)] + [data[c].to_numpy().astype(float) for c in imp_vars])
-    yd = data["log_acr"].to_numpy()
-    XtXi_d = np.linalg.inv(Xd[obs].T @ Xd[obs])
-    b_d = XtXi_d @ Xd[obs].T @ yd[obs]
-    s2_d = np.sum((yd[obs] - Xd[obs] @ b_d) ** 2) / (obs.sum() - Xd.shape[1])
-    rng = np.random.default_rng(6)
-    est_d = []
-    var_d = []
-    for j in range(20):
-        s2_draw = s2_d * (obs.sum() - Xd.shape[1]) / rng.chisquare(obs.sum() - Xd.shape[1])
-        b_draw = rng.multivariate_normal(b_d, XtXi_d * s2_draw)
-        completed = data.copy()
-        completed.loc[~obs, "log_acr"] = Xd[~obs] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs).sum())
-        b_j, V_j = fit_ols(completed, ana)
-        est_d.append(b_j[1])
-        var_d.append(V_j[1, 1])
-    print(name, round(np.mean(est_d), 3), round(np.sqrt(np.mean(var_d) + 1.05 * np.var(est_d, ddof=1)), 3))
+ex(9, "Random intercept only", "Só intercepto aleatório", '''
+# 1. ⟦Standard errors of the slope difference (cell of Section 11.6)|Erros padrão da diferença de inclinação (célula da Seção 11.6)⟧
+print(round(mi.bse["month:program"], 4), round(mm.bse["month:program"], 4))
 ''')
-ex(10, "Simulation of bias and coverage", "Simulação de viés e cobertura", '''
-# 1. ⟦MAR rows of the simulation (cell of Section 13.8)|Linhas MAR da simulação (célula da Seção 13.8)⟧
-for method in ["cc", "mean", "mi"]:
-    arr = np.array(results["mar"][method])
-    print(method, round(arr[:, 0].mean(), 3), round(np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1]), 3))
+ex(10, "Child-by-child slopes", "Inclinações criança a criança", '''
+# 1. ⟦Standard deviations (cell of Section 11.6)|Desvios padrão (célula da Seção 11.6)⟧
+print(len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3))
 ''')
-ex(11, "Chained equations", "Equações encadeadas", '''
-# 1. ⟦Log ACR coefficient by chained equations and in the complete cases (cell of Section 13.9)|Coeficiente do log ACR por equações encadeadas e nos casos completos (célula da Seção 13.9)⟧
-print(round(res3.params[1], 3), round(res3.bse[1], 3), len(cc3), round(b_cc3[1], 3))
+ex(11, "GEE", "GEE", '''
+# 1. ⟦See the lines printed in the cell of Section 11.7|Veja as linhas impressas na célula da Seção 11.7⟧
+print("⟦independence 2.75, exchangeable 5.68, mixed 6.14|independência 2,75, permutável 5,68, misto 6,14⟧")
 ''')
-ex(12, "Missing outcome", "Desfecho ausente", '''
-# 1. ⟦Complete cases when the outcome is missing (cell of Section 13.10)|Casos completos quando o desfecho está ausente (célula da Seção 13.10)⟧
-print(len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3))
+ex(12, "Proof of the factorization", "Prova da fatoração", '')
+ex(13, "Sensitivity analysis", "Análise de sensibilidade", '''
+# 1. ⟦Results (cell of Section 11.8)|Resultados (célula da Seção 11.8)⟧
+print(round(completed24(), 2), [round(completed24(d), 2) for d in [-2, -6, -12]], [round(completed24(0, d), 2) for d in [2, 4, 6]], round(tip, 1))
 ''')
-ex(13, "Delta adjustment", "Ajuste delta", '''
-# 1. ⟦Last delta analysis (delta = -3) (cell of Section 13.10)|Última análise delta (delta = -3) (célula da Seção 13.10)⟧
-print(round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3))
+ex(14, "Time-varying covariate", "Covariável que varia no tempo", '''
+# 1. ⟦Program effect with the exacerbation in the model (cell of Section 11.9)|Efeito do programa com a exacerbação no modelo (célula da Seção 11.9)⟧
+print(round(bt[J + 7], 2), round(bt[-1], 2))
 ''')
-ex(14, "Missing rates of the three variables", "Taxas de ausência das três variáveis", '''
-# 1. ⟦Percent missing and complete cases (cell of Section 13.3)|Porcentagem ausente e casos completos (célula da Seção 13.3)⟧
-print(np.round(100 * three.isna().mean().to_numpy(), 1), int(three.notna().all(axis=1).sum()))
-''')
-ex(15, "Observed and hidden values under MNAR", "Valores observados e ocultos sob MNAR", '''
-# 1. ⟦Mean log ACR observed, hidden (by construction) and in all patients, MNAR file|Média do log ACR observada, oculta (por construção) e em todos os pacientes, arquivo MNAR⟧
-hidden = mnar["log_acr"].isna().to_numpy()
-print(round(mnar["log_acr"].mean(), 3), round(comp["log_acr"][hidden].mean(), 3), round(comp["log_acr"].mean(), 3))
+ex(15, "Repeated trials", "Ensaios repetidos", '''
+# 1. ⟦Means of the 60 repetitions (cell of Section 11.8)|Médias das 60 repetições (célula da Seção 11.8)⟧
+print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].mean().round(2).to_dict())
 ''')
 
 SECTIONS = [
-    ("13.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("13.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
-    ("13.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
-    ("13.5", "Single imputation", "Imputação simples", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
-    ("13.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
-    ("13.7", "How many imputations", "Quantas imputações", "How many imputations are needed?", "Quantas imputações são necessárias?", "s7"),
-    ("13.8", "Bias and coverage under the mechanisms", "Viés e cobertura sob os mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
-    ("13.9", "Chained equations and the imputation model", "Equações encadeadas e o modelo de imputação", "What if several variables are incomplete?", "E se várias variáveis estão incompletas?", "s9"),
-    ("13.10", "Missing not at random and sensitivity analysis", "Ausência não ao acaso e análise de sensibilidade", "What if the values are missing for a reason related to the value itself?", "E se os valores faltam por uma razão relacionada ao próprio valor?", "s10"),
-    ("13.11", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("11.1", "Introduction", "Introdução", "The committee asks nine questions; the data are read below.", "O comitê faz nove perguntas; os dados são lidos abaixo.", "load"),
+    ("11.2", "Describing repeated measures", "Descrevendo medidas repetidas", "How should the repeated measures and the missing visits be described?", "Como descrever as medidas repetidas e as visitas perdidas?", "s2"),
+    ("11.3", "Last visit, change scores, and analysis of covariance", "Última visita, escores de mudança e análise de covariância", "Can the groups be compared at the last visit?", "Os grupos podem ser comparados na última visita?", "s3"),
+    ("11.4", "Correlation among repeated measures", "Correlação entre medidas repetidas", "How correlated are the repeated measures?", "Quão correlacionadas são as medidas repetidas?", "s4"),
+    ("11.5", "The mixed model for repeated measures", "O modelo misto para medidas repetidas", "What is the effect of the program over time?", "Qual é o efeito do programa ao longo do tempo?", "s5"),
+    ("11.6", "Growth curves", "Curvas de crescimento", "Can a trajectory model give the same answer?", "Um modelo de trajetória pode dar a mesma resposta?", "s6"),
+    ("11.7", "Marginal and mixed models", "Modelos marginais e mistos", "Do they agree when visits are missing?", "Concordam quando há visitas perdidas?", "s7"),
+    ("11.8", "Dropout: assumptions and sensitivity", "Perda de seguimento: pressupostos e sensibilidade", "What does dropout do to the result?", "O que a perda de seguimento faz com o resultado?", "s8"),
+    ("11.9", "Covariates that change over time", "Covariáveis que mudam no tempo", "What about the exacerbations?", "E as exacerbações?", "s9"),
+    ("11.10", "Reporting", "Relato", "What must the report state?", "O que o relato deve informar?", "s10"),
 ]
 
 
@@ -481,8 +374,7 @@ def cells(lang_unused=None):
     part_a = []
     for num, t_en, t_pt, q_en, q_pt, key in SECTIONS:
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
-        for key_ in (key if isinstance(key, list) else [key]):
-            part_a.append(("code", C[key_]))
+        part_a.append(("code", C[key]))
     exs = []
     for n_ in range(1, 16):
         t_en, t_pt, code = EX[n_]

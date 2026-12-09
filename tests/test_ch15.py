@@ -1,18 +1,20 @@
-"""Check the key numbers quoted in the Chapter 15 notebook against the data. Run: python tests/test_ch15.py"""
+"""Check the key numbers quoted in the Chapter 13 notebook against the data. Run: python tests/test_ch15.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "chapters/ch15/data/ili_weekly.csv"); t = pd.read_csv(ROOT / "chapters/ch15/data/ili_truth.csv")
-checks = {"weeks": (len(d), 416), "mean": (round(float(d.visits.mean()), 1), 246.2), "max": (int(d.visits.max()), 457), "min": (int(d.visits.min()), 112), "outbreak peak factor": (float(t.outbreak_factor.max()), 1.9), "shift": (float(t.shift_factor.min()), 0.88)}
+d = pd.read_csv(ROOT / "chapters/ch15/data/pneumonia_cohort.csv"); t = pd.read_csv(ROOT / "chapters/ch15/data/pneumonia_truth.csv")
+Y1, Y0 = t.death_if_treated.to_numpy(), t.death_if_untreated.to_numpy()
+r1, r0 = d.death[d.steroid == 1].mean(), d.death[d.steroid == 0].mean()
+checks = {"patients": (len(d), 6000), "treated": (int(d.steroid.sum()), 2840), "deaths": (int(d.death.sum()), 1021), "true effect": (round(float((Y1 - Y0).mean()), 4), -0.0302), "crude RD": (round(float(r1 - r0), 4), 0.0125), "helped": (int(((Y1 == 0) & (Y0 == 1)).sum()), 189)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["weeks, first and last start date: 416 2018-01-01 2025-12-15", "dispersion (true 1/60 = 0.0167); trend per year, in percent: 0.0164", "shift rate ratio, interval (true 0.88); holiday, week after (true 0.90, 1.05): 0.864 0.819 0.911", "alarms: total, in the outbreak weeks, weeks; outside the outbreak, false alarm rate: 6 5 [395, 396, 397, 398, 399] 1 0.022", "average run length (weeks): 3"]
-pt = ["semanas, primeira e última data de início: 416 2018-01-01 2025-12-15", "dispersão (verdadeira 1/60 = 0,0167); tendência por ano, em porcentagem: 0.0164", "razão de taxas da mudança, intervalo (verdadeira 0,88); fim de ano, semana seguinte (verdadeiro 0,90, 1,05): 0.864 0.819 0.911", "alarmes: total, nas semanas do surto, semanas; fora do surto, taxa de falsos alarmes: 6 5 [395, 396, 397, 398, 399] 1 0.022"]
-for name, items in (("ch15_time_series_surveillance_forecasting_en.ipynb", en), ("ch15_series_temporais_vigilancia_previsao_pt.ipynb", pt)):
+en = ["Patients, treated, deaths: 6000 2840", "risk if all treated, if none; effect (difference, ratio): 0.1578 0.188 -0.0302 0.84", "oracle: difference, ratio, odds ratio: -0.0327 0.826 0.737", "interaction coefficient, p value: -0.018 0.852", "with hyperglycemia: odds ratio, difference, ratio: 0.515 -0.0741 0.65", "E-value for the limit closest to 1; crude RR, E-value: 0.715 2.15 1.8"]
+pt = ["Pacientes, tratados, óbitos: 6000 2840", "risco se todos tratados, se nenhum; efeito (diferença, razão): 0.1578 0.188 -0.0302 0.84", "oráculo: diferença, razão, razão de chances: -0.0327 0.826 0.737", "coeficiente de interação, valor p: -0.018 0.852", "com hiperglicemia: razão de chances, diferença, razão: 0.515 -0.0741 0.65"]
+for name, items in (("ch15_confounding_causal_diagrams_en.ipynb", en), ("ch15_confusao_diagramas_causais_pt.ipynb", pt)):
     path = ROOT / "chapters/ch15" / name
     if not path.exists():
         continue

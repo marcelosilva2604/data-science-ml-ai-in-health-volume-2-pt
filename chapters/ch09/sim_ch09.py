@@ -1,7 +1,7 @@
 """Repeated-trial simulation for Chapter 16: model-based versus robust standard errors of the Andersen-Gill program effect, 300 trials of 800 patients."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
-from common16 import *
+from common09 import *
 import generate_data as G
 rows = []
 for r in range(300):

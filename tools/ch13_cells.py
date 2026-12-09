@@ -1,302 +1,476 @@
-"""All code cells of the Chapter 15 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
-Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the standardization by a logistic outcome model, g-formula), because several sections reuse it.
-The case: early corticosteroid and death by 30 days in 6,000 adults hospitalized with pneumonia; the truth is known by construction."""
+"""All code cells of the Chapter 13 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+Beginner-friendly Python: print with commas, round(), no f-strings; the imputation, Rubin's rules, predictive mean matching, the simulation and the delta adjustment are written out in loops
+(one small function only, the regression fit that every cell reuses, because the imputation needs it many times).
+The case: annual change in eGFR against log urinary ACR in 1,500 adults with chronic kidney disease, ACR missing in 35%."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 15 · Confounding and Causal Diagrams: companion notebook
+# Chapter 13 · Missing Data Done Right: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, early corticosteroid and death by 30 days in a pneumonia cohort, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
-**Data.** `data/pneumonia_cohort.csv` is what an analyst sees (6,000 patients). `data/pneumonia_truth.csv` has the unmeasured frailty and both potential outcomes for every patient: it exists **by construction**; a real analyst never has it. Columns of the cohort file: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `icu`, `death`.
+**Data.** `data/ckd_mar.csv` is the registry (the ACR missing in 525 patients). `data/ckd_complete.csv` is the complete file from which every incomplete copy was made (the **truth known by construction**; a real analyst never has it). The other copies: `ckd_mcar.csv` and `ckd_mnar.csv` (ACR missing by two other mechanisms), `ckd_mnaro.csv` (the annual change missing) and `ckd_mar3.csv` (three incomplete variables). Columns: `patient_id`, `age`, `male`, `diabetes`, `sbp`, `egfr0`, `log_acr`, `slope`.
 
-**Methods.** Counterfactual contrasts, stratification and Mantel-Haenszel, standardization by a logistic outcome model (g-formula), the bootstrap, subgroup effects, and the E-value are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
+**Methods.** The complete-case analysis, mean, regression and stochastic imputation, the missing-indicator method, multiple imputation with proper draws and Rubin's rules, predictive mean matching, the simulation of bias and coverage, chained equations (statsmodels `MICE`), and the delta adjustment are computed with loops and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 15 · Confusão e Diagramas Causais: caderno complementar
+# Capítulo 13 · Dados Ausentes do Jeito Certo: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, corticoide precoce e óbito em 30 dias em uma coorte de pneumonia, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a mudança anual da eGFR contra o log da razão albumina/creatinina urinária (ACR), ausente em 35% de 1.500 pacientes, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
-**Dados.** `data/pneumonia_cohort.csv` é o que um analista vê (6.000 pacientes). `data/pneumonia_truth.csv` tem a fragilidade não medida e os dois desfechos potenciais de cada paciente: existe **por construção**; um analista real nunca o tem. Colunas do arquivo da coorte: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `icu`, `death`.
+**Dados.** `data/ckd_mar.csv` é o registro (a ACR ausente em 525 pacientes). `data/ckd_complete.csv` é o arquivo completo de que toda cópia incompleta foi feita (a **verdade conhecida por construção**; um analista real nunca a tem). As outras cópias: `ckd_mcar.csv` e `ckd_mnar.csv` (ACR ausente por outros dois mecanismos), `ckd_mnaro.csv` (a mudança anual ausente) e `ckd_mar3.csv` (três variáveis incompletas). Colunas: `patient_id`, `age`, `male`, `diabetes`, `sbp`, `egfr0`, `log_acr`, `slope`.
 
-**Métodos.** Contrastes contrafactuais, estratificação e Mantel-Haenszel, padronização por um modelo logístico de desfecho (fórmula g), o bootstrap, efeitos em subgrupos e o E-value são calculados com `pandas`, `numpy` e `statsmodels`. Execute as células em ordem.
+**Métodos.** A análise de casos completos, a imputação pela média, por regressão e estocástica, o método do indicador de ausência, a imputação múltipla com sorteios próprios e as regras de Rubin, o pareamento pela média preditiva, a simulação de viés e cobertura, as equações encadeadas (`MICE` do statsmodels) e o ajuste delta são calculados com laços e `statsmodels`. Execute as células em ordem.
 """)
-FOOT = R("---\n*⟦Synthetic data (seed 16, `generate_data.py`). Teaching values only; nothing here is a recommendation about corticosteroids in pneumonia.|Dados sintéticos (semente 16, `generate_data.py`). Valores de ensino; nada aqui é recomendação sobre corticoides na pneumonia.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 13, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of kidney disease.|Dados sintéticos (semente 13, `generate_data.py`). Valores de ensino; nada aqui é avaliação clínica de doença renal.⟧*")
 
 C = {}
 C["load"] = R('''
-# 1. ⟦Read the files and define the one helper: standardization by a logistic outcome model (g-formula)|Leia os arquivos e defina o único auxiliar: padronização por um modelo logístico de desfecho (fórmula g)⟧
+# 1. ⟦Read the registry and the complete file|Leia o registro e o arquivo completo⟧
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from scipy import stats
+from statsmodels.imputation import mice
 
-d = pd.read_csv("data/pneumonia_cohort.csv")
-t = pd.read_csv("data/pneumonia_truth.csv")
-n = len(d)
-A = d["steroid"].to_numpy()
-Y0 = t["death_if_untreated"].to_numpy()
-Y1 = t["death_if_treated"].to_numpy()
-f_full = "death ~ steroid + severity + age + diabetes + comorbidity"
+mar = pd.read_csv("data/ckd_mar.csv")
+comp = pd.read_csv("data/ckd_complete.csv")
+mcar = pd.read_csv("data/ckd_mcar.csv")
+mnar = pd.read_csv("data/ckd_mnar.csv")
+mnaro = pd.read_csv("data/ckd_mnaro.csv")
+mar3 = pd.read_csv("data/ckd_mar3.csv")
+n = len(comp)
+ana = ["log_acr", "age", "diabetes", "sbp", "egfr0"]
+imp_vars = ["age", "male", "diabetes", "sbp", "egfr0", "slope"]
 
-def gformula(data, formula):
-    # fit the logistic model, predict every patient with steroid = 1 and with steroid = 0, average
-    model = smf.logit(formula, data).fit(disp=0)
-    d1 = data.copy()
-    d1["steroid"] = 1
-    d0 = data.copy()
-    d0["steroid"] = 0
-    r1 = model.predict(d1).mean()
-    r0 = model.predict(d0).mean()
-    return r1 - r0, r1 / r0, r1, r0, model
+def fit_ols(data, cols):
+    # least squares: coefficients, their covariance matrix and the residual variance
+    X = np.column_stack([np.ones(len(data))] + [data[c].to_numpy().astype(float) for c in cols])
+    y = data["slope"].to_numpy()
+    XtXi = np.linalg.inv(X.T @ X)
+    b = XtXi @ X.T @ y
+    resid = y - X @ b
+    s2 = (resid @ resid) / (len(y) - X.shape[1])
+    return b, s2 * XtXi
 
-# 2. ⟦Describe the cohort|Descreva a coorte⟧
-print("⟦Patients, treated, deaths:|Pacientes, tratados, óbitos:⟧", n, int(A.sum()), "(", round(100 * A.mean(), 1), "%) ,", int(d["death"].sum()), "(", round(100 * d["death"].mean(), 1), "%)")
-print("⟦age mean, sd:|idade média, dp:⟧", round(d["age"].mean(), 1), round(d["age"].std(), 1), "; ⟦diabetes:|diabetes:⟧", round(100 * d["diabetes"].mean(), 1), "% ; ⟦hyperglycemia:|hiperglicemia:⟧", round(100 * d["hyperglycemia"].mean(), 1), "% ; ICU", round(100 * d["icu"].mean(), 1), "%")
-''')
-C["s2"] = R('''
-# 1. ⟦The truth known by construction: both potential outcomes|A verdade conhecida por construção: os dois desfechos potenciais⟧
-print("⟦risk if all treated, if none; effect (difference, ratio):|risco se todos tratados, se nenhum; efeito (diferença, razão):⟧", round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3))
-print("⟦effect among the treated, among the untreated:|efeito entre os tratados, entre os não tratados:⟧", round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4))
-print("⟦helped, harmed, unchanged:|ajudados, prejudicados, inalterados:⟧", int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
-print("⟦first six patients: treatment, death if untreated, death if treated, observed:|seis primeiros pacientes: tratamento, óbito se não tratado, óbito se tratado, observado:⟧", list(A[:6]), list(Y0[:6]), list(Y1[:6]), list(d["death"][:6]))
-
-# 2. ⟦What the analyst sees: the crude comparison|O que o analista vê: a comparação bruta⟧
-r1 = d["death"][A == 1].mean()
-r0 = d["death"][A == 0].mean()
-se = np.sqrt(r1 * (1 - r1) / (A == 1).sum() + r0 * (1 - r0) / (A == 0).sum())
-print("⟦risk treated, untreated; difference, interval; ratio; odds ratio:|risco tratados, não tratados; diferença, intervalo; razão; razão de chances:⟧", round(r1, 4), round(r0, 4), round(r1 - r0, 4), round(r1 - r0 - 1.96 * se, 4), round(r1 - r0 + 1.96 * se, 4), round(r1 / r0, 3), round((r1 / (1 - r1)) / (r0 / (1 - r0)), 3))
-print("⟦crude bias against the truth:|viés bruto contra a verdade:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4))
+# 2. ⟦Describe the registry|Descreva o registro⟧
+print("⟦Patients:|Pacientes:⟧", n, "; ⟦age mean, sd:|idade média, dp:⟧", round(comp["age"].mean(), 1), round(comp["age"].std(), 1), "; ⟦men:|homens:⟧", round(100 * comp["male"].mean(), 1), "% ; ⟦diabetes:|diabetes:⟧", round(100 * comp["diabetes"].mean(), 1), "%")
+print("⟦log ACR mean, sd:|log ACR média, dp:⟧", round(comp["log_acr"].mean(), 2), round(comp["log_acr"].std(), 2), ", ⟦median ACR:|ACR mediana:⟧", round(np.exp(comp["log_acr"].median())), "mg/g ; ⟦annual change mean, sd:|mudança anual média, dp:⟧", round(comp["slope"].mean(), 2), round(comp["slope"].std(), 2))
+print("⟦ACR missing in the registry:|ACR ausente no registro:⟧", int(mar["log_acr"].isna().sum()), "(", round(100 * mar["log_acr"].isna().mean(), 1), "%)")
+b_truth, V_truth = fit_ols(comp, ana)
+print("⟦complete data (truth by construction): log ACR coefficient, se, interval:|dados completos (verdade por construção): coeficiente do log ACR, erro padrão, intervalo:⟧", round(b_truth[1], 3), round(np.sqrt(V_truth[1, 1]), 3), round(b_truth[1] - 1.96 * np.sqrt(V_truth[1, 1]), 3), round(b_truth[1] + 1.96 * np.sqrt(V_truth[1, 1]), 3))
 ''')
 C["s3"] = R('''
-# 1. ⟦Table 1: means by treatment group|Tabela 1: médias por grupo de tratamento⟧
-print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
+# 1. ⟦Patients with and without a missing ACR: means of the always-recorded variables|Pacientes com e sem ACR ausente: médias das variáveis sempre registradas⟧
+mar["miss"] = mar["log_acr"].isna().astype(int)
+for col in ["age", "male", "diabetes", "sbp", "egfr0", "slope"]:
+    a = mar[mar["miss"] == 0][col]
+    b = mar[mar["miss"] == 1][col]
+    print(col, ": ⟦observed|observada⟧", round(a.mean(), 2), ", ⟦missing|ausente⟧", round(b.mean(), 2), ", ⟦difference|diferença⟧", round(b.mean() - a.mean(), 2), ", p =", round(stats.ttest_ind(b, a, equal_var=False).pvalue, 4))
 
-# 2. ⟦Treatment and death by fifth of severity|Tratamento e óbito por quinto de gravidade⟧
-q = pd.qcut(d["severity"], 5, labels=False)
-print("⟦proportion treated by fifth:|proporção tratada por quinto:⟧", d.groupby(q)["steroid"].mean().round(3).tolist(), "; ⟦death:|óbito:⟧", d.groupby(q)["death"].mean().round(3).tolist(), "; ⟦correlation severity-treatment:|correlação gravidade-tratamento:⟧", round(np.corrcoef(d["severity"], A)[0, 1], 3))
+# 2. ⟦Logistic model of the missingness and its C statistic|Modelo logístico da ausência e sua estatística C⟧
+miss_model = smf.logit("miss ~ age + diabetes + egfr0 + slope + sbp + male", mar).fit(disp=0)
+print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict())
+print("⟦p values:|valores p:⟧", np.round(miss_model.pvalues.drop("Intercept"), 4).to_dict())
+pred = miss_model.predict(mar).to_numpy()
+miss_vals = mar["miss"].to_numpy()
+pos = pred[miss_vals == 1]
+neg = pred[miss_vals == 0]
+c_stat = (np.sum(pos[:, None] > neg[None, :]) + 0.5 * np.sum(pos[:, None] == neg[None, :])) / (len(pos) * len(neg))
+print("C =", round(c_stat, 3))
+print("⟦share missing by tertile of the annual change:|proporção ausente por tercil da mudança anual:⟧", np.round(mar.groupby(pd.qcut(mar["slope"], 3))["miss"].mean().to_numpy(), 3))
 
-# 3. ⟦Positivity: range of severity, treated share by tenth, and the 15 cells severity fifth x age group|Positividade: faixa da gravidade, proporção tratada por décimo e as 15 células quinto de gravidade x faixa etária⟧
-print("⟦severity range, treated and untreated:|faixa de gravidade, tratados e não tratados:⟧", round(d["severity"][A == 1].min(), 2), round(d["severity"][A == 1].max(), 2), round(d["severity"][A == 0].min(), 2), round(d["severity"][A == 0].max(), 2))
-dec = d.groupby(pd.qcut(d["severity"], 10))["steroid"].mean()
-print("⟦treated share in the lowest and highest tenth:|proporção tratada no décimo mais baixo e no mais alto:⟧", round(dec.iloc[0], 3), round(dec.iloc[-1], 3), "; ⟦tenths with no one or everyone treated:|décimos sem ninguém ou com todos tratados:⟧", int(((dec == 0) | (dec == 1)).sum()))
-d["sev_q"] = q
-d["age_g"] = pd.cut(d["age"], [0, 60, 75, 120], labels=False, right=False)
-cells = d.groupby(["sev_q", "age_g"])["steroid"].agg(["size", "sum"])
-cells["untreated"] = cells["size"] - cells["sum"]
-print("⟦fewest treated, fewest untreated in a cell:|menos tratados, menos não tratados em uma célula:⟧", int(cells["sum"].min()), int(cells["untreated"].min()), "(", len(cells), "⟦cells|células⟧", ")")
+# 3. ⟦Patterns of missingness in the file with three incomplete variables|Padrões de ausência no arquivo com três variáveis incompletas⟧
+three = mar3[["log_acr", "sbp", "egfr0"]]
+print("⟦percent missing:|porcentagem ausente:⟧", np.round(100 * three.isna().mean().to_numpy(), 1), ", ⟦complete cases:|casos completos:⟧", int(three.notna().all(axis=1).sum()), "(", round(100 * three.notna().all(axis=1).mean(), 1), "%)")
+print(three.isna().value_counts().to_dict())
 ''')
 C["s4"] = R('''
-# 1. ⟦Association of the treatment with measured variables and with the unmeasured frailty (the open backdoor paths)|Associação do tratamento com variáveis medidas e com a fragilidade não medida (os caminhos de porta dos fundos abertos)⟧
-dd = d.merge(t, on="patient_id")
-print("⟦correlation of treatment with severity, age, frailty:|correlação do tratamento com gravidade, idade, fragilidade:⟧", round(np.corrcoef(dd["steroid"], dd["severity"])[0, 1], 3), round(np.corrcoef(dd["steroid"], dd["age"])[0, 1], 3), round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3))
-print("⟦correlation of death with severity, age, frailty:|correlação do óbito com gravidade, idade, fragilidade:⟧", round(np.corrcoef(dd["death"], dd["severity"])[0, 1], 3), round(np.corrcoef(dd["death"], dd["age"])[0, 1], 3), round(np.corrcoef(dd["death"], dd["frailty"])[0, 1], 3))
-
-# 2. ⟦Frailty odds ratios (oracle model): with the treatment and with death|Razões de chances da fragilidade (modelo oráculo): com o tratamento e com o óbito⟧
-m_t = smf.logit("steroid ~ severity + age + diabetes + frailty", dd).fit(disp=0)
-m_y = smf.logit(f_full + " + frailty", dd).fit(disp=0)
-print("⟦frailty, odds ratio per SD with treatment, with death:|fragilidade, razão de chances por DP com o tratamento, com o óbito:⟧", round(np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
+# 1. ⟦Complete-case analysis in the three files with the ACR missing|Análise de casos completos nos três arquivos com a ACR ausente⟧
+for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
+    cc = data.dropna(subset=["log_acr"])
+    b_cc, V_cc = fit_ols(cc, ana)
+    print(name, ": n =", len(cc), ", ⟦log ACR coefficient, se, interval:|coeficiente do log ACR, erro padrão, intervalo:⟧", round(b_cc[1], 3), round(np.sqrt(V_cc[1, 1]), 3), round(b_cc[1] - 1.96 * np.sqrt(V_cc[1, 1]), 3), round(b_cc[1] + 1.96 * np.sqrt(V_cc[1, 1]), 3))
+cc_mar = mar.dropna(subset=["log_acr"])
+print("⟦complete cases of the registry: mean annual change, mean log ACR, diabetes (all patients):|casos completos do registro: mudança anual média, log ACR médio, diabetes (todos os pacientes):⟧", round(cc_mar["slope"].mean(), 3), round(cc_mar["log_acr"].mean(), 3), round(cc_mar["diabetes"].mean(), 3), "(", round(comp["slope"].mean(), 3), round(comp["log_acr"].mean(), 3), round(comp["diabetes"].mean(), 3), ")")
 ''')
 C["s5"] = R('''
-# 1. ⟦Stratification by fifth of severity: risks, differences, ratios|Estratificação por quinto de gravidade: riscos, diferenças, razões⟧
-rows = []
-for k, g in d.groupby("sev_q"):
-    a1 = g["death"][g["steroid"] == 1].mean()
-    a0 = g["death"][g["steroid"] == 0].mean()
-    rows.append([k + 1, len(g), int(g["steroid"].sum()), round(a1, 4), round(a0, 4), round(a1 - a0, 4), round(a1 / a0, 3)])
-print(pd.DataFrame(rows, columns=["fifth", "patients", "treated", "risk_T", "risk_U", "diff", "ratio"]).to_string(index=False))
-sizes = [r[1] for r in rows]
-print("⟦standardized difference (stratum sizes):|diferença padronizada (tamanhos dos estratos):⟧", round(np.average([r[5] for r in rows], weights=sizes), 4))
+# 1. ⟦Mean imputation|Imputação pela média⟧
+observed = mar["log_acr"].notna().to_numpy()
+mean_imp = mar.copy()
+mean_imp.loc[~observed, "log_acr"] = mar["log_acr"].mean()
+b_m, V_m = fit_ols(mean_imp, ana)
+print("⟦mean imputation: coefficient, se:|imputação pela média: coeficiente, erro padrão:⟧", round(b_m[1], 3), round(np.sqrt(V_m[1, 1]), 3), ", ⟦variance of log ACR: imputed, observed, complete:|variância do log ACR: imputada, observada, completa:⟧", round(mean_imp["log_acr"].var(), 3), round(mar["log_acr"].var(), 3), round(comp["log_acr"].var(), 3))
 
-# 2. ⟦Mantel-Haenszel risk ratio: by fifth of severity, and by fifth x age group (15 strata)|Razão de riscos de Mantel-Haenszel: por quinto de gravidade e por quinto x faixa etária (15 estratos)⟧
-for label, keys in [("⟦severity fifths|quintos de gravidade⟧", ["sev_q"]), ("⟦severity x age (15)|gravidade x idade (15)⟧", ["sev_q", "age_g"])]:
-    num = 0.0
-    den = 0.0
-    for key, g in d.groupby(keys):
-        a = ((g["steroid"] == 1) & (g["death"] == 1)).sum()
-        n1 = (g["steroid"] == 1).sum()
-        c = ((g["steroid"] == 0) & (g["death"] == 1)).sum()
-        n0 = (g["steroid"] == 0).sum()
-        num = num + a * n0 / len(g)
-        den = den + c * n1 / len(g)
-    print(label, ":", round(num / den, 3))
+# 2. ⟦Regression imputation (with the outcome in the imputation model) and stochastic regression imputation|Imputação por regressão (com o desfecho no modelo de imputação) e imputação estocástica por regressão⟧
+Xi = np.column_stack([np.ones(n)] + [mar[c].to_numpy().astype(float) for c in imp_vars])
+yi = mar["log_acr"].to_numpy()
+XtXi = np.linalg.inv(Xi[observed].T @ Xi[observed])
+b_imp = XtXi @ Xi[observed].T @ yi[observed]
+res_imp = yi[observed] - Xi[observed] @ b_imp
+s2_imp = (res_imp @ res_imp) / (observed.sum() - Xi.shape[1])
+reg_imp = mar.copy()
+reg_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp
+b_r, V_r = fit_ols(reg_imp, ana)
+print("⟦regression imputation: coefficient, se, variance, R2 of the imputation model:|imputação por regressão: coeficiente, erro padrão, variância, R2 do modelo de imputação:⟧", round(b_r[1], 3), round(np.sqrt(V_r[1, 1]), 3), round(reg_imp["log_acr"].var(), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3))
+rng = np.random.default_rng(5)
+sto_imp = mar.copy()
+sto_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp + rng.normal(0, np.sqrt(s2_imp), (~observed).sum())
+b_s, V_s = fit_ols(sto_imp, ana)
+print("⟦stochastic imputation, one set: coefficient, se, variance:|imputação estocástica, um conjunto: coeficiente, erro padrão, variância:⟧", round(b_s[1], 3), round(np.sqrt(V_s[1, 1]), 3), round(sto_imp["log_acr"].var(), 3))
 
-# 3. ⟦Standardization (g-formula) with the measured confounders, and its bootstrap interval (2,000 samples)|Padronização (fórmula g) com os confundidores medidos e seu intervalo bootstrap (2.000 amostras)⟧
-rd, rr, p1, p0, model = gformula(d, f_full)
-print("⟦odds ratio of the drug, interval:|razão de chances do medicamento, intervalo:⟧", round(np.exp(model.params["steroid"]), 3), np.round(np.exp(model.conf_int().loc["steroid"]).to_numpy(), 3))
-print("⟦standardized risk if treated, if untreated; difference; ratio:|risco padronizado se tratados, se não tratados; diferença; razão:⟧", round(p1, 4), round(p0, 4), round(rd, 4), round(rr, 3))
-rng = np.random.default_rng(3)
-boot_rd = []
-boot_rr = []
-for b in range(2000):
-    sample = d.iloc[rng.integers(0, n, n)]
-    r_ = gformula(sample, f_full)
-    boot_rd.append(r_[0])
-    boot_rr.append(r_[1])
-print("⟦bootstrap interval of the difference, of the ratio:|intervalo bootstrap da diferença, da razão:⟧", np.round(np.percentile(boot_rd, [2.5, 97.5]), 4), np.round(np.percentile(boot_rr, [2.5, 97.5]), 3))
-print("⟦error against the truth:|erro contra a verdade:⟧", round(rd - (Y1 - Y0).mean(), 4))
-
-# 4. ⟦The oracle: adding the unmeasured frailty to the model|O oráculo: acrescentando ao modelo a fragilidade não medida⟧
-rdo, rro, p1o, p0o, mo = gformula(dd, f_full + " + frailty")
-print("⟦oracle: difference, ratio, odds ratio:|oráculo: diferença, razão, razão de chances:⟧", round(rdo, 4), round(rro, 3), round(np.exp(mo.params["steroid"]), 3))
+# 3. ⟦Missing-indicator method; and regression imputation without the outcome|Método do indicador de ausência; e imputação por regressão sem o desfecho⟧
+ind = mean_imp.copy()
+ind["miss"] = (~observed).astype(int)
+b_i, V_i = fit_ols(ind, ana + ["miss"])
+print("⟦indicator method: log ACR coefficient, se, indicator:|método do indicador: coeficiente do log ACR, erro padrão, indicador:⟧", round(b_i[1], 3), round(np.sqrt(V_i[1, 1]), 3), round(b_i[-1], 3))
+Xn = Xi[:, :-1]
+b_n = np.linalg.inv(Xn[observed].T @ Xn[observed]) @ Xn[observed].T @ yi[observed]
+no_out = mar.copy()
+no_out.loc[~observed, "log_acr"] = Xn[~observed] @ b_n
+b_no, V_no = fit_ols(no_out, ana)
+print("⟦regression imputation without the outcome:|imputação por regressão sem o desfecho:⟧", round(b_no[1], 3), round(np.sqrt(V_no[1, 1]), 3))
 ''')
 C["s6"] = R('''
-# 1. ⟦Adjusting for the mediator (hyperglycemia)|Ajustando para o mediador (hiperglicemia)⟧
-rdm, rrm, p1m, p0m, mm = gformula(d, f_full + " + hyperglycemia")
-print("⟦with hyperglycemia: odds ratio, difference, ratio:|com hiperglicemia: razão de chances, diferença, razão:⟧", round(np.exp(mm.params["steroid"]), 3), round(rdm, 4), round(rrm, 3))
+# 1. ⟦One proper imputation, repeated m = 20 times: draw sigma2 and beta from their posterior, then impute|Uma imputação própria, repetida m = 20 vezes: sorteie sigma2 e beta de sua posterior e depois impute⟧
+rng = np.random.default_rng(6)
+n1 = observed.sum()
+p_imp = Xi.shape[1]
+estimates = []
+variances = []
+imputed_means = []
+for j in range(20):
+    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
+    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
+    completed = mar.copy()
+    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
+    imputed_means.append(completed["log_acr"][~observed].mean())
+    b_j, V_j = fit_ols(completed, ana)
+    estimates.append(b_j[1])
+    variances.append(V_j[1, 1])
 
-# 2. ⟦Adjusting for the collider (ICU admission), and restricting to ICU or not|Ajustando para o colisor (admissão na UTI) e restringindo ou não à UTI⟧
-rdc, rrc, p1c, p0c, mc = gformula(d, f_full + " + icu")
-print("⟦with ICU: odds ratio, difference, ratio:|com UTI: razão de chances, diferença, razão:⟧", round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
-for k in [0, 1]:
-    g = d[d["icu"] == k]
-    rdk, rrk, p1k, p0k, mk = gformula(g, f_full)
-    print("icu =", k, ": n", len(g), ", ⟦crude difference|diferença bruta⟧", round(g["death"][g["steroid"] == 1].mean() - g["death"][g["steroid"] == 0].mean(), 4), ", ⟦adjusted OR|RC ajustada⟧", round(np.exp(mk.params["steroid"]), 3), ", ⟦standardized difference|diferença padronizada⟧", round(rdk, 4))
-print("⟦correlation of the drug with frailty: overall, ICU, no ICU:|correlação do medicamento com a fragilidade: total, UTI, sem UTI⟧", round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 1]["steroid"], dd[dd["icu"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 0]["steroid"], dd[dd["icu"] == 0]["frailty"])[0, 1], 3))
+# 2. ⟦Rubin's rules|Regras de Rubin⟧
+estimates = np.array(estimates)
+variances = np.array(variances)
+m = len(estimates)
+q_bar = estimates.mean()
+u_bar = variances.mean()
+b_between = estimates.var(ddof=1)
+t_total = u_bar + (1 + 1 / m) * b_between
+r_rel = (1 + 1 / m) * b_between / u_bar
+df_rubin = (m - 1) * (1 + 1 / r_rel) ** 2
+fmi = (r_rel + 2 / (df_rubin + 3)) / (r_rel + 1)
+half = stats.t.ppf(0.975, df_rubin) * np.sqrt(t_total)
+print("m =", m, ": Qbar =", round(q_bar, 3), ", Ubar =", round(u_bar, 5), ", B =", round(b_between, 5), ", T =", round(t_total, 5), ", se =", round(np.sqrt(t_total), 3), ", df =", round(df_rubin, 1), ", FMI =", round(fmi, 3), ", ⟦interval:|intervalo:⟧", round(q_bar - half, 3), round(q_bar + half, 3))
+print("⟦relative increase in variance:|aumento relativo da variância:⟧", round(r_rel, 3), ", ⟦mean of imputed values:|média dos valores imputados:⟧", round(np.mean(imputed_means), 2), ", ⟦hidden true mean (known by construction):|média verdadeira oculta (conhecida por construção):⟧", round(comp["log_acr"][~observed].mean(), 2), ", ⟦observed mean:|média observada:⟧", round(mar["log_acr"].mean(), 2))
 
-# 3. ⟦Pitfall: one regression with everything, and the standardized difference with mediator and collider together|Armadilha: uma regressão com tudo e a diferença padronizada com mediador e colisor juntos⟧
-m_all = smf.logit("death ~ steroid + severity + age + diabetes + comorbidity + hyperglycemia + icu", d).fit(disp=0)
-print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict())
-rd_both = gformula(d, f_full + " + hyperglycemia + icu")[0]
-print("⟦standardized difference with both:|diferença padronizada com os dois:⟧", round(rd_both, 4))
-print("⟦biases against the truth: crude, measured confounders, oracle, mediator, collider:|vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4), round(rd - (Y1 - Y0).mean(), 4), round(rdo - (Y1 - Y0).mean(), 4), round(rdm - (Y1 - Y0).mean(), 4), round(rdc - (Y1 - Y0).mean(), 4))
+# 3. ⟦Pitfall: leave the outcome out of the imputation model, and impute without drawing the parameters|Armadilha: deixar o desfecho fora do modelo de imputação, e imputar sem sortear os parâmetros⟧
+rng = np.random.default_rng(6)
+est_no = []
+var_no = []
+s2n = np.sum((yi[observed] - Xn[observed] @ b_n) ** 2) / (n1 - Xn.shape[1])
+XtXi_n = np.linalg.inv(Xn[observed].T @ Xn[observed])
+for j in range(20):
+    s2n_draw = s2n * (n1 - Xn.shape[1]) / rng.chisquare(n1 - Xn.shape[1])
+    bn_draw = rng.multivariate_normal(b_n, XtXi_n * s2n_draw)
+    comp_b = mar.copy()
+    comp_b.loc[~observed, "log_acr"] = Xn[~observed] @ bn_draw + rng.normal(0, np.sqrt(s2n_draw), (~observed).sum())
+    b_b, V_b = fit_ols(comp_b, ana)
+    est_no.append(b_b[1])
+    var_no.append(V_b[1, 1])
+print("⟦without the outcome in the imputation model: Qbar, se:|sem o desfecho no modelo de imputação: Qbar, erro padrão:⟧", round(np.mean(est_no), 3), round(np.sqrt(np.mean(var_no) + 1.05 * np.var(est_no, ddof=1)), 3))
+rng = np.random.default_rng(6)
+est_imp2 = []
+var_imp2 = []
+for j in range(20):
+    completed = mar.copy()
+    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp + rng.normal(0, np.sqrt(s2_imp), (~observed).sum())
+    b_a, V_a = fit_ols(completed, ana)
+    est_imp2.append(b_a[1])
+    var_imp2.append(V_a[1, 1])
+print("⟦improper (no parameter draws): Qbar, se, B:|imprópria (sem sorteio de parâmetros): Qbar, erro padrão, B:⟧", round(np.mean(est_imp2), 3), round(np.sqrt(np.mean(var_imp2) + 1.05 * np.var(est_imp2, ddof=1)), 3), round(np.var(est_imp2, ddof=1), 5))
 ''')
 C["s7"] = R('''
-# 1. ⟦Standardized and true differences by age group and by third of severity|Diferenças padronizada e verdadeira por faixa etária e por terço de gravidade⟧
-dd["age_g"] = pd.cut(dd["age"], [0, 60, 75, 120], labels=["<60", "60-74", ">=75"], right=False)
-dd["sev_t"] = pd.qcut(dd["severity"], 3, labels=["low", "mid", "high"])
-for col in ["age_g", "sev_t"]:
-    for lev, g in dd.groupby(col):
-        rd_g = gformula(g, f_full)[0]
-        true_g = (g["death_if_treated"] - g["death_if_untreated"]).mean()
-        print(col, lev, ": n", len(g), ", ⟦risk if untreated (true)|risco se não tratados (verdadeiro)⟧", round(g["death_if_untreated"].mean(), 3), ", ⟦adjusted|ajustada⟧", round(rd_g, 4), ", ⟦true|verdadeira⟧", round(true_g, 4))
-
-# 2. ⟦Interaction on the odds scale: drug x severity|Interação na escala das chances: medicamento x gravidade⟧
-m_int = smf.logit("death ~ steroid * severity + age + diabetes + comorbidity", d).fit(disp=0)
-print("⟦interaction coefficient, p value:|coeficiente de interação, valor p:⟧", round(m_int.params["steroid:severity"], 3), round(m_int.pvalues["steroid:severity"], 3))
+# 1. ⟦Pooling with 3, 5 and 100 imputations, and the relative efficiency|Combinação com 3, 5 e 100 imputações, e a eficiência relativa⟧
+for m_new in [3, 5, 100]:
+    rng = np.random.default_rng(6)
+    est_m = []
+    var_m = []
+    for j in range(m_new):
+        s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
+        b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
+        completed = mar.copy()
+        completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
+        b_j, V_j = fit_ols(completed, ana)
+        est_m.append(b_j[1])
+        var_m.append(V_j[1, 1])
+    u_m = np.mean(var_m)
+    b_m_between = np.var(est_m, ddof=1)
+    t_m = u_m + (1 + 1 / m_new) * b_m_between
+    r_m = (1 + 1 / m_new) * b_m_between / u_m
+    df_m = (m_new - 1) * (1 + 1 / r_m) ** 2
+    fmi_m = (r_m + 2 / (df_m + 3)) / (r_m + 1)
+    print("m =", m_new, ": Qbar =", round(np.mean(est_m), 3), ", se =", round(np.sqrt(t_m), 3), ", df =", round(df_m, 1), ", FMI =", round(fmi_m, 3))
+for m_new in [5, 20, 100]:
+    print("m =", m_new, ": ⟦efficiency (1 + FMI/m)^-1 with FMI 0.456:|eficiência (1 + FMI/m)^-1 com FMI 0,456:⟧", round(1 / (1 + 0.456 / m_new), 4))
 ''')
 C["s8"] = R('''
-# 1. ⟦E-value: RR* + sqrt(RR* (RR* - 1)), with RR* = 1/RR when RR < 1|E-value: RR* + raiz(RR* (RR* - 1)), com RR* = 1/RR quando RR < 1⟧
-def evalue(rr_):
-    if rr_ < 1:
-        rr_ = 1 / rr_
-    return rr_ + np.sqrt(rr_ * (rr_ - 1))
-ci_rr = np.percentile(boot_rr, [2.5, 97.5])
-print("⟦adjusted RR, E-value; E-value for the limit closest to 1; crude RR, E-value:|RR ajustada, E-value; E-value do limite mais próximo de 1; RR bruta, E-value:⟧", round(rr, 3), round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(r1 / r0, 3), round(evalue(r1 / r0), 2))
-print("⟦frailty (odds ratios as an approximation; 1 SD contrast): with treatment inverse, with death:|fragilidade (razões de chances como aproximação): inverso com o tratamento, com o óbito:⟧", round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2), "⟦; the curve at x = 1.56 requires y of|; a curva em x = 1,56 exige y de⟧", round((1 / rr) * (1.56 - 1) / (1.56 - 1 / rr), 2))
+# 1. ⟦Simulation: 200 registries (the chapter used 1,000) under the four mechanisms; complete cases, mean imputation, multiple imputation (m = 10)|Simulação: 200 registros (o capítulo usou 1.000) sob os quatro mecanismos; casos completos, imputação pela média, imputação múltipla (m = 10)⟧
+import generate_data as gen
+rng = np.random.default_rng(7)
+results = {}
+for mech in ["mcar", "mar", "mnar", "mnaro"]:
+    results[mech] = {"cc": [], "mean": [], "mi": []}
+for rep in range(200):
+    complete_data = gen.complete(rng)
+    for mech in ["mcar", "mar", "mnar", "mnaro"]:
+        if mech == "mnaro":
+            data = gen.impose_outcome(complete_data, rng)
+            target = "slope"
+            preds = ["age", "male", "diabetes", "sbp", "egfr0", "log_acr"]
+        else:
+            data = gen.impose(complete_data, mech, rng)
+            target = "log_acr"
+            preds = imp_vars
+        obs = data[target].notna().to_numpy()
+        # complete cases
+        cc = data[obs]
+        b_cc, V_cc = fit_ols(cc, ana)
+        results[mech]["cc"].append((b_cc[1], np.sqrt(V_cc[1, 1])))
+        # mean imputation
+        filled = data.copy()
+        filled.loc[~obs, target] = data[target].mean()
+        b_mm, V_mm = fit_ols(filled, ana)
+        results[mech]["mean"].append((b_mm[1], np.sqrt(V_mm[1, 1])))
+        # multiple imputation with proper draws, m = 10
+        Xd = np.column_stack([np.ones(len(data))] + [data[c].to_numpy().astype(float) for c in preds])
+        yd = data[target].to_numpy()
+        XtXi_d = np.linalg.inv(Xd[obs].T @ Xd[obs])
+        b_d = XtXi_d @ Xd[obs].T @ yd[obs]
+        s2_d = np.sum((yd[obs] - Xd[obs] @ b_d) ** 2) / (obs.sum() - Xd.shape[1])
+        est_d = []
+        var_d = []
+        for j in range(10):
+            s2_draw = s2_d * (obs.sum() - Xd.shape[1]) / rng.chisquare(obs.sum() - Xd.shape[1])
+            b_draw = rng.multivariate_normal(b_d, XtXi_d * s2_draw)
+            completed = data.copy()
+            completed.loc[~obs, target] = Xd[~obs] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs).sum())
+            b_j, V_j = fit_ols(completed, ana)
+            est_d.append(b_j[1])
+            var_d.append(V_j[1, 1])
+        t_d = np.mean(var_d) + 1.1 * np.var(est_d, ddof=1)
+        results[mech]["mi"].append((np.mean(est_d), np.sqrt(t_d)))
+for mech in ["mcar", "mar", "mnar", "mnaro"]:
+    for method in ["cc", "mean", "mi"]:
+        arr = np.array(results[mech][method])
+        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1])  # normal interval; the book's table uses t for multiple imputation
+        print(mech, method, ": ⟦mean estimate:|estimativa média:⟧", round(arr[:, 0].mean(), 3), ", ⟦bias:|viés:⟧", round(arr[:, 0].mean() + 0.60, 3), ", ⟦coverage:|cobertura:⟧", round(coverage, 3))
 ''')
 C["s9"] = R('''
-# 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
-truth_rd = (Y1 - Y0).mean()
-table = [("⟦truth (by construction)|verdade (por construção)⟧", truth_rd), ("⟦crude|bruta⟧", r1 - r0), ("⟦severity fifths only|só quintos de gravidade⟧", np.average([r_[5] for r_ in rows], weights=sizes)), ("⟦measured confounders (g-formula)|confundidores medidos (fórmula g)⟧", rd), ("⟦+ frailty (oracle)|+ fragilidade (oráculo)⟧", rdo), ("⟦+ hyperglycemia (mediator)|+ hiperglicemia (mediador)⟧", rdm), ("⟦+ ICU (collider)|+ UTI (colisor)⟧", rdc)]
-for label, est in table:
-    print(label, ":", round(100 * est, 1), "⟦points; bias|pontos; viés⟧", round(100 * (est - truth_rd), 1))
+# 1. ⟦Chained equations with three incomplete variables (statsmodels MICE), 20 imputations of 10 cycles|Equações encadeadas com três variáveis incompletas (MICE do statsmodels), 20 imputações de 10 ciclos⟧
+np.random.seed(11)
+data3 = mar3.drop(columns=["patient_id"])
+imp3 = mice.MICEData(data3, perturbation_method="gaussian", rng=11)
+imp3.set_imputer("log_acr", "age + male + diabetes + sbp + egfr0 + slope")
+imp3.set_imputer("sbp", "age + male + diabetes + log_acr + egfr0 + slope")
+imp3.set_imputer("egfr0", "age + male + diabetes + sbp + log_acr + slope")
+mi3 = mice.MICE("slope ~ log_acr + age + diabetes + sbp + egfr0", sm.OLS, imp3)
+res3 = mi3.fit(10, 20)
+print(res3.summary())
+cc3 = data3.dropna()
+b_cc3, V_cc3 = fit_ols(cc3, ana)
+print("⟦complete cases of the three-variable file: n, log ACR coefficient, se:|casos completos do arquivo de três variáveis: n, coeficiente do log ACR, erro padrão:⟧", len(cc3), round(b_cc3[1], 3), round(np.sqrt(V_cc3[1, 1]), 3), ", ⟦truth:|verdade:⟧", round(b_truth[1], 3))
+
+# 2. ⟦Predictive mean matching for the ACR: borrow the observed value of one of the five closest donors|Pareamento pela média preditiva para a ACR: tome emprestado o valor observado de um dos cinco doadores mais próximos⟧
+rng = np.random.default_rng(13)
+est_pmm = []
+var_pmm = []
+for j in range(20):
+    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
+    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
+    pred_obs = Xi[observed] @ b_imp
+    pred_mis = Xi[~observed] @ b_draw
+    donors = yi[observed]
+    values = []
+    for pm in pred_mis:
+        closest = np.argsort(np.abs(pred_obs - pm))[:5]
+        values.append(donors[rng.choice(closest)])
+    completed = mar.copy()
+    completed.loc[~observed, "log_acr"] = values
+    b_j, V_j = fit_ols(completed, ana)
+    est_pmm.append(b_j[1])
+    var_pmm.append(V_j[1, 1])
+t_pmm = np.mean(var_pmm) + 1.05 * np.var(est_pmm, ddof=1)
+print("PMM: Qbar =", round(np.mean(est_pmm), 3), ", se =", round(np.sqrt(t_pmm), 3), ", ⟦imputed range:|faixa imputada:⟧", round(min(values), 2), round(max(values), 2))
+
+# 3. ⟦The imputation model and the other coefficients: truth, complete cases, multiple imputation|O modelo de imputação e os outros coeficientes: verdade, casos completos, imputação múltipla⟧
+print("⟦imputation model coefficients (intercept, age, male, diabetes, sbp, egfr0, slope):|coeficientes do modelo de imputação (intercepto, idade, sexo, diabetes, pressão, eGFR basal, mudança):⟧", np.round(b_imp, 4), ", ⟦residual sd:|dp residual:⟧", round(np.sqrt(s2_imp), 3))
+b_cc_all, V_cc_all = fit_ols(cc_mar, ana)
+rng = np.random.default_rng(6)
+est_all = []
+var_all = []
+for j in range(20):
+    s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
+    b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
+    completed = mar.copy()
+    completed.loc[~observed, "log_acr"] = Xi[~observed] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~observed).sum())
+    b_j, V_j = fit_ols(completed, ana)
+    est_all.append(b_j)
+    var_all.append(np.diag(V_j))
+est_all = np.array(est_all)
+var_all = np.array(var_all)
+for i, name in enumerate(["intercept"] + ana):
+    print(name, ": ⟦truth|verdade⟧", round(b_truth[i], 4), ", ⟦complete cases|casos completos⟧", round(b_cc_all[i], 4), ", MI", round(est_all[:, i].mean(), 4), "(se", round(np.sqrt(var_all[:, i].mean() + 1.05 * est_all[:, i].var(ddof=1)), 4), ")")
+''')
+C["s10"] = R('''
+# 1. ⟦Missing outcome (MNAR on the outcome): complete cases and multiple imputation under MAR|Desfecho ausente (MNAR no desfecho): casos completos e imputação múltipla sob MAR⟧
+obs_o = mnaro["slope"].notna().to_numpy()
+print("⟦missing annual change:|mudança anual ausente:⟧", round(100 * (~obs_o).mean(), 1), "% ; ⟦observed mean, all, lost (known by construction):|média observada, todos, perdidos (conhecida por construção):⟧", round(mnaro["slope"].mean(), 3), round(comp["slope"].mean(), 3), round(comp["slope"][~obs_o].mean(), 3))
+cc_o = mnaro[obs_o]
+b_o, V_o = fit_ols(cc_o, ana)
+print("⟦complete cases: n, coefficient, se, interval:|casos completos: n, coeficiente, erro padrão, intervalo:⟧", len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3), round(b_o[1] - 1.96 * np.sqrt(V_o[1, 1]), 3), round(b_o[1] + 1.96 * np.sqrt(V_o[1, 1]), 3))
+
+# 2. ⟦Delta adjustment: shift the imputed outcomes of the lost patients by delta|Ajuste delta: desloque os desfechos imputados dos pacientes perdidos por delta⟧
+preds_o = ["age", "male", "diabetes", "sbp", "egfr0", "log_acr"]
+Xo = np.column_stack([np.ones(n)] + [mnaro[c].to_numpy().astype(float) for c in preds_o])
+yo = mnaro["slope"].to_numpy()
+XtXi_o = np.linalg.inv(Xo[obs_o].T @ Xo[obs_o])
+b_oimp = XtXi_o @ Xo[obs_o].T @ yo[obs_o]
+s2_o = np.sum((yo[obs_o] - Xo[obs_o] @ b_oimp) ** 2) / (obs_o.sum() - Xo.shape[1])
+for delta in [0.0, -0.5, -1.0, -1.5, -2.0, -2.5, -3.0]:
+    rng = np.random.default_rng(11)
+    est_delta = []
+    var_delta = []
+    for j in range(20):
+        s2_draw = s2_o * (obs_o.sum() - Xo.shape[1]) / rng.chisquare(obs_o.sum() - Xo.shape[1])
+        b_draw = rng.multivariate_normal(b_oimp, XtXi_o * s2_draw)
+        completed = mnaro.copy()
+        completed.loc[~obs_o, "slope"] = Xo[~obs_o] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs_o).sum()) + delta
+        b_j, V_j = fit_ols(completed, ana)
+        est_delta.append(b_j[1])
+        var_delta.append(V_j[1, 1])
+    t_delta = np.mean(var_delta) + 1.05 * np.var(est_delta, ddof=1)
+    print("delta =", delta, ": ⟦coefficient, se, interval:|coeficiente, erro padrão, intervalo:⟧", round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3), round(np.mean(est_delta) - 1.96 * np.sqrt(t_delta), 3), round(np.mean(est_delta) + 1.96 * np.sqrt(t_delta), 3))
+''')
+C["s11"] = R('''
+# 1. ⟦The table of the report: coefficient by method|A tabela do relatório: coeficiente por método⟧
+rows = [("⟦complete data (truth)|dados completos (verdade)⟧", b_truth[1], np.sqrt(V_truth[1, 1])), ("⟦complete cases|casos completos⟧", fit_ols(cc_mar, ana)[0][1], np.sqrt(fit_ols(cc_mar, ana)[1][1, 1])),
+        ("⟦mean imputation|imputação pela média⟧", b_m[1], np.sqrt(V_m[1, 1])), ("⟦regression imputation|imputação por regressão⟧", b_r[1], np.sqrt(V_r[1, 1])), ("⟦multiple imputation, m = 20|imputação múltipla, m = 20⟧", q_bar, np.sqrt(t_total))]
+for label, est, se in rows:
+    crit = stats.t.ppf(0.975, df_rubin) if label.startswith(("multiple", "imputação múltipla")) else 1.96
+    print(label, ":", round(est, 3), "(", round(est - crit * se, 3), "to", round(est + crit * se, 3), ")")
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Cohort and Table 1", "Coorte e Tabela 1", '''
-# 1. ⟦Treated, deaths, means by group (cell of Section 15.3)|Tratados, óbitos, médias por grupo (célula da Seção 15.3)⟧
-print(int(A.sum()), round(d["death"].mean(), 3))
-print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
+ex(1, "Missing rates and patterns", "Taxas e padrões de ausência", '''
+# 1. ⟦Proportion of missing values in each file and the patterns of the three-variable file|Proporção de valores ausentes em cada arquivo e os padrões do arquivo de três variáveis⟧
+print([round(100 * d_["log_acr"].isna().mean(), 1) for d_ in [mcar, mar, mnar]], round(100 * mnaro["slope"].isna().mean(), 1), np.round(100 * three.isna().mean().to_numpy(), 1))
+print(three.isna().value_counts().to_dict())
 ''')
-ex(2, "Crude comparison", "Comparação bruta", '''
-# 1. ⟦Crude risks, difference with interval, ratio, odds ratio|Riscos brutos, diferença com intervalo, razão, razão de chances⟧
-print(round(r1, 4), round(r0, 4), round(r1 - r0, 4), round(r1 - r0 - 1.96 * se, 4), round(r1 - r0 + 1.96 * se, 4), round(r1 / r0, 3), round((r1 / (1 - r1)) / (r0 / (1 - r0)), 3))
+ex(2, "Comparison and model of the missingness", "Comparação e modelo da ausência", '''
+# 1. ⟦Odds ratios, C statistic and missingness by tertile (cell of Section 13.3)|Razões de chances, estatística C e ausência por tercil (célula da Seção 13.3)⟧
+print(np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict(), round(c_stat, 3))
 ''')
-ex(3, "The truth by construction", "A verdade por construção", '''
-# 1. ⟦True risks, effect, helped, harmed, unchanged|Riscos verdadeiros, efeito, ajudados, prejudicados, inalterados⟧
-print(round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3), round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4), int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
+ex(3, "Complete data and complete cases", "Dados completos e casos completos", '''
+# 1. ⟦Truth and complete-case coefficients (cells of Sections 13.1 and 11.4)|Coeficientes da verdade e de casos completos (células das Seções 13.1 e 11.4)⟧
+print(np.round(b_truth, 4), round(np.sqrt(V_truth[1, 1]), 3))
+for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
+    b_x, V_x = fit_ols(data.dropna(subset=["log_acr"]), ana)
+    print(name, round(b_x[1], 3), round(np.sqrt(V_x[1, 1]), 3))
 ''')
-ex(4, "Treatment and death by severity", "Tratamento e óbito por gravidade", '''
-# 1. ⟦By fifth of severity (cell of Section 15.3)|Por quinto de gravidade (célula da Seção 15.3)⟧
-print(d.groupby("sev_q")["steroid"].mean().round(3).tolist(), d.groupby("sev_q")["death"].mean().round(3).tolist(), round(np.corrcoef(d["severity"], A)[0, 1], 3))
+ex(4, "Single imputation methods", "Métodos de imputação simples", '''
+# 1. ⟦Coefficients and standard errors of the four methods (cell of Section 13.5)|Coeficientes e erros padrão dos quatro métodos (célula da Seção 13.5)⟧
+print(round(b_m[1], 3), round(b_r[1], 3), round(b_s[1], 3), round(b_i[1], 3), round(b_no[1], 3))
 ''')
-ex(5, "Positivity", "Positividade", '''
-# 1. ⟦Severity ranges and treated share by tenth|Faixas de gravidade e proporção tratada por décimo⟧
-print(round(d["severity"][A == 1].min(), 2), round(d["severity"][A == 1].max(), 2), round(d["severity"][A == 0].min(), 2), round(d["severity"][A == 0].max(), 2), dec.round(3).tolist())
+ex(5, "One proper imputation", "Uma imputação própria", '''
+# 1. ⟦Imputation model: residual sd and R2 (cell of Section 13.6)|Modelo de imputação: dp residual e R2 (célula da Seção 13.6)⟧
+print(round(np.sqrt(s2_imp), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3), len(estimates))
 ''')
-ex(6, "Stratified risks", "Riscos estratificados", '''
-# 1. ⟦Rows of the stratified table and the standardized difference|Linhas da tabela estratificada e a diferença padronizada⟧
-for r_ in rows:
-    print(r_)
+ex(6, "Rubin's rules", "Regras de Rubin", '''
+# 1. ⟦Pooled estimate with its components (cell of Section 13.6)|Estimativa combinada com seus componentes (célula da Seção 13.6)⟧
+print(round(q_bar, 3), round(u_bar, 5), round(b_between, 5), round(t_total, 5), round(df_rubin, 1), round(fmi, 3))
 ''')
-ex(7, "Mantel-Haenszel", "Mantel-Haenszel", '''
-# 1. ⟦Mantel-Haenszel ratios (cell of Section 15.5)|Razões de Mantel-Haenszel (célula da Seção 15.5)⟧
-for keys in [["sev_q"], ["sev_q", "age_g"]]:
-    num = 0.0
-    den = 0.0
-    for key, g in d.groupby(keys):
-        num = num + ((g["steroid"] == 1) & (g["death"] == 1)).sum() * (g["steroid"] == 0).sum() / len(g)
-        den = den + ((g["steroid"] == 0) & (g["death"] == 1)).sum() * (g["steroid"] == 1).sum() / len(g)
-    print(keys, round(num / den, 3))
+ex(7, "Number of imputations", "Número de imputações", '''
+# 1. ⟦Efficiency for FMI 0.456 (cell of Section 13.7)|Eficiência para FIA 0,456 (célula da Seção 13.7)⟧
+print([round(1 / (1 + 0.456 / m_), 4) for m_ in [5, 20, 100]])
 ''')
-ex(8, "Logistic outcome model", "Modelo logístico de desfecho", '''
-# 1. ⟦Odds ratio of the drug and the coefficients|Razão de chances do medicamento e os coeficientes⟧
-print(round(np.exp(model.params["steroid"]), 3), np.round(np.exp(model.conf_int().loc["steroid"]).to_numpy(), 3), model.params.round(3).to_dict())
+ex(8, "Pitfalls of imputation", "Armadilhas da imputação", '''
+# 1. ⟦Without the outcome and improper imputation (cell of Section 13.6)|Sem o desfecho e imputação imprópria (célula da Seção 13.6)⟧
+print(round(np.mean(est_no), 3), round(np.mean(est_imp2), 3), round(np.var(est_imp2, ddof=1), 5), round(b_between, 5))
 ''')
-ex(9, "Standardization", "Padronização", '''
-# 1. ⟦Standardized risks, difference, ratio|Riscos padronizados, diferença, razão⟧
-print(round(p1, 4), round(p0, 4), round(rd, 4), round(rr, 3))
+ex(9, "Multiple imputation under MCAR and MNAR", "Imputação múltipla sob MCAR e MNAR", '''
+# 1. ⟦Multiple imputation (m = 20) on the MCAR and the MNAR files|Imputação múltipla (m = 20) nos arquivos MCAR e MNAR⟧
+for name, data in [("mcar", mcar), ("mnar", mnar)]:
+    obs = data["log_acr"].notna().to_numpy()
+    Xd = np.column_stack([np.ones(n)] + [data[c].to_numpy().astype(float) for c in imp_vars])
+    yd = data["log_acr"].to_numpy()
+    XtXi_d = np.linalg.inv(Xd[obs].T @ Xd[obs])
+    b_d = XtXi_d @ Xd[obs].T @ yd[obs]
+    s2_d = np.sum((yd[obs] - Xd[obs] @ b_d) ** 2) / (obs.sum() - Xd.shape[1])
+    rng = np.random.default_rng(6)
+    est_d = []
+    var_d = []
+    for j in range(20):
+        s2_draw = s2_d * (obs.sum() - Xd.shape[1]) / rng.chisquare(obs.sum() - Xd.shape[1])
+        b_draw = rng.multivariate_normal(b_d, XtXi_d * s2_draw)
+        completed = data.copy()
+        completed.loc[~obs, "log_acr"] = Xd[~obs] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs).sum())
+        b_j, V_j = fit_ols(completed, ana)
+        est_d.append(b_j[1])
+        var_d.append(V_j[1, 1])
+    print(name, round(np.mean(est_d), 3), round(np.sqrt(np.mean(var_d) + 1.05 * np.var(est_d, ddof=1)), 3))
 ''')
-ex(10, "Bootstrap interval", "Intervalo bootstrap", '''
-# 1. ⟦Bootstrap intervals (2,000 samples)|Intervalos bootstrap (2.000 amostras)⟧
-print(np.round(np.percentile(boot_rd, [2.5, 97.5]), 4), np.round(np.percentile(boot_rr, [2.5, 97.5]), 3))
+ex(10, "Simulation of bias and coverage", "Simulação de viés e cobertura", '''
+# 1. ⟦MAR rows of the simulation (cell of Section 13.8)|Linhas MAR da simulação (célula da Seção 13.8)⟧
+for method in ["cc", "mean", "mi"]:
+    arr = np.array(results["mar"][method])
+    print(method, round(arr[:, 0].mean(), 3), round(np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1]), 3))
 ''')
-ex(11, "Truth and oracle", "Verdade e oráculo", '''
-# 1. ⟦Error against the truth and the oracle result|Erro contra a verdade e o resultado do oráculo⟧
-print(round(rd - (Y1 - Y0).mean(), 4), round(rdo, 4), round(rro, 3), round(np.exp(mo.params["steroid"]), 3))
+ex(11, "Chained equations", "Equações encadeadas", '''
+# 1. ⟦Log ACR coefficient by chained equations and in the complete cases (cell of Section 13.9)|Coeficiente do log ACR por equações encadeadas e nos casos completos (célula da Seção 13.9)⟧
+print(round(res3.params[1], 3), round(res3.bse[1], 3), len(cc3), round(b_cc3[1], 3))
 ''')
-ex(12, "Adjusting for the mediator", "Ajustando para o mediador", '''
-# 1. ⟦With hyperglycemia in the model (cell of Section 15.6)|Com hiperglicemia no modelo (célula da Seção 15.6)⟧
-print(round(np.exp(mm.params["steroid"]), 3), round(rdm, 4), round(rrm, 3))
+ex(12, "Missing outcome", "Desfecho ausente", '''
+# 1. ⟦Complete cases when the outcome is missing (cell of Section 13.10)|Casos completos quando o desfecho está ausente (célula da Seção 13.10)⟧
+print(len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3))
 ''')
-ex(13, "Adjusting for the collider", "Ajustando para o colisor", '''
-# 1. ⟦With ICU in the model, and restricted|Com UTI no modelo e restrito⟧
-print(round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
-for k in [0, 1]:
-    g = d[d["icu"] == k]
-    print(k, len(g), round(gformula(g, f_full)[0], 4))
+ex(13, "Delta adjustment", "Ajuste delta", '''
+# 1. ⟦Last delta analysis (delta = -3) (cell of Section 13.10)|Última análise delta (delta = -3) (célula da Seção 13.10)⟧
+print(round(np.mean(est_delta), 3), round(np.sqrt(t_delta), 3))
 ''')
-ex(14, "One regression with everything", "Uma regressão com tudo", '''
-# 1. ⟦Odds ratios of the model with every measured variable|Razões de chances do modelo com toda variável medida⟧
-print(np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict(), round(rd_both, 4))
+ex(14, "Missing rates of the three variables", "Taxas de ausência das três variáveis", '''
+# 1. ⟦Percent missing and complete cases (cell of Section 13.3)|Porcentagem ausente e casos completos (célula da Seção 13.3)⟧
+print(np.round(100 * three.isna().mean().to_numpy(), 1), int(three.notna().all(axis=1).sum()))
 ''')
-ex(15, "Subgroups and interaction", "Subgrupos e interação", '''
-# 1. ⟦Interaction coefficient (cell of Section 15.7)|Coeficiente de interação (célula da Seção 15.7)⟧
-print(round(m_int.params["steroid:severity"], 3), round(m_int.pvalues["steroid:severity"], 3))
-for lev, g in dd.groupby("age_g"):
-    print(lev, len(g), round(gformula(g, f_full)[0], 3), round((g["death_if_treated"] - g["death_if_untreated"]).mean(), 3))
-''')
-ex(16, "E-values", "E-values", '''
-# 1. ⟦E-values (cell of Section 15.8)|E-values (célula da Seção 15.8)⟧
-print(round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(evalue(r1 / r0), 2))
-''')
-ex(17, "Frailty and the E-value diagram", "Fragilidade e o diagrama do E-value", '''
-# 1. ⟦Frailty odds ratios and the position against the curve|Razões de chances da fragilidade e a posição contra a curva⟧
-print(round(np.exp(m_t.params["frailty"]), 2), round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
+ex(15, "Observed and hidden values under MNAR", "Valores observados e ocultos sob MNAR", '''
+# 1. ⟦Mean log ACR observed, hidden (by construction) and in all patients, MNAR file|Média do log ACR observada, oculta (por construção) e em todos os pacientes, arquivo MNAR⟧
+hidden = mnar["log_acr"].isna().to_numpy()
+print(round(mnar["log_acr"].mean(), 3), round(comp["log_acr"][hidden].mean(), 3), round(comp["log_acr"].mean(), 3))
 ''')
 
 SECTIONS = [
-    ("15.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
-    ("15.2", "Counterfactual outcomes and the causal effect", "Desfechos contrafactuais e o efeito causal", "What does it mean for the drug to have an effect?", "O que significa o medicamento ter efeito?", "s2"),
-    ("15.3", "Consistency, exchangeability, and positivity", "Consistência, permutabilidade e positividade", "Why does comparing treated and untreated patients not answer it?", "Por que comparar tratados e não tratados não responde a isso?", "s3"),
-    ("15.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment?", "Que variáveis precisam de ajuste?", "s4"),
-    ("15.5", "Adjusting for confounding", "Ajustar para a confusão", "How is the adjustment done?", "Como o ajuste é feito?", "s5"),
-    ("15.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
-    ("15.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
-    ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What if a variable that matters was not measured?", "E se uma variável que importa não foi medida?", "s8"),
-    ("15.9", "Reporting a causal analysis", "Relatar uma análise causal", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("13.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("13.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
+    ("13.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
+    ("13.5", "Single imputation", "Imputação simples", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
+    ("13.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
+    ("13.7", "How many imputations", "Quantas imputações", "How many imputations are needed?", "Quantas imputações são necessárias?", "s7"),
+    ("13.8", "Bias and coverage under the mechanisms", "Viés e cobertura sob os mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
+    ("13.9", "Chained equations and the imputation model", "Equações encadeadas e o modelo de imputação", "What if several variables are incomplete?", "E se várias variáveis estão incompletas?", "s9"),
+    ("13.10", "Missing not at random and sensitivity analysis", "Ausência não ao acaso e análise de sensibilidade", "What if the values are missing for a reason related to the value itself?", "E se os valores faltam por uma razão relacionada ao próprio valor?", "s10"),
+    ("13.11", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 
@@ -307,9 +481,10 @@ def cells(lang_unused=None):
     part_a = []
     for num, t_en, t_pt, q_en, q_pt, key in SECTIONS:
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
-        part_a.append(("code", C[key]))
+        for key_ in (key if isinstance(key, list) else [key]):
+            part_a.append(("code", C[key_]))
     exs = []
-    for n_ in range(1, 18):
+    for n_ in range(1, 16):
         t_en, t_pt, code = EX[n_]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((n_, title, code, tex_to_md(items[n_ - 1], LANG)))

@@ -1,20 +1,21 @@
-"""Check the key numbers quoted in the Chapter 13 notebook against the data. Run: python tests/test_ch13.py"""
+"""Check the key numbers quoted in the Chapter 11 notebook against the data. Run: python tests/test_ch13.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "chapters/ch13/data/pneumonia_cohort.csv"); t = pd.read_csv(ROOT / "chapters/ch13/data/pneumonia_truth.csv")
-Y1, Y0 = t.death_if_treated.to_numpy(), t.death_if_untreated.to_numpy()
-r1, r0 = d.death[d.steroid == 1].mean(), d.death[d.steroid == 0].mean()
-checks = {"patients": (len(d), 6000), "treated": (int(d.steroid.sum()), 2840), "deaths": (int(d.death.sum()), 1021), "true effect": (round(float((Y1 - Y0).mean()), 4), -0.0302), "crude RD": (round(float(r1 - r0), 4), 0.0125), "helped": (int(((Y1 == 0) & (Y0 == 1)).sum()), 189)}
+comp = pd.read_csv(ROOT / "chapters/ch13/data/ckd_complete.csv"); mar = pd.read_csv(ROOT / "chapters/ch13/data/ckd_mar.csv")
+def coef(d):
+    X = np.column_stack([np.ones(len(d))] + [d[c] for c in ["log_acr", "age", "diabetes", "sbp", "egfr0"]]); return np.linalg.lstsq(X, d["slope"].to_numpy(), rcond=None)[0][1]
+cc = mar.dropna(subset=["log_acr"])
+checks = {"rows": (len(comp), 1500), "missing ACR": (int(mar["log_acr"].isna().sum()), 525), "truth coefficient": (round(float(coef(comp)), 3), -0.586), "complete-case coefficient": (round(float(coef(cc)), 3), -0.494)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["Patients, treated, deaths: 6000 2840", "risk if all treated, if none; effect (difference, ratio): 0.1578 0.188 -0.0302 0.84", "oracle: difference, ratio, odds ratio: -0.0327 0.826 0.737", "interaction coefficient, p value: -0.018 0.852", "with hyperglycemia: odds ratio, difference, ratio: 0.515 -0.0741 0.65", "E-value for the limit closest to 1; crude RR, E-value: 0.715 2.15 1.8"]
-pt = ["Pacientes, tratados, óbitos: 6000 2840", "risco se todos tratados, se nenhum; efeito (diferença, razão): 0.1578 0.188 -0.0302 0.84", "oráculo: diferença, razão, razão de chances: -0.0327 0.826 0.737", "coeficiente de interação, valor p: -0.018 0.852", "com hiperglicemia: razão de chances, diferença, razão: 0.515 -0.0741 0.65"]
-for name, items in (("ch13_confounding_causal_diagrams_en.ipynb", en), ("ch13_confusao_diagramas_causais_pt.ipynb", pt)):
+expected = ["Patients: 1500", "ACR missing in the registry: 525", "C = 0.819", "complete data (truth by construction): log ACR coefficient, se, interval: -0.586", "mean imputation: coefficient, se: -0.252", "Qbar = -0.539", "FMI = 0.456", "PMM: Qbar", "delta = -2.0"]
+expected_pt = ["Pacientes: 1500", "ACR ausente no registro: 525", "C = 0.819", "dados completos (verdade por construção): coeficiente do log ACR, erro padrão, intervalo: -0.586", "imputação pela média: coeficiente, erro padrão: -0.252", "Qbar = -0.539", "FMI = 0.456", "PMM: Qbar", "delta = -2.0"]
+for name, items in (("ch13_missing_data_en.ipynb", expected), ("ch13_dados_ausentes_pt.ipynb", expected_pt)):
     path = ROOT / "chapters/ch13" / name
     if not path.exists():
         continue

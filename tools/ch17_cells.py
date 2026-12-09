@@ -1,369 +1,313 @@
-"""All code cells of the notebook of the longitudinal-data chapter (Volume 2, book chapter 11; folder ch17): one cell each, reasoning as numbered comments, output as plain sentences.
-Beginner-friendly Python: print with commas, round(), no f-strings; helpers only for the MMRM (design rows, covariance matrix, likelihood, fit) because several sections reuse them.
-The case: 420 children with asthma randomized to a school-based program or usual care, FEV1 at nine visits, dropout depending on the last observed FEV1; truth by construction is in generate_data.py."""
+"""All code cells of the notebook of the chapter on instrumental variables, mediation, and time-varying treatment (Volume 2, book chapter 17; folder ch17): one cell each, reasoning as numbered comments, output as plain sentences.
+Beginner-friendly Python: print with commas, round(), no f-strings; one helper (two-stage least squares) because several sections reuse it.
+The case: 2,400 adults with uncontrolled hypertension, a randomized reminder, program attendance, adherence, SBP at 3 and 6 months, intensification at 3 months; the truth by construction is in generate_data.py."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 11 · Longitudinal Data: Repeated Measures, Mixed Models, and Dropout: companion notebook
+# Chapter 17 · Instrumental Variables, Mediation, and Time-Varying Treatment: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, FEV1 (% predicted) in 420 children with asthma randomized to a school-based self-management program or usual care, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, 2,400 adults with uncontrolled hypertension, a randomized text-message reminder, attendance at a nurse titration program, adherence, and intensification of treatment, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
-**Data.** `data/patients.csv` has `patient_id`, `program`, `age`, `male`, and `atopy`; `data/visits.csv` has one row per attended visit (`patient_id`, `month`, `fev1`, `exacerbation`). `data/unpublished_by_construction.csv` holds the mean FEV1 by arm and visit generated with no missing visits (100,000 children): it exists **by construction**; a real analyst never has it, and it is used here only to compare. `data/sim_*.csv` are the results of 60 repetitions of the trial (`sim_ch17.py`).
+**Data.** `data/hypertension.csv` has `patient_id`, `reminder` (randomized), `program`, `age`, `male`, `bmi`, `sbp0`, `adherence`, `sbp3`, `intensified`, and `sbp6`. `data/unpublished_by_construction.csv` holds the effects that the data generator implies (total, direct, and indirect effects of the program, the effect among compliers, the effects of the reminder and of the intensification), computed from 400,000 adults with counterfactual outcomes: it exists **by construction**; a real analyst never has it, and it is used here only to compare. The unmeasured motivation of the story is generated in `generate_data.py` and is not in the file.
 
-**Methods.** Description of trajectories and missing visits, complete-case, change-score, analysis-of-covariance, and last-value-carried-forward comparisons, three covariance structures, the mixed model for repeated measures (MMRM) by restricted maximum likelihood, a growth-curve mixed model, GEE, a sensitivity analysis for dropout, and a time-varying covariate.
+**Methods.** Naive and adjusted regression, intention to treat, the Wald and two-stage least squares estimators, simulations of weak instruments and of a violated exclusion restriction, the product-of-coefficients method for mediation, and for the time-varying treatment: regression with and without the 3-month pressure, a weighted marginal structural model, and the parametric g-formula.
 """) if LANG == "en" else R("""
-# Capítulo 11 · Dados Longitudinais: Medidas Repetidas, Modelos Mistos e Perda de Seguimento: caderno complementar
+# Capítulo 17 · Variáveis Instrumentais, Mediação e Tratamento que Varia no Tempo: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, VEF1 (% do previsto) em 420 crianças com asma randomizadas para um programa escolar de autogerenciamento ou cuidado habitual, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, 2.400 adultos com hipertensão não controlada, um lembrete por mensagem de texto randomizado, o comparecimento a um programa de titulação por enfermagem, a adesão e a intensificação do tratamento, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
-**Dados.** `data/patients.csv` tem `patient_id`, `program`, `age`, `male` e `atopy`; `data/visits.csv` tem uma linha por visita comparecida (`patient_id`, `month`, `fev1`, `exacerbation`). `data/unpublished_by_construction.csv` traz o VEF1 médio por braço e visita gerado sem visitas perdidas (100.000 crianças): existe **por construção**; um analista real nunca o tem, e aqui serve só para comparar. `data/sim_*.csv` são os resultados de 60 repetições do ensaio (`sim_ch17.py`).
+**Dados.** `data/hypertension.csv` tem `patient_id`, `reminder` (randomizado), `program`, `age`, `male`, `bmi`, `sbp0`, `adherence`, `sbp3`, `intensified` e `sbp6`. `data/unpublished_by_construction.csv` traz os efeitos que o gerador dos dados implica (efeitos total, direto e indireto do programa, o efeito entre os cumpridores, os efeitos do lembrete e da intensificação), calculados de 400.000 adultos com desfechos contrafactuais: existe **por construção**; um analista real nunca o tem, e aqui serve só para comparar. A motivação não medida da história é gerada em `generate_data.py` e não está no arquivo.
 
-**Métodos.** Descrição de trajetórias e visitas perdidas, comparações de casos completos, de escores de mudança, de análise de covariância e do último valor levado adiante, três estruturas de covariância, o modelo misto para medidas repetidas (MMRM) por máxima verossimilhança restrita, um modelo misto de curva de crescimento, GEE, uma análise de sensibilidade para a perda de seguimento e uma covariável que varia no tempo.
+**Métodos.** Regressão ingênua e ajustada, intenção de tratar, os estimadores de Wald e de mínimos quadrados em dois estágios, simulações de instrumentos fracos e de uma restrição de exclusão violada, o método do produto de coeficientes para a mediação e, para o tratamento que varia no tempo: regressão com e sem a pressão dos 3 meses, um modelo estrutural marginal ponderado e a fórmula g paramétrica.
 """)
-FOOT = R("---\n*⟦Synthetic data (seed 21, `generate_data.py`). Teaching values only; nothing here describes a real trial.|Dados sintéticos (semente 21, `generate_data.py`). Valores de ensino; nada aqui descreve um ensaio real.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 22, `generate_data.py`). Teaching values only; nothing here describes a real trial.|Dados sintéticos (semente 22, `generate_data.py`). Valores de ensino; nada aqui descreve um ensaio real.⟧*")
 
 C = {}
 C["load"] = R('''
-# 1. ⟦Read the data and define the helpers of the mixed model for repeated measures (MMRM)|Leia os dados e defina os auxiliares do modelo misto para medidas repetidas (MMRM)⟧
+# 1. ⟦Read the data and define the two-stage least squares helper|Leia os dados e defina o auxiliar de mínimos quadrados em dois estágios⟧
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
-import statsmodels.formula.api as smf
-from scipy import stats, optimize
+import generate_data as G
 
-p = pd.read_csv("data/patients.csv")
-v = pd.read_csv("data/visits.csv").merge(p, on="patient_id")
-truth = pd.read_csv("data/unpublished_by_construction.csv")
-v["j"] = (v["month"] // 3).astype(int)
-v["age9"] = v["age"] - 9
-p["age9"] = p["age"] - 9
-J = 9
-n = len(p)
-COVS = ["age9", "male", "atopy"]
+d = pd.read_csv("data/hypertension.csv")
+truth = pd.read_csv("data/unpublished_by_construction.csv", index_col=0).iloc[:, 0]
+n = len(d)
+COVS = ["age", "male", "bmi", "sbp0"]
 
-def design_rows(g, tv=()):
-    # one mean per visit (9), a program effect at each follow-up visit (8), the covariates, optional time-varying covariates
-    X = np.zeros((len(g), J + (J - 1) + len(COVS) + len(tv)))
-    for r, (jj, a) in enumerate(zip(g["j"].to_numpy(), g["program"].to_numpy())):
-        X[r, jj] = 1
-        if jj > 0:
-            X[r, J + jj - 1] = a
-    for k, c in enumerate(COVS + list(tv)):
-        X[:, J + J - 1 + k] = g[c].to_numpy()
-    return X
+def tsls(y, x, z, W):
+    # two-stage least squares for one treatment x, one instrument z, covariates W: estimate, corrected standard error, first-stage F, first-stage coefficient
+    n_ = len(y)
+    Xw = np.column_stack([np.ones(n_), W])
+    Z1 = np.column_stack([Xw, z])
+    X1 = np.column_stack([Xw, x])
+    pi = np.linalg.lstsq(Z1, x, rcond=None)[0]
+    xhat = Z1 @ pi
+    X2 = np.column_stack([Xw, xhat])
+    b = np.linalg.lstsq(X2, y, rcond=None)[0]
+    res = y - X1 @ b
+    s2 = res @ res / (n_ - X1.shape[1])
+    se = np.sqrt((s2 * np.linalg.inv(X2.T @ X2))[-1, -1])
+    r1 = x - xhat
+    rss1 = r1 @ r1
+    pi0 = np.linalg.lstsq(Xw, x, rcond=None)[0]
+    r0 = x - Xw @ pi0
+    F = (r0 @ r0 - rss1) / (rss1 / (n_ - Z1.shape[1]))
+    return b[-1], se, F, pi[-1]
 
-def sigma_matrix(theta, kind):
-    # covariance of the nine visits: compound symmetry (cs), AR(1) (ar1), or unstructured (un, Cholesky factor)
-    if kind == "cs":
-        return np.exp(theta[1]) * np.ones((J, J)) + np.exp(theta[0]) * np.eye(J)
-    if kind == "ar1":
-        idx = np.arange(J)
-        return np.exp(theta[0]) * np.tanh(theta[1]) ** np.abs(idx[:, None] - idx[None, :])
-    L = np.zeros((J, J))
-    L[np.tril_indices(J)] = theta
-    L[np.diag_indices(J)] = np.exp(np.diag(L))
-    return L @ L.T
-
-def start_values(kind):
-    if kind == "cs":
-        return np.log([40.0, 60.0])
-    if kind == "ar1":
-        return np.array([np.log(100.0), np.arctanh(0.7)])
-    L = np.zeros((J, J))
-    L[np.diag_indices(J)] = np.log(10.0)
-    return L[np.tril_indices(J)]
-
-def gls(subjects, S):
-    # generalized least squares for the means and the restricted log-likelihood, given the covariance S
-    p_ = subjects[0][1].shape[1]
-    A = np.zeros((p_, p_))
-    b = np.zeros(p_)
-    logdet = 0.0
-    for j, X, y in subjects:
-        Sj = S[np.ix_(j, j)]
-        Si = np.linalg.inv(Sj)
-        A = A + X.T @ Si @ X
-        b = b + X.T @ Si @ y
-        logdet = logdet + np.linalg.slogdet(Sj)[1]
-    beta = np.linalg.solve(A, b)
-    q = 0.0
-    for j, X, y in subjects:
-        r = y - X @ beta
-        q = q + r @ np.linalg.solve(S[np.ix_(j, j)], r)
-    return beta, A, -0.5 * (logdet + q + np.linalg.slogdet(A)[1])
-
-def fit_mmrm(kind, tv=()):
-    subjects = []
-    for pid, g in v.sort_values(["patient_id", "j"]).groupby("patient_id"):
-        subjects.append((g["j"].to_numpy(), design_rows(g, tv), g["fev1"].to_numpy()))
-    f = lambda th: -gls(subjects, sigma_matrix(th, kind))[2]
-    t0 = start_values(kind)
-    if kind == "un":
-        tl = np.tril_indices(J)
-        bounds = [(0.0, 5.0) if i == j else (-40.0, 40.0) for i, j in zip(tl[0], tl[1])]
-    else:
-        bounds = [(-10.0, 10.0)] * len(t0)
-    res = optimize.minimize(f, t0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 400})
-    for it in range(4):
-        # restart from the solution until the restricted log-likelihood stops changing (L-BFGS-B can stop early)
-        res2 = optimize.minimize(f, res.x, method="L-BFGS-B", bounds=bounds, options={"maxiter": 1000, "ftol": 1e-13, "gtol": 1e-7})
-        done = abs(res2.fun - res.fun) < 1e-3
-        res = res2
-        if done:
-            break
-    S = sigma_matrix(res.x, kind)
-    beta, A, ll = gls(subjects, S)
-    return beta, np.linalg.inv(A), S, ll
-
-# 2. ⟦Describe the files|Descreva os arquivos⟧
-print("⟦children, scheduled visits, attended visits:|crianças, visitas programadas, visitas comparecidas:⟧", n, n * J, len(v))
-per = v.groupby("patient_id").size()
-print("⟦children with all nine visits; observed at month 24:|crianças com as nove visitas; observadas no mês 24:⟧", int((per == J).sum()), int((v["month"] == 24).sum()))
-print("⟦follow-up visits with an exacerbation:|visitas de seguimento com exacerbação:⟧", int(v["exacerbation"].sum()), "⟦of|de⟧", int((v["month"] > 0).sum()))
+# 2. ⟦Describe the file and print the effects by construction|Descreva o arquivo e imprima os efeitos por construção⟧
+print("⟦adults; reminder 0/1; program; intensified:|adultos; lembrete 0/1; programa; intensificado:⟧", n, d["reminder"].value_counts().sort_index().tolist(), int(d["program"].sum()), int(d["intensified"].sum()))
+print("⟦means (age, male, bmi, sbp0, adherence, sbp3, sbp6):|médias (idade, sexo masculino, imc, pas0, adesão, pas3, pas6):⟧", d[["age", "male", "bmi", "sbp0", "adherence", "sbp3", "sbp6"]].mean().round(2).tolist())
+print("⟦program attendance by reminder; balance by reminder (age, male, bmi, sbp0):|comparecimento por lembrete; equilíbrio por lembrete (idade, sexo masculino, imc, pas0):⟧", d.groupby("reminder")["program"].mean().round(3).tolist(), d.groupby("reminder")[COVS].mean().round(2).values.tolist())
+print(truth.round(3).to_string())
 ''')
 C["s2"] = R('''
-# 1. ⟦Children observed at each visit, and mean and standard deviation of FEV1, by arm|Crianças observadas em cada visita, e média e desvio padrão do VEF1, por braço⟧
-print(v.groupby(["program", "month"])["fev1"].agg(["count", "mean", "std"]).round(2).to_string())
-print("⟦truth by construction (mean FEV1 by arm and visit):|verdade por construção (VEF1 médio por braço e visita):⟧")
-print(truth.pivot(index="month", columns="program", values="true_mean_fev1").round(2).T.to_string())
-
-# 2. ⟦Who is observed at month 24: baseline FEV1 of the children observed and not observed|Quem é observado no mês 24: VEF1 basal das crianças observadas e não observadas⟧
-w = v.pivot(index="patient_id", columns="month", values="fev1").join(p.set_index("patient_id")[["program", "age9", "male", "atopy"]])
-w["obs24"] = w[24].notna()
-print("⟦baseline FEV1 of the children observed and not observed at month 24:|VEF1 basal das crianças observadas e não observadas no mês 24:⟧", round(w[w["obs24"]][0].mean(), 1), round(w[~w["obs24"]][0].mean(), 1))
-print("⟦by arm (observed, not observed):|por braço (observadas, não observadas):⟧", w.groupby(["program", "obs24"])[0].mean().round(1).to_dict())
-print("⟦observed at month 24 by arm:|observadas no mês 24 por braço:⟧", w.groupby("program")["obs24"].sum().to_dict())
-
-# 3. ⟦Logistic regression for dropping out after an attended visit|Regressão logística para a perda de seguimento depois de uma visita comparecida⟧
-rows = []
-for pid, g in v.sort_values("j").groupby("patient_id"):
-    last = g["j"].max()
-    for r_ in g.itertuples():
-        if r_.j < 8:
-            rows.append((r_.program, r_.fev1, int(r_.j == last)))
-dm = pd.DataFrame(rows, columns=["program", "fev1", "drop"])
-dm["lowfev"] = (84 - dm["fev1"]) / 5
-lg = sm.Logit(dm["drop"], sm.add_constant(dm[["lowfev", "program"]])).fit(disp=0)
-ci = np.exp(lg.conf_int())
-print("⟦visits at risk, children dropping out; odds ratio per 5 points lower FEV1 and interval; odds ratio of the program and interval:|visitas em risco, crianças que saíram; razão de chances por 5 pontos a menos de VEF1 e intervalo; razão de chances do programa e intervalo:⟧", len(dm), int(dm["drop"].sum()), round(np.exp(lg.params["lowfev"]), 2), np.round(ci.loc["lowfev"].values, 2).tolist(), round(np.exp(lg.params["program"]), 2), np.round(ci.loc["program"].values, 2).tolist())
+# 1. ⟦Crude and adjusted comparison of attenders with non-attenders|Comparação bruta e ajustada de quem compareceu com quem não compareceu⟧
+crude = d[d["program"] == 1]["sbp6"].mean() - d[d["program"] == 0]["sbp6"].mean()
+m1 = sm.OLS(d["sbp6"], sm.add_constant(d[["program"] + COVS])).fit(cov_type="HC1")
+ci = m1.conf_int().loc["program"]
+print("⟦crude difference; adjusted coefficient and interval:|diferença bruta; coeficiente ajustado e intervalo:⟧", round(crude, 2), round(m1.params["program"], 2), round(ci[0], 2), round(ci[1], 2))
+print("⟦baseline SBP by program (0, 1); adherence by program (0, 1):|PAS basal por programa (0, 1); adesão por programa (0, 1):⟧", d.groupby("program")["sbp0"].mean().round(2).tolist(), d.groupby("program")["adherence"].mean().round(1).tolist())
+print("⟦effect of the program by construction:|efeito do programa por construção:⟧", round(truth["total_effect_program"], 2))
 ''')
 C["s3"] = R('''
-# 1. ⟦Complete-case comparison at month 24|Comparação de casos completos no mês 24⟧
-c24 = w[w["obs24"]]
-d = c24.groupby("program")[24].mean()
-se = np.sqrt(c24[c24["program"] == 1][24].var() / (c24["program"] == 1).sum() + c24[c24["program"] == 0][24].var() / (c24["program"] == 0).sum())
-print("⟦children observed by arm; means; difference; 95% interval:|crianças observadas por braço; médias; diferença; intervalo de 95%:⟧", c24.groupby("program").size().to_dict(), d.round(2).to_dict(), round(d[1] - d[0], 2), round(d[1] - d[0] - 1.96 * se, 2), round(d[1] - d[0] + 1.96 * se, 2))
-
-# 2. ⟦Change from baseline and analysis of covariance, among the same children|Mudança desde o basal e análise de covariância, nas mesmas crianças⟧
-chg = (c24[24] - c24[0]).groupby(c24["program"]).mean()
-print("⟦change from baseline to month 24, difference between arms:|mudança do basal ao mês 24, diferença entre braços:⟧", round(chg[1] - chg[0], 2))
-dd = c24.rename(columns={0: "base", 24: "y24"})
-ancova = smf.ols("y24 ~ base + program + age9 + male + atopy", data=dd).fit()
-print("⟦analysis of covariance: program effect, interval, children:|análise de covariância: efeito do programa, intervalo, crianças:⟧", round(ancova.params["program"], 2), np.round(ancova.conf_int().loc["program"].values, 2).tolist(), int(ancova.nobs))
-
-# 3. ⟦Last observation carried forward, and the value by construction|Último valor observado levado adiante, e o valor por construção⟧
-locf = w[list(range(0, 25, 3))].ffill(axis=1)[24].groupby(w["program"]).mean()
-print("⟦last value carried forward: means and difference:|último valor levado adiante: médias e diferença:⟧", locf.round(2).to_dict(), round(locf[1] - locf[0], 2))
-t = truth.pivot(index="month", columns="program", values="true_mean_fev1")
-print("⟦difference by construction at month 24:|diferença por construção no mês 24:⟧", round(t[1].iloc[-1] - t[0].iloc[-1], 2))
+# 1. ⟦Intention-to-treat effect of the reminder and the first stage|Efeito de intenção de tratar do lembrete e o primeiro estágio⟧
+itt0 = d[d["reminder"] == 1]["sbp6"].mean() - d[d["reminder"] == 0]["sbp6"].mean()
+fs0 = d[d["reminder"] == 1]["program"].mean() - d[d["reminder"] == 0]["program"].mean()
+mi = sm.OLS(d["sbp6"], sm.add_constant(d[["reminder"] + COVS])).fit(cov_type="HC1")
+ci = mi.conf_int().loc["reminder"]
+print("⟦crude ITT; adjusted ITT and interval; first-stage difference:|ITT bruto; ITT ajustado e intervalo; diferença do primeiro estágio:⟧", round(itt0, 2), round(mi.params["reminder"], 2), round(ci[0], 2), round(ci[1], 2), round(fs0, 3))
+print("⟦adults by reminder and program:|adultos por lembrete e programa:⟧", d.groupby(["reminder", "program"]).size().to_dict())
 ''')
 C["s4"] = R('''
-# 1. ⟦MMRM with three covariance structures (the unstructured fit takes about a minute)|MMRM com três estruturas de covariância (o ajuste não estruturado leva cerca de um minuto)⟧
-fits = {}
-for kind, npar in [("cs", 2), ("ar1", 2), ("un", 45)]:
-    beta, cov, S, ll = fit_mmrm(kind)
-    fits[kind] = (beta, cov, S, ll)
-    print("⟦structure, covariance parameters, REML log-likelihood, AIC, BIC, effect at month 24, standard error:|estrutura, parâmetros de covariância, log-verossimilhança REML, AIC, BIC, efeito no mês 24, erro padrão:⟧", kind, npar, round(ll, 1), round(-2 * ll + 2 * npar, 1), round(-2 * ll + np.log(n) * npar, 1), round(beta[J + 7], 2), round(np.sqrt(cov[J + 7, J + 7]), 2))
+# 1. ⟦Wald estimator and its bootstrap interval|Estimador de Wald e seu intervalo de bootstrap⟧
+rng = np.random.default_rng(6)
+bs_wald = []
+for r in range(1000):
+    s = d.iloc[rng.integers(0, n, n)]
+    a = s[s["reminder"] == 1]
+    b = s[s["reminder"] == 0]
+    bs_wald.append((a["sbp6"].mean() - b["sbp6"].mean()) / (a["program"].mean() - b["program"].mean()))
+print("⟦Wald estimate; bootstrap interval:|estimativa de Wald; intervalo de bootstrap:⟧", round(itt0 / fs0, 2), np.round(np.percentile(bs_wald, [2.5, 97.5]), 2).tolist())
 
-# 2. ⟦Correlations of the unstructured fit|Correlações do ajuste não estruturado⟧
-S = fits["un"][2]
-sd = np.sqrt(np.diag(S))
-Rm = S / np.outer(sd, sd)
-print("⟦standard deviations by visit:|desvios padrão por visita:⟧", np.round(sd, 1).tolist())
-print("⟦correlations between consecutive visits; first to last; mean of all correlations:|correlações entre visitas consecutivas; primeira à última; média de todas as correlações:⟧", np.round([Rm[i, i + 1] for i in range(J - 1)], 2).tolist(), round(Rm[0, 8], 2), round(Rm[np.triu_indices(J, 1)].mean(), 3))
-print("⟦AR(1) correlation and compound symmetry correlation:|correlação AR(1) e correlação de simetria composta:⟧", round(fits["ar1"][2][0, 1] / fits["ar1"][2][0, 0], 3), round(fits["cs"][2][0, 1] / fits["cs"][2][0, 0], 3))
+# 2. ⟦Two-stage least squares with and without covariates|Mínimos quadrados em dois estágios com e sem covariáveis⟧
+y = d["sbp6"].to_numpy()
+x = d["program"].to_numpy(float)
+z = d["reminder"].to_numpy(float)
+b, se, F, pi = tsls(y, x, z, d[COVS].to_numpy())
+print("⟦2SLS with covariates: estimate, standard error, interval, first-stage coefficient, F:|2SLS com covariáveis: estimativa, erro padrão, intervalo, coeficiente do primeiro estágio, F:⟧", round(b, 2), round(se, 2), round(b - 1.96 * se, 2), round(b + 1.96 * se, 2), round(pi, 3), round(F, 1))
+b0, se0, F0, pi0 = tsls(y, x, z, np.zeros((n, 0)))
+print("⟦2SLS without covariates: estimate, standard error, F:|2SLS sem covariáveis: estimativa, erro padrão, F:⟧", round(b0, 2), round(se0, 2), round(F0, 1))
+print("⟦complier share by construction; effect among compliers by construction:|proporção de cumpridores por construção; efeito entre cumpridores por construção:⟧", round(truth["complier_share"], 3), round(truth["late_program"], 2))
 ''')
 C["s5"] = R('''
-# 1. ⟦Program effect at each follow-up visit, unstructured covariance|Efeito do programa em cada visita de seguimento, covariância não estruturada⟧
-beta, cov = fits["un"][0], fits["un"][1]
-se = np.sqrt(np.diag(cov))
-print("⟦effects at months 3 to 24:|efeitos nos meses 3 a 24:⟧", np.round(beta[J:J + 8], 2).tolist())
-print("⟦standard errors:|erros padrão:⟧", np.round(se[J:J + 8], 2).tolist())
-print("⟦effect at month 24 and 95% interval:|efeito no mês 24 e intervalo de 95%:⟧", round(beta[J + 7], 2), round(beta[J + 7] - 1.96 * se[J + 7], 2), round(beta[J + 7] + 1.96 * se[J + 7], 2))
-print("⟦covariates (age, male, atopy) and standard errors:|covariáveis (idade, sexo masculino, atopia) e erros padrão:⟧", np.round(beta[J + 8:], 3).tolist(), np.round(se[J + 8:], 3).tolist())
+# 1. ⟦Weak instruments: 500 trials at each strength of the reminder (this cell takes about a minute)|Instrumentos fracos: 500 ensaios em cada força do lembrete (esta célula leva cerca de um minuto)⟧
+for a1z in [1.5, 0.6, 0.3, 0.15, 0.08]:
+    Pm = dict(G.P)
+    Pm["a1_z"] = a1z
+    ests = []
+    Fs = []
+    cover = []
+    for r in range(500):
+        rng = np.random.default_rng(5000 + r)
+        D = G.draw(rng, n)
+        a1 = G.a1_natural(D, Pm)
+        m = G.adherence(D, a1, Pm)
+        l3 = G.sbp3(D, a1, m, Pm)
+        a2 = G.a2_rule(D, l3, Pm)
+        yy = G.sbp6(D, l3, a2, a1, Pm)
+        Wm = np.column_stack([D["age"], D["male"], D["bmi"], D["l0"]])
+        bb, ss, FF, pp = tsls(yy, a1.astype(float), D["z"].astype(float), Wm)
+        ests.append(bb)
+        Fs.append(FF)
+        cover.append(abs(bb - truth["late_program"]) <= 1.96 * ss)
+    ests = np.array(ests)
+    print("⟦first-stage coefficient setting; median F; median estimate; middle half; coverage; share beyond 50:|configuração do primeiro estágio; F mediano; estimativa mediana; metade central; cobertura; proporção além de 50:⟧", a1z, round(np.median(Fs), 1), round(np.median(ests), 2), np.round(np.percentile(ests, [25, 75]), 2).tolist(), round(np.mean(cover), 3), round(np.mean(np.abs(ests) > 50), 3))
+
+# 2. ⟦A direct effect of the reminder on the outcome (exclusion restriction violated), 400,000 adults|Um efeito direto do lembrete sobre o desfecho (restrição de exclusão violada), 400.000 adultos⟧
+for zy in [0.0, -1.0, -2.0]:
+    Pm = dict(G.P)
+    Pm["z_y"] = zy
+    rng = np.random.default_rng(77)
+    D = G.draw(rng, 400000)
+    a1 = G.a1_natural(D, Pm)
+    m = G.adherence(D, a1, Pm)
+    l3 = G.sbp3(D, a1, m, Pm)
+    a2 = G.a2_rule(D, l3, Pm)
+    yy = G.sbp6(D, l3, a2, a1, Pm)
+    w_ = (yy[D["z"] == 1].mean() - yy[D["z"] == 0].mean()) / (a1[D["z"] == 1].mean() - a1[D["z"] == 0].mean())
+    print("⟦direct effect; Wald estimate; bias; predicted bias:|efeito direto; estimativa de Wald; viés; viés previsto:⟧", zy, round(w_, 2), round(w_ - truth["late_program"], 2), round(zy / truth["compliance_rate_effect"], 2))
 ''')
 C["s6"] = R('''
-# 1. ⟦Growth-curve model with a random intercept and slope|Modelo de curva de crescimento com intercepto e inclinação aleatórios⟧
-mm = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"], re_formula="~month").fit(reml=True, method="powell")
-print("⟦fixed effects:|efeitos fixos:⟧", mm.fe_params.round(4).to_dict())
-print("⟦standard errors of the slope difference and of the baseline difference:|erros padrão da diferença de inclinação e da diferença basal:⟧", round(mm.bse["month:program"], 4), round(mm.bse["program"], 3))
-L = np.zeros(len(mm.fe_params))
-idx = list(mm.fe_params.index)
-L[idx.index("month:program")] = 24
-L[idx.index("program")] = 1
-est = L @ mm.fe_params.values
-se_ = np.sqrt(L @ mm.cov_params().values[:len(L), :len(L)] @ L)
-print("⟦effect at month 24, standard error, interval:|efeito no mês 24, erro padrão, intervalo:⟧", round(est, 2), round(se_, 2), round(est - 1.96 * se_, 2), round(est + 1.96 * se_, 2))
-print("⟦random-effects covariance (intercept, slope), correlation, residual variance:|covariância dos efeitos aleatórios (intercepto, inclinação), correlação, variância residual:⟧", np.round(mm.cov_re.values, 3).tolist(), round(mm.cov_re.values[0, 1] / np.sqrt(mm.cov_re.values[0, 0] * mm.cov_re.values[1, 1]), 3), round(mm.scale, 2))
+# 1. ⟦Product of coefficients: indirect and direct effects through adherence|Produto de coeficientes: efeitos indireto e direto pela adesão⟧
+ma = sm.OLS(d["adherence"], sm.add_constant(d[["program"] + COVS])).fit()
+mb = sm.OLS(d["sbp6"], sm.add_constant(d[["program", "adherence"] + COVS])).fit()
+a_ = ma.params["program"]
+b_ = mb.params["adherence"]
+print("⟦a; b; indirect effect a*b; direct effect; total:|a; b; efeito indireto a*b; efeito direto; total:⟧", round(a_, 2), round(b_, 3), round(a_ * b_, 2), round(mb.params["program"], 2), round(mb.params["program"] + a_ * b_, 2))
+rng = np.random.default_rng(3)
+bs = []
+for r in range(1000):
+    s = d.sample(n, replace=True, random_state=int(rng.integers(1e9)))
+    aa = sm.OLS(s["adherence"], sm.add_constant(s[["program"] + COVS])).fit().params["program"]
+    bb = sm.OLS(s["sbp6"], sm.add_constant(s[["program", "adherence"] + COVS])).fit().params
+    bs.append((aa * bb["adherence"], bb["program"]))
+bs = np.array(bs)
+print("⟦bootstrap intervals: indirect; direct:|intervalos de bootstrap: indireto; direto:⟧", np.round(np.percentile(bs[:, 0], [2.5, 97.5]), 2).tolist(), np.round(np.percentile(bs[:, 1], [2.5, 97.5]), 2).tolist())
+print("⟦by construction: indirect; direct; total; share through adherence:|por construção: indireto; direto; total; parcela pela adesão:⟧", round(truth["nie"], 2), round(truth["nde"], 2), round(truth["total_effect_program"], 2), round(truth["nie"] / truth["total_effect_program"], 2))
 
-# 2. ⟦Random intercept only: standard error of the slope difference|Só intercepto aleatório: erro padrão da diferença de inclinação⟧
-mi = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"]).fit(reml=True)
-print("⟦slope difference times 24 and its standard error, random intercept only:|diferença de inclinação vezes 24 e seu erro padrão, só intercepto aleatório:⟧", round(24 * mi.params["month:program"], 2), round(mi.bse["month:program"], 4))
-
-# 3. ⟦Child-by-child slopes against the predicted random slopes|Inclinações criança a criança contra as inclinações aleatórias previstas⟧
-ols = []
-for pid, g in v.groupby("patient_id"):
-    if len(g) >= 4:
-        ols.append((pid, np.polyfit(g["month"], g["fev1"], 1)[0]))
-ols = pd.DataFrame(ols, columns=["id", "slope"])
-blup = pd.Series({k: val.iloc[1] for k, val in mm.random_effects.items()})
-print("⟦children with 4 or more visits; sd of least-squares slopes; sd of predicted slopes; sd implied by the model:|crianças com 4 ou mais visitas; dp das inclinações de mínimos quadrados; dp das inclinações previstas; dp implícito no modelo:⟧", len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3), round(np.sqrt(mm.cov_re.values[1, 1]), 3))
+# 2. ⟦The same with the motivation recorded (400,000 adults generated by the same program)|O mesmo com a motivação registrada (400.000 adultos gerados pelo mesmo programa)⟧
+Dm = G.draw(np.random.default_rng(88), 400000)
+a1 = G.a1_natural(Dm)
+m = G.adherence(Dm, a1)
+l3 = G.sbp3(Dm, a1, m)
+a2 = G.a2_rule(Dm, l3)
+yy = G.sbp6(Dm, l3, a2, a1)
+df2 = pd.DataFrame({"y": yy, "a": a1, "m": m, "u": Dm["u"], "age": Dm["age"], "male": Dm["male"], "bmi": Dm["bmi"], "l0": Dm["l0"]})
+aU = sm.OLS(df2["m"], sm.add_constant(df2[["a", "u", "age", "male", "bmi", "l0"]])).fit().params["a"]
+bU = sm.OLS(df2["y"], sm.add_constant(df2[["a", "m", "u", "age", "male", "bmi", "l0"]])).fit().params
+print("⟦with the motivation adjusted: a; b; indirect; direct:|com a motivação ajustada: a; b; indireto; direto:⟧", round(aU, 2), round(bU["m"], 3), round(aU * bU["m"], 2), round(bU["a"], 2))
 ''')
 C["s7"] = R('''
-# 1. ⟦GEE with independence and exchangeable working matrices: effect at month 24|GEE com matrizes de trabalho de independência e permutável: efeito no mês 24⟧
-for name, cs in [("independence", sm.cov_struct.Independence()), ("exchangeable", sm.cov_struct.Exchangeable())]:
-    g = smf.gee("fev1 ~ month * program + age9 + male + atopy", groups="patient_id", data=v, cov_struct=cs).fit()
-    L = np.zeros(len(g.params))
-    L[list(g.params.index).index("month:program")] = 24
-    L[list(g.params.index).index("program")] = 1
-    print("⟦working matrix, effect at month 24, robust standard error:|matriz de trabalho, efeito no mês 24, erro padrão robusto:⟧", name, round(L @ g.params.values, 2), round(np.sqrt(L @ g.cov_params().values @ L), 2))
-print("⟦random-slope mixed model for comparison:|modelo misto de inclinação aleatória para comparação:⟧", round(est, 2), round(se_, 2))
+# 1. ⟦Regression with and without the 3-month SBP|Regressão com e sem a PAS dos 3 meses⟧
+m_no = sm.OLS(d["sbp6"], sm.add_constant(d[["reminder", "intensified"] + COVS])).fit(cov_type="HC1")
+m_l3 = sm.OLS(d["sbp6"], sm.add_constant(d[["reminder", "intensified", "sbp3"] + COVS])).fit(cov_type="HC1")
+ci = m_l3.conf_int()
+print("⟦without the 3-month SBP: reminder; intensification:|sem a PAS dos 3 meses: lembrete; intensificação:⟧", round(m_no.params["reminder"], 2), round(m_no.params["intensified"], 2))
+print("⟦with the 3-month SBP: reminder and interval; intensification and interval; coefficient of the 3-month SBP:|com a PAS dos 3 meses: lembrete e intervalo; intensificação e intervalo; coeficiente da PAS dos 3 meses:⟧", round(m_l3.params["reminder"], 2), np.round(ci.loc["reminder"].values, 2).tolist(), round(m_l3.params["intensified"], 2), np.round(ci.loc["intensified"].values, 2).tolist(), round(m_l3.params["sbp3"], 3))
+
+# 2. ⟦Stabilized inverse-probability weights for the intensification and the weighted regression|Pesos estabilizados pelo inverso da probabilidade para a intensificação e a regressão ponderada⟧
+Xden = sm.add_constant(d[["reminder", "sbp3"] + COVS])
+den = sm.Logit(d["intensified"], Xden).fit(disp=0)
+pden = den.predict(Xden)
+num = sm.Logit(d["intensified"], sm.add_constant(d[["reminder"]])).fit(disp=0)
+pnum = num.predict(sm.add_constant(d[["reminder"]]))
+sw = np.where(d["intensified"] == 1, pnum / pden, (1 - pnum) / (1 - pden))
+print("⟦odds ratio per 10 mmHg of the 3-month SBP; weights: mean, sd, min, max; effective sample size:|razão de chances por 10 mmHg da PAS dos 3 meses; pesos: média, dp, mín, máx; tamanho efetivo da amostra:⟧", round(np.exp(10 * den.params["sbp3"]), 2), round(sw.mean(), 3), round(sw.std(), 3), round(sw.min(), 3), round(sw.max(), 3), round(sw.sum() ** 2 / (sw ** 2).sum()))
+msm = sm.WLS(d["sbp6"], sm.add_constant(d[["reminder", "intensified"]]), weights=sw).fit(cov_type="HC1")
+ci = msm.conf_int()
+print("⟦weighted regression: reminder and interval; intensification and interval:|regressão ponderada: lembrete e intervalo; intensificação e intervalo:⟧", round(msm.params["reminder"], 2), np.round(ci.loc["reminder"].values, 2).tolist(), round(msm.params["intensified"], 2), np.round(ci.loc["intensified"].values, 2).tolist())
+
+# 3. ⟦Bootstrap that re-estimates the weights (500 resamples)|Bootstrap que reestima os pesos (500 reamostragens)⟧
+rng = np.random.default_rng(11)
+bsm = []
+for r in range(500):
+    s = d.sample(n, replace=True, random_state=int(rng.integers(1e9)))
+    Xs = sm.add_constant(s[["reminder", "sbp3"] + COVS])
+    pd_ = sm.Logit(s["intensified"], Xs).fit(disp=0).predict(Xs)
+    Xn = sm.add_constant(s[["reminder"]])
+    pn_ = sm.Logit(s["intensified"], Xn).fit(disp=0).predict(Xn)
+    w_ = np.where(s["intensified"] == 1, pn_ / pd_, (1 - pn_) / (1 - pd_))
+    mm_ = sm.WLS(s["sbp6"], sm.add_constant(s[["reminder", "intensified"]]), weights=w_).fit()
+    bsm.append((mm_.params["reminder"], mm_.params["intensified"]))
+bsm = np.array(bsm)
+print("⟦bootstrap intervals: reminder; intensification:|intervalos de bootstrap: lembrete; intensificação:⟧", np.round(np.percentile(bsm[:, 0], [2.5, 97.5]), 2).tolist(), np.round(np.percentile(bsm[:, 1], [2.5, 97.5]), 2).tolist())
+
+# 4. ⟦Parametric g-formula: a model for the 3-month SBP and a model for the 6-month SBP|Fórmula g paramétrica: um modelo para a PAS dos 3 meses e um para a PAS dos 6 meses⟧
+ml3 = sm.OLS(d["sbp3"], sm.add_constant(d[["reminder"] + COVS])).fit()
+Xy = sm.add_constant(d[["reminder", "sbp3", "intensified"] + COVS])
+my = sm.OLS(d["sbp6"], Xy).fit()
+g = {}
+for zz in [0, 1]:
+    for aa in [0, 1]:
+        dd2 = d.copy()
+        dd2["reminder"] = zz
+        l3hat = ml3.predict(sm.add_constant(dd2[["reminder"] + COVS], has_constant="add"))
+        X_ = pd.DataFrame({"const": 1.0, "reminder": zz, "sbp3": l3hat.values, "intensified": aa})
+        for c in COVS:
+            X_[c] = dd2[c].values
+        g[(zz, aa)] = float(my.predict(X_[list(Xy.columns)]).mean())
+print("⟦expected 6-month SBP for (reminder, intensification) = (0,0), (0,1), (1,0), (1,1):|PAS esperada aos 6 meses para (lembrete, intensificação) = (0,0), (0,1), (1,0), (1,1):⟧", [round(g[k], 2) for k in [(0, 0), (0, 1), (1, 0), (1, 1)]])
+print("⟦reminder with intensification fixed at 0; intensification; joint; by construction:|lembrete com intensificação fixa em 0; intensificação; conjunto; por construção:⟧", round(g[(1, 0)] - g[(0, 0)], 2), round(g[(0, 1)] - g[(0, 0)], 2), round(g[(1, 1)] - g[(0, 0)], 2), round(truth["effect_z_a2fixed"], 2), round(truth["effect_a2_z0"], 2), round(truth["joint_z1a21_vs_z0a20"], 2))
 ''')
 C["s8"] = R('''
-# 1. ⟦Replace each missing month-24 value by the prediction of the unstructured model, then shift it|Substitua cada valor perdido do mês 24 pela previsão do modelo não estruturado e depois desloque-o⟧
-beta, S = fits["un"][0], fits["un"][2]
-def completed24(delta1=0.0, delta0=0.0):
-    out = []
-    for pid, g in v.groupby("patient_id"):
-        g = g.sort_values("j")
-        arm = g["program"].iloc[0]
-        j = g["j"].to_numpy()
-        yy = g["fev1"].to_numpy()
-        if 8 in j:
-            out.append((arm, float(yy[list(j).index(8)])))
-        else:
-            mu = design_rows(g) @ beta
-            row = g.iloc[[0]].copy()
-            row["j"] = 8
-            xm = design_rows(row)[0] @ beta
-            cond = xm + S[8, j] @ np.linalg.solve(S[np.ix_(j, j)], yy - mu)
-            out.append((arm, float(cond + (delta1 if arm == 1 else delta0))))
-    o = pd.DataFrame(out, columns=["arm", "y"])
-    m_ = o.groupby("arm")["y"].mean()
-    return m_[1] - m_[0]
-
-print("⟦difference with the missing values replaced by the model prediction (shift 0):|diferença com os valores perdidos substituídos pela previsão do modelo (deslocamento 0):⟧", round(completed24(), 2))
-print("⟦shift of the program dropouts (-2, -6, -12):|deslocamento dos que saíram do programa (-2, -6, -12):⟧", [round(completed24(d), 2) for d in [-2, -6, -12]])
-print("⟦shift of the usual-care dropouts (+2, +4, +6):|deslocamento dos que saíram do cuidado habitual (+2, +4, +6):⟧", [round(completed24(0, d), 2) for d in [2, 4, 6]])
-tip = optimize.brentq(lambda d: completed24(d), -150, 0)
-print("⟦shift of the program dropouts at which the difference disappears; children not observed at month 24 (usual care, program):|deslocamento dos que saíram do programa em que a diferença desaparece; crianças não observadas no mês 24 (cuidado habitual, programa):⟧", round(tip, 1), int((~w["obs24"] & (w["program"] == 0)).sum()), int((~w["obs24"] & (w["program"] == 1)).sum()))
-
-# 2. ⟦Results of the 60 repetitions of the trial (sim_ch17.py)|Resultados das 60 repetições do ensaio (sim_ch17.py)⟧
-import glob
-sim_all = pd.concat([pd.read_csv(f) for f in glob.glob("data/sim_*.csv")]).reset_index(drop=True)
-sim = sim_all[(sim_all["mmrm_un"].abs() < 30) & (sim_all["mmrm_un_se"] < 5)]
-print("⟦repetitions; with a converged unstructured MMRM; mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; com a MMRM não estruturada convergida; média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim_all), len(sim))
-print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].agg(["mean", "std"]).round(2).to_string())
-cov = ((sim["mmrm_un"] - 1.96 * sim["mmrm_un_se"] <= 5.22) & (sim["mmrm_un"] + 1.96 * sim["mmrm_un_se"] >= 5.22)).mean()
-print("⟦mean standard error of the MMRM; share of its 95% intervals containing 5.22:|erro padrão médio da MMRM; proporção de seus intervalos de 95% que contêm 5,22:⟧", round(sim["mmrm_un_se"].mean(), 2), round(cov, 3))
-''')
-C["s9"] = R('''
-# 1. ⟦MMRM with the exacerbation of the previous three months as a covariate that varies over time|MMRM com a exacerbação dos três meses anteriores como covariável que varia no tempo⟧
-bt, ct, St, llt = fit_mmrm("un", tv=("exacerbation",))
-st = np.sqrt(np.diag(ct))
-print("⟦program effect at month 24 and standard error; exacerbation coefficient and standard error:|efeito do programa no mês 24 e erro padrão; coeficiente da exacerbação e erro padrão:⟧", round(bt[J + 7], 2), round(st[J + 7], 2), round(bt[-1], 2), round(st[-1], 2))
-ex = v[v["month"] > 0].groupby("program")["exacerbation"].agg(["sum", "count", "mean"])
-print("⟦follow-up visits with an exacerbation by arm (events, visits, proportion):|visitas de seguimento com exacerbação por braço (eventos, visitas, proporção):⟧", ex.round(3).to_dict())
-''')
-C["s10"] = R('''
-# 1. ⟦Quantities the report should state: children observed at each visit by arm|Quantidades que o relato deve informar: crianças observadas em cada visita por braço⟧
-print(v.groupby(["month", "program"]).size().unstack().T.to_string())
+# 1. ⟦Quantities the report should state|Quantidades que o relato deve informar⟧
+print("⟦first-stage F; weights: mean, range, effective sample size:|F do primeiro estágio; pesos: média, faixa, tamanho efetivo da amostra:⟧", round(F, 1), round(sw.mean(), 2), [round(float(sw.min()), 2), round(float(sw.max()), 2)], round(sw.sum() ** 2 / (sw ** 2).sum()))
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Counts and means by visit", "Contagens e médias por visita", '''
-# 1. ⟦Counts, means and standard deviations (cell of Section 11.2)|Contagens, médias e desvios padrão (célula da Seção 11.2)⟧
-print(n, n * J, len(v), int((per == J).sum()))
-print(v.groupby(["program", "month"])["fev1"].agg(["count", "mean", "std"]).round(1).T.to_string())
+ex(1, "Counts and balance", "Contagens e equilíbrio", '''
+# 1. ⟦Counts, attendance by reminder, balance (cell of Section 17.1)|Contagens, comparecimento por lembrete, equilíbrio (célula da Seção 17.1)⟧
+print(d.groupby(["reminder", "program"]).size().to_dict(), d.groupby("reminder")["program"].mean().round(3).to_dict())
+print(d.groupby("reminder")[COVS].mean().round(2).to_string())
 ''')
-ex(2, "Dropout model", "Modelo de perda de seguimento", '''
-# 1. ⟦Odds ratios (cell of Section 11.2)|Razões de chances (célula da Seção 11.2)⟧
-print(round(np.exp(lg.params["lowfev"]), 2), round(np.exp(lg.params["program"]), 2))
+ex(2, "Crude and adjusted comparison", "Comparação bruta e ajustada", '''
+# 1. ⟦Estimates (cell of Section 17.2)|Estimativas (célula da Seção 17.2)⟧
+print(round(crude, 2), round(m1.params["program"], 2), d.groupby("program")["sbp0"].mean().round(2).tolist())
 ''')
-ex(3, "Observed and not observed", "Observadas e não observadas", '''
-# 1. ⟦Baseline FEV1 (cell of Section 11.2)|VEF1 basal (célula da Seção 11.2)⟧
-print(w.groupby(["program", "obs24"])[0].mean().round(1).to_dict())
+ex(3, "Intention to treat and first stage", "Intenção de tratar e primeiro estágio", '''
+# 1. ⟦Estimates (cell of Section 17.3)|Estimativas (célula da Seção 17.3)⟧
+print(round(itt0, 2), round(mi.params["reminder"], 2), round(fs0, 3))
 ''')
-ex(4, "Complete cases, change, analysis of covariance", "Casos completos, mudança, análise de covariância", '''
-# 1. ⟦Estimates (cell of Section 11.3)|Estimativas (célula da Seção 11.3)⟧
-print(round(d[1] - d[0], 2), round(chg[1] - chg[0], 2), round(ancova.params["program"], 2))
+ex(4, "Wald estimator", "Estimador de Wald", '''
+# 1. ⟦Wald estimate and bootstrap interval (cell of Section 17.4)|Estimativa de Wald e intervalo de bootstrap (célula da Seção 17.4)⟧
+print(round(itt0 / fs0, 2), np.round(np.percentile(bs_wald, [2.5, 97.5]), 2).tolist())
 ''')
-ex(5, "Last value carried forward", "Último valor levado adiante", '''
-# 1. ⟦Estimate (cell of Section 11.3)|Estimativa (célula da Seção 11.3)⟧
-print(locf.round(2).to_dict(), round(locf[1] - locf[0], 2))
+ex(5, "Two-stage least squares", "Mínimos quadrados em dois estágios", '''
+# 1. ⟦Estimates (cell of Section 17.4)|Estimativas (célula da Seção 17.4)⟧
+print(round(b, 2), round(se, 2), round(F, 1), round(b0, 2), round(se0, 2))
+Xw = np.column_stack([np.ones(n), d[COVS].to_numpy()])
+xh = np.column_stack([Xw, z]) @ np.linalg.lstsq(np.column_stack([Xw, z]), x, rcond=None)[0]
+print("⟦standard error of an ordinary second stage (wrong):|erro padrão de um segundo estágio comum (errado):⟧", round(sm.OLS(y, np.column_stack([Xw, xh])).fit().bse[-1], 2))
 ''')
-ex(6, "Three covariance structures", "Três estruturas de covariância", '''
-# 1. ⟦Information criteria and effect at month 24 (cell of Section 11.4)|Critérios de informação e efeito no mês 24 (célula da Seção 11.4)⟧
-for kind, npar in [("cs", 2), ("ar1", 2), ("un", 45)]:
-    print(kind, round(fits[kind][3], 1), round(-2 * fits[kind][3] + 2 * npar, 1), round(-2 * fits[kind][3] + np.log(n) * npar, 1), round(fits[kind][0][J + 7], 2), round(np.sqrt(fits[kind][1][J + 7, J + 7]), 2))
+ex(6, "Compliers", "Cumpridores", '''
+# 1. ⟦Proportion of compliers (cell of Section 17.4)|Proporção de cumpridores (célula da Seção 17.4)⟧
+print(round(fs0, 3), round(truth["complier_share"], 3), round(b, 2), round(truth["late_program"], 2))
 ''')
-ex(7, "Standard deviations and correlations", "Desvios padrão e correlações", '''
-# 1. ⟦Unstructured fit (cell of Section 11.4)|Ajuste não estruturado (célula da Seção 11.4)⟧
-print(np.round(sd, 1).tolist(), np.round([Rm[i, i + 1] for i in range(J - 1)], 2).tolist(), round(Rm[0, 8], 2))
+ex(7, "Weak instruments", "Instrumentos fracos", '''
+# 1. ⟦See the lines printed in the cell of Section 17.5|Veja as linhas impressas na célula da Seção 17.5⟧
+print("⟦the five lines of the cell of Section 17.5|as cinco linhas da célula da Seção 17.5⟧")
 ''')
-ex(8, "Growth-curve model", "Modelo de curva de crescimento", '''
-# 1. ⟦Slope difference, effect at month 24, random effects (cell of Section 11.6)|Diferença de inclinação, efeito no mês 24, efeitos aleatórios (célula da Seção 11.6)⟧
-print(round(mm.params["month:program"], 4), round(est, 2), np.round(mm.cov_re.values, 3).tolist(), round(mm.scale, 2))
+ex(8, "Violated exclusion", "Exclusão violada", '''
+# 1. ⟦See the lines printed in the cell of Section 17.5|Veja as linhas impressas na célula da Seção 17.5⟧
+print("⟦the three lines of the second part of the cell of Section 17.5|as três linhas da segunda parte da célula da Seção 17.5⟧")
 ''')
-ex(9, "Random intercept only", "Só intercepto aleatório", '''
-# 1. ⟦Standard errors of the slope difference (cell of Section 11.6)|Erros padrão da diferença de inclinação (célula da Seção 11.6)⟧
-print(round(mi.bse["month:program"], 4), round(mm.bse["month:program"], 4))
+ex(9, "Product of coefficients", "Produto de coeficientes", '''
+# 1. ⟦Estimates (cell of Section 17.6)|Estimativas (célula da Seção 17.6)⟧
+print(round(a_, 2), round(b_, 3), round(a_ * b_, 2), round(mb.params["program"], 2), np.round(np.percentile(bs[:, 0], [2.5, 97.5]), 2).tolist(), np.round(np.percentile(bs[:, 1], [2.5, 97.5]), 2).tolist())
 ''')
-ex(10, "Child-by-child slopes", "Inclinações criança a criança", '''
-# 1. ⟦Standard deviations (cell of Section 11.6)|Desvios padrão (célula da Seção 11.6)⟧
-print(len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3))
+ex(10, "With the motivation recorded", "Com a motivação registrada", '''
+# 1. ⟦Estimates (cell of Section 17.6)|Estimativas (célula da Seção 17.6)⟧
+print(round(aU, 2), round(bU["m"], 3), round(aU * bU["m"], 2), round(bU["a"], 2))
 ''')
-ex(11, "GEE", "GEE", '''
-# 1. ⟦See the lines printed in the cell of Section 11.7|Veja as linhas impressas na célula da Seção 11.7⟧
-print("⟦independence 2.75, exchangeable 5.68, mixed 6.14|independência 2,75, permutável 5,68, misto 6,14⟧")
+ex(11, "Regression with and without the 3-month SBP", "Regressão com e sem a PAS dos 3 meses", '''
+# 1. ⟦Coefficients (cell of Section 17.7)|Coeficientes (célula da Seção 17.7)⟧
+print(round(m_no.params["reminder"], 2), round(m_no.params["intensified"], 2), round(m_l3.params["reminder"], 2), round(m_l3.params["intensified"], 2), round(m_l3.params["sbp3"], 3))
 ''')
-ex(12, "Proof of the factorization", "Prova da fatoração", '')
-ex(13, "Sensitivity analysis", "Análise de sensibilidade", '''
-# 1. ⟦Results (cell of Section 11.8)|Resultados (célula da Seção 11.8)⟧
-print(round(completed24(), 2), [round(completed24(d), 2) for d in [-2, -6, -12]], [round(completed24(0, d), 2) for d in [2, 4, 6]], round(tip, 1))
+ex(12, "Stabilized weights", "Pesos estabilizados", '''
+# 1. ⟦Weights (cell of Section 17.7)|Pesos (célula da Seção 17.7)⟧
+print(round(np.exp(10 * den.params["sbp3"]), 2), round(sw.mean(), 3), round(sw.std(), 3), round(sw.min(), 3), round(sw.max(), 3), round(sw.sum() ** 2 / (sw ** 2).sum()))
 ''')
-ex(14, "Time-varying covariate", "Covariável que varia no tempo", '''
-# 1. ⟦Program effect with the exacerbation in the model (cell of Section 11.9)|Efeito do programa com a exacerbação no modelo (célula da Seção 11.9)⟧
-print(round(bt[J + 7], 2), round(bt[-1], 2))
+ex(13, "Weighted regression", "Regressão ponderada", '''
+# 1. ⟦Estimates and intervals (cell of Section 17.7)|Estimativas e intervalos (célula da Seção 17.7)⟧
+print(round(msm.params["reminder"], 2), round(msm.params["intensified"], 2), np.round(np.percentile(bsm[:, 0], [2.5, 97.5]), 2).tolist(), np.round(np.percentile(bsm[:, 1], [2.5, 97.5]), 2).tolist())
 ''')
-ex(15, "Repeated trials", "Ensaios repetidos", '''
-# 1. ⟦Means of the 60 repetitions (cell of Section 11.8)|Médias das 60 repetições (célula da Seção 11.8)⟧
-print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].mean().round(2).to_dict())
+ex(14, "Parametric g-formula", "Fórmula g paramétrica", '''
+# 1. ⟦Effects (cell of Section 17.7)|Efeitos (célula da Seção 17.7)⟧
+print([round(g[k], 2) for k in [(0, 0), (0, 1), (1, 0), (1, 1)]], round(g[(1, 0)] - g[(0, 0)], 2), round(g[(0, 1)] - g[(0, 0)], 2), round(g[(1, 1)] - g[(0, 0)], 2))
 ''')
 
 SECTIONS = [
-    ("11.1", "Introduction", "Introdução", "The committee asks nine questions; the data are read below.", "O comitê faz nove perguntas; os dados são lidos abaixo.", "load"),
-    ("11.2", "Describing repeated measures", "Descrevendo medidas repetidas", "How should the repeated measures and the missing visits be described?", "Como descrever as medidas repetidas e as visitas perdidas?", "s2"),
-    ("11.3", "Last visit, change scores, and analysis of covariance", "Última visita, escores de mudança e análise de covariância", "Can the groups be compared at the last visit?", "Os grupos podem ser comparados na última visita?", "s3"),
-    ("11.4", "Correlation among repeated measures", "Correlação entre medidas repetidas", "How correlated are the repeated measures?", "Quão correlacionadas são as medidas repetidas?", "s4"),
-    ("11.5", "The mixed model for repeated measures", "O modelo misto para medidas repetidas", "What is the effect of the program over time?", "Qual é o efeito do programa ao longo do tempo?", "s5"),
-    ("11.6", "Growth curves", "Curvas de crescimento", "Can a trajectory model give the same answer?", "Um modelo de trajetória pode dar a mesma resposta?", "s6"),
-    ("11.7", "Marginal and mixed models", "Modelos marginais e mistos", "Do they agree when visits are missing?", "Concordam quando há visitas perdidas?", "s7"),
-    ("11.8", "Dropout: assumptions and sensitivity", "Perda de seguimento: pressupostos e sensibilidade", "What does dropout do to the result?", "O que a perda de seguimento faz com o resultado?", "s8"),
-    ("11.9", "Covariates that change over time", "Covariáveis que mudam no tempo", "What about the exacerbations?", "E as exacerbações?", "s9"),
-    ("11.10", "Reporting", "Relato", "What must the report state?", "O que o relato deve informar?", "s10"),
+    ("17.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
+    ("17.2", "Comparing attenders with non-attenders", "Comparando quem compareceu com quem não compareceu", "Can attenders be compared with non-attenders?", "Quem compareceu pode ser comparado com quem não compareceu?", "s2"),
+    ("17.3", "What the randomized reminder shows", "O que o lembrete randomizado mostra", "What is the intention-to-treat effect?", "Qual é o efeito de intenção de tratar?", "s3"),
+    ("17.4", "Instrumental variables", "Variáveis instrumentais", "What is the effect of the program among compliers?", "Qual é o efeito do programa entre os cumpridores?", "s4"),
+    ("17.5", "Weak instruments and a violated exclusion restriction", "Instrumentos fracos e uma restrição de exclusão violada", "Is the instrument strong and valid enough?", "O instrumento é forte e válido o bastante?", "s5"),
+    ("17.6", "Mediation", "Mediação", "How much passes through adherence?", "Quanto passa pela adesão?", "s6"),
+    ("17.7", "Treatment that changes over time", "Tratamento que muda ao longo do tempo", "Did the intensification help?", "A intensificação ajudou?", "s7"),
+    ("17.8", "Reporting", "Relato", "What must the report state?", "O que o relato deve informar?", "s8"),
 ]
 
 
@@ -376,7 +320,7 @@ def cells(lang_unused=None):
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
         part_a.append(("code", C[key]))
     exs = []
-    for n_ in range(1, 16):
+    for n_ in range(1, 15):
         t_en, t_pt, code = EX[n_]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((n_, title, code, tex_to_md(items[n_ - 1], LANG)))

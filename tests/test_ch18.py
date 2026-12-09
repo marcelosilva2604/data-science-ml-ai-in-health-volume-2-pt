@@ -1,21 +1,18 @@
-"""Check the key numbers quoted in the notebook of the IV, mediation, and time-varying chapter (folder ch18) against the data. Run: python tests/test_ch18.py"""
+"""Check the key numbers quoted in the Chapter 15 notebook against the data. Run: python tests/test_ch18.py"""
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-d = pd.read_csv(ROOT / "chapters/ch18/data/hypertension.csv")
-checks = {"adults": (len(d), 2400), "reminder 1": (int(d.reminder.sum()), 1211), "program": (int(d.program.sum()), 1357), "intensified": (int(d.intensified.sum()), 875),
-          "attendance with reminder": (round(float(d[d.reminder == 1].program.mean()), 3), 0.727), "attendance without": (round(float(d[d.reminder == 0].program.mean()), 3), 0.4), "mean sbp6": (round(float(d.sbp6.mean()), 2), 143.34)}
+d = pd.read_csv(ROOT / "chapters/ch18/data/ili_weekly.csv"); t = pd.read_csv(ROOT / "chapters/ch18/data/ili_truth.csv")
+checks = {"weeks": (len(d), 416), "mean": (round(float(d.visits.mean()), 1), 246.2), "max": (int(d.visits.max()), 457), "min": (int(d.visits.min()), 112), "outbreak peak factor": (float(t.outbreak_factor.max()), 1.9), "shift": (float(t.shift_factor.min()), 0.88)}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-en = ["2SLS with covariates: estimate, standard error, interval, first-stage coefficient, F: -9.52 1.52 -12.5 -6.55 0.325 293.1", "a; b; indirect effect a*b; direct effect; total: 25.64 -0.348 -8.92 -5.36 -14.28", "weighted regression: reminder and interval; intensification and interval: -3.4 [-5.31, -1.5] -3.8 [-5.88, -1.72]",
-      "with the motivation adjusted: a; b; indirect; direct: 19.88 -0.098 -1.95 -7.68", "reminder with intensification fixed at 0; intensification; joint; by construction: -3.23 -3.9 -7.13 -3.04 -4.0 -7.04"]
-pt = ["2SLS com covariáveis: estimativa, erro padrão, intervalo, coeficiente do primeiro estágio, F: -9.52 1.52 -12.5 -6.55 0.325 293.1", "a; b; efeito indireto a*b; efeito direto; total: 25.64 -0.348 -8.92 -5.36 -14.28", "regressão ponderada: lembrete e intervalo; intensificação e intervalo: -3.4 [-5.31, -1.5] -3.8 [-5.88, -1.72]",
-      "com a motivação ajustada: a; b; indireto; direto: 19.88 -0.098 -1.95 -7.68", "lembrete com intensificação fixa em 0; intensificação; conjunto; por construção: -3.23 -3.9 -7.13 -3.04 -4.0 -7.04"]
-for name, items in (("ch18_iv_mediation_g_methods_en.ipynb", en), ("ch18_iv_mediacao_metodos_g_pt.ipynb", pt)):
+en = ["weeks, first and last start date: 416 2018-01-01 2025-12-15", "dispersion (true 1/60 = 0.0167); trend per year, in percent: 0.0164", "shift rate ratio, interval (true 0.88); holiday, week after (true 0.90, 1.05): 0.864 0.819 0.911", "alarms: total, in the outbreak weeks, weeks; outside the outbreak, false alarm rate: 6 5 [395, 396, 397, 398, 399] 1 0.022", "average run length (weeks): 3"]
+pt = ["semanas, primeira e última data de início: 416 2018-01-01 2025-12-15", "dispersão (verdadeira 1/60 = 0,0167); tendência por ano, em porcentagem: 0.0164", "razão de taxas da mudança, intervalo (verdadeira 0,88); fim de ano, semana seguinte (verdadeiro 0,90, 1,05): 0.864 0.819 0.911", "alarmes: total, nas semanas do surto, semanas; fora do surto, taxa de falsos alarmes: 6 5 [395, 396, 397, 398, 399] 1 0.022"]
+for name, items in (("ch18_time_series_surveillance_forecasting_en.ipynb", en), ("ch18_series_temporais_vigilancia_previsao_pt.ipynb", pt)):
     path = ROOT / "chapters/ch18" / name
     if not path.exists():
         continue

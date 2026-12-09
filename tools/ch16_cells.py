@@ -1,403 +1,428 @@
-"""All code cells of the notebook of the chapter on recurrent events (Volume 2, book chapter 9; folder ch16): one cell each, reasoning as numbered comments, output as plain sentences.
-Beginner-friendly Python: print with commas, round(), no f-strings; four helpers (counting-process rows, the robust Cox fit, Kaplan-Meier, restricted mean) because several sections reuse them.
-The case: 800 outpatients with heart failure randomized to telemonitoring or usual care, recurrent admissions and death as a terminal event; the truth by construction is in generate_data.py."""
+"""All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
+Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the propensity score fit), because every section reuses it; matching, weighting, the doubly robust estimator, the bootstrap, and the difference-in-differences are written out.
+The case: a community health worker (CHW) program for type 2 diabetes in 40 clinics; a patient file (5,000 patients) and a clinic panel (40 clinics x 24 months); the true effects are known by construction."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
 HEAD = R("""
-# Chapter 9 · Recurrent Events, Frailty, and Restricted Mean Survival Time: companion notebook
+# Chapter 16 · Propensity Scores and Difference-in-Differences: companion notebook
 *Data Science and Artificial Intelligence in Health, Volume 2*
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, recurrent admissions for heart failure in 800 outpatients randomized to telemonitoring or usual care, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the CHW program for type 2 diabetes, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
-**Data.** `data/patients.csv` has `patient_id`, `program`, `age`, `nyha34`, `lvef_low`, `diabetes`, `end_day`, `died`, and `potential_followup`; `data/admissions.csv` has one row per admission (`patient_id`, `day`). `data/unpublished_by_construction.csv` holds the mean number of admissions and survival by arm that the generator implies, computed from 20,000 patients per arm with no censoring: it exists **by construction**; a real analyst never has it, and it is used here only to compare.
+**Data.** `data/patients.csv` (5,000 patients: covariates, `program`, `hba1c12`), `data/clinic_panel.csv` and `data/clinic_panel_trend.csv` (40 clinics x 24 months; the second has an extra pre-trend). `data/patients_truth.csv` has both potential outcomes and the individual effect: it exists **by construction**; a real analyst never has it.
 
-**Methods.** Counting-process data, count regression, the mean cumulative function with death as a terminal event, the Andersen-Gill model with a robust variance, the Prentice-Williams-Peterson and Wei-Lin-Weissfeld models, a gamma frailty model by expectation-maximization, a Cox model for death, and restricted mean survival time.
+**Methods.** The propensity score, balance, matching, weighting, the doubly robust (AIPW) estimator, the bootstrap, and the difference-in-differences with an event study and a placebo are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
-# Capítulo 9 · Eventos Recorrentes, Fragilidade e Tempo Médio de Sobrevida Restrito: caderno complementar
+# Capítulo 16 · Escores de Propensão e Diferença em Diferenças: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, internações recorrentes por insuficiência cardíaca em 800 pacientes ambulatoriais randomizados para telemonitoramento ou cuidado habitual, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o programa de ACS para o diabetes tipo 2, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
-**Dados.** `data/patients.csv` tem `patient_id`, `program`, `age`, `nyha34`, `lvef_low`, `diabetes`, `end_day`, `died` e `potential_followup`; `data/admissions.csv` tem uma linha por internação (`patient_id`, `day`). `data/unpublished_by_construction.csv` traz o número médio de internações e a sobrevida por braço que o gerador implica, calculados de 20.000 pacientes por braço sem censura: existe **por construção**; um analista real nunca o tem, e aqui serve só para comparar.
+**Dados.** `data/patients.csv` (5.000 pacientes: covariáveis, `program`, `hba1c12`), `data/clinic_panel.csv` e `data/clinic_panel_trend.csv` (40 clínicas x 24 meses; o segundo tem uma pré-tendência extra). `data/patients_truth.csv` tem os dois desfechos potenciais e o efeito individual: existe **por construção**; um analista real nunca o tem.
 
-**Métodos.** Dados de processo de contagem, regressão de contagem, a função média cumulativa com o óbito como evento terminal, o modelo de Andersen-Gill com variância robusta, os modelos de Prentice-Williams-Peterson e de Wei-Lin-Weissfeld, um modelo de fragilidade gama por esperança e maximização, um modelo de Cox para o óbito e o tempo médio de sobrevida restrito.
+**Métodos.** O escore de propensão, o balanço, o pareamento, a ponderação, o estimador duplamente robusto (AIPW), o bootstrap e a diferença em diferenças com estudo de eventos e placebo são calculados com `pandas`, `numpy` e `statsmodels`. Execute as células em ordem.
 """)
-FOOT = R("---\n*⟦Synthetic data (seed 20, `generate_data.py`). Teaching values only; nothing here describes a real trial.|Dados sintéticos (semente 20, `generate_data.py`). Valores de ensino; nada aqui descreve um ensaio real.⟧*")
+FOOT = R("---\n*⟦Synthetic data (seed 17, `generate_data.py`). Teaching values only; nothing here evaluates a real CHW program.|Dados sintéticos (semente 17, `generate_data.py`). Valores de ensino; nada aqui avalia um programa real de ACS.⟧*")
 
 C = {}
 C["load"] = R('''
-# 1. ⟦Read the data and define the helpers (counting-process rows, robust Cox fit, Kaplan-Meier, restricted mean)|Leia os dados e defina os auxiliares (linhas de processo de contagem, ajuste de Cox robusto, Kaplan-Meier, média restrita)⟧
+# 1. ⟦Read the files and define the one helper: the propensity score (logistic regression)|Leia os arquivos e defina o único auxiliar: o escore de propensão (regressão logística)⟧
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import statsmodels.formula.api as smf
 from scipy import stats
-from scipy.special import gammaln
+from sklearn.metrics import roc_auc_score
 
-p = pd.read_csv("data/patients.csv")
-a = pd.read_csv("data/admissions.csv")
-truth = pd.read_csv("data/unpublished_by_construction.csv")
-p["age10"] = (p["age"] - 70) / 10
-X = ["program", "age10", "nyha34", "lvef_low", "diabetes"]
+d = pd.read_csv("data/patients.csv")
+truth = pd.read_csv("data/patients_truth.csv")
+panel = pd.read_csv("data/clinic_panel.csv")
+panel_trend = pd.read_csv("data/clinic_panel_trend.csv")
+n = len(d)
+a = d["program"].to_numpy()
+cov = ["age", "female", "duration", "bmi", "insured", "hba1c0"]
+ps_formula = "program ~ age + female + duration + bmi + insured + hba1c0"
+effect = truth["effect"]
 
-def make_counting(p, a):
-    # one row per interval (start, stop] between consecutive admissions; death or the end of follow-up ends the last row
-    days = a.groupby("patient_id")["day"].apply(sorted).to_dict()
-    rows = []
-    for r in p.itertuples():
-        prev = 0
-        k = 0
-        for t in [t for t in days.get(r.patient_id, []) if t <= r.end_day]:
-            rows.append((r.patient_id, prev, t, 1, k))
-            prev = t
-            k = k + 1
-        if r.end_day > prev:
-            rows.append((r.patient_id, prev, r.end_day, 0, k))
-    c = pd.DataFrame(rows, columns=["patient_id", "start", "stop", "event", "k"])
-    c["gap"] = c["stop"] - c["start"]
-    return c.merge(p[["patient_id"] + X], on="patient_id")
+def add_score(data, formula):
+    # fit the logistic model of enrollment and add the score and its logit
+    model = smf.logit(formula, data).fit(disp=0)
+    out = data.copy()
+    out["ps"] = model.predict(data)
+    out["lps"] = np.log(out["ps"] / (1 - out["ps"]))
+    return out, model
 
-def robust_cox(c, strata=None, start="start"):
-    # Cox (Breslow) on counting-process rows; model-based and patient-level robust (sandwich) standard errors
-    Xm = c[X].to_numpy(float)
-    st = np.zeros(len(c), int) if strata is None else np.asarray(strata)
-    m = sm.PHReg(c["stop"].to_numpy(), Xm, status=c["event"].to_numpy(), entry=c[start].to_numpy() + 0.5, strata=strata, ties="breslow").fit(disp=0)
-    w = np.exp(Xm @ m.params)
-    uid, ii = np.unique(c["patient_id"].to_numpy(), return_inverse=True)
-    U = np.zeros((len(uid), Xm.shape[1]))
-    s0 = c[start].to_numpy()
-    s1 = c["stop"].to_numpy()
-    ev = c["event"].to_numpy() == 1
-    for s in np.unique(st):
-        msk = st == s
-        for t in np.unique(s1[msk & ev]):
-            risk = msk & (s0 < t) & (s1 >= t)
-            dm = risk & ev & (s1 == t)
-            den = w[risk].sum()
-            xbar = (w[risk][:, None] * Xm[risk]).sum(0) / den
-            idx = np.where(risk)[0]
-            coef = dm[idx].astype(float) - w[idx] * dm.sum() / den
-            np.add.at(U, ii[idx], coef[:, None] * (Xm[idx] - xbar))
-    A = m.cov_params()
-    return m.params, m.bse, np.sqrt(np.diag(A @ (U.T @ U) @ A))
+def smd(data, col, w):
+    # standardized mean difference, weighted if w is given (w = array of ones for no weights)
+    g1 = data["program"].to_numpy() == 1
+    x = data[col].to_numpy().astype(float)
+    m1 = np.sum(w[g1] * x[g1]) / np.sum(w[g1])
+    m0 = np.sum(w[~g1] * x[~g1]) / np.sum(w[~g1])
+    v1 = np.sum(w[g1] * (x[g1] - m1) ** 2) / np.sum(w[g1])
+    v0 = np.sum(w[~g1] * (x[~g1] - m0) ** 2) / np.sum(w[~g1])
+    return (m1 - m0) / np.sqrt((v1 + v0) / 2)
 
-def km(time, event):
-    # Kaplan-Meier: table of times and survival
-    out = [(0.0, 1.0)]
-    S = 1.0
-    for t in np.unique(time[event == 1]):
-        S = S * (1 - ((time == t) & (event == 1)).sum() / (time >= t).sum())
-        out.append((float(t), S))
-    return pd.DataFrame(out, columns=["t", "S"])
-
-def rmst(time, event, tau):
-    # area under the Kaplan-Meier curve up to tau
-    tab = km(time, event)
-    t = tab["t"].to_numpy()
-    S = tab["S"].to_numpy()
-    keep = t < tau
-    t = t[keep]
-    S = S[keep]
-    nxt = np.append(t[1:], tau)
-    return float(np.sum(S * (np.minimum(nxt, tau) - t)))
-
-c = make_counting(p, a)
-
-# 2. ⟦Describe the files|Descreva os arquivos⟧
-n = len(p)
-p["n_adm"] = a.groupby("patient_id").size().reindex(p["patient_id"], fill_value=0).to_numpy()
-p["years"] = p["end_day"] / 365.25
-print("⟦patients, admissions, deaths, patient-years:|pacientes, internações, óbitos, pessoas-ano:⟧", n, len(a), int(p["died"].sum()), round(p["years"].sum(), 1))
-for g in [0, 1]:
-    s = p[p["program"] == g]
-    print("⟦arm, patients, admissions, deaths, rate per 100 patient-years, mean count:|braço, pacientes, internações, óbitos, taxa por 100 pessoas-ano, contagem média:⟧", g, len(s), int(s["n_adm"].sum()), int(s["died"].sum()), round(100 * s["n_adm"].sum() / s["years"].sum(), 2), round(s["n_adm"].mean(), 3))
+# 2. ⟦Describe the cohort and the truth known by construction|Descreva a coorte e a verdade conhecida por construção⟧
+print("⟦patients, clinics, enrolled:|pacientes, clínicas, inscritos:⟧", n, d["clinic"].nunique(), int(a.sum()), "(", round(100 * a.mean(), 1), "%)")
+print("⟦age, female %, duration, BMI, insured %, baseline HbA1c (mean, sd):|idade, % feminino, duração, IMC, % segurado, HbA1c basal (média, dp):⟧", round(d["age"].mean(), 1), round(100 * d["female"].mean(), 1), round(d["duration"].mean(), 1), round(d["bmi"].mean(), 1), round(100 * d["insured"].mean(), 1), round(d["hba1c0"].mean(), 2), round(d["hba1c0"].std(), 2))
+true_ate = effect.mean()
+true_att = effect[a == 1].mean()
+print("⟦true average effect, in the enrolled, in the not enrolled:|efeito médio verdadeiro, nos inscritos, nos não inscritos:⟧", round(true_ate, 4), round(true_att, 4), round(effect[a == 0].mean(), 4), "; ⟦sd of individual effects:|dp dos efeitos individuais:⟧", round(effect.std(), 3))
 ''')
 C["s2"] = R('''
-# 1. ⟦Distribution of the counts, with and without admissions; the first-admission analysis|Distribuição das contagens, com e sem internações; a análise da primeira internação⟧
-print("⟦patients with 0, 1, 2, 3, 4+ admissions; maximum; mean; variance:|pacientes com 0, 1, 2, 3, 4+ internações; máximo; média; variância:⟧", np.bincount(np.minimum(p["n_adm"], 4)).tolist(), p["n_adm"].max(), round(p["n_adm"].mean(), 3), round(p["n_adm"].var(), 3))
-f = c[c["k"] == 0]
-mf = sm.PHReg(f["stop"].to_numpy(), f[X].to_numpy(float), status=f["event"].to_numpy(), ties="efron").fit(disp=0)
-ci = np.exp(mf.conf_int()[0])
-print("⟦first admission: events, hazard ratio of the program, interval; admissions after the first:|primeira internação: eventos, razão de riscos instantâneos do programa, intervalo; internações depois da primeira:⟧", int(f["event"].sum()), round(np.exp(mf.params[0]), 3), round(ci[0], 3), round(ci[1], 3), int(c["event"].sum() - f["event"].sum()))
+# 1. ⟦Table 1: means and standardized mean differences|Tabela 1: médias e diferenças padronizadas de médias⟧
+ones = np.ones(n)
+for c in cov:
+    print(c, ": ⟦not enrolled|não inscritos⟧", round(d[d["program"] == 0][c].mean(), 2), ", ⟦enrolled|inscritos⟧", round(d[d["program"] == 1][c].mean(), 2), ", SMD", round(smd(d, c, ones), 3))
 
-# 2. ⟦Poisson and negative binomial regressions with the log of the follow-up in years as an offset|Regressões de Poisson e binomial negativa com o logaritmo do seguimento em anos como deslocamento⟧
-Xc = sm.add_constant(p[X])
-pois = sm.GLM(p["n_adm"], Xc, family=sm.families.Poisson(), offset=np.log(p["years"])).fit()
-ci = np.exp(pois.conf_int().loc["program"])
-rob = sm.GLM(p["n_adm"], Xc, family=sm.families.Poisson(), offset=np.log(p["years"])).fit(cov_type="HC1")
-cir = np.exp(rob.conf_int().loc["program"])
-print("⟦Poisson rate ratio, interval; robust interval; Pearson over degrees of freedom:|Poisson, razão de taxas, intervalo; intervalo robusto; Pearson sobre graus de liberdade:⟧", round(np.exp(pois.params["program"]), 3), round(ci[0], 3), round(ci[1], 3), round(cir[0], 3), round(cir[1], 3), round(pois.pearson_chi2 / pois.df_resid, 2))
-alpha = ((p["n_adm"] - pois.mu) ** 2 - pois.mu).sum() / (pois.mu ** 2).sum()
-nb = sm.GLM(p["n_adm"], Xc, family=sm.families.NegativeBinomial(alpha=alpha), offset=np.log(p["years"])).fit()
-ci = np.exp(nb.conf_int().loc["program"])
-print("⟦negative binomial: dispersion, rate ratio, interval:|binomial negativa: dispersão, razão de taxas, intervalo:⟧", round(alpha, 3), round(np.exp(nb.params["program"]), 3), round(ci[0], 3), round(ci[1], 3))
+# 2. ⟦Crude comparison and regression adjustment|Comparação bruta e ajuste por regressão⟧
+y1 = d["hba1c12"][a == 1]
+y0 = d["hba1c12"][a == 0]
+se = np.sqrt(y1.var() / len(y1) + y0.var() / len(y0))
+print("⟦mean HbA1c at 12 months, enrolled, not enrolled; difference, interval:|HbA1c média em 12 meses, inscritos, não inscritos; diferença, intervalo:⟧", round(y1.mean(), 3), round(y0.mean(), 3), round(y1.mean() - y0.mean(), 3), round(y1.mean() - y0.mean() - 1.96 * se, 3), round(y1.mean() - y0.mean() + 1.96 * se, 3))
+print("⟦bias against the true average effect; change from baseline:|viés contra o efeito médio verdadeiro; mudança desde a linha de base:⟧", round(y1.mean() - y0.mean() - true_ate, 3), round((d["hba1c12"] - d["hba1c0"])[a == 1].mean(), 3), round((d["hba1c12"] - d["hba1c0"])[a == 0].mean(), 3))
+reg = smf.ols("hba1c12 ~ program + age + female + duration + bmi + insured + hba1c0", d).fit()
+print("⟦regression adjustment: coefficient, se:|ajuste por regressão: coeficiente, ep:⟧", round(reg.params["program"], 3), round(reg.bse["program"], 3))
 
-# 3. ⟦Counts expected from the Poisson fit|Contagens esperadas do ajuste de Poisson⟧
-exp_counts = []
-for k in range(4):
-    exp_counts.append(float(round(stats.poisson.pmf(k, pois.mu).sum(), 1)))
-exp_counts.append(float(round(n - sum(exp_counts), 1)))
-print("⟦expected number of patients with 0, 1, 2, 3, 4+ admissions:|número esperado de pacientes com 0, 1, 2, 3, 4+ internações:⟧", exp_counts)
-print("⟦rows of the counting-process file; events:|linhas do arquivo de processo de contagem; eventos:⟧", len(c), int(c["event"].sum()))
+# 3. ⟦The propensity score: coefficients, AUC, overlap, quintiles, stratification|O escore de propensão: coeficientes, AUC, sobreposição, quintos, estratificação⟧
+dp, ps_model = add_score(d, ps_formula)
+print("⟦coefficients:|coeficientes:⟧", ps_model.params.round(3).to_dict(), "; AUC", round(roc_auc_score(a, dp["ps"]), 3))
+print("⟦score range, enrolled and not enrolled:|faixa do escore, inscritos e não inscritos:⟧", round(dp["ps"][a == 1].min(), 3), round(dp["ps"][a == 1].max(), 3), round(dp["ps"][a == 0].min(), 3), round(dp["ps"][a == 0].max(), 3))
+top = dp["ps"][a == 0].max()
+print("⟦enrolled above the maximum of the not enrolled; above 0.95; patients above 0.99:|inscritos acima do máximo dos não inscritos; acima de 0,95; pacientes acima de 0,99:⟧", int(((dp["ps"] > top) & (a == 1)).sum()), int(((dp["ps"] > 0.95) & (a == 1)).sum()), int((dp["ps"] > 0.99).sum()))
+q = pd.qcut(dp["ps"], 5, labels=False)
+print("⟦enrolled share by fifth:|proporção inscrita por quinto:⟧", dp.groupby(q)["program"].mean().round(3).tolist(), "; ⟦mean baseline HbA1c:|HbA1c basal média:⟧", dp.groupby(q)["hba1c0"].mean().round(2).tolist())
+diffs = []
+for k, g in dp.groupby(q):
+    diffs.append(g["hba1c12"][g["program"] == 1].mean() - g["hba1c12"][g["program"] == 0].mean())
+print("⟦differences by fifth; average:|diferenças por quinto; média:⟧", np.round(diffs, 3), round(np.mean(diffs), 3))
 ''')
 C["s3"] = R('''
-# 1. ⟦Mean cumulative function by arm: death as censoring and accounting for death|Função média cumulativa por braço: óbito como censura e considerando o óbito⟧
-def mcf_arm(pg, ag, days):
-    end = pg["end_day"].to_numpy()
-    tab = km(end, pg["died"].to_numpy())
-    cnt = ag.groupby("day").size()
-    naive = 0.0
-    proper = 0.0
-    out = {}
-    for t in range(1, max(days) + 1):
-        d_t = cnt.get(t, 0)
-        n_t = (end >= t).sum()
-        s_prev = tab["S"][tab["t"] <= t - 1].iloc[-1]
-        if n_t > 0:
-            naive = naive + d_t / n_t
-            proper = proper + s_prev * d_t / n_t
-        if t in days:
-            out[t] = (float(round(naive, 3)), float(round(proper, 3)), int(n_t))
-    return out
+# 1. ⟦Matching one to one on the logit of the score, without replacement, random order, caliper 0.2 sd|Pareamento um a um no logit do escore, sem reposição, ordem aleatória, calibre 0,2 dp⟧
+def match(data, caliper_sd, seed):
+    rng = np.random.default_rng(seed)
+    treated = data[data["program"] == 1]
+    controls = data[data["program"] == 0]
+    caliper = caliper_sd * data["lps"].std()
+    available = np.ones(len(controls), dtype=bool)
+    control_lps = controls["lps"].to_numpy()
+    pairs = []
+    for i in rng.permutation(len(treated)):
+        dist = np.abs(control_lps - treated["lps"].iloc[i])
+        dist[~available] = np.inf
+        j = int(np.argmin(dist))
+        if dist[j] <= caliper:
+            available[j] = False
+            pairs.append((treated.index[i], controls.index[j]))
+    t_idx = [p[0] for p in pairs]
+    c_idx = [p[1] for p in pairs]
+    return t_idx, c_idx
 
-for g in [0, 1]:
-    pg = p[p["program"] == g]
-    print("⟦arm; day: (death as censoring, accounting for death, patients under observation):|braço; dia: (óbito como censura, considerando o óbito, pacientes sob observação):⟧", g, mcf_arm(pg, a[a["patient_id"].isin(pg["patient_id"])], [180, 365, 545]))
-print(truth.round(4).to_string())
+t_idx, c_idx = match(dp, 0.2, 0)
+effect_match = d.loc[t_idx, "hba1c12"].mean() - d.loc[c_idx, "hba1c12"].mean()
+print("⟦pairs, enrolled unmatched; effect; true effect in the matched enrolled; true effect in all the enrolled:|pares, inscritos sem par; efeito; efeito verdadeiro nos inscritos pareados; efeito verdadeiro em todos os inscritos:⟧", len(t_idx), int(a.sum()) - len(t_idx), round(effect_match, 3), round(effect[t_idx].mean(), 3), round(true_att, 3))
 
-# 2. ⟦Admissions counted directly by day 365, the difference and a bootstrap interval|Internações contadas diretamente até o dia 365, a diferença e um intervalo de bootstrap⟧
-p["a365"] = a[a["day"] <= 365].groupby("patient_id").size().reindex(p["patient_id"], fill_value=0).to_numpy()
-m1 = p[p["program"] == 1]["a365"]
-m0 = p[p["program"] == 0]["a365"]
-diffs = []
-for r in range(1000):
-    diffs.append(m1.sample(400, replace=True, random_state=r).mean() - m0.sample(400, replace=True, random_state=r + 7).mean())
-print("⟦mean admissions by day 365, usual care, telemonitoring; difference; 95% interval:|internações médias até o dia 365, cuidado habitual, telemonitoramento; diferença; intervalo de 95%:⟧", round(m0.mean(), 3), round(m1.mean(), 3), round(m1.mean() - m0.mean(), 3), np.round(np.percentile(diffs, [2.5, 97.5]), 3).tolist())
-died365 = (p["died"] == 1) & (p["end_day"] <= 365)
-print("⟦died by day 365; mean admissions among them and among the others:|morreram até o dia 365; internações médias entre eles e entre os demais:⟧", int(died365.sum()), round(p[died365]["a365"].mean(), 2), round(p[~died365]["a365"].mean(), 2))
+# 2. ⟦Balance after matching|Balanço depois do pareamento⟧
+matched = pd.concat([dp.loc[t_idx], dp.loc[c_idx]])
+before = {c: round(smd(dp, c, np.ones(n)), 3) for c in cov}
+after = {c: round(smd(matched, c, np.ones(len(matched))), 3) for c in cov}
+print("⟦SMD before:|DPM antes:⟧", before, "\\n⟦SMD after:|DPM depois:⟧", after)
+
+# 3. ⟦Bootstrap interval, refitting the score in each of 100 samples|Intervalo bootstrap, reajustando o escore em cada uma de 100 amostras⟧
+rng = np.random.default_rng(5)
+boot_match = []
+for b in range(100):
+    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
+    sp, m_ = add_score(s, ps_formula)
+    ti, ci = match(sp, 0.2, 0)
+    boot_match.append(s.loc[ti, "hba1c12"].mean() - s.loc[ci, "hba1c12"].mean())
+print("⟦bootstrap se, 95% percentile interval:|ep bootstrap, intervalo percentil de 95%:⟧", round(np.std(boot_match, ddof=1), 3), np.round(np.percentile(boot_match, [2.5, 97.5]), 3))
+
+# 4. ⟦Calipers and matching with replacement|Calibres e pareamento com reposição⟧
+for cal in [0.05, 0.1, 0.2, 0.5, 100]:
+    ti, ci = match(dp, cal, 0)
+    mm = pd.concat([dp.loc[ti], dp.loc[ci]])
+    print("⟦caliper|calibre⟧", cal, ": ⟦pairs|pares⟧", len(ti), ", ⟦estimate|estimativa⟧", round(d.loc[ti, "hba1c12"].mean() - d.loc[ci, "hba1c12"].mean(), 3), ", ⟦true in matched|verdadeiro nos pareados⟧", round(effect[ti].mean(), 3), ", ⟦largest SMD|maior DPM⟧", round(max(abs(smd(mm, c, np.ones(len(mm)))) for c in cov), 3))
+treated = dp[dp["program"] == 1]
+controls = dp[dp["program"] == 0]
+cal = 0.2 * dp["lps"].std()
+ti = []
+ci = []
+for i in range(len(treated)):
+    dist = np.abs(controls["lps"].to_numpy() - treated["lps"].iloc[i])
+    j = int(np.argmin(dist))
+    if dist[j] <= cal:
+        ti.append(treated.index[i])
+        ci.append(controls.index[j])
+print("⟦with replacement: pairs, distinct controls, estimate, true in matched:|com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados:⟧", len(ti), len(set(ci)), round(d.loc[ti, "hba1c12"].mean() - d.loc[ci, "hba1c12"].mean(), 3), round(effect[ti].mean(), 3))
 ''')
 C["s4"] = R('''
-# 1. ⟦Andersen-Gill model: rate ratios with model-based and robust standard errors|Modelo de Andersen-Gill: razões de taxas com erros padrão do modelo e robustos⟧
-b, se, rse = robust_cox(c)
-print("⟦covariates:|covariáveis:⟧", X)
-print("⟦rate ratios:|razões de taxas:⟧", np.round(np.exp(b), 3).tolist())
-print("⟦model-based standard errors:|erros padrão do modelo:⟧", np.round(se, 4).tolist())
-print("⟦robust standard errors:|erros padrão robustos:⟧", np.round(rse, 4).tolist())
-print("⟦program, robust 95% interval; model-based interval:|programa, intervalo robusto de 95%; intervalo do modelo:⟧", np.round(np.exp(b[0] + np.array([-1.96, 1.96]) * rse[0]), 3).tolist(), np.round(np.exp(b[0] + np.array([-1.96, 1.96]) * se[0]), 3).tolist())
-for j in range(1, 5):
-    print(X[j], "⟦robust 95% interval:|intervalo robusto de 95%:⟧", np.round(np.exp(b[j] + np.array([-1.96, 1.96]) * rse[j]), 3).tolist())
+# 1. ⟦Inverse probability weights: stabilized and unstabilized, average effect|Pesos pelo inverso da probabilidade: estabilizados e não estabilizados, efeito médio⟧
+ps = dp["ps"].to_numpy()
+y = d["hba1c12"].to_numpy()
+w_un = np.where(a == 1, 1 / ps, 1 / (1 - ps))
+w = np.where(a == 1, a.mean() / ps, (1 - a.mean()) / (1 - ps))
+def weighted_diff(wts):
+    return np.sum(wts[a == 1] * y[a == 1]) / np.sum(wts[a == 1]) - np.sum(wts[a == 0] * y[a == 0]) / np.sum(wts[a == 0])
+print("⟦average effect, stabilized and unstabilized:|efeito médio, estabilizado e não estabilizado:⟧", round(weighted_diff(w), 3), round(weighted_diff(w_un), 3))
+print("⟦stabilized weights: min, max, mean; unstabilized max, mean:|pesos estabilizados: mín, máx, média; não estabilizados máx, média:⟧", round(w.min(), 2), round(w.max(), 2), round(w.mean(), 3), round(w_un.max(), 2), round(w_un.mean(), 2))
+print("⟦weight percentiles, unstabilized (0, 1, 25, 50, 75, 99, 100):|percentis dos pesos, não estabilizados (0, 1, 25, 50, 75, 99, 100):⟧", np.round(np.percentile(w_un, [0, 1, 25, 50, 75, 99, 100]), 2))
+ess1 = w[a == 1].sum() ** 2 / (w[a == 1] ** 2).sum()
+ess0 = w[a == 0].sum() ** 2 / (w[a == 0] ** 2).sum()
+print("⟦effective sample size, enrolled, not enrolled:|tamanho efetivo da amostra, inscritos, não inscritos:⟧", round(ess1), round(ess0))
+
+# 2. ⟦Balance after weighting; truncation at the 1st and 99th percentiles|Balanço depois da ponderação; aparação nos percentis 1 e 99⟧
+print("⟦SMD after weighting:|DPM depois da ponderação:⟧", {c: round(smd(dp, c, w), 3) for c in cov})
+lo, hi = np.percentile(w, [1, 99])
+print("⟦truncated:|aparado:⟧", round(weighted_diff(np.clip(w, lo, hi)), 3))
+
+# 3. ⟦Effect in the enrolled: weight 1 for the enrolled and e/(1-e) for the not enrolled|Efeito nos inscritos: peso 1 para os inscritos e e/(1-e) para os não inscritos⟧
+w_att = np.where(a == 1, 1.0, ps / (1 - ps))
+print("⟦effect in the enrolled by weighting:|efeito nos inscritos por ponderação:⟧", round(weighted_diff(w_att), 3))
+
+# 4. ⟦Bootstrap (200 samples, score refitted): average effect and effect in the enrolled|Bootstrap (200 amostras, escore reajustado): efeito médio e efeito nos inscritos⟧
+rng = np.random.default_rng(5)
+boot_ate = []
+boot_att = []
+for b in range(200):
+    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
+    sp, m_ = add_score(s, ps_formula)
+    p_ = sp["ps"].to_numpy()
+    a_ = sp["program"].to_numpy()
+    y_ = sp["hba1c12"].to_numpy()
+    w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
+    boot_ate.append(np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0]))
+    wa_ = np.where(a_ == 1, 1.0, p_ / (1 - p_))
+    boot_att.append(np.sum(wa_[a_ == 1] * y_[a_ == 1]) / np.sum(wa_[a_ == 1]) - np.sum(wa_[a_ == 0] * y_[a_ == 0]) / np.sum(wa_[a_ == 0]))
+print("⟦average effect: bootstrap se, interval:|efeito médio: ep bootstrap, intervalo:⟧", round(np.std(boot_ate, ddof=1), 3), np.round(np.percentile(boot_ate, [2.5, 97.5]), 3), "; ⟦in the enrolled:|nos inscritos:⟧", round(np.std(boot_att, ddof=1), 3), np.round(np.percentile(boot_att, [2.5, 97.5]), 3))
+
+# 5. ⟦A richer score (squares), and a wrong score (age only)|Um escore mais rico (quadrados) e um escore errado (só idade)⟧
+for label, formula in [("⟦squares|quadrados⟧", ps_formula + " + I(hba1c0**2) + I(duration**2)"), ("⟦age only|só idade⟧", "program ~ age")]:
+    s2, m2 = add_score(d, formula)
+    p2 = s2["ps"].to_numpy()
+    w2 = np.where(a == 1, a.mean() / p2, (1 - a.mean()) / (1 - p2))
+    print(label, ": ⟦average effect|efeito médio⟧", round(weighted_diff(w2), 3), ", ⟦largest SMD|maior DPM⟧", round(max(abs(smd(s2, c, w2)) for c in cov), 3))
 ''')
 C["s5"] = R('''
-# 1. ⟦Prentice-Williams-Peterson: strata of 0, 1, and 2 or more previous admissions; total time and gap time|Prentice-Williams-Peterson: estratos de 0, 1 e 2 ou mais internações anteriores; tempo total e intervalo⟧
-c["kk"] = np.minimum(c["k"], 2)
-bt, _, rt = robust_cox(c, strata=c["kk"].to_numpy())
-print("⟦events by stratum:|eventos por estrato:⟧", c.groupby("kk")["event"].sum().tolist())
-print("⟦total time: program rate ratio, interval:|tempo total: razão de taxas do programa, intervalo:⟧", round(np.exp(bt[0]), 3), np.round(np.exp(bt[0] + np.array([-1.96, 1.96]) * rt[0]), 3).tolist())
-cg = c.copy()
-cg["start"] = 0.0
-cg["stop"] = cg["gap"].astype(float)
-bg, _, rg = robust_cox(cg, strata=cg["kk"].to_numpy())
-print("⟦gap time: program rate ratio, interval:|intervalo: razão de taxas do programa, intervalo:⟧", round(np.exp(bg[0]), 3), np.round(np.exp(bg[0] + np.array([-1.96, 1.96]) * rg[0]), 3).tolist())
+# 1. ⟦Doubly robust (AIPW): outcome models by arm plus the propensity score|Duplamente robusto (AIPW): modelos de desfecho por braço mais o escore de propensão⟧
+out_formula = "hba1c12 ~ age + female + duration + bmi + insured + hba1c0"
+m1 = smf.ols(out_formula, d[d["program"] == 1]).fit()
+m0 = smf.ols(out_formula, d[d["program"] == 0]).fit()
+mu1 = m1.predict(d).to_numpy()
+mu0 = m0.predict(d).to_numpy()
+aipw = np.mean(mu1 - mu0 + a * (y - mu1) / ps - (1 - a) * (y - mu0) / (1 - ps))
+print("⟦AIPW average effect; error against the truth:|efeito médio AIPW; erro contra a verdade:⟧", round(aipw, 3), round(aipw - true_ate, 3))
 
-# 2. ⟦Wei-Lin-Weissfeld: the time to the k-th admission for everyone, from randomization|Wei-Lin-Weissfeld: o tempo até a k-ésima internação para todos, desde a randomização⟧
-days = a.groupby("patient_id")["day"].apply(sorted).to_dict()
-for k in [1, 2, 3]:
-    tt = []
-    ee = []
-    for r in p.itertuples():
-        ts = [t for t in days.get(r.patient_id, []) if t <= r.end_day]
-        if len(ts) >= k:
-            tt.append(ts[k - 1])
-            ee.append(1)
-        else:
-            tt.append(r.end_day)
-            ee.append(0)
-    m = sm.PHReg(np.array(tt), p[X].to_numpy(float), status=np.array(ee), ties="breslow").fit(disp=0)
-    ci = np.exp(m.conf_int()[0])
-    print("⟦admission number, events, program hazard ratio, interval:|número da internação, eventos, razão de riscos instantâneos do programa, intervalo:⟧", k, sum(ee), round(np.exp(m.params[0]), 3), round(ci[0], 3), round(ci[1], 3))
+# 2. ⟦Bootstrap of AIPW, 200 samples|Bootstrap do AIPW, 200 amostras⟧
+rng = np.random.default_rng(5)
+boot_aipw = []
+for b in range(200):
+    s = d.iloc[rng.integers(0, n, n)].reset_index(drop=True)
+    sp, m_ = add_score(s, ps_formula)
+    a_ = sp["program"].to_numpy()
+    y_ = sp["hba1c12"].to_numpy()
+    p_ = sp["ps"].to_numpy()
+    f1 = smf.ols(out_formula, sp[sp["program"] == 1]).fit()
+    f0 = smf.ols(out_formula, sp[sp["program"] == 0]).fit()
+    u1 = f1.predict(sp).to_numpy()
+    u0 = f0.predict(sp).to_numpy()
+    boot_aipw.append(np.mean(u1 - u0 + a_ * (y_ - u1) / p_ - (1 - a_) * (y_ - u0) / (1 - p_)))
+print("⟦bootstrap se, interval:|ep bootstrap, intervalo:⟧", round(np.std(boot_aipw, ddof=1), 3), np.round(np.percentile(boot_aipw, [2.5, 97.5]), 3))
 ''')
 C["s6"] = R('''
-# 1. ⟦Gamma frailty Andersen-Gill model by expectation-maximization, over a grid of the frailty variance|Modelo de Andersen-Gill com fragilidade gama por esperança e maximização, em uma grade da variância da fragilidade⟧
-pid = np.sort(c["patient_id"].unique())
-ii = np.searchsorted(pid, c["patient_id"].to_numpy())
-d_i = np.bincount(ii, weights=c["event"].to_numpy(), minlength=len(pid))
-Xm = c[X].to_numpy(float)
-start = c["start"].to_numpy()
-stop = c["stop"].to_numpy()
-ev = c["event"].to_numpy() == 1
-etimes = np.unique(stop[ev])
-results = {}
-for theta in [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-    a_par = 1 / theta
-    z = np.ones(len(pid))
-    off = np.zeros(len(c))
-    for it in range(40):
-        m = sm.PHReg(stop, Xm, status=c["event"].to_numpy(), entry=start + 0.5, offset=off, ties="breslow").fit(disp=0)
-        w = np.exp(Xm @ m.params) * z[ii]
-        dl = np.array([(stop[ev] == t).sum() / w[(start < t) & (stop >= t)].sum() for t in etimes])
-        cum = np.cumsum(dl)
-        L0 = lambda t: 0.0 if (etimes <= t).sum() == 0 else cum[(etimes <= t).sum() - 1]
-        H = np.array([L0(s1) - L0(s0) for s1, s0 in zip(stop, start)]) * np.exp(Xm @ m.params)
-        H_i = np.bincount(ii, weights=H, minlength=len(pid))
-        z_new = (a_par + d_i) / (a_par + H_i)
-        done = np.max(np.abs(z_new - z)) < 1e-6
-        z = z_new
-        off = np.log(z[ii])
-        if done:
-            break
-    jump = dict(zip(etimes, dl))
-    lp = Xm @ m.params
-    ll = sum(np.log(jump[t]) for t in stop[ev]) + lp[ev].sum() + np.sum(a_par * np.log(a_par) - gammaln(a_par) + gammaln(a_par + d_i) - (a_par + d_i) * np.log(a_par + H_i))
-    results[theta] = (ll, np.exp(m.params[0]))
-    print("⟦frailty variance, profile log-likelihood, conditional program rate ratio:|variância da fragilidade, log-verossimilhança perfilada, razão de taxas condicional do programa:⟧", theta, round(ll, 2), round(np.exp(m.params[0]), 3))
-best = max(results, key=lambda k: results[k][0])
-print("⟦variance at the maximum; log-likelihood difference to the generator value 0.7; twice the difference:|variância no máximo; diferença de log-verossimilhança para o valor do gerador 0,7; o dobro da diferença:⟧", best, round(results[best][0] - results[0.7][0], 2), round(2 * (results[best][0] - results[0.7][0]), 1))
+# 1. ⟦Poor overlap: restrict to baseline HbA1c <= 11 and refit the score|Sobreposição pobre: restringir a HbA1c basal <= 11 e reajustar o escore⟧
+print("⟦patients above 11, share enrolled:|pacientes acima de 11, proporção inscrita:⟧", int((d["hba1c0"] > 11).sum()), round(a[d["hba1c0"] > 11].mean(), 3))
+sub = d[d["hba1c0"] <= 11].reset_index(drop=True)
+sp, m_ = add_score(sub, ps_formula)
+p_ = sp["ps"].to_numpy()
+a_ = sp["program"].to_numpy()
+y_ = sp["hba1c12"].to_numpy()
+w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
+est_sub = np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0])
+print("⟦restricted: patients, effect by weighting, true average effect in the subset:|restrito: pacientes, efeito por ponderação, efeito médio verdadeiro no subconjunto:⟧", len(sub), round(est_sub, 3), round(effect[d["hba1c0"] <= 11].mean(), 3))
+
+# 2. ⟦Effect by baseline HbA1c: weighting against the truth|Efeito por HbA1c basal: ponderação contra a verdade⟧
+for lo_, hi_ in [(0, 8), (8, 9.5), (9.5, 20)]:
+    m = ((d["hba1c0"] > lo_) & (d["hba1c0"] <= hi_)).to_numpy()
+    est_g = np.sum(w[m & (a == 1)] * y[m & (a == 1)]) / np.sum(w[m & (a == 1)]) - np.sum(w[m & (a == 0)] * y[m & (a == 0)]) / np.sum(w[m & (a == 0)])
+    print("(", lo_, ",", hi_, "] : n", int(m.sum()), ", ⟦enrolled|inscritos⟧", int((m & (a == 1)).sum()), ", ⟦weighted|ponderado⟧", round(est_g, 3), ", ⟦true|verdadeiro⟧", round(effect[m].mean(), 3))
+
+# 3. ⟦Clinic in the score, and a bootstrap that resamples clinics|Clínica no escore e um bootstrap que reamostra clínicas⟧
+sc, mc = add_score(d, ps_formula + " + C(clinic)")
+pc = sc["ps"].to_numpy()
+wc = np.where(a == 1, a.mean() / pc, (1 - a.mean()) / (1 - pc))
+print("⟦effect with the clinic in the score:|efeito com a clínica no escore:⟧", round(np.sum(wc[a == 1] * y[a == 1]) / np.sum(wc[a == 1]) - np.sum(wc[a == 0] * y[a == 0]) / np.sum(wc[a == 0]), 3), "; ⟦share enrolled by clinic, min, max:|proporção inscrita por clínica, mín, máx:⟧", round(d.groupby("clinic")["program"].mean().min(), 3), round(d.groupby("clinic")["program"].mean().max(), 3))
+rng = np.random.default_rng(5)
+clinics = d["clinic"].unique()
+boot_cl = []
+for b in range(200):
+    pick = rng.choice(clinics, len(clinics), replace=True)
+    s = pd.concat([d[d["clinic"] == c] for c in pick], ignore_index=True)
+    sp, m_ = add_score(s, ps_formula)
+    p_ = sp["ps"].to_numpy()
+    a_ = sp["program"].to_numpy()
+    y_ = sp["hba1c12"].to_numpy()
+    w_ = np.where(a_ == 1, a_.mean() / p_, (1 - a_.mean()) / (1 - p_))
+    boot_cl.append(np.sum(w_[a_ == 1] * y_[a_ == 1]) / np.sum(w_[a_ == 1]) - np.sum(w_[a_ == 0] * y_[a_ == 0]) / np.sum(w_[a_ == 0]))
+print("⟦clinic bootstrap se, interval:|ep do bootstrap de clínicas, intervalo:⟧", round(np.std(boot_cl, ddof=1), 3), np.round(np.percentile(boot_cl, [2.5, 97.5]), 3))
 ''')
 C["s7"] = R('''
-# 1. ⟦Cox model for death, with and without the number of previous admissions as a time-dependent covariate|Modelo de Cox para o óbito, com e sem o número de internações anteriores como covariável dependente do tempo⟧
-print("⟦deaths; deaths with at least one admission; mean admissions by day 365 among those who died by 365 and the others:|óbitos; óbitos com pelo menos uma internação; internações médias até o dia 365 entre os que morreram até 365 e os demais:⟧", int(p["died"].sum()), int(((p["died"] == 1) & (p["n_adm"] > 0)).sum()), round(p[died365]["a365"].mean(), 2), round(p[~died365]["a365"].mean(), 2))
-md0 = sm.PHReg(p["end_day"].to_numpy(), p[X].to_numpy(float), status=p["died"].to_numpy(), ties="efron").fit(disp=0)
-ci = np.exp(md0.conf_int()[0])
-print("⟦without admissions: program hazard ratio, interval:|sem as internações: razão de riscos instantâneos do programa, intervalo:⟧", round(np.exp(md0.params[0]), 3), round(ci[0], 3), round(ci[1], 3))
-dd = c.copy()
-last = dd.groupby("patient_id")["stop"].transform("max") == dd["stop"]
-dd["dev"] = (last & dd["patient_id"].map(p.set_index("patient_id")["died"]).astype(bool)).astype(int)
-dd["nadm"] = np.minimum(dd["k"], 3)
-Xd = X + ["nadm"]
-md = sm.PHReg(dd["stop"].to_numpy(), dd[Xd].to_numpy(float), status=dd["dev"].to_numpy(), entry=dd["start"].to_numpy() + 0.5, ties="breslow").fit(disp=0)
-ci = np.exp(md.conf_int())
-for j in range(6):
-    print(Xd[j], round(np.exp(md.params[j]), 3), round(ci[j, 0], 3), round(ci[j, 1], 3))
-''')
-C["s8"] = R('''
-# 1. ⟦Kaplan-Meier survival and the restricted mean survival time by arm; bootstrap interval of the difference|Sobrevida de Kaplan-Meier e tempo médio de sobrevida restrito por braço; intervalo de bootstrap da diferença⟧
-first = a.groupby("patient_id")["day"].min().reindex(p["patient_id"]).to_numpy()
-has = ~np.isnan(first)
-has = has & (np.nan_to_num(first, nan=1e9) <= p["end_day"].to_numpy())
-p["ctime"] = np.where(has, first, p["end_day"].to_numpy()).astype(float)
-p["cevent"] = np.where(has, 1, p["died"].to_numpy())
-rng = np.random.default_rng(5)
-i1 = np.where(p["program"] == 1)[0]
-i0 = np.where(p["program"] == 0)[0]
-for tau in [365, 545]:
-    for name, tcol, ecol in [("⟦death|óbito⟧", "end_day", "died"), ("⟦first admission or death|primeira internação ou óbito⟧", "ctime", "cevent")]:
-        s1 = p.iloc[i1]
-        s0 = p.iloc[i0]
-        r1 = rmst(s1[tcol].to_numpy(), s1[ecol].to_numpy(), tau)
-        r0 = rmst(s0[tcol].to_numpy(), s0[ecol].to_numpy(), tau)
-        bs = []
-        for r in range(1000):
-            b1 = p.iloc[rng.choice(i1, 400)]
-            b0 = p.iloc[rng.choice(i0, 400)]
-            bs.append(rmst(b1[tcol].to_numpy(), b1[ecol].to_numpy(), tau) - rmst(b0[tcol].to_numpy(), b0[ecol].to_numpy(), tau))
-        print("⟦outcome, tau, usual care, telemonitoring, difference, 95% interval:|desfecho, tau, cuidado habitual, telemonitoramento, diferença, intervalo de 95%:⟧", name, tau, round(r0, 2), round(r1, 2), round(r1 - r0, 2), np.round(np.percentile(bs, [2.5, 97.5]), 2).tolist())
+# 1. ⟦The 2 x 2 table of means and the difference-in-differences|A tabela 2 x 2 de médias e a diferença em diferenças⟧
+means = panel.groupby(["treated_clinic", "after"])["mean_hba1c"].mean()
+c_before, c_after = means[0][0], means[0][1]
+t_before, t_after = means[1][0], means[1][1]
+did = (t_after - t_before) - (c_after - c_before)
+print("⟦control before, after; treated before, after:|controle antes, depois; tratadas antes, depois:⟧", round(c_before, 3), round(c_after, 3), round(t_before, 3), round(t_after, 3))
+print("⟦changes (other, program clinics); difference-in-differences; before and after in program clinics; program minus other after; difference of level before:|mudanças (outras, clínicas do programa); diferença em diferenças; antes e depois nas clínicas do programa; programa menos outras depois; diferença de nível antes:⟧", round(c_after - c_before, 3), round(t_after - t_before, 3), round(did, 3), round(t_after - t_before, 3), round(t_after - c_after, 3), round(t_before - c_before, 3))
 
-# 2. ⟦Survival at 365 and 545 days; composite free of both at 365; hazard ratio of the composite|Sobrevida aos 365 e 545 dias; composto livre de ambos aos 365; razão de riscos instantâneos do composto⟧
-for g in [0, 1]:
-    s = p[p["program"] == g]
-    tab = km(s["end_day"].to_numpy(), s["died"].to_numpy())
-    tabc = km(s["ctime"].to_numpy(), s["cevent"].to_numpy())
-    print("⟦arm; survival at 365 and 545; free of both at 365:|braço; sobrevida aos 365 e 545; livre de ambos aos 365:⟧", g, round(tab["S"][tab["t"] <= 365].iloc[-1], 3), round(tab["S"][tab["t"] <= 545].iloc[-1], 3), round(tabc["S"][tabc["t"] <= 365].iloc[-1], 3))
-mc = sm.PHReg(p["ctime"].to_numpy(), p[X].to_numpy(float), status=p["cevent"].to_numpy(), ties="efron").fit(disp=0)
-ci = np.exp(mc.conf_int()[0])
-print("⟦composite: events, hazard ratio of the program, interval:|composto: eventos, razão de riscos instantâneos do programa, intervalo:⟧", int(p["cevent"].sum()), round(np.exp(mc.params[0]), 3), round(ci[0], 3), round(ci[1], 3))
-print("⟦patients under observation at 545, 600, 700, 730 days:|pacientes sob observação aos 545, 600, 700, 730 dias:⟧", [int((p["end_day"] >= t).sum()) for t in [545, 600, 700, 730]])
+# 2. ⟦Two-way fixed effects, clustered by clinic|Efeitos fixos bidirecionais, agrupados por clínica⟧
+def twfe(data):
+    model = smf.ols("mean_hba1c ~ program_on + C(clinic) + C(month)", data).fit(cov_type="cluster", cov_kwds={"groups": data["clinic"]})
+    return model.params["program_on"], model.bse["program_on"]
+b, se_b = twfe(panel)
+print("⟦two-way fixed effects: estimate, se, interval (t, 39 df):|efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl):⟧", round(b, 3), round(se_b, 3), round(b - stats.t.ppf(0.975, 39) * se_b, 3), round(b + stats.t.ppf(0.975, 39) * se_b, 3))
+
+# 3. ⟦Event study relative to month 12, and the joint test of the pre-period|Estudo de eventos relativo ao mês 12 e o teste conjunto do pré-período⟧
+def event_study(data):
+    q = data.copy()
+    names = []
+    for k in range(1, 25):
+        if k != 12:
+            q["e" + str(k)] = ((q["month"] == k) & (q["treated_clinic"] == 1)).astype(int)
+            names.append("e" + str(k))
+    ev = smf.ols("mean_hba1c ~ " + " + ".join(names) + " + C(clinic) + C(month)", q).fit(cov_type="cluster", cov_kwds={"groups": q["clinic"]})
+    pre = [nm for nm in names if int(nm[1:]) < 12]
+    R_ = np.zeros((len(pre), len(ev.params)))
+    for i, nm in enumerate(pre):
+        R_[i, list(ev.params.index).index(nm)] = 1
+    p_joint = float(ev.wald_test(R_, scalar=True).pvalue)
+    return ev, names, pre, p_joint
+ev, names, pre, p_joint = event_study(panel)
+print("⟦pre-period coefficients (months 1-11):|coeficientes do pré-período (meses 1-11):⟧", [round(ev.params[nm], 3) for nm in pre])
+print("⟦post-period coefficients (months 13-24):|coeficientes do pós-período (meses 13-24):⟧", [round(ev.params[nm], 3) for nm in names if int(nm[1:]) >= 13], "; ⟦joint test of the pre-period, p:|teste conjunto do pré-período, p:⟧", round(p_joint, 3))
+
+# 4. ⟦Pre-period slope and the placebo (fake start in month 7, months 1-12)|Inclinação do pré-período e o placebo (início falso no mês 7, meses 1-12)⟧
+def pre_slope(data):
+    pr = data[data["month"] <= 12]
+    sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
+    return sl.params["treated_clinic:month"], sl.bse["treated_clinic:month"]
+def placebo(data):
+    pl = data[data["month"] <= 12].copy()
+    pl["fake"] = ((pl["month"] >= 7) & (pl["treated_clinic"] == 1)).astype(int)
+    mp = smf.ols("mean_hba1c ~ fake + C(clinic) + C(month)", pl).fit(cov_type="cluster", cov_kwds={"groups": pl["clinic"]})
+    return mp.params["fake"], mp.bse["fake"]
+print("⟦pre-period slope of the group difference (estimate, se); placebo (estimate, se):|inclinação pré-período da diferença entre grupos (estimativa, ep); placebo (estimativa, ep):⟧", np.round(pre_slope(panel), 4), np.round(placebo(panel), 3))
+
+# 5. ⟦The panel with a different pre-trend|O painel com tendência prévia diferente⟧
+means_t = panel_trend.groupby(["treated_clinic", "after"])["mean_hba1c"].mean()
+did_t = (means_t[1][1] - means_t[1][0]) - (means_t[0][1] - means_t[0][0])
+b_t, se_t = twfe(panel_trend)
+ev_t, names_t, pre_t, p_t = event_study(panel_trend)
+print("⟦difference-in-differences, two-way (se):|diferença em diferenças, bidirecional (ep):⟧", round(did_t, 3), round(b_t, 3), round(se_t, 3), "; ⟦bias against the true -0.35:|viés contra o verdadeiro -0,35:⟧", round(b_t + 0.35, 3))
+print("⟦event study pre-period coefficients; joint p:|coeficientes do pré-período do estudo de eventos; p conjunto:⟧", [round(ev_t.params[nm], 3) for nm in pre_t], round(p_t, 4), "; ⟦pre-period slope; placebo:|inclinação pré-período; placebo:⟧", np.round(pre_slope(panel_trend), 4), np.round(placebo(panel_trend), 3))
 ''')
 C["s9"] = R('''
-# 1. ⟦Quantities the report should state (counts by arm, minimum interval, gaps between admissions)|Quantidades que o relato deve informar (contagens por braço, intervalo mínimo, intervalos entre internações)⟧
-gaps = c[(c["event"] == 1) & (c["k"] >= 1)]["gap"]
-print("⟦minimum and median interval between consecutive admissions:|intervalo mínimo e mediano entre internações consecutivas:⟧", gaps.min(), gaps.median())
-print("⟦patients with at least one admission by arm:|pacientes com pelo menos uma internação por braço:⟧", p.assign(h=p["n_adm"] > 0).groupby("program")["h"].mean().round(3).to_dict())
+# 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
+table = [("⟦crude|bruta⟧", y1.mean() - y0.mean()), ("⟦linear regression|regressão linear⟧", reg.params["program"]), ("⟦stratification, fifths|estratificação, quintos⟧", np.mean(diffs)), ("⟦matching (matched enrolled)|pareamento (inscritos pareados)⟧", effect_match), ("IPTW", weighted_diff(w)), ("⟦IPTW, in the enrolled|IPTW, nos inscritos⟧", weighted_diff(w_att)), ("AIPW", aipw), ("⟦difference-in-differences (clinics)|diferença em diferenças (clínicas)⟧", b)]
+for label, est in table:
+    print(label, ":", round(est, 3))
+print("⟦true: average, in the enrolled, clinic program:|verdadeiros: médio, nos inscritos, programa das clínicas:⟧", round(true_ate, 3), round(true_att, 3), -0.35)
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Counts", "Contagens", '''
-# 1. ⟦Counts by arm and the distribution of admissions (cell of Section 9.1)|Contagens por braço e distribuição das internações (célula da Seção 9.1)⟧
-print(n, len(a), int(p["died"].sum()), round(p["years"].sum(), 1), np.bincount(np.minimum(p["n_adm"], 4)).tolist())
+ex(1, "Enrollment and covariate balance", "Inscrição e balanço das covariáveis", '''
+# 1. ⟦Enrolled and SMD of each covariate (cell of Section 16.2)|Inscritos e DPM de cada covariável (célula da Seção 16.2)⟧
+print(int(a.sum()), {c: round(smd(d, c, ones), 3) for c in cov})
 ''')
-ex(2, "Poisson and negative binomial", "Poisson e binomial negativa", '''
-# 1. ⟦Rate ratios and dispersion (cell of Section 9.2)|Razões de taxas e dispersão (célula da Seção 9.2)⟧
-print(round(np.exp(pois.params["program"]), 3), round(np.exp(nb.params["program"]), 3), round(alpha, 3), round(pois.pearson_chi2 / pois.df_resid, 2))
+ex(2, "Crude comparison", "Comparação bruta", '''
+# 1. ⟦Crude difference, interval, change from baseline|Diferença bruta, intervalo, mudança desde a linha de base⟧
+print(round(y1.mean() - y0.mean(), 3), round(y1.mean() - y0.mean() - 1.96 * se, 3), round(y1.mean() - y0.mean() + 1.96 * se, 3), round((d["hba1c12"] - d["hba1c0"])[a == 1].mean(), 3), round((d["hba1c12"] - d["hba1c0"])[a == 0].mean(), 3))
 ''')
-ex(3, "Observed and expected counts", "Contagens observadas e esperadas", '''
-# 1. ⟦Observed and expected counts (cell of Section 9.2)|Contagens observadas e esperadas (célula da Seção 9.2)⟧
-print(np.bincount(np.minimum(p["n_adm"], 4)).tolist(), exp_counts)
+ex(3, "The truth by construction", "A verdade por construção", '''
+# 1. ⟦True effects and means if all or none enrolled|Efeitos verdadeiros e médias se todos ou ninguém se inscrevesse⟧
+print(round(true_ate, 4), round(true_att, 4), round(effect[a == 0].mean(), 4), round(truth["hba1c12_if_treated"].mean(), 3), round(truth["hba1c12_if_untreated"].mean(), 3))
 ''')
-ex(4, "Counting-process file", "Arquivo de processo de contagem", '''
-# 1. ⟦Rows and events (cell of Section 9.2)|Linhas e eventos (célula da Seção 9.2)⟧
-print(len(c), int(c["event"].sum()), c.groupby("k").size().to_dict())
+ex(4, "Regression adjustment", "Ajuste por regressão", '''
+# 1. ⟦Coefficient of the program and error against the truth|Coeficiente do programa e erro contra a verdade⟧
+print(round(reg.params["program"], 3), round(reg.bse["program"], 3), round(reg.params["program"] - true_ate, 3))
 ''')
-ex(5, "Mean cumulative function", "Função média cumulativa", '''
-# 1. ⟦Estimates by arm (cell of Section 9.3)|Estimativas por braço (célula da Seção 9.3)⟧
-for g in [0, 1]:
-    pg = p[p["program"] == g]
-    print(g, mcf_arm(pg, a[a["patient_id"].isin(pg["patient_id"])], [180, 365, 545]))
+ex(5, "The propensity score", "O escore de propensão", '''
+# 1. ⟦Coefficients, AUC, range, enrolled above the maximum of the not enrolled|Coeficientes, AUC, faixa, inscritos acima do máximo dos não inscritos⟧
+print(ps_model.params.round(3).to_dict(), round(roc_auc_score(a, dp["ps"]), 3), round(dp["ps"][a == 1].min(), 3), round(dp["ps"][a == 1].max(), 3), round(dp["ps"][a == 0].min(), 3), round(dp["ps"][a == 0].max(), 3), int(((dp["ps"] > top) & (a == 1)).sum()))
 ''')
-ex(6, "Difference by day 365", "Diferença até o dia 365", '''
-# 1. ⟦Difference and bootstrap interval (cell of Section 9.3)|Diferença e intervalo de bootstrap (célula da Seção 9.3)⟧
-print(round(m1.mean() - m0.mean(), 3), np.round(np.percentile(diffs, [2.5, 97.5]), 3).tolist())
+ex(6, "Stratification on the score", "Estratificação no escore", '''
+# 1. ⟦Differences by fifth and the average|Diferenças por quinto e a média⟧
+print(np.round(diffs, 3), round(np.mean(diffs), 3))
 ''')
-ex(7, "Andersen-Gill", "Andersen-Gill", '''
-# 1. ⟦Rate ratios and standard errors (cell of Section 9.4)|Razões de taxas e erros padrão (célula da Seção 9.4)⟧
-print(np.round(np.exp(b), 3).tolist(), np.round(se, 4).tolist(), np.round(rse, 4).tolist())
+ex(7, "Matching", "Pareamento", '''
+# 1. ⟦Pairs, effect, largest SMD after matching|Pares, efeito, maior DPM depois do pareamento⟧
+print(len(t_idx), round(effect_match, 3), max(abs(v) for v in after.values()), round(effect[t_idx].mean(), 3))
 ''')
-ex(8, "Sandwich variance", "Variância sanduíche", '''
-# 1. ⟦Robust and model-based standard error of the program coefficient (cell of Section 9.4)|Erro padrão robusto e do modelo do coeficiente do programa (célula da Seção 9.4)⟧
-print(round(rse[0], 4), round(se[0], 4))
+ex(8, "Bootstrap of the matching effect", "Bootstrap do efeito do pareamento", '''
+# 1. ⟦Bootstrap se and interval (100 samples)|Erro padrão e intervalo bootstrap (100 amostras)⟧
+print(round(np.std(boot_match, ddof=1), 3), np.round(np.percentile(boot_match, [2.5, 97.5]), 3))
 ''')
-ex(9, "Prentice-Williams-Peterson", "Prentice-Williams-Peterson", '''
-# 1. ⟦Total-time and gap-time models (cell of Section 9.5)|Modelos de tempo total e de intervalo (célula da Seção 9.5)⟧
-print(round(np.exp(bt[0]), 3), round(np.exp(bg[0]), 3), c.groupby("kk")["event"].sum().tolist())
+ex(9, "Weights and effective sample size", "Pesos e tamanho efetivo da amostra", '''
+# 1. ⟦Weighted effect, weight range, effective sample sizes|Efeito ponderado, faixa dos pesos, tamanhos efetivos⟧
+print(round(weighted_diff(w), 3), round(weighted_diff(w_un), 3), round(w.min(), 2), round(w.max(), 2), round(w_un.max(), 2), round(ess1), round(ess0))
 ''')
-ex(10, "Wei-Lin-Weissfeld", "Wei-Lin-Weissfeld", '''
-# 1. ⟦The three hazard ratios (cell of Section 9.5)|As três razões de riscos instantâneos (célula da Seção 9.5)⟧
-print("⟦see the three lines printed in the cell of Section 9.5|veja as três linhas impressas na célula da Seção 9.5⟧")
+ex(10, "Balance and truncation", "Balanço e aparação", '''
+# 1. ⟦SMD after weighting and the truncated effect|DPM depois da ponderação e o efeito aparado⟧
+print({c: round(smd(dp, c, w), 3) for c in cov}, round(weighted_diff(np.clip(w, lo, hi)), 3))
 ''')
-ex(11, "Frailty variance", "Variância da fragilidade", '''
-# 1. ⟦Grid results (cell of Section 9.6)|Resultados da grade (célula da Seção 9.6)⟧
-for theta in results:
-    print(theta, round(results[theta][0], 2), round(results[theta][1], 3))
+ex(11, "Effect in the enrolled", "Efeito nos inscritos", '''
+# 1. ⟦Effect in the enrolled by weighting and its bootstrap|Efeito nos inscritos por ponderação e seu bootstrap⟧
+print(round(weighted_diff(w_att), 3), round(np.std(boot_att, ddof=1), 3), np.round(np.percentile(boot_att, [2.5, 97.5]), 3), round(np.std(boot_ate, ddof=1), 3), np.round(np.percentile(boot_ate, [2.5, 97.5]), 3))
 ''')
-ex(12, "Repeated trials", "Ensaios repetidos", '''
-# 1. ⟦The 300 repetitions are in sim_ch16.py (about 4 minutes); results quoted in the book|As 300 repetições estão em sim_ch16.py (cerca de 4 minutos); resultados citados no livro⟧
-print("⟦mean 0.738 (rate ratio), standard deviation 0.1088, model-based 0.0912, robust 0.1057; coverage 90.7% and 93.7%|média 0,738 (razão de taxas), desvio padrão 0,1088, do modelo 0,0912, robusto 0,1057; cobertura 90,7% e 93,7%⟧")
+ex(12, "A wrong score model", "Um modelo de escore errado", '''
+# 1. ⟦Weighting with a score from age only (cell of Section 16.4)|Ponderação com um escore só da idade (célula da Seção 16.4)⟧
+s2, m2 = add_score(d, "program ~ age")
+p2 = s2["ps"].to_numpy()
+w2 = np.where(a == 1, a.mean() / p2, (1 - a.mean()) / (1 - p2))
+print(round(weighted_diff(w2), 3), round(max(abs(smd(s2, c, w2)) for c in cov), 3))
 ''')
-ex(13, "Death model", "Modelo para o óbito", '''
-# 1. ⟦Without and with the admissions (cell of Section 9.7)|Sem e com as internações (célula da Seção 9.7)⟧
-print(round(np.exp(md0.params[0]), 3), np.round(np.exp(md.params), 3).tolist())
+ex(13, "Doubly robust estimator", "Estimador duplamente robusto", '''
+# 1. ⟦AIPW and its bootstrap|AIPW e seu bootstrap⟧
+print(round(aipw, 3), round(np.std(boot_aipw, ddof=1), 3), np.round(np.percentile(boot_aipw, [2.5, 97.5]), 3))
 ''')
-ex(14, "Restricted mean survival time", "Tempo médio de sobrevida restrito", '''
-# 1. ⟦Restricted mean survival time and survival (cell of Section 9.8)|Tempo médio de sobrevida restrito e sobrevida (célula da Seção 9.8)⟧
-print("⟦see the printed lines of the cell of Section 9.8|veja as linhas impressas na célula da Seção 9.8⟧")
+ex(14, "Restricted analysis and effect by baseline", "Análise restrita e efeito por valor basal", '''
+# 1. ⟦Restricted effect and truth in the subset|Efeito restrito e verdade no subconjunto⟧
+print(len(sub), round(est_sub, 3), round(effect[d["hba1c0"] <= 11].mean(), 3))
+for lo_, hi_ in [(0, 8), (8, 9.5), (9.5, 20)]:
+    m = ((d["hba1c0"] > lo_) & (d["hba1c0"] <= hi_)).to_numpy()
+    print(lo_, hi_, int(m.sum()), round(effect[m].mean(), 3))
 ''')
-ex(15, "Composite outcome", "Desfecho composto", '''
-# 1. ⟦Composite hazard ratio (cell of Section 9.8)|Razão de riscos instantâneos do composto (célula da Seção 9.8)⟧
-print(int(p["cevent"].sum()), round(np.exp(mc.params[0]), 3))
+ex(15, "The difference-in-differences table", "A tabela da diferença em diferenças", '''
+# 1. ⟦Group means, difference-in-differences, and the two wrong comparisons|Médias por grupo, diferença em diferenças e as duas comparações erradas⟧
+print(round(c_before, 3), round(c_after, 3), round(t_before, 3), round(t_after, 3), round(did, 3), round(t_after - t_before, 3), round(t_after - c_after, 3), round(t_before - c_before, 3))
 ''')
-ex(16, "Choice of tau", "Escolha de tau", '''
-# 1. ⟦Patients under observation (cell of Section 9.8)|Pacientes sob observação (célula da Seção 9.8)⟧
-print([int((p["end_day"] >= t).sum()) for t in [545, 600, 700, 730]])
+ex(16, "Two-way fixed effects, event study, placebo", "Efeitos fixos bidirecionais, estudo de eventos, placebo", '''
+# 1. ⟦Estimate, joint test, placebo|Estimativa, teste conjunto, placebo⟧
+print(round(b, 3), round(se_b, 3), round(p_joint, 3), np.round(placebo(panel), 3), np.round(pre_slope(panel), 4))
+''')
+ex(17, "The panel with a different pre-trend", "O painel com tendência prévia diferente", '''
+# 1. ⟦Estimate, bias, joint test, placebo in the trend file|Estimativa, viés, teste conjunto, placebo no arquivo com tendência⟧
+print(round(did_t, 3), round(b_t, 3), round(b_t + 0.35, 3), round(p_t, 4), np.round(placebo(panel_trend), 3), np.round(pre_slope(panel_trend), 4))
 ''')
 
 SECTIONS = [
-    ("9.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("9.2", "The structure of recurrent events", "A estrutura dos eventos recorrentes", "Why not count the patients or analyze the first admission?", "Por que não contar os pacientes ou analisar a primeira internação?", "s2"),
-    ("9.3", "The mean cumulative function", "A função média cumulativa", "How many admissions should be expected, given death?", "Quantas internações esperar, dado o óbito?", "s3"),
-    ("9.4", "The Andersen-Gill model", "O modelo de Andersen-Gill", "What is the effect of the program on the rate?", "Qual é o efeito do programa sobre a taxa?", "s4"),
-    ("9.5", "Conditional models", "Modelos condicionais", "Do they answer a different question?", "Respondem a outra pergunta?", "s5"),
-    ("9.6", "Frailty", "Fragilidade", "Do patients differ in risk beyond the covariates?", "Os pacientes diferem em risco além das covariáveis?", "s6"),
-    ("9.7", "Death as a terminal event", "O óbito como evento terminal", "What does death do to the analysis?", "O que o óbito faz com a análise?", "s7"),
-    ("9.8", "Restricted mean survival time", "Tempo médio de sobrevida restrito", "Is there a summary that does not rely on a hazard ratio?", "Existe um resumo que não dependa de uma razão de riscos instantâneos?", "s8"),
-    ("9.9", "Reporting", "Relato", "What must the report state?", "O que o relato deve informar?", "s9"),
+    ("16.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("16.2", "The crude comparison fails; the propensity score", "A comparação bruta falha; o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
+    ("16.3", "Matching", "Pareamento", "Can the patients be made comparable by matching?", "Os pacientes podem ser tornados comparáveis por pareamento?", "s3"),
+    ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornados comparáveis por ponderação?", "s4"),
+    ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
+    ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
+    ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
+    ("16.9", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 
@@ -410,7 +435,7 @@ def cells(lang_unused=None):
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
         part_a.append(("code", C[key]))
     exs = []
-    for n_ in range(1, 17):
+    for n_ in range(1, 18):
         t_en, t_pt, code = EX[n_]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((n_, title, code, tex_to_md(items[n_ - 1], LANG)))
