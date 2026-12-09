@@ -30,6 +30,8 @@ ALL = [
      "Case: a pediatric nephrology unit compares 8 and 12 weeks of prednisolone by the time to first relapse in 260 children, with censoring, Kaplan-Meier curves, Greenwood intervals, restricted mean survival time, and the log-rank test.", "chapters/ch07/ch07_survival_km_logrank_en.ipynb"),
     ("ch08_en", "en", "Chapter 8", "The Cox Proportional-Hazards Model",
      "Case: a pediatric hospital models the time to the first catheter-related bloodstream infection in 600 central venous catheters, with the Cox model, Schoenfeld residuals, a Weibull model, competing risks, and immortal time bias.", "chapters/ch08/ch08_cox_proportional_hazards_en.ipynb"),
+    ("ch09_en", "en", "Chapter 9", "Multilevel and Clustered Data",
+     "Case: a primary care network of 30 clinics, 15 of which start a nurse-led diabetes program, with the intraclass correlation, the design effect, cluster-robust errors, random-intercept and random-slope models, shrinkage, GEE, a cluster-randomized trial, and the ecological fallacy.", "chapters/ch09/ch09_multilevel_clustered_data_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -46,6 +48,8 @@ ALL = [
      "Caso: uma unidade de nefrologia pediátrica compara 8 e 12 semanas de prednisolona pelo tempo até a primeira recidiva em 260 crianças, com censura, curvas de Kaplan-Meier, intervalos de Greenwood, tempo médio de sobrevida restrito e teste de log-rank.", "chapters/ch07/ch07_sobrevida_km_logrank_pt.ipynb"),
     ("ch08_pt", "pt", "Capítulo 8", "O Modelo de Riscos Proporcionais de Cox",
      "Caso: um hospital pediátrico modela o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, com o modelo de Cox, resíduos de Schoenfeld, modelo de Weibull, riscos competitivos e viés do tempo imortal.", "chapters/ch08/ch08_cox_riscos_proporcionais_pt.ipynb"),
+    ("ch09_pt", "pt", "Capítulo 9", "Dados Multinível e Agrupados",
+     "Caso: uma rede de atenção primária com 30 clínicas, 15 delas com um programa de diabetes conduzido por enfermagem, com correlação intraclasse, efeito do delineamento, erros robustos por conglomerado, modelos de intercepto e inclinação aleatórios, encolhimento, GEE, ensaio por conglomerados e falácia ecológica.", "chapters/ch09/ch09_dados_multinivel_agrupados_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
