@@ -31,7 +31,7 @@ CHAPTERS = {
     "15": ("ch15_time_series_surveillance_forecasting_en.ipynb", "ch15_series_temporais_vigilancia_previsao_pt.ipynb", "18.11"),
     "16": ("ch16_recurrent_events_frailty_rmst_en.ipynb", "ch16_eventos_recorrentes_fragilidade_rmst_pt.ipynb", "9.10"),
     "17": ("ch17_longitudinal_data_mixed_models_en.ipynb", "ch17_dados_longitudinais_modelos_mistos_pt.ipynb", "11.12"),
-    "18": ("ch18_iv_mediation_g_methods_en.ipynb", "ch18_iv_mediacao_metodos_g_pt.ipynb", "17.9"),
+    "18": ("ch18_iv_mediation_g_methods_en.ipynb", "ch18_iv_mediacao_metodos_g_pt.ipynb", "17.10"),
 }
 
 
