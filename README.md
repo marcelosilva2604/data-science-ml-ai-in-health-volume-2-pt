@@ -18,6 +18,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 | 3. Regressão Linear Simples e Múltipla | Ambulatório de saúde óssea: DMO da coluna lombar em 360 mulheres na pós-menopausa por idade, índice de massa corporal, tabagismo e atividade | `chapters/ch03/ch03_regressao_linear_pt.ipynb` | `docs/ch03_pt.html` |
 | 4. Diagnóstico de Regressão, Interação e Seleção de Variáveis | Ambulatório de lípides: triglicerídeos séricos de 421 adultos, diagnóstico de resíduos, escala log, termo quadrático, interação, erros padrão robustos e seleção de variáveis | `chapters/ch04/ch04_diagnostico_regressao_pt.ipynb` | `docs/ch04_pt.html` |
 | 5. Regressão Logística | Hospital: readmissão em 30 dias após exacerbação de DPOC em 1.400 pacientes, máxima verossimilhança, razões de chances, não colapsibilidade, calibração em um novo ano, separação e amostragem de caso-controle | `chapters/ch05/ch05_regressao_logistica_pt.ipynb` | `docs/ch05_pt.html` |
+| 6. Regressão Ordinal, Multinomial e de Contagem | Unidade de reabilitação de AVC: escore de Rankin, destino da alta e quedas em 900 pacientes, modelos de chances proporcionais, multinomial, de Poisson e binomial negativo | `chapters/ch06/ch06_regressao_ordinal_contagem_pt.ipynb` | `docs/ch06_pt.html` |
 
 Mais capítulos serão listados aqui à medida que forem fechados.
 

@@ -26,8 +26,8 @@ bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 
-expected = ["fitted values below 0: 29", "odds ratio 0.519", "Firth: home_niv -2.351", "mean calibration slope: 0.92", "calibration slope: 0.908", "RR 0.684", "2 112 median slope 0.5", "30 1683 median slope 0.95", "intercept, cohort and case-control: -2.607 -0.947", "profile interval: -0.94 -0.106"]
-expected_pt = ["valores ajustados abaixo de 0: 29", "razão de chances 0.519", "Firth: home_niv -2.351", "inclinação de calibração média: 0.92", "inclinação de calibração: 0.908", "RR 0.684", "2 112 inclinação mediana 0.5", "30 1683 inclinação mediana 0.95", "intercepto, coorte e caso-controle: -2.607 -0.947", "intervalo perfilado: -0.94 -0.106"]
+expected = ["fitted values below 0: 29", "odds ratio 0.519", "Firth: home_niv -2.351", "mean calibration slope: 0.92", "calibration slope: 0.908", "RR 0.684", "2 112 median slope 0.5", "30 1683 median slope 0.95", "intercept, cohort and case-control: -2.607 -0.947", "profile interval: -0.94 -0.106", "penalized profile interval, odds ratio: 0.0007 0.738"]
+expected_pt = ["valores ajustados abaixo de 0: 29", "razão de chances 0.519", "Firth: home_niv -2.351", "inclinação de calibração média: 0.92", "inclinação de calibração: 0.908", "RR 0.684", "2 112 inclinação mediana 0.5", "30 1683 inclinação mediana 0.95", "intercepto, coorte e caso-controle: -2.607 -0.947", "intervalo perfilado: -0.94 -0.106", "intervalo perfilado penalizado, razão de chances: 0.0007 0.738"]
 for name, items in (("ch05_logistic_regression_en.ipynb", expected), ("ch05_regressao_logistica_pt.ipynb", expected_pt)):
     path = ROOT / "chapters/ch05" / name
     if not path.exists():

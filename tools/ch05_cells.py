@@ -191,7 +191,7 @@ print("⟦risk with referral for all, for none:|risco com encaminhamento para to
 rng = np.random.default_rng(12)
 rr_list = []
 rd_list = []
-for k in range(500):
+for k in range(2000):
     bs = dev.iloc[rng.integers(0, len(dev), len(dev))]
     mb = smf.glm(formula, bs, family=sm.families.Binomial()).fit()
     b1 = mb.predict(bs.assign(rehab_referral=1)).mean()
@@ -298,13 +298,42 @@ for it in range(100):
 se_f = np.sqrt(np.diag(inverse))
 print("Firth: home_niv", round(bf[-1], 3), ", se", round(se_f[-1], 3), ", ⟦odds ratio|razão de chances⟧", round(np.exp(bf[-1]), 3), "(Wald", round(np.exp(bf[-1] - 1.96 * se_f[-1]), 3), "-", round(np.exp(bf[-1] + 1.96 * se_f[-1]), 2), "); ⟦referral:|encaminhamento:⟧", round(bf[cols.index("rehab_referral") + 1], 4))
 
-# 3. ⟦Minimum sample size for 9 parameters (shrinkage 0.9) and for the overall risk|Tamanho mínimo da amostra para 9 parâmetros (encolhimento 0,9) e para o risco geral⟧
+# 3. ⟦Penalized profile interval for the home ventilation coefficient: refit with the coefficient fixed on a grid and keep the values with twice the drop of the penalized log-likelihood below 3.84|Intervalo perfilado penalizado do coeficiente da ventilação domiciliar: reajuste com o coeficiente fixo em uma grade e guarde os valores com o dobro da queda da log-verossimilhança penalizada abaixo de 3,84⟧
+prob = 1 / (1 + np.exp(-Xf @ bf))
+W = prob * (1 - prob)
+pen_max = np.sum(yv * np.log(prob) + (1 - yv) * np.log(1 - prob)) + 0.5 * np.linalg.slogdet(Xf.T @ (Xf * W[:, None]))[1]
+inside = []
+for fixed in np.concatenate([np.arange(-7.5, -6.5, 0.02), np.arange(-0.35, -0.28, 0.001)]):
+    bg = np.zeros(Xf.shape[1])
+    bg[-1] = fixed
+    for it in range(200):
+        prob = 1 / (1 + np.exp(-Xf @ bg))
+        W = prob * (1 - prob)
+        info = Xf.T @ (Xf * W[:, None])
+        inverse = np.linalg.inv(info)
+        h = np.einsum("ij,jk,ik->i", Xf, inverse, Xf) * W
+        score = Xf.T @ (yv - prob + h * (0.5 - prob))
+        step = np.linalg.solve(info[:-1, :-1], score[:-1])
+        biggest = np.max(np.abs(step))
+        if biggest > 3:
+            step = step * 3 / biggest
+        bg[:-1] = bg[:-1] + step
+        if biggest < 1e-10:
+            break
+    prob = 1 / (1 + np.exp(-Xf @ bg))
+    W = prob * (1 - prob)
+    pen = np.sum(yv * np.log(prob) + (1 - yv) * np.log(1 - prob)) + 0.5 * np.linalg.slogdet(Xf.T @ (Xf * W[:, None]))[1]
+    if 2 * (pen_max - pen) < 3.84:
+        inside.append(fixed)
+print("⟦penalized profile interval, odds ratio:|intervalo perfilado penalizado, razão de chances:⟧", round(np.exp(min(inside)), 4), round(np.exp(max(inside)), 3))
+
+# 4. ⟦Minimum sample size for 9 parameters (shrinkage 0.9) and for the overall risk|Tamanho mínimo da amostra para 9 parâmetros (encolhimento 0,9) e para o risco geral⟧
 r2cs = 1 - np.exp(2 * (M.llnull - M.llf) / len(dev))
 n_shrink = 9 / ((0.9 - 1) * np.log(1 - r2cs / 0.9))
 prev = dev["readmit30"].mean()
 print("Cox-Snell R2 =", round(r2cs, 4), "; n =", round(n_shrink), ", ⟦events|eventos⟧", round(n_shrink * prev), ", ⟦per parameter|por parâmetro⟧", round(n_shrink * prev / 9, 1), "; ⟦overall risk within 0.05:|risco geral com precisão de 0,05:⟧", round((1.96 / 0.05) ** 2 * prev * (1 - prev)), "; ⟦events per parameter:|eventos por parâmetro:⟧", round(dev["readmit30"].sum() / 9, 1))
 
-# 4. ⟦Simulation: calibration slope by events per predictor (ten normal predictors)|Simulação: inclinação de calibração por eventos por preditor (dez preditores normais)⟧
+# 5. ⟦Simulation: calibration slope by events per predictor (ten normal predictors)|Simulação: inclinação de calibração por eventos por preditor (dez preditores normais)⟧
 rng = np.random.default_rng(2024)
 P = 10
 beta_true = np.array([0.45, 0.45, 0.45, 0.45, 0.45, 0.25, 0.25, 0.25, 0.25, 0.25])
@@ -403,23 +432,19 @@ EX[9] = ("Interaction", "Interação", R('''
 # 1. ⟦Interaction and the two odds ratios of the referral|Interação e as duas razões de chances do encaminhamento⟧
 print(round(MI.params["rehab_referral:lives_alone"], 4), round(np.exp(bR), 3), round(np.exp(bR + bI), 3), round(stats.chi2.sf(2 * (MI.llf - M.llf), 1), 3))
 '''))
-EX[10] = ("Squared terms", "Termos quadráticos", R('''
-# 1. ⟦Likelihood-ratio tests of the squares|Testes da razão de verossimilhanças dos quadrados⟧
-print(round(2 * (MQ.llf - M.llf), 3), round(2 * (MP.llf - M.llf), 3))
-'''))
-EX[11] = ("AUC, Brier, Hosmer-Lemeshow and optimism", "AUC, Brier, Hosmer-Lemeshow e otimismo", R('''
+EX[10] = ("AUC, Brier, Hosmer-Lemeshow and optimism", "AUC, Brier, Hosmer-Lemeshow e otimismo", R('''
 # 1. ⟦Summary of the fit and of the bootstrap optimism|Resumo do ajuste e do otimismo bootstrap⟧
 print(round(roc_auc_score(dev["readmit30"], pdev), 4), round(brier_score_loss(dev["readmit30"], pdev), 4), round(np.mean(optimism), 4), round(np.mean(slopes), 3))
 '''))
-EX[12] = ("The new year of patients", "O novo ano de pacientes", R('''
+EX[11] = ("The new year of patients", "O novo ano de pacientes", R('''
 # 1. ⟦Performance of the 2023 model in 2024|Desempenho do modelo de 2023 em 2024⟧
 print(round(roc_auc_score(new["readmit30"], pnew), 3), round(pnew.mean(), 3), round(slope.params.iloc[1], 3), round(citl.params.iloc[0], 3), round(brier_score_loss(new["readmit30"], pnew), 4), round(brier_score_loss(new["readmit30"], recal), 4))
 '''))
-EX[13] = ("Separation and the Firth correction", "Separação e a correção de Firth", R('''
+EX[12] = ("Separation and the Firth correction", "Separação e a correção de Firth", R('''
 # 1. ⟦Maximum likelihood and Firth for the home ventilation indicator|Máxima verossimilhança e Firth para o indicador de ventilação domiciliar⟧
 print(round(sepm.params["home_niv"], 2), round(sepm.bse["home_niv"], 0), round(0.793 ** 14, 3), round(bf[-1], 3), round(se_f[-1], 3))
 '''))
-EX[14] = ("A case-control sample", "Uma amostra de caso-controle", R('''
+EX[13] = ("A case-control sample", "Uma amostra de caso-controle", R('''
 # 1. ⟦Odds ratios and intercept of the case-control sample against the cohort|Razões de chances e intercepto da amostra de caso-controle contra a coorte⟧
 print(np.exp(Mcc.params).round(3).to_dict())
 print(round(M.params["Intercept"], 3), round(Mcc.params["Intercept"], 3))
@@ -450,7 +475,7 @@ def cells(lang_unused=None):
         for k in (key if isinstance(key, list) else [key]):
             part_a.append(("code", C[k]))
     exs = []
-    for k in range(1, 15):
+    for k in range(1, 14):
         t_en, t_pt, code = EX[k]
         title = t_en if LANG == "en" else (t_pt or t_en)
         exs.append((k, title, code, tex_to_md(items[k - 1], LANG)))

@@ -19,6 +19,7 @@ CHAPTERS = {
     "03": ("ch03_linear_regression_en.ipynb", "ch03_regressao_linear_pt.ipynb", "3.14"),
     "04": ("ch04_regression_diagnostics_en.ipynb", "ch04_diagnostico_regressao_pt.ipynb", "4.12"),
     "05": ("ch05_logistic_regression_en.ipynb", "ch05_regressao_logistica_pt.ipynb", "5.13"),
+    "06": ("ch06_ordinal_count_regression_en.ipynb", "ch06_regressao_ordinal_contagem_pt.ipynb", "6.10"),
 }
 
 

@@ -24,6 +24,8 @@ ALL = [
      "Case: a lipid clinic models serum triglycerides in 421 adults, with residual diagnostics, influence, the log scale, a squared term, an interaction, robust standard errors, and variable selection.", "chapters/ch04/ch04_regression_diagnostics_en.ipynb"),
     ("ch05_en", "en", "Chapter 5", "Logistic Regression",
      "Case: a hospital follows 30-day readmission after a COPD exacerbation in 1,400 patients, with maximum likelihood, odds ratios, non-collapsibility, calibration in a new year of patients, separation, and case-control sampling.", "chapters/ch05/ch05_logistic_regression_en.ipynb"),
+    ("ch06_en", "en", "Chapter 6", "Ordinal, Multinomial, and Count Regression",
+     "Case: a stroke rehabilitation unit models the Rankin score at discharge, the discharge destination, and falls during the stay in 900 patients, with proportional-odds, multinomial, Poisson, and negative binomial models.", "chapters/ch06/ch06_ordinal_count_regression_en.ipynb"),
     ("ch01_pt", "pt", "Capítulo 1", "Inferência Bayesiana: Priori, Verossimilhança e Posteriori",
      "Caso: uma comissão hospitalar decide se mantém um protocolo de anticoagulante em dose reduzida para adultos frágeis, com 80 pacientes novos e um registro de 400.", "chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb"),
     ("ch02_pt", "pt", "Capítulo 2", "Modelos Bayesianos e Cálculo",
@@ -34,6 +36,8 @@ ALL = [
      "Caso: um ambulatório de lípides modela os triglicerídeos séricos de 421 adultos, com diagnóstico de resíduos, influência, escala log, termo quadrático, interação, erros padrão robustos e seleção de variáveis.", "chapters/ch04/ch04_diagnostico_regressao_pt.ipynb"),
     ("ch05_pt", "pt", "Capítulo 5", "Regressão Logística",
      "Caso: um hospital acompanha a readmissão em 30 dias após exacerbação de DPOC em 1.400 pacientes, com máxima verossimilhança, razões de chances, não colapsibilidade, calibração em um novo ano de pacientes, separação e amostragem de caso-controle.", "chapters/ch05/ch05_regressao_logistica_pt.ipynb"),
+    ("ch06_pt", "pt", "Capítulo 6", "Regressão Ordinal, Multinomial e de Contagem",
+     "Caso: uma unidade de reabilitação de AVC modela o escore de Rankin na alta, o destino da alta e as quedas durante a internação em 900 pacientes, com modelos de chances proporcionais, multinomial, de Poisson e binomial negativo.", "chapters/ch06/ch06_regressao_ordinal_contagem_pt.ipynb"),
 ]
 CHAPTERS = [c for c in ALL if c[1] == LANG and (ROOT / c[5]).exists()]
 PARTS = {"en": ("Part A. The case", "Part B. Exercise solutions", "#Part-A.-The-case", "#Part-B.-Exercise-solutions"),
