@@ -15,6 +15,7 @@ checks = {
     "months new": (round(new.months.sum(), 1), 463.3), "months register": (round(reg.months.sum(), 1), 2342.1),
     "flat P>5%": (round(stats.beta(7, 75).sf(0.05), 2), 0.89), "register P>5%": (round(stats.beta(23, 459).sf(0.05), 2), 0.38),
     "worth 40 P>5%": (round(stats.beta(2.6 + 6, 39.4 + 74).sf(0.05), 2), 0.81),
+    "exact Wilson coverage at 6%": (round(float(stats.binom(80, 0.06).pmf(np.arange(81))[[(lo <= 0.06 <= hi) for lo, hi in zip(*__import__("statsmodels.stats.proportion", fromlist=["x"]).proportion_confint(np.arange(81), 80, method="wilson"))]].sum()), 3), 0.943),
     "flat lower limit": (round(stats.beta(7, 75).ppf(0.025), 3), 0.035), "flat upper limit": (round(stats.beta(7, 75).ppf(0.975), 3), 0.154),
     "rate new": (round(6 / exposure_new, 1), 15.5), "rate register": (round(16 / exposure_reg, 1), 8.2),
     "new above limit": (round(post_new.sf(-np.log(0.95) / 0.5 * 100), 2), 0.76), "register above limit": (round(post_reg.sf(-np.log(0.95) / 0.5 * 100), 2), 0.16),

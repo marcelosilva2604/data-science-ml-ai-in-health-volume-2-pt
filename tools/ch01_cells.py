@@ -65,6 +65,20 @@ posterior = stats.beta(1 + k, 1 + n - k)
 
 # 3. ⟦The probability that the risk exceeds the 5% limit is the area of the posterior above 0.05|A probabilidade de o risco superar o limite de 5% é a área da posteriori acima de 0,05⟧
 print("⟦Probability that the risk exceeds 5%:|Probabilidade de o risco superar 5%:⟧", round(posterior.sf(0.05), 2))
+
+# 4. ⟦The frequentist reading: 40 repeated studies of 80 patients with a true risk fixed at 6% (a value chosen for illustration)|A leitura frequentista: 40 estudos repetidos de 80 pacientes com risco verdadeiro fixado em 6% (valor escolhido para ilustrar)⟧
+from statsmodels.stats.proportion import proportion_confint
+true_risk = 0.06
+rng = np.random.default_rng(20261209)
+counts = rng.binomial(n, true_risk, 40)
+low, high = proportion_confint(counts, n, method="wilson")
+print("⟦Intervals that contain the true risk:|Intervalos que contêm o risco verdadeiro:⟧", int(((low <= true_risk) & (true_risk <= high)).sum()), "⟦of 40|de 40⟧")
+
+# 5. ⟦The long-run share of such intervals that contain the true risk, computed exactly over all possible counts|A fração de longo prazo desses intervalos que contêm o risco verdadeiro, calculada de forma exata sobre todas as contagens possíveis⟧
+all_counts = np.arange(n + 1)
+lo_all, hi_all = proportion_confint(all_counts, n, method="wilson")
+covers = (lo_all <= true_risk) & (true_risk <= hi_all)
+print("⟦Exact long-run coverage of the 95% Wilson interval:|Cobertura exata de longo prazo do intervalo de Wilson de 95%:⟧", round(stats.binom(n, true_risk).pmf(all_counts)[covers].sum(), 3))
 ''')
 
 C["s3"] = R('''
@@ -237,7 +251,7 @@ print("Gamma(1, 0.1) ⟦per 100 patient-years: worth|por 100 pacientes-ano: vale
 
 SECTIONS = [
     ("1.1", "Introduction", "Introdução", "Questions of the committee", "Perguntas do comitê", "load", ("The committee asks eight questions; the first is below.", "O comitê faz oito perguntas; a primeira está abaixo.")),
-    ("1.2", "The probability that a risk exceeds a limit", "A probabilidade de um risco superar um limite", "What is the probability that the risk of a major bleed is above 5%?", "Qual é a probabilidade de o risco de sangramento maior ser superior a 5%?", "s2", None),
+    ("1.2", "Two readings of the same data", "Duas leituras dos mesmos dados", "What is the probability that the risk of a major bleed is above 5%?", "Qual é a probabilidade de o risco de sangramento maior ser superior a 5%?", "s2", None),
     ("1.3", "Prior, likelihood, and posterior", "Priori, verossimilhança e posteriori", "How are what the committee assumed and what the 80 patients showed put together?", "Como se juntam o que o comitê supôs e o que os 80 pacientes mostraram?", "s3", None),
     ("1.4", "The beta distribution and the update", "A distribuição beta e a atualização", "With a prior over the whole range, what is the probability that the risk exceeds 5%?", "Com uma priori sobre toda a faixa, qual é a probabilidade de o risco superar 5%?", "s4", None),
     ("1.5", "Counting the register: informative priors", "Contando o registro: prioris informativas", "How does the probability change when the register is counted as evidence?", "Como a probabilidade muda quando o registro é contado como evidência?", "s5", None),

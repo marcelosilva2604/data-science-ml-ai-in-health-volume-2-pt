@@ -1,5 +1,5 @@
 """Synthetic data for Chapter 1 (Volume 2): a hospital pharmacy and therapeutics committee and a reduced-dose
-anticoagulant protocol for frail older adults. One file, one row per patient:
+anticoagulant protocol for older adults. One file, one row per patient:
   period   earlier (the service's register under the standard protocol) or new (the reduced-dose protocol)
   age      age in years
   bleed    1 if the patient had a major bleed in the 6 months of follow-up, 0 otherwise
