@@ -1,10 +1,10 @@
 """Synthetic data for Chapter 1 (Volume 2): a hospital pharmacy and therapeutics committee and a reduced-dose
 anticoagulant protocol for older adults. One file, one row per patient:
-  period   earlier (the service's register under the standard protocol) or new (the reduced-dose protocol)
+  period   earlier (the register of the hospital that adopted the protocol first) or new (the committee's hospital); the reduced-dose protocol is the same
   age      age in years
   bleed    1 if the patient had a major bleed in the 6 months of follow-up, 0 otherwise
   months   months at risk in the 6-month window: the time to the first major bleed, or 6 for a patient without a bleed
-The counts are planted: 400 patients in the register with 16 bleeds, 80 patients on the new protocol with 6 bleeds.
+The counts are planted: 400 patients in the register with 16 bleeds, 80 patients of the committee's hospital with 6 bleeds.
 Run:  python generate_data.py   (seed 2)"""
 import numpy as np
 import pandas as pd

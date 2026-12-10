@@ -13,7 +13,7 @@ HEAD = R("""
 
 ## Part A. The case
 
-**Data.** `data/anticoag.csv`: 480 rows, one per patient, and five columns: `patient_id`, `period` (earlier = the register on the standard dose, new = the reduced-dose protocol), `age`, `bleed` (1 = major bleed in the six months, 0 = none) and `months` (months at risk: the time to the first bleed, or 6).
+**Data.** `data/anticoag.csv`: 480 rows, one per patient, and five columns: `patient_id`, `period` (earlier = the register of the hospital that adopted the protocol first, new = the committee's hospital; the reduced-dose protocol is the same), `age`, `bleed` (1 = major bleed in the six months, 0 = none) and `months` (months at risk: the time to the first bleed, or 6).
 """.replace("Chapter 1 · Bayesian Inference: Prior, Likelihood, and Posterior: companion notebook", "Chapter 1 · Bayesian Inference: Prior, Likelihood, and Posterior: companion notebook")) if LANG == "en" else R("""
 # Capítulo 1 · Inferência Bayesiana: Priori, Verossimilhança e Posteriori: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
@@ -24,7 +24,7 @@ A **Parte A** percorre o caso do capítulo, um protocolo de anticoagulante em do
 
 ## Parte A. O caso
 
-**Dados.** `data/anticoag.csv`: 480 linhas, uma por paciente, e cinco colunas: `patient_id`, `period` (earlier = o registro com a dose padrão, new = o protocolo de dose reduzida), `age`, `bleed` (1 = sangramento maior nos seis meses, 0 = nenhum) e `months` (meses em risco: o tempo até o primeiro sangramento, ou 6).
+**Dados.** `data/anticoag.csv`: 480 linhas, uma por paciente, e cinco colunas: `patient_id`, `period` (earlier = o registro do hospital que adotou o protocolo primeiro, new = o hospital da comissão; o protocolo de dose reduzida é o mesmo), `age`, `bleed` (1 = sangramento maior nos seis meses, 0 = nenhum) e `months` (meses em risco: o tempo até o primeiro sangramento, ou 6).
 """)
 
 FOOT = R("---\n*⟦Synthetic data (seed 2, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any anticoagulant.|Dados sintéticos (semente 2, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer anticoagulante.⟧*")
@@ -49,13 +49,13 @@ register = df[df["period"] == "earlier"]
 
 # 2. ⟦Count rows, columns, patients and major bleeds in each period|Conte linhas, colunas, pacientes e sangramentos maiores em cada período⟧
 print("⟦The file has|O arquivo tem⟧", df.shape[0], "⟦rows (one per patient) and|linhas (uma por paciente) e⟧", df.shape[1], "⟦columns.|colunas.⟧")
-print("⟦New protocol:|Protocolo novo:⟧", len(new), "⟦patients,|pacientes,⟧", new["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * new["bleed"].mean(), 1), "%")
-print("⟦Register (standard dose):|Registro (dose padrão):⟧", len(register), "⟦patients,|pacientes,⟧", register["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * register["bleed"].mean(), 1), "%")
+print("⟦Committee's hospital:|Hospital da comissão:⟧", len(new), "⟦patients,|pacientes,⟧", new["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * new["bleed"].mean(), 1), "%")
+print("⟦Register (other hospital, same protocol):|Registro (outro hospital, mesmo protocolo):⟧", len(register), "⟦patients,|pacientes,⟧", register["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * register["bleed"].mean(), 1), "%")
 df.head()                                      # ⟦The first five rows|As cinco primeiras linhas⟧
 ''')
 
 C["s2"] = R('''
-# 1. ⟦The data of the new protocol: k bleeds in n patients|Os dados do protocolo novo: k sangramentos em n pacientes⟧
+# 1. ⟦The data of the committee's hospital: k bleeds in n patients|Os dados do hospital da comissão: k sangramentos em n pacientes⟧
 k = int(new["bleed"].sum())
 n = len(new)
 print("⟦Observed share:|Fração observada:⟧", k, "/", n, "=", round(100 * k / n, 1), "%")
@@ -186,7 +186,7 @@ months_new = new["months"].sum()
 months_register = register["months"].sum()
 years_new = months_new / 12
 years_register = months_register / 12
-print("⟦New protocol:|Protocolo novo:⟧", round(months_new, 1), "⟦months =|meses =⟧", round(years_new, 1), "⟦patient-years; rate|pacientes-ano; taxa⟧", round(6 / years_new * 100, 1), "⟦per 100 patient-years|por 100 pacientes-ano⟧")
+print("⟦Committee's hospital:|Hospital da comissão:⟧", round(months_new, 1), "⟦months =|meses =⟧", round(years_new, 1), "⟦patient-years; rate|pacientes-ano; taxa⟧", round(6 / years_new * 100, 1), "⟦per 100 patient-years|por 100 pacientes-ano⟧")
 print("⟦Register:|Registro:⟧", round(months_register, 1), "⟦months =|meses =⟧", round(years_register, 1), "⟦patient-years; rate|pacientes-ano; taxa⟧", round(16 / years_register * 100, 1), "⟦per 100 patient-years|por 100 pacientes-ano⟧")
 
 # 2. ⟦The limit of 5% in six months as a rate, if the rate is constant|O limite de 5% em seis meses como taxa, se a taxa for constante⟧
@@ -198,11 +198,11 @@ exposure_new = years_new / 100
 exposure_register = years_register / 100
 post_new = stats.gamma(1 + 6, scale=1 / (0.1 + exposure_new))
 post_register = stats.gamma(1 + 16, scale=1 / (0.1 + exposure_register))
-print("⟦New protocol: mean|Protocolo novo: média⟧", round(post_new.mean(), 1), ", ⟦standard deviation|desvio padrão⟧", round(post_new.std(), 1), ", 95%:", round(post_new.ppf(0.025), 1), "⟦to|a⟧", round(post_new.ppf(0.975), 1))
+print("⟦Committee's hospital: mean|Hospital da comissão: média⟧", round(post_new.mean(), 1), ", ⟦standard deviation|desvio padrão⟧", round(post_new.std(), 1), ", 95%:", round(post_new.ppf(0.025), 1), "⟦to|a⟧", round(post_new.ppf(0.975), 1))
 print("⟦Register: mean|Registro: média⟧", round(post_register.mean(), 1), ", ⟦standard deviation|desvio padrão⟧", round(post_register.std(), 1), ", 95%:", round(post_register.ppf(0.025), 1), "⟦to|a⟧", round(post_register.ppf(0.975), 1))
 
 # 4. ⟦Probability that each true rate exceeds the limit|Probabilidade de cada taxa verdadeira superar o limite⟧
-print("⟦New protocol above the limit:|Protocolo novo acima do limite:⟧", round(post_new.sf(limit), 2))
+print("⟦Committee's hospital above the limit:|Hospital da comissão acima do limite:⟧", round(post_new.sf(limit), 2))
 print("⟦Register above the limit:|Registro acima do limite:⟧", round(post_register.sf(limit), 2))
 
 # 5. ⟦Compare the two rates by drawing many pairs from the two posteriors|Compare as duas taxas sorteando muitos pares das duas posteriores⟧
@@ -213,7 +213,7 @@ ratio = draws_new / draws_register
 print("⟦Probability that the new rate exceeds the register's:|Probabilidade de a taxa nova superar a do registro:⟧", round((draws_new > draws_register).mean(), 2))
 print("⟦Ratio of the rates: median|Razão das taxas: mediana⟧", round(np.median(ratio), 1), ", 95%:", round(np.percentile(ratio, 2.5), 1), "⟦to|a⟧", round(np.percentile(ratio, 97.5), 1))
 
-# 6. ⟦Exact Poisson interval for the rate of the new protocol (6 events)|Intervalo exato de Poisson para a taxa do protocolo novo (6 eventos)⟧
+# 6. ⟦Exact Poisson interval for the rate of the committee's hospital (6 events)|Intervalo exato de Poisson para a taxa do hospital da comissão (6 eventos)⟧
 low = stats.chi2.ppf(0.025, 2 * 6) / 2 / exposure_new
 high = stats.chi2.ppf(0.975, 2 * 6 + 2) / 2 / exposure_new
 print("⟦Exact Poisson 95% interval:|Intervalo exato de Poisson de 95%:⟧", round(low, 1), "⟦to|a⟧", round(high, 1))

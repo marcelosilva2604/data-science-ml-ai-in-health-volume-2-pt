@@ -13,7 +13,7 @@ Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítul
 
 | Capítulo | Caso | Caderno | Página |
 |---|---|---|---|
-| 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori | Comissão de farmácia e terapêutica: um protocolo de anticoagulante em dose reduzida para adultos de 75 anos ou mais, 80 pacientes novos e um registro de 400 | `chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb` | `docs/ch01_pt.html` |
+| 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori | Comissão de farmácia e terapêutica: um protocolo de anticoagulante em dose reduzida para adultos de 75 anos ou mais, 80 pacientes e o registro de outro hospital, 400 pacientes | `chapters/ch01/ch01_inferencia_bayesiana_pt.ipynb` | `docs/ch01_pt.html` |
 | 2. Modelos Bayesianos e Cálculo | Unidade de reabilitação: mobilização precoce contra cuidado usual após cirurgia de fratura de quadril, 120 pacientes, uma grade e um amostrador de Metropolis | `chapters/ch02/ch02_modelos_bayesianos_calculo_pt.ipynb` | `docs/ch02_pt.html` |
 | 3. Regressão Linear Simples e Múltipla | Ambulatório de saúde óssea: DMO da coluna lombar em 360 mulheres na pós-menopausa por idade, índice de massa corporal, tabagismo e atividade | `chapters/ch03/ch03_regressao_linear_pt.ipynb` | `docs/ch03_pt.html` |
 | 4. Diagnóstico de Regressão, Interação e Seleção de Variáveis | Ambulatório de lípides: triglicerídeos séricos de 421 adultos, diagnóstico de resíduos, escala log, termo quadrático, interação, erros padrão robustos e seleção de variáveis | `chapters/ch04/ch04_diagnostico_regressao_pt.ipynb` | `docs/ch04_pt.html` |

@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7f504a06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=002a3ac3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7814,12 +7814,12 @@ a.anchor-link {
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
 <p>A <strong>Parte A</strong> percorre o caso do capítulo, um protocolo de anticoagulante em dose reduzida e a comissão de farmácia e terapêutica do hospital, pelas oito perguntas do comitê. A <strong>Parte B</strong> traz o código e a solução escrita de cada exercício do capítulo.</p>
-<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/anticoag.csv</code>: 480 linhas, uma por paciente, e cinco colunas: <code>patient_id</code>, <code>period</code> (earlier = o registro com a dose padrão, new = o protocolo de dose reduzida), <code>age</code>, <code>bleed</code> (1 = sangramento maior nos seis meses, 0 = nenhum) e <code>months</code> (meses em risco: o tempo até o primeiro sangramento, ou 6).</p>
+<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/anticoag.csv</code>: 480 linhas, uma por paciente, e cinco colunas: <code>patient_id</code>, <code>period</code> (earlier = o registro do hospital que adotou o protocolo primeiro, new = o hospital da comissão; o protocolo de dose reduzida é o mesmo), <code>age</code>, <code>bleed</code> (1 = sangramento maior nos seis meses, 0 = nenhum) e <code>months</code> (meses em risco: o tempo até o primeiro sangramento, ou 6).</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e31d999f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0dd8d5a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7829,7 +7829,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1592abbe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87ff204d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7849,8 +7849,8 @@ a.anchor-link {
 
 <span class="c1"># 2. Conte linhas, colunas, pacientes e sangramentos maiores em cada período</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"O arquivo tem"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"linhas (uma por paciente) e"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"colunas."</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Protocolo novo:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Registro (dose padrão):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hospital da comissão:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Registro (outro hospital, mesmo protocolo):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
 <span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>                                      <span class="c1"># As cinco primeiras linhas</span>
 </pre></div>
 </div>
@@ -7865,8 +7865,8 @@ a.anchor-link {
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>O arquivo tem 480 linhas (uma por paciente) e 5 colunas.
-Protocolo novo: 80 pacientes, 6 sangramentos maiores, 7.5 %
-Registro (dose padrão): 400 pacientes, 16 sangramentos maiores, 4.0 %
+Hospital da comissão: 80 pacientes, 6 sangramentos maiores, 7.5 %
+Registro (outro hospital, mesmo protocolo): 400 pacientes, 16 sangramentos maiores, 4.0 %
 </pre>
 </div>
 </div>
@@ -7947,7 +7947,7 @@ Registro (dose padrão): 400 pacientes, 16 sangramentos maiores, 4.0 %
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3fbba289">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac14cff8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7957,7 +7957,7 @@ Registro (dose padrão): 400 pacientes, 16 sangramentos maiores, 4.0 %
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2ac0c42">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5ea674b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7965,7 +7965,7 @@ Registro (dose padrão): 400 pacientes, 16 sangramentos maiores, 4.0 %
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Os dados do protocolo novo: k sangramentos em n pacientes</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Os dados do hospital da comissão: k sangramentos em n pacientes</span>
 <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Fração observada:"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
@@ -8011,7 +8011,7 @@ Cobertura exata de longo prazo do intervalo de Wilson de 95%: 0.943
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cadfa760">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4d2c121">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8021,7 +8021,7 @@ Cobertura exata de longo prazo do intervalo de Wilson de 95%: 0.943
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f76cbce">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d88020de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8065,7 +8065,7 @@ Total de priori x verossimilhança: 0.1229
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ada97983">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b2f4a82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8075,7 +8075,7 @@ Total de priori x verossimilhança: 0.1229
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11dcd2b8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=766e59c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8117,7 +8117,7 @@ Força da priori plana: 2 ; do registro por inteiro: 402
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8913e5b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43d939e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8127,7 +8127,7 @@ Força da priori plana: 2 ; do registro por inteiro: 402
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=798b6b8a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61ac6803">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8175,7 +8175,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0dfb853d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b57da7e8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8185,7 +8185,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95c5996b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bfcc706">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8230,7 +8230,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9972131">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1118c06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,7 +8240,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=21defd8c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f65c83c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8292,7 +8292,7 @@ Intervalo de Wilson: 0.059 a 0.095
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a45f0b7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aad45922">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8302,7 +8302,7 @@ Intervalo de Wilson: 0.059 a 0.095
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cdeee4f9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68468e4a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8344,7 +8344,7 @@ Clopper-Pearson: 0.028 a 0.156
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c4a25e5e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a9d410a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8354,7 +8354,7 @@ Clopper-Pearson: 0.028 a 0.156
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ee89d8e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e31abaa7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8367,7 +8367,7 @@ Clopper-Pearson: 0.028 a 0.156
 <span class="n">months_register</span> <span class="o">=</span> <span class="n">register</span><span class="p">[</span><span class="s2">"months"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">years_new</span> <span class="o">=</span> <span class="n">months_new</span> <span class="o">/</span> <span class="mi">12</span>
 <span class="n">years_register</span> <span class="o">=</span> <span class="n">months_register</span> <span class="o">/</span> <span class="mi">12</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Protocolo novo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">months_new</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"meses ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">years_new</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"pacientes-ano; taxa"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">6</span> <span class="o">/</span> <span class="n">years_new</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"por 100 pacientes-ano"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hospital da comissão:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">months_new</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"meses ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">years_new</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"pacientes-ano; taxa"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">6</span> <span class="o">/</span> <span class="n">years_new</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"por 100 pacientes-ano"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Registro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">months_register</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"meses ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">years_register</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"pacientes-ano; taxa"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">16</span> <span class="o">/</span> <span class="n">years_register</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"por 100 pacientes-ano"</span><span class="p">)</span>
 
 <span class="c1"># 2. O limite de 5% em seis meses como taxa, se a taxa for constante</span>
@@ -8379,11 +8379,11 @@ Clopper-Pearson: 0.028 a 0.156
 <span class="n">exposure_register</span> <span class="o">=</span> <span class="n">years_register</span> <span class="o">/</span> <span class="mi">100</span>
 <span class="n">post_new</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="n">exposure_new</span><span class="p">))</span>
 <span class="n">post_register</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">16</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="n">exposure_register</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Protocolo novo: média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", desvio padrão"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hospital da comissão: média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", desvio padrão"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Registro: média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_register</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", desvio padrão"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_register</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_register</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_register</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
 
 <span class="c1"># 4. Probabilidade de cada taxa verdadeira superar o limite</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Protocolo novo acima do limite:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">limit</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hospital da comissão acima do limite:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_new</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">limit</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Registro acima do limite:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">post_register</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">limit</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 
 <span class="c1"># 5. Compare as duas taxas sorteando muitos pares das duas posteriores</span>
@@ -8394,7 +8394,7 @@ Clopper-Pearson: 0.028 a 0.156
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Probabilidade de a taxa nova superar a do registro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">draws_new</span> <span class="o">&gt;</span> <span class="n">draws_register</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Razão das taxas: mediana"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">ratio</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
 
-<span class="c1"># 6. Intervalo exato de Poisson para a taxa do protocolo novo (6 eventos)</span>
+<span class="c1"># 6. Intervalo exato de Poisson para a taxa do hospital da comissão (6 eventos)</span>
 <span class="n">low</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">exposure_new</span>
 <span class="n">high</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">exposure_new</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Intervalo exato de Poisson de 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
@@ -8410,12 +8410,12 @@ Clopper-Pearson: 0.028 a 0.156
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Protocolo novo: 463.3 meses = 38.6 pacientes-ano; taxa 15.5 por 100 pacientes-ano
+<pre>Hospital da comissão: 463.3 meses = 38.6 pacientes-ano; taxa 15.5 por 100 pacientes-ano
 Registro: 2342.1 meses = 195.2 pacientes-ano; taxa 8.2 por 100 pacientes-ano
 Limite como taxa por 100 pacientes-ano: 10.3
-Protocolo novo: média 14.4 , desvio padrão 5.4 , 95%: 5.8 a 26.9
+Hospital da comissão: média 14.4 , desvio padrão 5.4 , 95%: 5.8 a 26.9
 Registro: média 8.3 , desvio padrão 2.0 , 95%: 4.8 a 12.7
-Protocolo novo acima do limite: 0.76
+Hospital da comissão acima do limite: 0.76
 Registro acima do limite: 0.16
 Probabilidade de a taxa nova superar a do registro: 0.87
 Razão das taxas: mediana 1.7 , 95%: 0.6 a 4.0
@@ -8426,7 +8426,7 @@ Intervalo exato de Poisson de 95%: 5.7 a 33.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7d7236e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0163c05e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8436,7 +8436,7 @@ Intervalo exato de Poisson de 95%: 5.7 a 33.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe1d2e68">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b883916">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8494,7 +8494,7 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4cdf06b2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=963a8e05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8504,7 +8504,7 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc484dc3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48716f92">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8539,7 +8539,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad1d7d86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29cd9f95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8550,7 +8550,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4fd5e5ab">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=227f2609">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8561,7 +8561,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=613a0733">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af28476a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8571,7 +8571,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db7afdf6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a345a025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8601,7 +8601,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e74c9d10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed2bef81">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8612,7 +8612,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aeb51538">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f63073e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8622,7 +8622,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0b0dfcac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbea9e10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8652,7 +8652,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c7f42dc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5622fe4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8663,7 +8663,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1dc26e6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3dac708f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8673,7 +8673,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0628656">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=263fac24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8703,7 +8703,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7773ddd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=032967da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8714,7 +8714,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45b923bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b425505">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8724,7 +8724,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=556fb3ce">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=908ee213">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8755,7 +8755,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4452c595">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01e46aca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8766,7 +8766,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e36737f0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3d35da4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8776,7 +8776,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e9cdba3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5039eded">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8806,7 +8806,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cda3468d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1b50ac8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8817,7 +8817,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1724e9dc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af46710f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8827,7 +8827,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a529af8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0cadbfa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8860,7 +8860,7 @@ Contados uma vez, Beta(7, 75): intervalo 0.035 a 0.154 , largura 0.119
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76954964">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b72b4c21">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8871,7 +8871,7 @@ Contados uma vez, Beta(7, 75): intervalo 0.035 a 0.154 , largura 0.119
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7249a5cf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dac80153">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8881,7 +8881,7 @@ Contados uma vez, Beta(7, 75): intervalo 0.035 a 0.154 , largura 0.119
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9430758">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cfc1aee5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8915,7 +8915,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a48db65">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20c0dde0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8926,7 +8926,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ada60d3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=987c628a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8936,7 +8936,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5aa809c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e21fb12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8966,7 +8966,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be9589ac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eff2ac7c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8977,7 +8977,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3568cb6a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1959de6a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8987,7 +8987,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=19047827">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df86c8cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9021,7 +9021,7 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7bdf695">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=739ecddb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9032,7 +9032,7 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a652000">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15f566c3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9042,7 +9042,7 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ae45f03">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1946785f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9076,7 +9076,7 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=77dfcdd8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe68e35c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9087,7 +9087,7 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c195400e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df025472">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9097,7 +9097,7 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=413098d4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f24e878">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9133,7 +9133,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ee934ce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b0e6b88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9144,7 +9144,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e79a6566">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59f806bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9154,7 +9154,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5e2bf5fc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c471bec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9184,7 +9184,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9a6a58f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=945887f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
