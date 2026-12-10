@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 1. Inferência Bayesiana: Priori, Verossimilhança e Posteriori</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=002a3ac3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1f790f14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7819,7 +7819,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0dd8d5a1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc1f7a71">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7829,7 +7829,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87ff204d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0fb5aeb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7847,7 +7847,7 @@ a.anchor-link {
 <span class="n">new</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"period"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"new"</span><span class="p">]</span>
 <span class="n">register</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"period"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"earlier"</span><span class="p">]</span>
 
-<span class="c1"># 2. Conte linhas, colunas, pacientes e sangramentos maiores em cada período</span>
+<span class="c1"># 2. Conte linhas, colunas, pacientes e sangramentos maiores em cada hospital</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"O arquivo tem"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"linhas (uma por paciente) e"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"colunas."</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Hospital da comissão:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">new</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Registro (outro hospital, mesmo protocolo):"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">register</span><span class="p">),</span> <span class="s2">"pacientes,"</span><span class="p">,</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"sangramentos maiores,"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">register</span><span class="p">[</span><span class="s2">"bleed"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
@@ -7947,7 +7947,7 @@ Registro (outro hospital, mesmo protocolo): 400 pacientes, 16 sangramentos maior
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac14cff8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f109dbe4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7957,7 +7957,7 @@ Registro (outro hospital, mesmo protocolo): 400 pacientes, 16 sangramentos maior
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5ea674b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fa395b3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7970,7 +7970,7 @@ Registro (outro hospital, mesmo protocolo): 400 pacientes, 16 sangramentos maior
 <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Fração observada:"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
 
-<span class="c1"># 2. Com priori plana Beta(1, 1) a posteriori é Beta(1 + k, 1 + n - k)</span>
+<span class="c1"># 2. Com priori plana Beta(1; 1) a posteriori é Beta(1 + k, 1 + n - k)</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">k</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="n">k</span><span class="p">)</span>
 
 <span class="c1"># 3. A probabilidade de o risco superar o limite de 5% é a área da posteriori acima de 0,05</span>
@@ -8011,7 +8011,7 @@ Cobertura exata de longo prazo do intervalo de Wilson de 95%: 0.943
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4d2c121">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=498c86b1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8021,7 +8021,7 @@ Cobertura exata de longo prazo do intervalo de Wilson de 95%: 0.943
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d88020de">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aa2bbc43">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8065,7 +8065,7 @@ Total de priori x verossimilhança: 0.1229
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b2f4a82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e09ce844">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8075,7 +8075,7 @@ Total de priori x verossimilhança: 0.1229
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=766e59c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e2cf819">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8083,7 +8083,7 @@ Total de priori x verossimilhança: 0.1229
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana Beta(1, 1) e os dados: 6 sangramentos e 74 não sangramentos</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana Beta(1; 1) e os dados: 6 sangramentos e 74 não sangramentos</span>
 <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">6</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">74</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
@@ -8117,7 +8117,7 @@ Força da priori plana: 2 ; do registro por inteiro: 402
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43d939e3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1de59f7e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8127,7 +8127,7 @@ Força da priori plana: 2 ; do registro por inteiro: 402
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61ac6803">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f447d3f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8140,7 +8140,7 @@ Força da priori plana: 2 ; do registro por inteiro: 402
 <span class="n">prior_b</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">384</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Priori do registro: Beta("</span><span class="p">,</span> <span class="n">prior_a</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">prior_b</span><span class="p">,</span> <span class="s2">"), média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">prior_a</span> <span class="o">/</span> <span class="p">(</span><span class="n">prior_a</span> <span class="o">+</span> <span class="n">prior_b</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 
-<span class="c1"># 2. Atualize com os 80 pacientes novos: 6 sangramentos e 74 não sangramentos</span>
+<span class="c1"># 2. Atualize com os 80 pacientes do hospital da comissão: 6 sangramentos e 74 não sangramentos</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="n">prior_a</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="n">prior_b</span> <span class="o">+</span> <span class="mi">74</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Posteriori: Beta("</span><span class="p">,</span> <span class="n">prior_a</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">prior_b</span> <span class="o">+</span> <span class="mi">74</span><span class="p">,</span> <span class="s2">"), média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Faixa de 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
@@ -8175,7 +8175,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b57da7e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de36a3e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8185,7 +8185,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6bfcc706">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=71a0ef06">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8194,7 +8194,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. O registro é ponderado de 0 paciente (priori plana) a 400 (por inteiro)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">" mean | P(risk &gt; 5%) | 95</span><span class="si">% c</span><span class="s2">redible interval|peso | média | P(risco &gt; 5%) | intervalo de credibilidade de 95%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"peso"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"P(risco &gt; 5%)"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"intervalo de credibilidade de 95%"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">400</span><span class="p">]:</span>
     <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mf">0.04</span> <span class="o">*</span> <span class="n">weight</span>
     <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mf">0.96</span> <span class="o">*</span> <span class="n">weight</span>
@@ -8216,7 +8216,7 @@ Priori Beta( 2.6 , 39.4 ), probabilidade acima de 5%: 0.81
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> mean | P(risk &gt; 5%) | 95% credible interval|peso | média | P(risco &gt; 5%) | intervalo de credibilidade de 95%
+<pre>peso | média | P(risco &gt; 5%) | intervalo de credibilidade de 95%
 0 | 0.085 | 0.89 | 0.035 a 0.154
 10 | 0.08 | 0.87 | 0.034 a 0.144
 50 | 0.068 | 0.79 | 0.032 a 0.117
@@ -8230,7 +8230,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b1118c06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9a8c47d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,7 +8240,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f65c83c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4d05ada">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8249,7 +8249,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Suponha que a fração observada fique em 7,5% à medida que o número de pacientes cresce</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">" prior | mean | P(risk &gt; 5%)|pacientes | priori | média | P(risco &gt; 5%)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pacientes"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"priori"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"média"</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"P(risco &gt; 5%)"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">patients</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">80</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">3200</span><span class="p">]:</span>
     <span class="n">bleeds</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.075</span> <span class="o">*</span> <span class="n">patients</span><span class="p">)</span>
     <span class="n">flat</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">bleeds</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">patients</span> <span class="o">-</span> <span class="n">bleeds</span><span class="p">)</span>
@@ -8275,7 +8275,7 @@ A probabilidade é 0,5 com um peso de 260.1 pacientes
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> prior | mean | P(risk &gt; 5%)|pacientes | priori | média | P(risco &gt; 5%)
+<pre>pacientes | priori | média | P(risco &gt; 5%)
 80 | plana | 0.085 | 0.889
 80 | registro por inteiro | 0.048 | 0.384
 200 | plana | 0.079 | 0.954
@@ -8292,7 +8292,7 @@ Intervalo de Wilson: 0.059 a 0.095
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aad45922">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=deb7e654">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8302,7 +8302,7 @@ Intervalo de Wilson: 0.059 a 0.095
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68468e4a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f40a441a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8344,7 +8344,7 @@ Clopper-Pearson: 0.028 a 0.156
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a9d410a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05b42917">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8354,7 +8354,7 @@ Clopper-Pearson: 0.028 a 0.156
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e31abaa7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff0e290f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8362,7 +8362,7 @@ Clopper-Pearson: 0.028 a 0.156
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pacientes-ano em risco e taxas de sangramento por 100 pacientes-ano em cada período</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pacientes-ano em risco e taxas de sangramento por 100 pacientes-ano em cada hospital</span>
 <span class="n">months_new</span> <span class="o">=</span> <span class="n">new</span><span class="p">[</span><span class="s2">"months"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">months_register</span> <span class="o">=</span> <span class="n">register</span><span class="p">[</span><span class="s2">"months"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 <span class="n">years_new</span> <span class="o">=</span> <span class="n">months_new</span> <span class="o">/</span> <span class="mi">12</span>
@@ -8391,7 +8391,7 @@ Clopper-Pearson: 0.028 a 0.156
 <span class="n">draws_new</span> <span class="o">=</span> <span class="n">post_new</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="mi">2000000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
 <span class="n">draws_register</span> <span class="o">=</span> <span class="n">post_register</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="mi">2000000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">rng</span><span class="p">)</span>
 <span class="n">ratio</span> <span class="o">=</span> <span class="n">draws_new</span> <span class="o">/</span> <span class="n">draws_register</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Probabilidade de a taxa nova superar a do registro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">draws_new</span> <span class="o">&gt;</span> <span class="n">draws_register</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Probabilidade de a taxa do hospital da comissão superar a do registro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">draws_new</span> <span class="o">&gt;</span> <span class="n">draws_register</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Razão das taxas: mediana"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">ratio</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
 
 <span class="c1"># 6. Intervalo exato de Poisson para a taxa do hospital da comissão (6 eventos)</span>
@@ -8417,8 +8417,14 @@ Hospital da comissão: média 14.4 , desvio padrão 5.4 , 95%: 5.8 a 26.9
 Registro: média 8.3 , desvio padrão 2.0 , 95%: 4.8 a 12.7
 Hospital da comissão acima do limite: 0.76
 Registro acima do limite: 0.16
-Probabilidade de a taxa nova superar a do registro: 0.87
-Razão das taxas: mediana 1.7 , 95%: 0.6 a 4.0
+Probabilidade de a taxa do hospital da comissão superar a do registro: 0.87
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Razão das taxas: mediana 1.7 , 95%: 0.6 a 4.0
 Intervalo exato de Poisson de 95%: 5.7 a 33.8
 </pre>
 </div>
@@ -8426,7 +8432,7 @@ Intervalo exato de Poisson de 95%: 5.7 a 33.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0163c05e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=efd4bed3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8436,7 +8442,7 @@ Intervalo exato de Poisson de 95%: 5.7 a 33.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b883916">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94fc5441">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8483,7 +8489,13 @@ Intervalo exato de Poisson de 95%: 5.7 a 33.8
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>registro por inteiro : média 4.8 , desvio padrão 2.3 , faixa central de 95% 1.0 a 10.0
+<pre>registro por inteiro</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> : média 4.8 , desvio padrão 2.3 , faixa central de 95% 1.0 a 10.0
    exato: P(8 ou mais) = 0.13
 Contagem esperada: 8.5
 Termo binomial: 7.8 ; termo do parâmetro: 9.3
@@ -8494,7 +8506,7 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=963a8e05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a95561a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8504,7 +8516,7 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48716f92">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db13e88a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8516,7 +8528,7 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Beta(1, 1): força"</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Beta(2.6, 39.4): força"</span><span class="p">,</span> <span class="mf">2.6</span> <span class="o">+</span> <span class="mf">39.4</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Beta(17, 385): força"</span><span class="p">,</span> <span class="mi">17</span> <span class="o">+</span> <span class="mi">385</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Gamma(1, 0.1) por 100 pacientes-ano: vale"</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"pacientes-ano"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Gama(1; 0,1) por 100 pacientes-ano: vale"</span><span class="p">,</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"pacientes-ano"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8532,14 +8544,14 @@ Desvio padrão preditivo: 4.1 contra o da binomial 2.8
 <pre>Beta(1, 1): força 2
 Beta(2.6, 39.4): força 42.0
 Beta(17, 385): força 402
-Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
+Gama(1; 0,1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29cd9f95">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58a8153b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8550,7 +8562,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=227f2609">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eea5aa90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8561,17 +8573,17 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af28476a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c212cb57">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Com priori plana e 16 sangramentos e 384 não sangramentos, a posteriori é $\mathrm{Beta}(17,385)$, com média $17/402=0{,}042$. A probabilidade de o risco superar 5% é 0,21.</p>
+<p>Com priori plana e 16 sangramentos e 384 não sangramentos, a posteriori é $\mathrm{Beta}(17;\,385)$, com média $17/402=0{,}042$. A probabilidade de o risco superar 5% é 0,21.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a345a025">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=52b385ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8581,7 +8593,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana e os 16 sangramentos e 384 não sangramentos do registro</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">384</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Posteriori Beta(17, 385): média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", P(risco &gt; 5%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Posteriori Beta(17; 385): média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", P(risco &gt; 5%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8594,14 +8606,14 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Posteriori Beta(17, 385): média 0.042 , P(risco &gt; 5%) = 0.21
+<pre>Posteriori Beta(17; 385): média 0.042 , P(risco &gt; 5%) = 0.21
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed2bef81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=338efd11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8612,17 +8624,17 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f63073e2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b0889022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A posteriori é $\mathrm{Beta}(7,75)$ e $P(risco&gt;8%)=0{,}53$: dados os dados e a priori plana, o risco é quase tão provável de estar acima de 8% quanto abaixo.</p>
+<p>A posteriori é $\mathrm{Beta}(7;\,75)$ e $P(\text{risco}&gt;8\%)=0{,}53$: dados os dados e a priori plana, o risco é quase tão provável de estar acima de 8% quanto abaixo.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbea9e10">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dd02430e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8630,7 +8642,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana e os 80 pacientes novos: Beta(7, 75)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana e os 80 pacientes do hospital da comissão: Beta(7; 75)</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"P(risco &gt; 8%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.08</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
@@ -8652,7 +8664,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5622fe4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7987652">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8663,17 +8675,17 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3dac708f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1da1254f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Com $\mathrm{Beta}(0{,}5; 0{,}5)$ a posteriori é $\mathrm{Beta}(6{,}5; 74{,}5)$, com média 0,080 e $P(risco&gt;5%)=0{,}85$, contra 0,89 da priori plana.</p>
+<p>Com $\mathrm{Beta}(0{,}5;\,0{,}5)$ a posteriori é $\mathrm{Beta}(6{,}5;\,74{,}5)$, com média 0,080 e $P(\text{risco}&gt;5\%)=0{,}85$, contra 0,89 da priori plana.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=263fac24">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c986e22c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8703,7 +8715,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=032967da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a67bf216">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8714,7 +8726,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b425505">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d394294">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8724,7 +8736,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=908ee213">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0224596">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8755,7 +8767,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01e46aca">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f58d4af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8766,17 +8778,17 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3d35da4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=847315bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Com 3 sangramentos em 80, a posteriori da priori plana é $\mathrm{Beta}(4,78)$, com média 0,049 e $P(risco&gt;5%)=0{,}42$, abaixo de 0,5.</p>
+<p>Com 3 sangramentos em 80, a posteriori da priori plana é $\mathrm{Beta}(4;\,78)$, com média 0,049 e $P(\text{risco}&gt;5\%)=0{,}42$, abaixo de 0,5.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5039eded">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ae71f441">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8784,7 +8796,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana, 3 sangramentos e 77 não sangramentos: Beta(4, 78)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori plana, 3 sangramentos e 77 não sangramentos: Beta(4; 78)</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">77</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", P(risco &gt; 5%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
@@ -8806,7 +8818,7 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1b50ac8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a6829c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8817,17 +8829,17 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af46710f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e99dee4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Uma priori com média 7,5% e peso 80 é $\mathrm{Beta}(6,74)$, que já contém os 6 sangramentos dos 80 pacientes. Somar os mesmos pacientes dá $\mathrm{Beta}(12,148)$ e um intervalo de 95% de 0,040 a 0,120, largura 0,081, contra 0,035 a 0,154, largura 0,119, se os pacientes são contados uma vez. Os pacientes foram contados duas vezes, e o intervalo é mais estreito do que a evidência sustenta.</p>
+<p>Uma priori com média 7,5% e força 80 é $\mathrm{Beta}(6;\,74)$, que já contém os 6 sangramentos dos 80 pacientes. Somar os mesmos pacientes dá $\mathrm{Beta}(12;\,148)$ e um intervalo de 95% de 0,040 a 0,120, largura 0,081, contra 0,035 a 0,154, largura 0,119, se os pacientes são contados uma vez. Os pacientes foram contados duas vezes, e o intervalo é mais estreito do que a evidência sustenta.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0cadbfa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=592949f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8835,11 +8847,11 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Uma priori com média 7,5% e peso 80 é Beta(6, 74); somar os mesmos 80 pacientes</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Uma priori com média 7,5% e força 80 é Beta(6; 74); somar os mesmos 80 pacientes</span>
 <span class="n">twice</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">74</span> <span class="o">+</span> <span class="mi">74</span><span class="p">)</span>
 <span class="n">once</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Contados duas vezes, Beta(12, 148): intervalo"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", largura"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span> <span class="o">-</span> <span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Contados uma vez, Beta(7, 75): intervalo"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", largura"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span> <span class="o">-</span> <span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contados duas vezes, Beta(12; 148): intervalo"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", largura"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span> <span class="o">-</span> <span class="n">twice</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contados uma vez, Beta(7; 75): intervalo"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", largura"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">)</span> <span class="o">-</span> <span class="n">once</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.025</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8852,15 +8864,15 @@ Gamma(1, 0.1) por 100 pacientes-ano: vale 10.0 pacientes-ano
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Contados duas vezes, Beta(12, 148): intervalo 0.04 a 0.12 , largura 0.081
-Contados uma vez, Beta(7, 75): intervalo 0.035 a 0.154 , largura 0.119
+<pre>Contados duas vezes, Beta(12; 148): intervalo 0.04 a 0.12 , largura 0.081
+Contados uma vez, Beta(7; 75): intervalo 0.035 a 0.154 , largura 0.119
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b72b4c21">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a503841">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8871,17 +8883,17 @@ Contados uma vez, Beta(7, 75): intervalo 0.035 a 0.154 , largura 0.119
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dac80153">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b433a5f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A posteriori do registro com priori plana, $\mathrm{Beta}(17,385)$, tem intervalo de credibilidade de 95% de 0,025 a 0,064; o intervalo de Wilson para 16 de 400 é 0,025 a 0,064. Com 400 pacientes e priori plana os dois concordam até a terceira casa decimal.</p>
+<p>A posteriori do registro com priori plana, $\mathrm{Beta}(17;\,385)$, tem intervalo de credibilidade de 95% de 0,025 a 0,064; o intervalo de Wilson para 16 de 400 é 0,025 a 0,064. Com 400 pacientes e priori plana os dois concordam até a terceira casa decimal.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cfc1aee5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1f817017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8915,28 +8927,28 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20c0dde0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=157dfc65">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.13-Exerc%C3%ADcio-8.-Uma-priori-com-peso-de-100-pacientes">1.13 Exercício 8. Uma priori com peso de 100 pacientes<a class="anchor-link" href="#1.13-Exerc%C3%ADcio-8.-Uma-priori-com-peso-de-100-pacientes">¶</a></h3>
+<h3 id="1.13-Exerc%C3%ADcio-8.-O-registro-contado-como-o-equivalente-a-100-pacientes">1.13 Exercício 8. O registro contado como o equivalente a 100 pacientes<a class="anchor-link" href="#1.13-Exerc%C3%ADcio-8.-O-registro-contado-como-o-equivalente-a-100-pacientes">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=987c628a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94d1e018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Uma priori com peso 100 é $\mathrm{Beta}(5,97)$; a posteriori é $\mathrm{Beta}(11,171)$, com média 0,060 e $P(risco&gt;5%)=0{,}70$, a linha do peso 100 da Tabela \ref{tab:v2c1.sensitivity}.</p>
+<p>O registro contado como o equivalente a 100 pacientes, além da priori plana, dá a priori $\mathrm{Beta}(5;\,97)$, de força total 102; a posteriori é $\mathrm{Beta}(11;\,171)$, com média 0,060 e $P(\text{risco}&gt;5\%)=0{,}70$, a linha do peso 100 da a tabela de pesos (Seção 1.6).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e21fb12">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf7225e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8944,9 +8956,9 @@ Wilson: 0.025 a 0.064
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori Beta(1 + 0,04 x 100, 1 + 0,96 x 100) = Beta(5, 97); posteriori com os 80 pacientes</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Priori Beta(1 + 0,04 x 100, 1 + 0,96 x 100) = Beta(5; 97); posteriori com os 80 pacientes</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">5</span> <span class="o">+</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">97</span> <span class="o">+</span> <span class="mi">74</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Posteriori Beta(11, 171): média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", P(risco &gt; 5%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Posteriori Beta(11; 171): média"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", P(risco &gt; 5%) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">posterior</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">0.05</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8959,14 +8971,14 @@ Wilson: 0.025 a 0.064
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Posteriori Beta(11, 171): média 0.06 , P(risco &gt; 5%) = 0.7
+<pre>Posteriori Beta(11; 171): média 0.06 , P(risco &gt; 5%) = 0.7
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eff2ac7c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=651c3177">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8977,7 +8989,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1959de6a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=732d904e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8987,7 +8999,7 @@ Wilson: 0.025 a 0.064
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df86c8cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ba8176e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9021,7 +9033,7 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=739ecddb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6bdb836">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9032,17 +9044,17 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15f566c3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69e1e514">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>O registro tem 16 sangramentos em 195,2 pacientes-ano, 1,952 unidades de 100 pacientes-ano. A posteriori é $\mathrm{Gama}(1+16; 0{,}1+1{,}952)=\mathrm{Gama}(17; 2{,}052)$, com média 8,3, e $P(taxa&gt;10{,}3)=0{,}16$.</p>
+<p>O registro tem 16 sangramentos em 195,2 pacientes-ano, 1,952 unidades de 100 pacientes-ano. A posteriori é $\mathrm{Gama}(1+16;\,0{,}1+1{,}952)=\mathrm{Gama}(17;\,2{,}052)$, com média 8,3, e $P(\text{taxa}&gt;10{,}3)=0{,}16$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1946785f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a315d90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9050,7 +9062,7 @@ Probabilidades a posteriori: [0.078 0.36  0.561]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Registro: 16 sangramentos na exposição em unidades de 100 pacientes-ano; priori Gama(1; 0,1)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Registro: 16 sangramentos; exposição em unidades de 100 pacientes-ano; priori Gama(1; 0,1)</span>
 <span class="n">exposure</span> <span class="o">=</span> <span class="n">register</span><span class="p">[</span><span class="s2">"months"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="mi">12</span> <span class="o">/</span> <span class="mi">100</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">16</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.1</span> <span class="o">+</span> <span class="n">exposure</span><span class="p">))</span>
 <span class="n">limit</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mi">100</span>
@@ -9076,7 +9088,7 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe68e35c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce92a439">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9087,17 +9099,17 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df025472">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a32da308">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>A binomial na média a posteriori trata o risco como conhecido e tem variância $n\bar{p}(1-\bar{p})$. A preditiva soma $n(n-1)v$, a variância do risco vezes $n(n-1)$ (Proposição \ref{prop:v2c1.predictive}); com $\mathrm{Beta}(7,75)$ e $n=100$ ela soma 9,3 a 7,8 e eleva o desvio padrão de 2,8 para 4,1.</p>
+<p>A binomial na média a posteriori trata o risco como conhecido e tem variância $n\bar{p}(1-\bar{p})$. A preditiva soma $n(n-1)v$, a variância do risco vezes $n(n-1)$ (a proposição da Seção 1.10); com $\mathrm{Beta}(7;\,75)$ e $n=100$ ela soma 9,3 a 7,8 e eleva o desvio padrão de 2,8 para 4,1.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f24e878">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a580ae4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9105,7 +9117,7 @@ Média a posteriori: 8.3 , P(taxa &gt;  10.3 ) = 0.16
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Variância da contagem prevista para Beta(7, 75) e n = 100: termo binomial mais termo do parâmetro</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Variância da contagem prevista para Beta(7; 75) e n = 100: termo binomial mais termo do parâmetro</span>
 <span class="n">posterior</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">beta</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span>
 <span class="n">p</span> <span class="o">=</span> <span class="n">posterior</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">v</span> <span class="o">=</span> <span class="n">posterior</span><span class="o">.</span><span class="n">var</span><span class="p">()</span>
@@ -9133,7 +9145,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b0e6b88">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1fce448">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9144,17 +9156,17 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59f806bd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c0118cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>O comitê suspende se a probabilidade superar 0,80. Com $\mathrm{Beta}(1+0{,}04m+6; 1+0{,}96m+74)$ a probabilidade é 0,80 com um peso de cerca de 45 pacientes, e maior abaixo dele: suspende para pesos abaixo de cerca de 45 pacientes.</p>
+<p>O comitê suspende se a probabilidade superar 0,80. Com $\mathrm{Beta}(1+0{,}04m+6;\,1+0{,}96m+74)$ a probabilidade é 0,80 com um peso de cerca de 45 pacientes, e maior abaixo dele: suspende para pesos abaixo de cerca de 45 pacientes.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c471bec">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=17bd7967">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9184,7 +9196,7 @@ Desvio padrão: 4.1 contra 2.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=945887f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a0f39c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

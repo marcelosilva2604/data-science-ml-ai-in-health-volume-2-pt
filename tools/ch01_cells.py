@@ -47,7 +47,7 @@ df = pd.read_csv("data/anticoag.csv")
 new = df[df["period"] == "new"]
 register = df[df["period"] == "earlier"]
 
-# 2. ⟦Count rows, columns, patients and major bleeds in each period|Conte linhas, colunas, pacientes e sangramentos maiores em cada período⟧
+# 2. ⟦Count rows, columns, patients and major bleeds in each hospital|Conte linhas, colunas, pacientes e sangramentos maiores em cada hospital⟧
 print("⟦The file has|O arquivo tem⟧", df.shape[0], "⟦rows (one per patient) and|linhas (uma por paciente) e⟧", df.shape[1], "⟦columns.|colunas.⟧")
 print("⟦Committee's hospital:|Hospital da comissão:⟧", len(new), "⟦patients,|pacientes,⟧", new["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * new["bleed"].mean(), 1), "%")
 print("⟦Register (other hospital, same protocol):|Registro (outro hospital, mesmo protocolo):⟧", len(register), "⟦patients,|pacientes,⟧", register["bleed"].sum(), "⟦major bleeds,|sangramentos maiores,⟧", round(100 * register["bleed"].mean(), 1), "%")
@@ -60,7 +60,7 @@ k = int(new["bleed"].sum())
 n = len(new)
 print("⟦Observed share:|Fração observada:⟧", k, "/", n, "=", round(100 * k / n, 1), "%")
 
-# 2. ⟦With a flat prior Beta(1, 1) the posterior is Beta(1 + k, 1 + n - k)|Com priori plana Beta(1, 1) a posteriori é Beta(1 + k, 1 + n - k)⟧
+# 2. ⟦With a flat prior Beta(1, 1) the posterior is Beta(1 + k, 1 + n - k)|Com priori plana Beta(1; 1) a posteriori é Beta(1 + k, 1 + n - k)⟧
 posterior = stats.beta(1 + k, 1 + n - k)
 
 # 3. ⟦The probability that the risk exceeds the 5% limit is the area of the posterior above 0.05|A probabilidade de o risco superar o limite de 5% é a área da posteriori acima de 0,05⟧
@@ -99,7 +99,7 @@ print("⟦Total of prior x likelihood:|Total de priori x verossimilhança:⟧", 
 ''')
 
 C["s4"] = R('''
-# 1. ⟦Flat prior Beta(1, 1) and the data: 6 bleeds and 74 non-bleeds|Priori plana Beta(1, 1) e os dados: 6 sangramentos e 74 não sangramentos⟧
+# 1. ⟦Flat prior Beta(1, 1) and the data: 6 bleeds and 74 non-bleeds|Priori plana Beta(1; 1) e os dados: 6 sangramentos e 74 não sangramentos⟧
 a = 1 + 6
 b = 1 + 74
 posterior = stats.beta(a, b)
@@ -119,7 +119,7 @@ prior_a = 1 + 16
 prior_b = 1 + 384
 print("⟦Register prior: Beta(|Priori do registro: Beta(⟧", prior_a, ",", prior_b, "), ⟦mean|média⟧", round(prior_a / (prior_a + prior_b), 3))
 
-# 2. ⟦Update with the 80 new patients: 6 bleeds and 74 non-bleeds|Atualize com os 80 pacientes novos: 6 sangramentos e 74 não sangramentos⟧
+# 2. ⟦Update with the 80 patients of the committee's hospital: 6 bleeds and 74 non-bleeds|Atualize com os 80 pacientes do hospital da comissão: 6 sangramentos e 74 não sangramentos⟧
 posterior = stats.beta(prior_a + 6, prior_b + 74)
 print("⟦Posterior: Beta(|Posteriori: Beta(⟧", prior_a + 6, ",", prior_b + 74, "), ⟦mean|média⟧", round(posterior.mean(), 3))
 print("⟦95% range:|Faixa de 95%:⟧", round(posterior.ppf(0.025), 3), "⟦to|a⟧", round(posterior.ppf(0.975), 3))
@@ -135,7 +135,7 @@ print("⟦Prior Beta(|Priori Beta(⟧", round(a40, 1), ",", round(b40, 1), "), �
 
 C["s6"] = R('''
 # 1. ⟦The register is weighted from 0 patients' worth (flat prior) to 400 (in full)|O registro é ponderado de 0 paciente (priori plana) a 400 (por inteiro)⟧
-print("⟦weight | mean | P(risk > 5%) | 95% credible interval|peso | média | P(risco > 5%) | intervalo de credibilidade de 95%⟧")
+print("⟦weight|peso⟧", "|", "⟦mean|média⟧", "|", "P(⟦risk|risco⟧ > 5%)", "|", "⟦95% credible interval|intervalo de credibilidade de 95%⟧")
 for weight in [0, 10, 50, 100, 200, 400]:
     a = 1 + 0.04 * weight
     b = 1 + 0.96 * weight
@@ -149,7 +149,7 @@ print("⟦The probability is 0.5 at a weight of|A probabilidade é 0,5 com um pe
 
 C["s7"] = R('''
 # 1. ⟦Suppose the observed share stays at 7.5% as the number of patients grows|Suponha que a fração observada fique em 7,5% à medida que o número de pacientes cresce⟧
-print("⟦patients | prior | mean | P(risk > 5%)|pacientes | priori | média | P(risco > 5%)⟧")
+print("⟦patients|pacientes⟧", "|", "⟦prior|priori⟧", "|", "⟦mean|média⟧", "|", "P(⟦risk|risco⟧ > 5%)")
 for patients in [80, 200, 800, 3200]:
     bleeds = round(0.075 * patients)
     flat = stats.beta(1 + bleeds, 1 + patients - bleeds)
@@ -181,7 +181,7 @@ print("Clopper-Pearson:", round(exact[0], 3), "⟦to|a⟧", round(exact[1], 3))
 ''')
 
 C["s9"] = R('''
-# 1. ⟦Patient-years at risk and bleeding rates per 100 patient-years in each period|Pacientes-ano em risco e taxas de sangramento por 100 pacientes-ano em cada período⟧
+# 1. ⟦Patient-years at risk and bleeding rates per 100 patient-years in each hospital|Pacientes-ano em risco e taxas de sangramento por 100 pacientes-ano em cada hospital⟧
 months_new = new["months"].sum()
 months_register = register["months"].sum()
 years_new = months_new / 12
@@ -210,7 +210,7 @@ rng = np.random.default_rng(2)
 draws_new = post_new.rvs(2000000, random_state=rng)
 draws_register = post_register.rvs(2000000, random_state=rng)
 ratio = draws_new / draws_register
-print("⟦Probability that the new rate exceeds the register's:|Probabilidade de a taxa nova superar a do registro:⟧", round((draws_new > draws_register).mean(), 2))
+print("⟦Probability that the rate of the committee's hospital exceeds the register's:|Probabilidade de a taxa do hospital da comissão superar a do registro:⟧", round((draws_new > draws_register).mean(), 2))
 print("⟦Ratio of the rates: median|Razão das taxas: mediana⟧", round(np.median(ratio), 1), ", 95%:", round(np.percentile(ratio, 2.5), 1), "⟦to|a⟧", round(np.percentile(ratio, 97.5), 1))
 
 # 6. ⟦Exact Poisson interval for the rate of the committee's hospital (6 events)|Intervalo exato de Poisson para a taxa do hospital da comissão (6 eventos)⟧
@@ -246,7 +246,7 @@ C["s11"] = R('''
 print("Beta(1, 1): ⟦strength|força⟧", 1 + 1)
 print("Beta(2.6, 39.4): ⟦strength|força⟧", 2.6 + 39.4)
 print("Beta(17, 385): ⟦strength|força⟧", 17 + 385)
-print("Gamma(1, 0.1) ⟦per 100 patient-years: worth|por 100 pacientes-ano: vale⟧", 0.1 * 100, "⟦patient-years|pacientes-ano⟧")
+print("⟦Gamma(1, 0.1)|Gama(1; 0,1)⟧ ⟦per 100 patient-years: worth|por 100 pacientes-ano: vale⟧", 0.1 * 100, "⟦patient-years|pacientes-ano⟧")
 ''')
 
 SECTIONS = [
@@ -267,10 +267,10 @@ EX = {}
 EX[1] = ("Register alone", "Só o registro", R('''
 # 1. ⟦Flat prior and the register's 16 bleeds and 384 non-bleeds|Priori plana e os 16 sangramentos e 384 não sangramentos do registro⟧
 posterior = stats.beta(1 + 16, 1 + 384)
-print("⟦Posterior Beta(17, 385): mean|Posteriori Beta(17, 385): média⟧", round(posterior.mean(), 3), ", P(⟦risk|risco⟧ > 5%) =", round(posterior.sf(0.05), 2))
+print("⟦Posterior Beta(17, 385): mean|Posteriori Beta(17; 385): média⟧", round(posterior.mean(), 3), ", P(⟦risk|risco⟧ > 5%) =", round(posterior.sf(0.05), 2))
 '''))
 EX[2] = ("Probability above 8%", "Probabilidade acima de 8%", R('''
-# 1. ⟦Flat prior and the 80 new patients: Beta(7, 75)|Priori plana e os 80 pacientes novos: Beta(7, 75)⟧
+# 1. ⟦Flat prior and the 80 patients of the committee's hospital: Beta(7, 75)|Priori plana e os 80 pacientes do hospital da comissão: Beta(7; 75)⟧
 posterior = stats.beta(7, 75)
 print("P(⟦risk|risco⟧ > 8%) =", round(posterior.sf(0.08), 2))
 '''))
@@ -286,16 +286,16 @@ data_weight = 80 / (prior_strength + 80)
 print("⟦Weight of the data:|Peso dos dados:⟧", round(data_weight, 3), "; ⟦weight of the prior:|peso da priori:⟧", round(1 - data_weight, 3))
 '''))
 EX[5] = ("Three bleeds instead of six", "Três sangramentos em vez de seis", R('''
-# 1. ⟦Flat prior, 3 bleeds and 77 non-bleeds: Beta(4, 78)|Priori plana, 3 sangramentos e 77 não sangramentos: Beta(4, 78)⟧
+# 1. ⟦Flat prior, 3 bleeds and 77 non-bleeds: Beta(4, 78)|Priori plana, 3 sangramentos e 77 não sangramentos: Beta(4; 78)⟧
 posterior = stats.beta(1 + 3, 1 + 77)
 print("⟦Mean|Média⟧", round(posterior.mean(), 3), ", P(⟦risk|risco⟧ > 5%) =", round(posterior.sf(0.05), 2))
 '''))
 EX[6] = ("Counting the patients twice", "Contando os pacientes duas vezes", R('''
-# 1. ⟦A prior with mean 7.5% and weight 80 is Beta(6, 74); adding the same 80 patients|Uma priori com média 7,5% e peso 80 é Beta(6, 74); somar os mesmos 80 pacientes⟧
+# 1. ⟦A prior with mean 7.5% and strength 80 is Beta(6, 74); adding the same 80 patients|Uma priori com média 7,5% e força 80 é Beta(6; 74); somar os mesmos 80 pacientes⟧
 twice = stats.beta(6 + 6, 74 + 74)
 once = stats.beta(7, 75)
-print("⟦Counted twice, Beta(12, 148): interval|Contados duas vezes, Beta(12, 148): intervalo⟧", round(twice.ppf(0.025), 3), "⟦to|a⟧", round(twice.ppf(0.975), 3), ", ⟦width|largura⟧", round(twice.ppf(0.975) - twice.ppf(0.025), 3))
-print("⟦Counted once, Beta(7, 75): interval|Contados uma vez, Beta(7, 75): intervalo⟧", round(once.ppf(0.025), 3), "⟦to|a⟧", round(once.ppf(0.975), 3), ", ⟦width|largura⟧", round(once.ppf(0.975) - once.ppf(0.025), 3))
+print("⟦Counted twice, Beta(12, 148): interval|Contados duas vezes, Beta(12; 148): intervalo⟧", round(twice.ppf(0.025), 3), "⟦to|a⟧", round(twice.ppf(0.975), 3), ", ⟦width|largura⟧", round(twice.ppf(0.975) - twice.ppf(0.025), 3))
+print("⟦Counted once, Beta(7, 75): interval|Contados uma vez, Beta(7; 75): intervalo⟧", round(once.ppf(0.025), 3), "⟦to|a⟧", round(once.ppf(0.975), 3), ", ⟦width|largura⟧", round(once.ppf(0.975) - once.ppf(0.025), 3))
 '''))
 EX[7] = ("Credible and Wilson intervals for the register", "Intervalos de credibilidade e de Wilson para o registro", R('''
 # 1. ⟦Credible interval of the register from a flat prior, and the Wilson interval for 16 of 400|Intervalo de credibilidade do registro com priori plana, e o intervalo de Wilson para 16 de 400⟧
@@ -305,10 +305,10 @@ wilson = proportion_confint(16, 400, method="wilson")
 print("⟦Credible:|Credibilidade:⟧", round(posterior.ppf(0.025), 3), "⟦to|a⟧", round(posterior.ppf(0.975), 3))
 print("Wilson:", round(wilson[0], 3), "⟦to|a⟧", round(wilson[1], 3))
 '''))
-EX[8] = ("A prior worth 100 patients", "Uma priori com peso de 100 pacientes", R('''
-# 1. ⟦Prior Beta(1 + 0.04 x 100, 1 + 0.96 x 100) = Beta(5, 97); posterior with the 80 patients|Priori Beta(1 + 0,04 x 100, 1 + 0,96 x 100) = Beta(5, 97); posteriori com os 80 pacientes⟧
+EX[8] = ("The register counted as 100 patients' worth", "O registro contado como o equivalente a 100 pacientes", R('''
+# 1. ⟦Prior Beta(1 + 0.04 x 100, 1 + 0.96 x 100) = Beta(5, 97); posterior with the 80 patients|Priori Beta(1 + 0,04 x 100, 1 + 0,96 x 100) = Beta(5; 97); posteriori com os 80 pacientes⟧
 posterior = stats.beta(5 + 6, 97 + 74)
-print("⟦Posterior Beta(11, 171): mean|Posteriori Beta(11, 171): média⟧", round(posterior.mean(), 3), ", P(⟦risk|risco⟧ > 5%) =", round(posterior.sf(0.05), 2))
+print("⟦Posterior Beta(11, 171): mean|Posteriori Beta(11; 171): média⟧", round(posterior.mean(), 3), ", P(⟦risk|risco⟧ > 5%) =", round(posterior.sf(0.05), 2))
 '''))
 EX[9] = ("Three candidate values", "Três valores candidatos", R('''
 # 1. ⟦Candidate values 3%, 5%, 7% with equal prior probability|Valores candidatos 3%, 5%, 7% com probabilidade a priori igual⟧
@@ -319,7 +319,7 @@ print("⟦Likelihoods:|Verossimilhanças:⟧", np.round(likelihood, 4))
 print("⟦Posterior probabilities:|Probabilidades a posteriori:⟧", np.round(posterior, 3))
 '''))
 EX[10] = ("The register's bleeding rate", "A taxa de sangramento do registro", R('''
-# 1. ⟦Register: 16 bleeds in the exposure of 100 patient-years units; Gamma(1, 0.1) prior|Registro: 16 sangramentos na exposição em unidades de 100 pacientes-ano; priori Gama(1; 0,1)⟧
+# 1. ⟦Register: 16 bleeds; exposure in units of 100 patient-years; Gamma(1, 0.1) prior|Registro: 16 sangramentos; exposição em unidades de 100 pacientes-ano; priori Gama(1; 0,1)⟧
 exposure = register["months"].sum() / 12 / 100
 posterior = stats.gamma(1 + 16, scale=1 / (0.1 + exposure))
 limit = -np.log(0.95) / 0.5 * 100
@@ -327,7 +327,7 @@ print("⟦Exposure (units of 100 patient-years):|Exposição (unidades de 100 pa
 print("⟦Posterior mean:|Média a posteriori:⟧", round(posterior.mean(), 1), ", P(⟦rate|taxa⟧ > ", round(limit, 1), ") =", round(posterior.sf(limit), 2))
 '''))
 EX[11] = ("Why the predictive distribution is wider", "Por que a distribuição preditiva é mais larga", R('''
-# 1. ⟦Variance of the predicted count for Beta(7, 75) and n = 100: binomial term plus parameter term|Variância da contagem prevista para Beta(7, 75) e n = 100: termo binomial mais termo do parâmetro⟧
+# 1. ⟦Variance of the predicted count for Beta(7, 75) and n = 100: binomial term plus parameter term|Variância da contagem prevista para Beta(7; 75) e n = 100: termo binomial mais termo do parâmetro⟧
 posterior = stats.beta(7, 75)
 p = posterior.mean()
 v = posterior.var()
