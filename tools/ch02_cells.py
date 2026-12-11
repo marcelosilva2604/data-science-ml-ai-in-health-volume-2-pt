@@ -132,7 +132,7 @@ print("⟦t interval for the geometric mean, usual care:|Intervalo t para a méd
 C["s4b"] = R('''
 # 1. ⟦Recompute the posterior under other priors: for each, probability that the ratio of geometric means is below 0.90|Recalcule a posteriori sob outras prioris: para cada uma, a probabilidade de a razão das médias geométricas ser inferior a 0,90⟧
 configs = [("mu Normal(2, 1) ⟦(this chapter)|(este capítulo)⟧", 2.0, 1.0, 1.0), ("mu Normal(2, 10) ⟦vague|vaga⟧", 2.0, 10.0, 1.0), ("mu Normal(2, 0.1) ⟦strong|forte⟧", 2.0, 0.1, 1.0),
-           ("mu Normal(3, 0.5) ⟦in conflict|em conflito⟧", 3.0, 0.5, 1.0), ("sigma half-normal(0.5)", 2.0, 1.0, 0.5), ("sigma half-normal(5)", 2.0, 1.0, 5.0)]
+           ("mu Normal(3, 0.5) ⟦displaced|deslocada⟧", 3.0, 0.5, 1.0), ("sigma half-normal(0.5)", 2.0, 1.0, 0.5), ("sigma half-normal(5)", 2.0, 1.0, 5.0)]
 for label, mu0, sd0, sig_scale in configs:
     marginals = {}
     for name, y in [("usual", usual_log), ("early", early_log)]:
@@ -313,7 +313,7 @@ indicator = (ratio_final < 0.9).astype(float)
 batch_means = indicator.reshape(4, 20, 1000).mean(axis=2).ravel()
 print("⟦Sampler:|Amostrador:⟧", round(float(indicator.mean()), 4), "; ⟦Monte Carlo error:|erro de Monte Carlo:⟧", round(float(batch_means.std(ddof=1) / np.sqrt(len(batch_means))), 4))
 
-# 3. ⟦Expected loss in days per patient: adopting loses where the ratio is above 1, keeping loses where it is below 1|Perda esperada em dias por paciente: adotar perde onde a razão é maior que 1, manter perde onde é menor que 1⟧
+# 3. ⟦Expected loss in days of the typical time: adopting loses where the ratio is above 1, keeping loses where it is below 1|Perda esperada em dias do tempo típico: adotar perde onde a razão é maior que 1, manter perde onde é menor que 1⟧
 loss_adopt = (geometric_usual * np.maximum(ratio - 1, 0)).mean()
 loss_keep = (geometric_usual * np.maximum(1 - ratio, 0)).mean()
 print("⟦Expected loss of adopting:|Perda esperada de adotar:⟧", round(loss_adopt, 3), "⟦days; of keeping usual care:|dias; de manter o cuidado usual:⟧", round(loss_keep, 3), "⟦days|dias⟧")
