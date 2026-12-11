@@ -105,6 +105,16 @@ def build(ch, lang, label, title, blurb, rel):
     nb = nbformat.read(nb_path, as_version=4)
     ep = ExecutePreprocessor(timeout=1800, kernel_name="python3")
     ep.preprocess(nb, {"metadata": {"path": str(nb_path.parent)}})
+    for cell in nb.cells:                              # join consecutive stdout chunks so a line is not split into separate blocks
+        if cell.cell_type != "code":
+            continue
+        merged = []
+        for o in cell.get("outputs", []):
+            if merged and o.output_type == "stream" and merged[-1].output_type == "stream" and merged[-1].name == o.name:
+                merged[-1].text += o.text
+            else:
+                merged.append(o)
+        cell.outputs = merged
     nbformat.write(nb, nb_path)                       # keep outputs in the committed notebook
     body, _ = HTMLExporter(template_name="lab").from_notebook_node(nb)
     body = body.replace("</head>", NAV_CSS + "</head>", 1)

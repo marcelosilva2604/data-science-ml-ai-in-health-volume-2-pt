@@ -130,9 +130,11 @@ print("⟦t interval for the geometric mean, usual care:|Intervalo t para a méd
 ''')
 
 C["s4b"] = R('''
+from scipy.optimize import brentq
+
 # 1. ⟦Recompute the posterior under other priors: for each, probability that the ratio of geometric means is below 0.90|Recalcule a posteriori sob outras prioris: para cada uma, a probabilidade de a razão das médias geométricas ser inferior a 0,90⟧
-configs = [("mu Normal(2, 1) ⟦(this chapter)|(este capítulo)⟧", 2.0, 1.0, 1.0), ("mu Normal(2, 10) ⟦vague|vaga⟧", 2.0, 10.0, 1.0), ("mu Normal(2, 0.1) ⟦strong|forte⟧", 2.0, 0.1, 1.0),
-           ("mu Normal(3, 0.5) ⟦displaced|deslocada⟧", 3.0, 0.5, 1.0), ("sigma half-normal(0.5)", 2.0, 1.0, 0.5), ("sigma half-normal(5)", 2.0, 1.0, 5.0)]
+configs = [("mu Normal(⟦mean|média⟧ 2, ⟦sd|dp⟧ 1) ⟦(this chapter)|(este capítulo)⟧", 2.0, 1.0, 1.0), ("mu Normal(⟦mean|média⟧ 2, ⟦sd|dp⟧ 10) ⟦vague|vaga⟧", 2.0, 10.0, 1.0), ("mu Normal(⟦mean|média⟧ 2, ⟦sd|dp⟧ 0.1) ⟦strong|forte⟧", 2.0, 0.1, 1.0),
+           ("mu Normal(⟦mean|média⟧ 3, ⟦sd|dp⟧ 0.5) ⟦displaced|deslocada⟧", 3.0, 0.5, 1.0), ("sigma ⟦half-normal|meia-normal⟧(0.5)", 2.0, 1.0, 0.5), ("sigma ⟦half-normal|meia-normal⟧(5)", 2.0, 1.0, 5.0)]
 for label, mu0, sd0, sig_scale in configs:
     marginals = {}
     for name, y in [("usual", usual_log), ("early", early_log)]:
@@ -150,11 +152,17 @@ for label, mu0, sd0, sig_scale in configs:
     prob = 0
     for i in range(len(mus)):
         prob = prob + marginals["usual"][i] * np.interp(mus[i] + np.log(0.9), mus, cdf_early, left=0, right=1)
+    def prob_below(c):
+        total = 0
+        for i in range(len(mus)):
+            total = total + marginals["usual"][i] * np.interp(mus[i] + np.log(c), mus, cdf_early, left=0, right=1)
+        return total
+    median_ratio = brentq(lambda c: prob_below(c) - 0.5, 0.3, 1.5)
     cdf_usual = np.cumsum(marginals["usual"]) - marginals["usual"] / 2
     low = np.interp(0.025, cdf_usual, mus)
     high = np.interp(0.975, cdf_usual, mus)
     mean_usual = (mus * marginals["usual"]).sum()
-    print(label, "| ⟦geometric mean, usual|média geométrica, usual⟧", round(np.exp(mean_usual), 1), "(", round(np.exp(low), 1), "⟦to|a⟧", round(np.exp(high), 1), ") | P(⟦ratio|razão⟧ < 0.90) =", round(prob, 3))
+    print(label, "| ⟦geometric mean, usual|média geométrica, usual⟧", round(np.exp(mean_usual), 1), "(", round(np.exp(low), 1), "⟦to|a⟧", round(np.exp(high), 1), ") | ⟦median ratio|razão mediana⟧", round(median_ratio, 2), "| P(⟦ratio|razão⟧ < 0.90) =", round(prob, 3))
 ''')
 
 C["s5"] = R('''
@@ -181,11 +189,23 @@ for c in [1.0, 0.9, 1.1, 0.8]:
         prob = prob + p_usual[i] * np.interp(mus[i] + np.log(c), mus, cdf_early, left=0, right=1)
     print("P(⟦ratio|razão⟧ <", c, ") =", round(prob, 4))
 
-# 4. ⟦Difference in typical time: the usual-care geometric mean times (1 - ratio)|Diferença no tempo típico: a média geométrica do cuidado usual vezes (1 - razão)⟧
+# 4. ⟦Difference in typical time, usual minus early geometric mean, on the grids and without Monte Carlo|Diferença no tempo típico, média geométrica usual menos precoce, nas grades e sem Monte Carlo⟧
+from scipy.optimize import brentq
 geometric_usual = np.exp(draws["usual"])
-saving = geometric_usual * (1 - ratio)
-print("⟦Difference in typical time: mean|Diferença no tempo típico: média⟧", round(saving.mean(), 2), "⟦days; 95% interval|dias; intervalo de 95%⟧", round(np.percentile(saving, 2.5), 2), "⟦to|a⟧", round(np.percentile(saving, 97.5), 2))
-print("⟦Probability that the difference is at least one day:|Probabilidade de a diferença ser de pelo menos um dia:⟧", round((saving >= 1).mean(), 3))
+G_usual = np.exp(mus)
+
+def prob_difference_below(d):
+    total = 0
+    for i in range(len(mus)):
+        gap = G_usual[i] - d
+        total = total + p_usual[i] * (1.0 if gap <= 0 else 1 - np.interp(np.log(gap), mus, cdf_early, left=0, right=1))
+    return total
+
+mean_difference = (G_usual * p_usual).sum() - (G_usual * p_early).sum()
+low_difference = brentq(lambda d: prob_difference_below(d) - 0.025, -3, 8)
+high_difference = brentq(lambda d: prob_difference_below(d) - 0.975, -3, 8)
+print("⟦Difference in typical time: mean|Diferença no tempo típico: média⟧", round(mean_difference, 2), "⟦days; 95% interval|dias; intervalo de 95%⟧", round(low_difference, 2), "⟦to|a⟧", round(high_difference, 2))
+print("⟦Probability that the difference is at least one day:|Probabilidade de a diferença ser de pelo menos um dia:⟧", round(1 - prob_difference_below(1.0), 3))
 ''')
 
 C["s6"] = R('''
@@ -200,6 +220,7 @@ s2_early = (early_log ** 2).sum()
 # 2. ⟦Four chains of the Metropolis algorithm for theta = (mu usual, l usual, mu early, l early), l = log sigma; several runs|Quatro cadeias do algoritmo de Metropolis para theta = (mu usual, l usual, mu early, l early), l = log sigma; várias rodadas⟧
 starts = [[1.0, -1.5, 3.2, 0.5], [3.2, 0.5, 1.0, -1.5], [1.0, 0.5, 3.2, -1.5], [3.2, -1.5, 1.0, 0.5]]
 runs = [("short", 0.12, 6000, 1000, 10, 4), ("final", 0.12, 21000, 1000, 50, 4), ("small step", 0.01, 1200, 200, 20, 4), ("large step", 1.5, 6000, 1000, 31, 1)]
+RUN_LABEL = {"short": "⟦short|curta⟧", "final": "final", "small step": "⟦small step|passo pequeno⟧", "large step": "⟦large step|passo grande⟧"}
 chains = {}
 for run_name, step, iterations, warmup, first_seed, number_of_chains in runs:
     kept = []
@@ -229,7 +250,7 @@ for run_name, step, iterations, warmup, first_seed, number_of_chains in runs:
         kept.append(path[warmup:])
         acceptance.append(accepted / iterations)
     chains[run_name] = np.array(kept)
-    print(run_name, ": ⟦step|passo⟧", step, ", ⟦acceptance rate|taxa de aceitação⟧", round(float(np.mean(acceptance)), 3), ", ⟦draws kept per chain|sorteios retidos por cadeia⟧", chains[run_name].shape[1])
+    print(RUN_LABEL[run_name], ": ⟦step|passo⟧", step, ", ⟦acceptance rate|taxa de aceitação⟧", round(float(np.mean(acceptance)), 3), ", ⟦draws kept per chain|sorteios retidos por cadeia⟧", chains[run_name].shape[1])
 
 # 5. ⟦The final run: posterior means of the four parameters and the ratio of geometric means|A rodada final: médias a posteriori dos quatro parâmetros e a razão das médias geométricas⟧
 final = chains["final"]
@@ -242,7 +263,7 @@ C["s7"] = R('''
 # 1. ⟦Split R-hat and effective sample size of each parameter, by run (4 chains each)|R-hat dividido e tamanho amostral efetivo de cada parâmetro, por rodada (4 cadeias cada)⟧
 names = ["mu usual", "log sigma usual", "mu early", "log sigma early"]
 for run_name in ["short", "final", "small step"]:
-    print("⟦Run:|Rodada:⟧", run_name)
+    print("⟦Run:|Rodada:⟧", RUN_LABEL[run_name])
     for j in range(4):
         x = chains[run_name][:, :, j]
         # 2. ⟦Split each chain in two halves and compare the variance between chains with the variance within chains|Divida cada cadeia em duas metades e compare a variância entre cadeias com a variância dentro das cadeias⟧
@@ -349,11 +370,19 @@ SECTIONS = [
     ("2.5", "The difference between the groups", "A diferença entre os grupos", "By how much does early mobilization shorten the time to walking?", "Em quanto a mobilização precoce encurta o tempo até caminhar?", "s5"),
     ("2.6", "When the grid fails: Markov chain Monte Carlo", "Quando a grade falha: Cadeia de Markov Monte Carlo", "How can the posterior be obtained when a grid is too large?", "Como obter a posteriori quando uma grade é grande demais?", "s6"),
     ("2.7", "Checking the chains", "Conferindo as cadeias", "Can the committee trust the draws of a sampler?", "O comitê pode confiar nos sorteios de um amostrador?", "s7"),
+    ("2.8", "Modern samplers and software", "Amostradores modernos e programas", "Does the committee have to write its own sampler?", "O comitê precisa escrever o próprio amostrador?", None),
     ("2.9", "Does the model fit the data?", "O modelo se ajusta aos dados?", "Does the model describe the data?", "O modelo descreve os dados?", "s9"),
     ("2.10", "Is the difference large enough?", "A diferença é grande o bastante?", "Is the difference large enough to adopt early mobilization?", "A diferença é grande o bastante para adotar a mobilização precoce?", "s10"),
+    ("2.11", "Bayes factors", "Fatores de Bayes", "Would a Bayes factor answer differently?", "Um fator de Bayes responderia de outro modo?", None),
     ("2.12", "What the report must state", "O que o relatório deve declarar", "What must the report state now that the posterior comes from a sampler?", "O que o relatório deve declarar agora que a posteriori vem de um amostrador?", "s12"),
+    ("2.13", "What the committee can conclude", "O que o comitê pode concluir", "What can the committee conclude?", "O que o comitê pode concluir?", None),
 ]
 
+NOTE_ONLY = {
+    "2.8": R("⟦No calculation in this section. The book describes Hamiltonian Monte Carlo, the No-U-Turn sampler, and the software that implements them (Stan and PyMC). The Metropolis sampler written in Section 2.6 is the one used in this notebook, and the diagnostics of Section 2.7 apply to any sampler.|Sem cálculo nesta seção. O livro descreve o Monte Carlo hamiltoniano, o amostrador No-U-Turn e os programas que os implementam (Stan e PyMC). O amostrador de Metropolis escrito na Seção 2.6 é o usado neste caderno, e os diagnósticos da Seção 2.7 valem para qualquer amostrador.⟧"),
+    "2.11": R("⟦No calculation in this section. The book explains why a Bayes factor is not used beyond the section on Bayes factors: it compares exact equality with a difference, which is not the committee's question, and the posterior probabilities of Section 2.10 answer how large the difference is.|Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além da seção sobre fatores de Bayes: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.⟧"),
+    "2.13": R("⟦No calculation in this section. The book gathers the answers in a table and states the conclusion with its limits, using the numbers printed in Sections 2.5 to 2.10 of this notebook.|Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.5 a 2.10 deste caderno.⟧"),
+}
 EX = {}
 EX[1] = ("Descriptives", "Descritivas", R('''
 # 1. ⟦Mean, standard deviation and skewness of the days and of the log of the days, by group|Média, desvio padrão e assimetria dos dias e do logaritmo dos dias, por grupo⟧
@@ -374,7 +403,7 @@ cdf_sigma = np.cumsum(p_sigma) - p_sigma / 2
 print("⟦Mean:|Média:⟧", round((sigmas * p_sigma).sum(), 3), "; 95%:", round(np.interp(0.025, cdf_sigma, sigmas), 3), "⟦to|a⟧", round(np.interp(0.975, cdf_sigma, sigmas), 3))
 '''))
 EX[4] = ("A strongly informative prior", "Uma priori fortemente informativa", R('''
-# 1. ⟦Prior mu ~ Normal(2, 0.1) for usual care|Priori mu ~ Normal(2; 0,1) para o cuidado usual⟧
+# 1. ⟦Prior mu ~ Normal(mean 2, sd 0.1) for usual care|Priori mu ~ Normal(média 2, dp 0,1) para o cuidado usual⟧
 n = len(usual_log)
 s1 = usual_log.sum()
 s2 = (usual_log ** 2).sum()
@@ -538,6 +567,9 @@ def cells(lang_unused=None):
     part_a = []
     for num, t_en, t_pt, q_en, q_pt, key in SECTIONS:
         part_a.append(("md", R("### %s ⟦%s|%s⟧\n\n*⟦%s|%s⟧*" % (num, t_en, t_pt, q_en, q_pt))))
+        if key is None:
+            part_a.append(("md", NOTE_ONLY[num]))
+            continue
         for k in (key if isinstance(key, list) else [key]):
             part_a.append(("code", C[k]))
     exs = []

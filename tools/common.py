@@ -26,6 +26,8 @@ def tex_to_md(s, lang):
                      ("Tabela~\\ref{tab:v2c1.sensitivity}", "a tabela de pesos (Seção 1.6)"),
                      ("Section~\\ref{sec:v2c2.mcmc}", "Section 2.6" if lang == "en" else "Seção 2.6"),
                      ("Proposition~\\ref{prop:v2c2.ratio}", "the proposition of Section 2.6" if lang == "en" else "a proposição da Seção 2.6"),
+                     ("Seção~\\ref{sec:v2c2.mcmc}", "Seção 2.6"),
+                     ("Proposição~\\ref{prop:v2c2.ratio}", "a proposição da Seção 2.6"),
                      ("Proposition~\\ref{prop:v2c1.predictive}", "the proposition of Section 1.10" if lang == "en" else "a proposição da Seção 1.10"),
                      ("Proposição~\\ref{prop:v2c1.predictive}", "a proposição da Seção 1.10"),
                      ("Proposition~\\ref{prop:v2c3.ls}", "the proposition of Section 3.3" if lang == "en" else "a proposição da Seção 3.3"),

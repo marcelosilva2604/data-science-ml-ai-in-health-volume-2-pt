@@ -32,3 +32,30 @@ for name, items in (("ch02_bayesian_models_computation_en.ipynb", expected), ("c
     missing = [i for i in items if i not in text]
     assert not missing, (name, missing)
 print("notebook outputs carry the expected numbers")
+
+# Presentation and corrected-value checks of the notebooks (EN and PT): unresolved references, bare % inside math, corrected solutions, sections without a calculation
+import re
+for name in ("ch02_bayesian_models_computation_en.ipynb", "ch02_modelos_bayesianos_calculo_pt.ipynb"):
+    path = ROOT / "chapters/ch02" / name
+    if not path.exists():
+        continue
+    cells = json.load(open(path))["cells"]
+    md = ["".join(c["source"]) for c in cells if c["cell_type"] == "markdown"]
+    out = " ".join("".join(o.get("text", "")) for c in cells if c["cell_type"] == "code" for o in c.get("outputs", []))
+    assert not [m for m in md if "\\ref" in m or "\\cite" in m], (name, "unresolved LaTeX reference in a markdown cell")
+    assert not [m for m in md if [p for p in re.split(r"(\$[^$]*\$)", m)[1::2] if re.search(r"(?<!\\)%", p)]], (name, "bare % inside math")
+    assert not [m for m in md if "⟦" in m or "⟧" in m], (name, "unfilled bilingual marker")
+    start = [i for i, m in enumerate(md) if m.startswith("## Part B") or m.startswith("## Parte B")][0]
+    solutions_md = md[start:]
+    for must in (("8.51", "852", "90") if name.endswith("_en.ipynb") else ("8,51", "852", "90")):
+        assert [m for m in solutions_md if must in m], (name, "corrected solution value missing", must)
+    for stale in ("per patient", "por paciente", "in conflict", "em conflito"):
+        assert not [m for m in md[1:] if stale in m], (name, stale)
+    heads = [m.split("\n")[0] for m in md if m.startswith("### 2.")]
+    for sec in ("2.8", "2.11", "2.13"):
+        assert [h for h in heads if h.startswith("### " + sec)], (name, "section without a cell", sec)
+    for item in ("0.04", "2.98", "0.752", "median ratio" if name.startswith("ch02_bayesian") else "razão mediana"):
+        assert item in out, (name, item)
+    if name.endswith("_pt.ipynb"):
+        assert "half-normal" not in out and "small step" not in out and "Run:" not in out, (name, "English fragment in a Portuguese output")
+print("notebook presentation checks pass")
