@@ -5,7 +5,7 @@
 Cadernos complementares ao livro, um por capítulo. Eles **não reproduzem o livro**: definições, deduções e explicações ficam no livro. Cada caderno roda da primeira à última célula e tem duas partes:
 
 - **Parte A. O caso**: o caso único do capítulo, com os cálculos e, em alguns capítulos, as figuras; as figuras do livro estão no livro.
-- **Parte B. Soluções dos exercícios**: o código e o resultado numérico de cada exercício (os enunciados estão no livro).
+- **Parte B. Soluções dos exercícios**: o código e a solução escrita de cada exercício (os enunciados estão no livro).
 
 Todos os dados são **sintéticos**; nenhum paciente real aparece. Cada capítulo é autônomo e lê apenas os próprios dados.
 
@@ -37,7 +37,7 @@ Mais capítulos serão listados aqui à medida que forem fechados.
 ## Estrutura
 
 ```
-chapters/chNN/   caderno, data/, generate_data.py (tudo o que o capítulo precisa)
+chapters/chNN/   caderno, data/, generate_data.py, soluções em .tex (tudo o que o capítulo precisa)
 docs/            páginas HTML (index.html + uma página por capítulo), prontas para o GitHub Pages
 tools/           construtores dos cadernos e do site
 tests/           conferência dos números citados no texto contra os dados

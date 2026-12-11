@@ -16,7 +16,7 @@ HEAD = R("""
 
 **Data.** `data/hipwalk.csv`: 120 rows, one per patient, and four columns: `patient_id`, `group` (early or usual), `age` and `days` (days from surgery to walking 10 meters without help).
 
-**Model.** The log of the days is normal in each group, with mean `mu` and standard deviation `sigma`; the priors are `mu ~ Normal(2, 1)` and `sigma ~ half-normal(1)`. The sampler works with `l = log(sigma)`, so the log posterior carries the extra term `l` of the change of variable.
+**Model.** The log of the days is normal in each group, with mean `mu` and standard deviation `sigma`; the priors are `mu ~ Normal(mean 2, sd 1)` and `sigma ~ half-normal(1)`. The sampler works with `l = log(sigma)`, so the log posterior carries the extra term `l` of the change of variable.
 """) if LANG == "en" else R("""
 # Capítulo 2 · Modelos Bayesianos e Cálculo: caderno complementar
 *Ciência de Dados e Inteligência Artificial em Saúde, Volume 2*
@@ -29,7 +29,7 @@ A **Parte A** percorre o caso do capítulo, a mobilização precoce após cirurg
 
 **Dados.** `data/hipwalk.csv`: 120 linhas, uma por paciente, e quatro colunas: `patient_id`, `group` (early ou usual), `age` e `days` (dias da cirurgia até caminhar 10 metros sem ajuda).
 
-**Modelo.** O logaritmo dos dias é normal em cada grupo, com média `mu` e desvio padrão `sigma`; as prioris são `mu ~ Normal(2, 1)` e `sigma ~ meia-normal(1)`. O amostrador trabalha com `l = log(sigma)`, de modo que o log da posteriori traz o termo extra `l` da mudança de variável.
+**Modelo.** O logaritmo dos dias é normal em cada grupo, com média `mu` e desvio padrão `sigma`; as prioris são `mu ~ Normal(média 2, dp 1)` e `sigma ~ meia-normal(1)`. O amostrador trabalha com `l = log(sigma)`, de modo que o log da posteriori traz o termo extra `l` da mudança de variável.
 """)
 
 FOOT = R("---\n*⟦Synthetic data (seed 3, `generate_data.py`). Teaching values only; nothing here is a clinical assessment of any rehabilitation program.|Dados sintéticos (semente 3, `generate_data.py`). Valores apenas didáticos; nada aqui é avaliação clínica de qualquer programa de reabilitação.⟧*")
@@ -57,7 +57,7 @@ C["s2"] = R('''
 n = len(usual_log)
 sigma_known = usual_log.std(ddof=1)
 
-# 2. ⟦Precisions: prior Normal(2, 1) has precision 1; the data have precision n / sigma^2|Precisões: a priori Normal(2, 1) tem precisão 1; os dados têm precisão n / sigma^2⟧
+# 2. ⟦Precisions: prior Normal(mean 2, sd 1) has precision 1; the data have precision n / sigma^2|Precisões: a priori Normal(média 2, dp 1) tem precisão 1; os dados têm precisão n / sigma^2⟧
 prior_precision = 1 / 1**2
 data_precision = n / sigma_known**2
 posterior_precision = prior_precision + data_precision
@@ -73,7 +73,7 @@ print("⟦Weight of the prior:|Peso da priori:⟧", round(prior_precision / post
 # 4. ⟦95% interval for mu and the geometric mean in days|Intervalo de 95% para mu e a média geométrica em dias⟧
 low = posterior_mean - 1.96 * posterior_sd
 high = posterior_mean + 1.96 * posterior_sd
-print("95% ⟦interval for mu:|intervalo para mu:⟧", round(low, 3), "⟦to|a⟧", round(high, 3))
+print("⟦95% interval for mu:|Intervalo de 95% para mu:⟧", round(low, 3), "⟦to|a⟧", round(high, 3))
 print("⟦Geometric mean:|Média geométrica:⟧", round(np.exp(posterior_mean), 2), "⟦days; 95% interval|dias; intervalo de 95%⟧", round(np.exp(low), 2), "⟦to|a⟧", round(np.exp(high), 2))
 ''')
 
@@ -190,8 +190,6 @@ for c in [1.0, 0.9, 1.1, 0.8]:
     print("P(⟦ratio|razão⟧ <", c, ") =", round(prob, 4))
 
 # 4. ⟦Difference in typical time, usual minus early geometric mean, on the grids and without Monte Carlo|Diferença no tempo típico, média geométrica usual menos precoce, nas grades e sem Monte Carlo⟧
-from scipy.optimize import brentq
-geometric_usual = np.exp(draws["usual"])
 G_usual = np.exp(mus)
 
 def prob_difference_below(d):
@@ -250,7 +248,7 @@ for run_name, step, iterations, warmup, first_seed, number_of_chains in runs:
         kept.append(path[warmup:])
         acceptance.append(accepted / iterations)
     chains[run_name] = np.array(kept)
-    print(RUN_LABEL[run_name], ": ⟦step|passo⟧", step, ", ⟦acceptance rate|taxa de aceitação⟧", round(float(np.mean(acceptance)), 3), ", ⟦draws kept per chain|sorteios retidos por cadeia⟧", chains[run_name].shape[1])
+    print(RUN_LABEL[run_name], ": ⟦step|passo⟧", step, ", ⟦acceptance rate|taxa de aceitação⟧", round(float(np.mean(acceptance)), 3), "(⟦per chain|por cadeia⟧", round(float(np.min(acceptance)), 3), "⟦to|a⟧", round(float(np.max(acceptance)), 3), ")", ", ⟦draws kept per chain|sorteios retidos por cadeia⟧", chains[run_name].shape[1])
 
 # 5. ⟦The final run: posterior means of the four parameters and the ratio of geometric means|A rodada final: médias a posteriori dos quatro parâmetros e a razão das médias geométricas⟧
 final = chains["final"]
@@ -335,9 +333,12 @@ batch_means = indicator.reshape(4, 20, 1000).mean(axis=2).ravel()
 print("⟦Sampler:|Amostrador:⟧", round(float(indicator.mean()), 4), "; ⟦Monte Carlo error:|erro de Monte Carlo:⟧", round(float(batch_means.std(ddof=1) / np.sqrt(len(batch_means))), 4))
 
 # 3. ⟦Expected loss in days of the typical time: adopting loses where the ratio is above 1, keeping loses where it is below 1|Perda esperada em dias do tempo típico: adotar perde onde a razão é maior que 1, manter perde onde é menor que 1⟧
+geometric_usual = np.exp(draws["usual"])
 loss_adopt = (geometric_usual * np.maximum(ratio - 1, 0)).mean()
 loss_keep = (geometric_usual * np.maximum(1 - ratio, 0)).mean()
 print("⟦Expected loss of adopting:|Perda esperada de adotar:⟧", round(loss_adopt, 3), "⟦days; of keeping usual care:|dias; de manter o cuidado usual:⟧", round(loss_keep, 3), "⟦days|dias⟧")
+mean_time = {name: (grids[name] * np.exp(mus[:, None] + sigmas[None, :] ** 2 / 2)).sum() for name in ["usual", "early"]}
+print("⟦Difference of the arithmetic mean times, from the model:|Diferença dos tempos médios aritméticos, pelo modelo:⟧", round(mean_time["usual"] - mean_time["early"], 2), "⟦days|dias⟧")
 
 # 4. ⟦Influence of the patient with 40 days: same model and priors without that patient|Influência do paciente de 40 dias: o mesmo modelo e prioris sem esse paciente⟧
 without = np.log(usual_days[usual_days < 40])
@@ -353,12 +354,20 @@ prob = 0
 for i in range(len(mus)):
     prob = prob + p_usual_without[i] * np.interp(mus[i] + np.log(0.9), mus, cdf_early, left=0, right=1)
 print("⟦Without the 40-day patient (n =|Sem o paciente de 40 dias (n =⟧", n, "): P(⟦ratio|razão⟧ < 0.90) =", round(prob, 3), "; ⟦skewness of the remaining days:|assimetria dos dias restantes:⟧", round(stats.skew(usual_days[usual_days < 40]), 2))
+def below_without(c):
+    total = 0
+    for i in range(len(mus)):
+        total = total + p_usual_without[i] * np.interp(mus[i] + np.log(c), mus, cdf_early, left=0, right=1)
+    return total
+
+median_without = brentq(lambda c: below_without(c) - 0.5, 0.3, 1.5)
+print("⟦Without the 40-day patient: median ratio|Sem o paciente de 40 dias: razão mediana⟧", round(median_without, 2))
 ''')
 
 C["s12"] = R('''
 # 1. ⟦What the report states about the computation: chains, starting values, step, warm-up and draws kept|O que o relatório declara sobre o cálculo: cadeias, valores iniciais, passo, aquecimento e sorteios retidos⟧
 print("⟦Chains: 4; starting values:|Cadeias: 4; valores iniciais:⟧", starts)
-print("⟦Step 0.12; warm-up 1000 iterations; draws kept per chain:|Passo 0,12; aquecimento de 1000 iterações; sorteios retidos por cadeia:⟧", chains["final"].shape[1])
+print("⟦Step 0.12; warm-up 1,000 iterations; draws kept per chain:|Passo 0,12; aquecimento de 1.000 iterações; sorteios retidos por cadeia:⟧", chains["final"].shape[1])
 print("⟦Region of practical equivalence: ratio 0.90 to 1.10, set before the posterior was seen; rule: adopt if P(ratio < 0.90) > 0.80|Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a posteriori; regra: adotar se P(razão < 0,90) > 0,80⟧")
 ''')
 
@@ -380,8 +389,8 @@ SECTIONS = [
 
 NOTE_ONLY = {
     "2.8": R("⟦No calculation in this section. The book describes Hamiltonian Monte Carlo, the No-U-Turn sampler, and the software that implements them (Stan and PyMC). The Metropolis sampler written in Section 2.6 is the one used in this notebook, and the diagnostics of Section 2.7 apply to any sampler.|Sem cálculo nesta seção. O livro descreve o Monte Carlo hamiltoniano, o amostrador No-U-Turn e os programas que os implementam (Stan e PyMC). O amostrador de Metropolis escrito na Seção 2.6 é o usado neste caderno, e os diagnósticos da Seção 2.7 valem para qualquer amostrador.⟧"),
-    "2.11": R("⟦No calculation in this section. The book explains why a Bayes factor is not used beyond the section on Bayes factors: it compares exact equality with a difference, which is not the committee's question, and the posterior probabilities of Section 2.10 answer how large the difference is.|Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além da seção sobre fatores de Bayes: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.⟧"),
-    "2.13": R("⟦No calculation in this section. The book gathers the answers in a table and states the conclusion with its limits, using the numbers printed in Sections 2.5 to 2.10 of this notebook.|Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.5 a 2.10 deste caderno.⟧"),
+    "2.11": R("⟦No calculation in this section. The book explains why a Bayes factor is not used beyond that section: it compares exact equality with a difference, which is not the committee's question, and the posterior probabilities of Section 2.10 answer how large the difference is.|Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além daquela seção: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.⟧"),
+    "2.13": R("⟦No calculation in this section. The book gathers the answers in a table and states the conclusion with its limits, using the numbers printed in Sections 2.2 to 2.10 of this notebook.|Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.2 a 2.10 deste caderno.⟧"),
 }
 EX = {}
 EX[1] = ("Descriptives", "Descritivas", R('''
@@ -393,7 +402,7 @@ for name, days in [("usual", usual_days), ("early", early_days)]:
 EX[2] = ("Reference prior for early mobilization", "Priori de referência para a mobilização precoce", R('''
 # 1. ⟦With the reference prior the marginal posterior of mu is t with n - 1 degrees of freedom|Com a priori de referência a posteriori marginal de mu é t com n - 1 graus de liberdade⟧
 t_dist = stats.t(len(early_log) - 1, early_log.mean(), early_log.std(ddof=1) / np.sqrt(len(early_log)))
-print("⟦Scale:|Escala:⟧", round(early_log.std(ddof=1) / np.sqrt(len(early_log)), 3), "; 95% ⟦interval for mu:|intervalo para mu:⟧", np.round(t_dist.interval(0.95), 3))
+print("⟦Scale:|Escala:⟧", round(early_log.std(ddof=1) / np.sqrt(len(early_log)), 3), "; ⟦95% interval for mu:|intervalo de 95% para mu:⟧", np.round(t_dist.interval(0.95), 3))
 print("⟦Geometric mean:|Média geométrica:⟧", round(np.exp(early_log.mean()), 2), "; 95%:", np.round(np.exp(t_dist.interval(0.95)), 2))
 '''))
 EX[3] = ("The standard deviation on the grid", "O desvio padrão na grade", R('''

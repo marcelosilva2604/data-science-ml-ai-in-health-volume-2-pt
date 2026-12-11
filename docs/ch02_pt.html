@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 2. Modelos Bayesianos e Cálculo</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06d7f63d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db59d052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7815,12 +7815,12 @@ a.anchor-link {
 </blockquote>
 <p>A <strong>Parte A</strong> percorre o caso do capítulo, a mobilização precoce após cirurgia de fratura de quadril e o comitê de qualidade da unidade de reabilitação, pelas nove perguntas do comitê. A <strong>Parte B</strong> traz o código e a solução escrita de cada exercício do capítulo.</p>
 <h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/hipwalk.csv</code>: 120 linhas, uma por paciente, e quatro colunas: <code>patient_id</code>, <code>group</code> (early ou usual), <code>age</code> e <code>days</code> (dias da cirurgia até caminhar 10 metros sem ajuda).</p>
-<p><strong>Modelo.</strong> O logaritmo dos dias é normal em cada grupo, com média <code>mu</code> e desvio padrão <code>sigma</code>; as prioris são <code>mu ~ Normal(2, 1)</code> e <code>sigma ~ meia-normal(1)</code>. O amostrador trabalha com <code>l = log(sigma)</code>, de modo que o log da posteriori traz o termo extra <code>l</code> da mudança de variável.</p>
+<p><strong>Modelo.</strong> O logaritmo dos dias é normal em cada grupo, com média <code>mu</code> e desvio padrão <code>sigma</code>; as prioris são <code>mu ~ Normal(média 2, dp 1)</code> e <code>sigma ~ meia-normal(1)</code>. O amostrador trabalha com <code>l = log(sigma)</code>, de modo que o log da posteriori traz o termo extra <code>l</code> da mudança de variável.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=285ea602">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82cfd6df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e94166ee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ff5dc82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7939,7 +7939,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05d1fcda">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc6f44ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7949,7 +7949,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=015fdf60">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2153f9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7961,7 +7961,7 @@ a.anchor-link {
 <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">usual_log</span><span class="p">)</span>
 <span class="n">sigma_known</span> <span class="o">=</span> <span class="n">usual_log</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="c1"># 2. Precisões: a priori Normal(2, 1) tem precisão 1; os dados têm precisão n / sigma^2</span>
+<span class="c1"># 2. Precisões: a priori Normal(média 2, dp 1) tem precisão 1; os dados têm precisão n / sigma^2</span>
 <span class="n">prior_precision</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">1</span><span class="o">**</span><span class="mi">2</span>
 <span class="n">data_precision</span> <span class="o">=</span> <span class="n">n</span> <span class="o">/</span> <span class="n">sigma_known</span><span class="o">**</span><span class="mi">2</span>
 <span class="n">posterior_precision</span> <span class="o">=</span> <span class="n">prior_precision</span> <span class="o">+</span> <span class="n">data_precision</span>
@@ -7977,7 +7977,7 @@ a.anchor-link {
 <span class="c1"># 4. Intervalo de 95% para mu e a média geométrica em dias</span>
 <span class="n">low</span> <span class="o">=</span> <span class="n">posterior_mean</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">posterior_sd</span>
 <span class="n">high</span> <span class="o">=</span> <span class="n">posterior_mean</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">posterior_sd</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"95</span><span class="si">% i</span><span class="s2">ntervalo para mu:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Intervalo de 95% para mu:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">high</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Média geométrica:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">posterior_mean</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"dias; intervalo de 95%"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">low</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">high</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -7995,7 +7995,7 @@ a.anchor-link {
 Precisão dos dados: 268.3 ; precisão a posteriori: 269.3
 Média a posteriori: 2.1944 ; desvio padrão: 0.0609
 Peso da priori: 0.0037
-95% intervalo para mu: 2.075 a 2.314
+Intervalo de 95% para mu: 2.075 a 2.314
 Média geométrica: 8.97 dias; intervalo de 95% 7.96 a 10.11
 </pre>
 </div>
@@ -8003,7 +8003,7 @@ Média geométrica: 8.97 dias; intervalo de 95% 7.96 a 10.11
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7201f5c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c3cccd0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8013,7 +8013,7 @@ Média geométrica: 8.97 dias; intervalo de 95% 7.96 a 10.11
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c9f6b08c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d168ddc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8060,7 +8060,7 @@ Faixa de 95% da priori da média geométrica: [ 1.  52.1]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4209f6b4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc1eeb40">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8070,7 +8070,7 @@ Faixa de 95% da priori da média geométrica: [ 1.  52.1]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=64043796">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bdab8343">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8133,7 +8133,7 @@ Intervalo t para a média geométrica, cuidado usual: [ 7.95 10.15]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=da44398e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=320ea22e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8198,7 +8198,7 @@ sigma meia-normal(5) | média geométrica, usual 9.0 ( 7.9 a 10.1 ) | razão med
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1921e27c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=322a09df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8208,7 +8208,7 @@ sigma meia-normal(5) | média geométrica, usual 9.0 ( 7.9 a 10.1 ) | razão med
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2300df1b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d1e0a16f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,8 +8240,6 @@ sigma meia-normal(5) | média geométrica, usual 9.0 ( 7.9 a 10.1 ) | razão med
     <span class="nb">print</span><span class="p">(</span><span class="s2">"P(razão &lt;"</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="s2">") ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 
 <span class="c1"># 4. Diferença no tempo típico, média geométrica usual menos precoce, nas grades e sem Monte Carlo</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.optimize</span><span class="w"> </span><span class="kn">import</span> <span class="n">brentq</span>
-<span class="n">geometric_usual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">draws</span><span class="p">[</span><span class="s2">"usual"</span><span class="p">])</span>
 <span class="n">G_usual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mus</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">prob_difference_below</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
@@ -8281,7 +8279,7 @@ Probabilidade de a diferença ser de pelo menos um dia: 0.752
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a32a7c2d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=05f8d7bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8291,7 +8289,7 @@ Probabilidade de a diferença ser de pelo menos um dia: 0.752
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=335c784b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86fb6a79">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8340,7 +8338,7 @@ Probabilidade de a diferença ser de pelo menos um dia: 0.752
         <span class="n">kept</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="n">warmup</span><span class="p">:])</span>
         <span class="n">acceptance</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">accepted</span> <span class="o">/</span> <span class="n">iterations</span><span class="p">)</span>
     <span class="n">chains</span><span class="p">[</span><span class="n">run_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">RUN_LABEL</span><span class="p">[</span><span class="n">run_name</span><span class="p">],</span> <span class="s2">": passo"</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="s2">", taxa de aceitação"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">acceptance</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", sorteios retidos por cadeia"</span><span class="p">,</span> <span class="n">chains</span><span class="p">[</span><span class="n">run_name</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">RUN_LABEL</span><span class="p">[</span><span class="n">run_name</span><span class="p">],</span> <span class="s2">": passo"</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="s2">", taxa de aceitação"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">acceptance</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"(por cadeia"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">acceptance</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">acceptance</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">")"</span><span class="p">,</span> <span class="s2">", sorteios retidos por cadeia"</span><span class="p">,</span> <span class="n">chains</span><span class="p">[</span><span class="n">run_name</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
 <span class="c1"># 5. A rodada final: médias a posteriori dos quatro parâmetros e a razão das médias geométricas</span>
 <span class="n">final</span> <span class="o">=</span> <span class="n">chains</span><span class="p">[</span><span class="s2">"final"</span><span class="p">]</span>
@@ -8359,10 +8357,10 @@ Probabilidade de a diferença ser de pelo menos um dia: 0.752
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>curta : passo 0.12 , taxa de aceitação 0.183 , sorteios retidos por cadeia 5000
-final : passo 0.12 , taxa de aceitação 0.189 , sorteios retidos por cadeia 20000
-passo pequeno : passo 0.01 , taxa de aceitação 0.785 , sorteios retidos por cadeia 1000
-passo grande : passo 1.5 , taxa de aceitação 0.002 , sorteios retidos por cadeia 5000
+<pre>curta : passo 0.12 , taxa de aceitação 0.183 (por cadeia 0.168 a 0.197 ) , sorteios retidos por cadeia 5000
+final : passo 0.12 , taxa de aceitação 0.189 (por cadeia 0.186 a 0.195 ) , sorteios retidos por cadeia 20000
+passo pequeno : passo 0.01 , taxa de aceitação 0.785 (por cadeia 0.777 a 0.801 ) , sorteios retidos por cadeia 1000
+passo grande : passo 1.5 , taxa de aceitação 0.002 (por cadeia 0.002 a 0.002 ) , sorteios retidos por cadeia 5000
 Médias a posteriori (mu usual, l usual, mu early, l early): [ 2.194 -0.735  2.01  -0.678]
 Razão: mediana 0.832 , 95%: 0.697 a 0.995 , P(razão &lt; 1) = 0.979
 </pre>
@@ -8371,7 +8369,7 @@ Razão: mediana 0.832 , 95%: 0.697 a 0.995 , P(razão &lt; 1) = 0.979
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23a95afe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a195bed">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8381,7 +8379,7 @@ Razão: mediana 0.832 , 95%: 0.697 a 0.995 , P(razão &lt; 1) = 0.979
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b4ce379">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1920ff38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8455,7 +8453,7 @@ Rodada: passo pequeno
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7a404068">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=485937c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8466,7 +8464,7 @@ Rodada: passo pequeno
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba188af0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b887fec1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8477,7 +8475,7 @@ Rodada: passo pequeno
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=68283dd5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79065692">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8487,7 +8485,7 @@ Rodada: passo pequeno
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44228189">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0a35f7e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8540,7 +8538,7 @@ modelo normal nos logaritmos dos dias
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1533301b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12638773">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8550,7 +8548,7 @@ modelo normal nos logaritmos dos dias
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ff6454e3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e3dcd182">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8573,9 +8571,12 @@ modelo normal nos logaritmos dos dias
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Amostrador:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">indicator</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"; erro de Monte Carlo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">batch_means</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">batch_means</span><span class="p">))),</span> <span class="mi">4</span><span class="p">))</span>
 
 <span class="c1"># 3. Perda esperada em dias do tempo típico: adotar perde onde a razão é maior que 1, manter perde onde é menor que 1</span>
+<span class="n">geometric_usual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">draws</span><span class="p">[</span><span class="s2">"usual"</span><span class="p">])</span>
 <span class="n">loss_adopt</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometric_usual</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">ratio</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">loss_keep</span> <span class="o">=</span> <span class="p">(</span><span class="n">geometric_usual</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ratio</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Perda esperada de adotar:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">loss_adopt</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"dias; de manter o cuidado usual:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">loss_keep</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"dias"</span><span class="p">)</span>
+<span class="n">mean_time</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">(</span><span class="n">grids</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mus</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">sigmas</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"usual"</span><span class="p">,</span> <span class="s2">"early"</span><span class="p">]}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Diferença dos tempos médios aritméticos, pelo modelo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mean_time</span><span class="p">[</span><span class="s2">"usual"</span><span class="p">]</span> <span class="o">-</span> <span class="n">mean_time</span><span class="p">[</span><span class="s2">"early"</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"dias"</span><span class="p">)</span>
 
 <span class="c1"># 4. Influência do paciente de 40 dias: o mesmo modelo e prioris sem esse paciente</span>
 <span class="n">without</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">usual_days</span><span class="p">[</span><span class="n">usual_days</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">])</span>
@@ -8591,6 +8592,14 @@ modelo normal nos logaritmos dos dias
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mus</span><span class="p">)):</span>
     <span class="n">prob</span> <span class="o">=</span> <span class="n">prob</span> <span class="o">+</span> <span class="n">p_usual_without</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">mus</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mf">0.9</span><span class="p">),</span> <span class="n">mus</span><span class="p">,</span> <span class="n">cdf_early</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Sem o paciente de 40 dias (n ="</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"): P(razão &lt; 0.90) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">prob</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; assimetria dos dias restantes:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">usual_days</span><span class="p">[</span><span class="n">usual_days</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">below_without</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mus</span><span class="p">)):</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">p_usual_without</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">mus</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="n">mus</span><span class="p">,</span> <span class="n">cdf_early</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+<span class="n">median_without</span> <span class="o">=</span> <span class="n">brentq</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">below_without</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sem o paciente de 40 dias: razão mediana"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">median_without</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8606,14 +8615,16 @@ modelo normal nos logaritmos dos dias
 <pre>P(razão &lt; 0.90) = 0.806 ; P(0.90 a 1.10) = 0.193 ; P(razão &gt; 1.10) = 0.0012
 Amostrador: 0.8065 ; erro de Monte Carlo: 0.0048
 Perda esperada de adotar: 0.006 dias; de manter o cuidado usual: 1.513 dias
+Diferença dos tempos médios aritméticos, pelo modelo: 1.57 dias
 Sem o paciente de 40 dias (n = 59 ): P(razão &lt; 0.90) = 0.728 ; assimetria dos dias restantes: 1.03
+Sem o paciente de 40 dias: razão mediana 0.85
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66e9ddea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e766b0bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8624,18 +8635,18 @@ Sem o paciente de 40 dias (n = 59 ): P(razão &lt; 0.90) = 0.728 ; assimetria do
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9354afa2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d11ccda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além da seção sobre fatores de Bayes: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.</p>
+<p>Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além daquela seção: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8084ab9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38e0388e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8645,7 +8656,7 @@ Sem o paciente de 40 dias (n = 59 ): P(razão &lt; 0.90) = 0.728 ; assimetria do
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83e38496">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=939fba0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8655,7 +8666,7 @@ Sem o paciente de 40 dias (n = 59 ): P(razão &lt; 0.90) = 0.728 ; assimetria do
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. O que o relatório declara sobre o cálculo: cadeias, valores iniciais, passo, aquecimento e sorteios retidos</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Cadeias: 4; valores iniciais:"</span><span class="p">,</span> <span class="n">starts</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Passo 0,12; aquecimento de 1000 iterações; sorteios retidos por cadeia:"</span><span class="p">,</span> <span class="n">chains</span><span class="p">[</span><span class="s2">"final"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Passo 0,12; aquecimento de 1.000 iterações; sorteios retidos por cadeia:"</span><span class="p">,</span> <span class="n">chains</span><span class="p">[</span><span class="s2">"final"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a posteriori; regra: adotar se P(razão &lt; 0,90) &gt; 0,80"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8670,7 +8681,7 @@ Sem o paciente de 40 dias (n = 59 ): P(razão &lt; 0.90) = 0.728 ; assimetria do
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Cadeias: 4; valores iniciais: [[1.0, -1.5, 3.2, 0.5], [3.2, 0.5, 1.0, -1.5], [1.0, 0.5, 3.2, -1.5], [3.2, -1.5, 1.0, 0.5]]
-Passo 0,12; aquecimento de 1000 iterações; sorteios retidos por cadeia: 20000
+Passo 0,12; aquecimento de 1.000 iterações; sorteios retidos por cadeia: 20000
 Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a posteriori; regra: adotar se P(razão &lt; 0,90) &gt; 0,80
 </pre>
 </div>
@@ -8678,7 +8689,7 @@ Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74b32357">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac17c2ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8689,18 +8700,18 @@ Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4bd6715f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3c4bc4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.5 a 2.10 deste caderno.</p>
+<p>Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.2 a 2.10 deste caderno.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a09253eb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78d0df8d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8711,7 +8722,7 @@ Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffe4ed94">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=789814ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8722,7 +8733,7 @@ Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d25766ce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8e589ac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8732,7 +8743,7 @@ Região de equivalência prática: razão de 0,90 a 1,10, fixada antes de ver a 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dc8db3a7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9274361c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8764,7 +8775,7 @@ early : dias 8.42 4.18 1.05 | log 2.011 0.5 -0.12
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=114f82d7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33d8ba5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8775,7 +8786,7 @@ early : dias 8.42 4.18 1.05 | log 2.011 0.5 -0.12
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8031c104">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b54a1a5c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8785,7 +8796,7 @@ early : dias 8.42 4.18 1.05 | log 2.011 0.5 -0.12
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=71e9a447">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d7dff99a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8795,7 +8806,7 @@ early : dias 8.42 4.18 1.05 | log 2.011 0.5 -0.12
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Com a priori de referência a posteriori marginal de mu é t com n - 1 graus de liberdade</span>
 <span class="n">t_dist</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">early_log</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">early_log</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">early_log</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">early_log</span><span class="p">)))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Escala:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">early_log</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">early_log</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; 95</span><span class="si">% i</span><span class="s2">ntervalo para mu:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">t_dist</span><span class="o">.</span><span class="n">interval</span><span class="p">(</span><span class="mf">0.95</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Escala:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">early_log</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">early_log</span><span class="p">)),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; intervalo de 95% para mu:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">t_dist</span><span class="o">.</span><span class="n">interval</span><span class="p">(</span><span class="mf">0.95</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Média geométrica:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">early_log</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; 95%:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">t_dist</span><span class="o">.</span><span class="n">interval</span><span class="p">(</span><span class="mf">0.95</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8809,7 +8820,7 @@ early : dias 8.42 4.18 1.05 | log 2.011 0.5 -0.12
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Escala: 0.065 ; 95% intervalo para mu: [1.882 2.14 ]
+<pre>Escala: 0.065 ; intervalo de 95% para mu: [1.882 2.14 ]
 Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </pre>
 </div>
@@ -8817,7 +8828,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af42f772">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f38f758">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8828,7 +8839,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=646ca80e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=215510fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8838,7 +8849,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4aa8ab17">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=def0b2f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8869,7 +8880,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40c63187">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b1e738a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8880,7 +8891,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eecaaeb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=045d00ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8890,7 +8901,7 @@ Média geométrica: 7.47 ; 95%: [6.56 8.5 ]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86cb120c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4d7a00f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8932,7 +8943,7 @@ Peso da priori: 0.271
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40019184">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e83ad2f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8943,7 +8954,7 @@ Peso da priori: 0.271
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f15a688f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e110fd52">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8953,7 +8964,7 @@ Peso da priori: 0.271
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=349a3ad2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9f70d69a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8988,7 +8999,7 @@ P(razão &lt; 0.80) = 0.33
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0eafb4d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66230ae7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8999,7 +9010,7 @@ P(razão &lt; 0.80) = 0.33
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ae97e67">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd14499f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9009,7 +9020,7 @@ P(razão &lt; 0.80) = 0.33
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0ecc72f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f4d46b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9093,7 +9104,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=458b87e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba886b94">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9104,7 +9115,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1d6bd407">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f0e1f78">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9115,7 +9126,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdfcb027">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d329a7f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9126,7 +9137,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3073ad18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63bca982">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9136,7 +9147,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=118ef1e7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a448a5ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9176,7 +9187,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=239db49e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8d9d8f78">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9187,7 +9198,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca280efe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6783dba2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9197,7 +9208,7 @@ passo 2.0 : taxa de aceitação 0.006 , (R-hat, ESS) de mu e l: [(1.144, 25.1), 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aed7f1c1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c6ef45f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9243,7 +9254,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=132672ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93bedf9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9254,7 +9265,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9442d007">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8fd71735">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9264,7 +9275,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=33502483">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ba7dc2f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9299,7 +9310,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ddc3ae2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f60472de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9310,7 +9321,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d398089c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffe77de4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9320,7 +9331,7 @@ normal nos logaritmos dos dias : P(mín &lt;= observado) = 0.851 , P(máx &gt;= 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32f4bba8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd8e74ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9376,7 +9387,7 @@ Perda esperada de adotar: 0.207 ; de manter: 1.297
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c5f6d25c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d07d01a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9387,7 +9398,7 @@ Perda esperada de adotar: 0.207 ; de manter: 1.297
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16cf33f9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de728867">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9398,7 +9409,7 @@ Perda esperada de adotar: 0.207 ; de manter: 1.297
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89427b43">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1629309b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

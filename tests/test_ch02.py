@@ -47,7 +47,7 @@ for name in ("ch02_bayesian_models_computation_en.ipynb", "ch02_modelos_bayesian
     assert not [m for m in md if "⟦" in m or "⟧" in m], (name, "unfilled bilingual marker")
     start = [i for i, m in enumerate(md) if m.startswith("## Part B") or m.startswith("## Parte B")][0]
     solutions_md = md[start:]
-    for must in (("8.51", "852", "90") if name.endswith("_en.ipynb") else ("8,51", "852", "90")):
+    for must in (("8.51", "852", "90%") if name.endswith("_en.ipynb") else ("8,51", "852", "90%")):
         assert [m for m in solutions_md if must in m], (name, "corrected solution value missing", must)
     for stale in ("per patient", "por paciente", "in conflict", "em conflito"):
         assert not [m for m in md[1:] if stale in m], (name, stale)
