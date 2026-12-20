@@ -22,7 +22,12 @@ def tex_to_md(s, lang):
     s = re.sub(r"\s*Exercise \d+\.\s*$", "", s)
     s = re.sub(r"\s*Exercício \d+\.\s*$", "", s)
     s = re.sub(r"\s*(Exercise|Exercício) \d+\.(?=\s*$)", "", s)
-    for old, new in [("Table~\\ref{tab:v2c1.sensitivity}", "the table of weights (Section 1.6)" if lang == "en" else "a tabela de pesos (Seção 1.6)"),
+    s = re.sub(r"\\emph\{([^}]*)\}", r"*\1*", s)
+    for old, new in [("da Tabela~\\ref{tab:v2c1.sensitivity}", "da tabela de pesos (Seção 1.6)"),
+                     ("da Proposição~\\ref{prop:v2c3.ls}", "da proposição da Seção 3.3"),
+                     ("da Proposição~\\ref{prop:v2c2.ratio}", "da proposição da Seção 2.6"),
+                     ("da Proposição~\\ref{prop:v2c1.predictive}", "da proposição da Seção 1.10"),
+                     ("Table~\\ref{tab:v2c1.sensitivity}", "the table of weights (Section 1.6)" if lang == "en" else "a tabela de pesos (Seção 1.6)"),
                      ("Tabela~\\ref{tab:v2c1.sensitivity}", "a tabela de pesos (Seção 1.6)"),
                      ("Section~\\ref{sec:v2c2.mcmc}", "Section 2.6" if lang == "en" else "Seção 2.6"),
                      ("Proposition~\\ref{prop:v2c2.ratio}", "the proposition of Section 2.6" if lang == "en" else "a proposição da Seção 2.6"),

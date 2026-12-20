@@ -280,7 +280,7 @@ C["s10"] = R('''
 mh = smf.ols(formula, df).fit(cov_type="HC3")
 names = list(mh.params.index)
 V = mh.cov_params().to_numpy()
-rows = [("age, 10 years", {"age": 10}), ("male, no alcohol", {"male": 1}), ("BMI per unit at 28", {"bmic": 1}), ("BMI squared", {"I(bmic ** 2)": 1}), ("alcohol, women", {"alcohol": 1}), ("alcohol, men", {"alcohol": 1, "male:alcohol": 1}), ("interaction", {"male:alcohol": 1}), ("diabetes", {"diabetes": 1})]
+rows = [("age, 10 years", {"age": 10}), ("male, no alcohol", {"male": 1}), ("BMI, 28 to 29", {"bmic": 1, "I(bmic ** 2)": 1}), ("BMI squared", {"I(bmic ** 2)": 1}), ("alcohol, women", {"alcohol": 1}), ("alcohol, men", {"alcohol": 1, "male:alcohol": 1}), ("interaction", {"male:alcohol": 1}), ("diabetes", {"diabetes": 1})]
 for label, weights in rows:
     c = np.array([weights.get(k, 0) for k in names], dtype=float)
     est = c @ mh.params.to_numpy()

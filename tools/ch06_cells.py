@@ -233,7 +233,9 @@ for name, prof in [("NIHSS 8", dict(age10=0, nih5=0, aphasia=0, sedative=0, thr=
 ''')
 C["s8"] = R('''
 # 1. ⟦The two models of the final table|Os dois modelos da tabela final⟧
-table = pd.DataFrame({"OR Rankin (PO)": np.exp(om.params[X_ORD]).round(2), "RR falls (NB)": np.exp(nb.params[["age10", "nih5", "aphasia", "sedative", "thr"]]).round(2)})
+NB_X = ["age10", "nih5", "aphasia", "sedative", "thr"]
+fmt = lambda m, names: pd.Series(["%.2f (%.3g to %.3g)" % (np.exp(m.params[k]), np.exp(m.conf_int().loc[k, 0]), np.exp(m.conf_int().loc[k, 1])) for k in names], index=names)
+table = pd.DataFrame({"OR Rankin (PO)": fmt(om, X_ORD), "RR falls (NB)": fmt(nb, NB_X)}).fillna("")
 print(table)
 ''')
 

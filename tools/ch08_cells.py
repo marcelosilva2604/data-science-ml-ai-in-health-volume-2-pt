@@ -92,7 +92,7 @@ C["s3"] = R('''
 fit = sm.PHReg(d["time_days"], d[X], status=d["inf"], ties="efron").fit()
 ci = fit.conf_int()
 for i in range(4):
-    print(X[i], ": b =", round(fit.params[i], 3), ", HR =", round(np.exp(fit.params[i]), 3), "(", round(np.exp(ci[i, 0]), 3), ",", round(np.exp(ci[i, 1]), 3), ") , p =", round(fit.pvalues[i], 4))
+    print(X[i], ": b =", round(fit.params[i], 3), ", HR =", round(np.exp(fit.params[i]), 3), "(", round(np.exp(ci[i, 0]), 3), ",", round(np.exp(ci[i, 1]), 3), ") , p =", "%.2g" % fit.pvalues[i])
 null_ll = fit.model.loglike(np.zeros(4))
 print("⟦log partial likelihood:|log-verossimilhança parcial:⟧", round(fit.llf, 3), ", ⟦null:|nula:⟧", round(null_ll, 3), ", ⟦LR statistic:|estatística da razão de verossimilhanças:⟧", round(2 * (fit.llf - null_ll), 2), ", p =", stats.chi2.sf(2 * (fit.llf - null_ll), 4))
 

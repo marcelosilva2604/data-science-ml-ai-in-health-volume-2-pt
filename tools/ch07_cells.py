@@ -90,7 +90,7 @@ for name, c in scen.items():
                 out[h] = S
         if S <= 0.5 and "med" not in out:
             out["med"] = u
-    print(name, ": ⟦censored|censuradas⟧", round(100 * (1 - (Tt <= c).mean()), 1), "% ; S(365) =", round(out[365], 4), ", S(730) =", round(out[730], 4), "; ⟦median|mediana⟧ =", out["med"])
+    print(name, ": ⟦censored|censuradas⟧", round(100 * (1 - (Tt <= c)[:60000].mean()), 1), "% ; S(365) =", round(out[365], 4), ", S(730) =", round(out[730], 4), "; ⟦median|mediana⟧ =", out["med"])
 ''')
 C["s3"] = R('''
 # 1. ⟦Relapses and relapses per 100 patient-days in five intervals of time|Recidivas e recidivas por 100 pacientes-dia em cinco intervalos de tempo⟧

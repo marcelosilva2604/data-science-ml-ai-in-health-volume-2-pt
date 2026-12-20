@@ -368,7 +368,7 @@ print("⟦referral 95%:|encaminhamento 95%:⟧", np.exp(Mcc.conf_int().loc["reha
 ''')
 C["s11"] = R('''
 # 1. ⟦The table of the final model: coefficients and odds ratios with 95% Wald intervals|A tabela do modelo final: coeficientes e razões de chances com intervalos de Wald de 95%⟧
-table = pd.DataFrame({"coef": M.params.round(3), "OR": np.exp(M.params).round(2), "lower": np.exp(M.conf_int()[0]).round(2), "upper": np.exp(M.conf_int()[1]).round(2)})
+table = pd.DataFrame({"coef": M.params.round(3), "OR": np.exp(M.params).round(2), "lower": np.exp(M.conf_int()[0]).round(3), "upper": np.exp(M.conf_int()[1]).round(3)})
 print(table)
 print("⟦events per parameter:|eventos por parâmetro:⟧", round(dev["readmit30"].sum() / 9, 1))
 ''')
