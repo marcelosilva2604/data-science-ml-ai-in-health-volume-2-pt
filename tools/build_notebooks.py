@@ -29,7 +29,7 @@ CHAPTERS = {
     "15": ("ch15_confounding_causal_diagrams_en.ipynb", "ch15_confusao_diagramas_causais_pt.ipynb", "15.10"),
     "16": ("ch16_propensity_scores_did_en.ipynb", "ch16_escores_propensao_did_pt.ipynb", "16.10"),
     "18": ("ch18_time_series_surveillance_forecasting_en.ipynb", "ch18_series_temporais_vigilancia_previsao_pt.ipynb", "18.11"),
-    "09": ("ch09_recurrent_events_frailty_rmst_en.ipynb", "ch09_eventos_recorrentes_fragilidade_rmst_pt.ipynb", "9.10"),
+    "09": ("ch09_recurrent_events_frailty_rmst_en.ipynb", "ch09_eventos_recorrentes_fragilidade_rmst_pt.ipynb", "9.11"),
     "11": ("ch11_longitudinal_data_mixed_models_en.ipynb", "ch11_dados_longitudinais_modelos_mistos_pt.ipynb", "11.12"),
     "17": ("ch17_iv_mediation_g_methods_en.ipynb", "ch17_iv_mediacao_metodos_g_pt.ipynb", "17.10"),
 }
