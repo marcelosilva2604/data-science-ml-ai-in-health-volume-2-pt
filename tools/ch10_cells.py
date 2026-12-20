@@ -99,6 +99,8 @@ print("OLS: b =", round(ols.params["program"], 3), ", se =", round(ols.bse["prog
 # 2. ⟦The same coefficient with cluster-robust standard errors|O mesmo coeficiente com erros padrão robustos por conglomerado⟧
 ols_cl = smf.ols("change ~ program", d).fit(cov_type="cluster", cov_kwds={"groups": d["clinic"]})
 print("⟦cluster-robust se =|erro padrão robusto =⟧", round(ols_cl.bse["program"], 4), ", CI", np.round(ols_cl.conf_int().loc["program"].values, 3), ", p =", round(ols_cl.pvalues["program"], 4), ", ⟦ratio to naive =|razão ao ingênuo =⟧", round(ols_cl.bse["program"] / ols.bse["program"], 3))
+half29 = stats.t.ppf(0.975, J - 1) * ols_cl.bse["program"]
+print("⟦cluster-robust, t reference with J - 1 = 29 df: 95% CI|robusto por conglomerado, referência t com J - 1 = 29 gl: IC de 95%⟧", round(ols_cl.params["program"] - half29, 3), "to", round(ols_cl.params["program"] + half29, 3), ", p =", round(2 * stats.t.sf(abs(ols_cl.params["program"] / ols_cl.bse["program"]), J - 1), 3))
 ''')
 C["s4"] = R('''
 # 1. ⟦Analysis of the 30 clinic means: a t-test between 15 and 15 clinics|Análise das 30 médias das clínicas: um teste t entre 15 e 15 clínicas⟧
@@ -208,11 +210,11 @@ for name in ["program", "base_c", "age10"]:
     print("GEE", name, ": OR =", round(np.exp(gee.params[name]), 3), ", se(log) =", round(gee.bse[name], 4), ", CI", np.round(np.exp(gee.conf_int().loc[name].values), 3), ", p =", round(gee.pvalues[name], 4))
 print("⟦working correlation:|correlação de trabalho:⟧", round(float(gee.cov_struct.dep_params), 4))
 
-# 3. ⟦Random-intercept logistic model by maximum likelihood, 25-point Gauss-Hermite quadrature|Modelo logístico de intercepto aleatório por máxima verossimilhança, quadratura de Gauss-Hermite de 25 pontos⟧
+# 3. ⟦Random-intercept logistic model by maximum likelihood, 80-point Gauss-Hermite quadrature|Modelo logístico de intercepto aleatório por máxima verossimilhança, quadratura de Gauss-Hermite de 80 pontos⟧
 X_mat = np.column_stack([np.ones(n), d["program"], d["base_c"], d["age10"]])
 y_bin = d["controlled"].to_numpy()
 clinic_idx = d["clinic"].to_numpy() - 1
-nodes, weights = np.polynomial.hermite.hermgauss(25)
+nodes, weights = np.polynomial.hermite.hermgauss(80)
 
 def neg_loglik(par):
     beta = par[:4]
