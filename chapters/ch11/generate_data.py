@@ -1,4 +1,4 @@
-"""Chapter 17 folder (Volume 2, new book chapter 11): FEV1 in children with asthma, repeated measures.
+"""Chapter 11 folder (Volume 2, new book chapter 11): FEV1 in children with asthma, repeated measures.
 Synthetic data. 420 children aged 6 to 12 with persistent asthma, randomized 1:1 to a school-based self-management program or usual care, FEV1 (% predicted)
 measured at months 0, 3, ..., 24 (nine scheduled visits). Random intercept and slope, serially correlated errors, an exacerbation (oral corticosteroid course)
 in the previous interval that lowers FEV1 at the visit, monotone dropout that depends on the last observed FEV1 (missing at random) and 4% isolated missed visits.

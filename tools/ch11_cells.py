@@ -228,7 +228,9 @@ for pid, g in v.groupby("patient_id"):
         ols.append((pid, np.polyfit(g["month"], g["fev1"], 1)[0]))
 ols = pd.DataFrame(ols, columns=["id", "slope"])
 blup = pd.Series({k: val.iloc[1] for k, val in mm.random_effects.items()})
-print("⟦children with 4 or more visits; sd of least-squares slopes; sd of predicted slopes; sd implied by the model:|crianças com 4 ou mais visitas; dp das inclinações de mínimos quadrados; dp das inclinações previstas; dp implícito no modelo:⟧", len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3), round(np.sqrt(mm.cov_re.values[1, 1]), 3))
+ols["program"] = ols["id"].map(v.drop_duplicates("patient_id").set_index("patient_id")["program"])
+around = ols["slope"] - ols.groupby("program")["slope"].transform("mean")
+print("⟦children with 4 or more visits; sd of least-squares slopes; sd of the slopes around the mean of each arm; sd of predicted slopes; sd implied by the model:|crianças com 4 ou mais visitas; dp das inclinações de mínimos quadrados; dp das inclinações em torno da média de cada braço; dp das inclinações previstas; dp implícito no modelo:⟧", len(ols), round(ols["slope"].std(), 3), round(around.std(), 3), round(blup[ols["id"]].std(), 3), round(np.sqrt(mm.cov_re.values[1, 1]), 3))
 ''')
 C["s7"] = R('''
 # 1. ⟦GEE with independence and exchangeable working matrices: effect at month 24|GEE com matrizes de trabalho de independência e permutável: efeito no mês 24⟧
@@ -261,7 +263,7 @@ def completed24(delta1=0.0, delta0=0.0):
             out.append((arm, float(cond + (delta1 if arm == 1 else delta0))))
     o = pd.DataFrame(out, columns=["arm", "y"])
     m_ = o.groupby("arm")["y"].mean()
-    return m_[1] - m_[0]
+    return float(m_[1] - m_[0])
 
 print("⟦difference with the missing values replaced by the model prediction (shift 0):|diferença com os valores perdidos substituídos pela previsão do modelo (deslocamento 0):⟧", round(completed24(), 2))
 print("⟦shift of the program dropouts (-2, -6, -12):|deslocamento dos que saíram do programa (-2, -6, -12):⟧", [round(completed24(d), 2) for d in [-2, -6, -12]])
@@ -273,7 +275,7 @@ print("⟦shift of the program dropouts at which the difference disappears; chil
 import glob
 sim_all = pd.concat([pd.read_csv(f) for f in glob.glob("data/sim_*.csv")]).reset_index(drop=True)
 sim = sim_all[(sim_all["mmrm_un"].abs() < 30) & (sim_all["mmrm_un_se"] < 5)]
-print("⟦repetitions; with a converged unstructured MMRM; mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; com a MMRM não estruturada convergida; média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim_all), len(sim))
+print("⟦repetitions; kept after excluding implausible estimates (effect above 30 or standard error above 5); mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; mantidas depois de excluir estimativas implausíveis (efeito acima de 30 ou erro padrão acima de 5); média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim_all), len(sim))
 print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].agg(["mean", "std"]).round(2).to_string())
 cov = ((sim["mmrm_un"] - 1.96 * sim["mmrm_un_se"] <= 5.22) & (sim["mmrm_un"] + 1.96 * sim["mmrm_un_se"] >= 5.22)).mean()
 print("⟦mean standard error of the MMRM; share of its 95% intervals containing 5.22:|erro padrão médio da MMRM; proporção de seus intervalos de 95% que contêm 5,22:⟧", round(sim["mmrm_un_se"].mean(), 2), round(cov, 3))
@@ -333,11 +335,17 @@ print(round(mi.bse["month:program"], 4), round(mm.bse["month:program"], 4))
 ''')
 ex(10, "Child-by-child slopes", "Inclinações criança a criança", '''
 # 1. ⟦Standard deviations (cell of Section 11.6)|Desvios padrão (célula da Seção 11.6)⟧
-print(len(ols), round(ols["slope"].std(), 3), round(blup[ols["id"]].std(), 3))
+print(len(ols), round(ols["slope"].std(), 3), round(around.std(), 3), round(blup[ols["id"]].std(), 3))
 ''')
 ex(11, "GEE", "GEE", '''
 # 1. ⟦See the lines printed in the cell of Section 11.7|Veja as linhas impressas na célula da Seção 11.7⟧
-print("⟦independence 2.75, exchangeable 5.68, mixed 6.14|independência 2,75, permutável 5,68, misto 6,14⟧")
+for name, cs in [("independence", sm.cov_struct.Independence()), ("exchangeable", sm.cov_struct.Exchangeable())]:
+    g = smf.gee("fev1 ~ month * program + age9 + male + atopy", groups="patient_id", data=v, cov_struct=cs).fit()
+    Lg = np.zeros(len(g.params))
+    Lg[list(g.params.index).index("month:program")] = 24
+    Lg[list(g.params.index).index("program")] = 1
+    print(name, round(float(Lg @ g.params.values), 2))
+print("mixed", round(float(est), 2))
 ''')
 ex(12, "Proof of the factorization", "Prova da fatoração", '')
 ex(13, "Sensitivity analysis", "Análise de sensibilidade", '''
@@ -359,11 +367,11 @@ SECTIONS = [
     ("11.3", "Last visit, change scores, and analysis of covariance", "Última visita, escores de mudança e análise de covariância", "Can the groups be compared at the last visit?", "Os grupos podem ser comparados na última visita?", "s3"),
     ("11.4", "Correlation among repeated measures", "Correlação entre medidas repetidas", "How correlated are the repeated measures?", "Quão correlacionadas são as medidas repetidas?", "s4"),
     ("11.5", "The mixed model for repeated measures", "O modelo misto para medidas repetidas", "What is the effect of the program over time?", "Qual é o efeito do programa ao longo do tempo?", "s5"),
-    ("11.6", "Growth curves", "Curvas de crescimento", "Can a trajectory model give the same answer?", "Um modelo de trajetória pode dar a mesma resposta?", "s6"),
-    ("11.7", "Marginal and mixed models", "Modelos marginais e mistos", "Do they agree when visits are missing?", "Concordam quando há visitas perdidas?", "s7"),
+    ("11.6", "Growth curves: random intercepts and slopes", "Curvas de crescimento: interceptos e inclinações aleatórios", "Can a trajectory model give the same answer?", "Um modelo de trajetória pode dar a mesma resposta?", "s6"),
+    ("11.7", "Marginal and mixed models with missing visits", "Modelos marginais e mistos com visitas perdidas", "Do they agree when visits are missing?", "Concordam quando há visitas perdidas?", "s7"),
     ("11.8", "Dropout: assumptions and sensitivity", "Perda de seguimento: pressupostos e sensibilidade", "What does dropout do to the result?", "O que a perda de seguimento faz com o resultado?", "s8"),
     ("11.9", "Covariates that change over time", "Covariáveis que mudam no tempo", "What about the exacerbations?", "E as exacerbações?", "s9"),
-    ("11.10", "Reporting", "Relato", "What must the report state?", "O que o relato deve informar?", "s10"),
+    ("11.10", "Reporting a longitudinal analysis", "Relatando uma análise longitudinal", "What must the report state?", "O que o relato deve informar?", "s10"),
 ]
 
 

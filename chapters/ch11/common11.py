@@ -1,4 +1,4 @@
-"""Shared helpers of the longitudinal-data chapter (Volume 2, folder Cap17): constrained longitudinal (MMRM) fit with CS, AR(1), and unstructured covariance."""
+"""Shared helpers of the longitudinal-data chapter (Volume 2, folder Cap11): constrained longitudinal (MMRM) fit with CS, AR(1), and unstructured covariance."""
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy import optimize
