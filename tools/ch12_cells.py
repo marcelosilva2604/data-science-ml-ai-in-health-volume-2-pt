@@ -133,9 +133,9 @@ print("⟦REML weights (%): trial 17, trial 13, five largest:|pesos REML (%): en
 
 # 2. ⟦Hartung-Knapp-Sidik-Jonkman interval|Intervalo de Hartung-Knapp-Sidik-Jonkman⟧
 q_hk = (wr * (y - mu_reml) ** 2).sum() / (k - 1)
-se_hk = np.sqrt(q_hk / wr.sum())
+se_hk = np.sqrt(max(1, q_hk) / wr.sum())
 t_crit = stats.t.ppf(0.975, k - 1)
-print("HKSJ: se =", round(se_hk, 4), ", ⟦ratio to the Wald se =|razão ao erro padrão de Wald =⟧", round(se_hk / se_reml, 3), ", OR interval", round(np.exp(mu_reml - t_crit * se_hk), 3), "to", round(np.exp(mu_reml + t_crit * se_hk), 3))
+print("HKSJ: se =", round(se_hk, 4), ", ⟦ratio to the Wald se =|razão ao erro padrão de Wald =⟧", round(se_hk / se_reml, 3), ", ⟦OR interval|intervalo da razão de chances⟧", round(np.exp(mu_reml - t_crit * se_hk), 3), "⟦to|a⟧", round(np.exp(mu_reml + t_crit * se_hk), 3))
 
 # 3. ⟦Coverage of the Wald and the HKSJ intervals with few studies (simulation, true tau-squared 0.15)|Cobertura dos intervalos de Wald e de HKSJ com poucos estudos (simulação, tau ao quadrado verdadeiro 0,15)⟧
 rng = np.random.default_rng(3)
@@ -274,9 +274,9 @@ for label, ys, ss in [("⟦all 43|todos os 43⟧", np.r_[y, u_lor], np.r_[se, u_
     mu_a = (wt * ys).sum() / wt.sum()
     se_a = np.sqrt(1 / wt.sum())
     print(label, ": OR =", round(np.exp(mu_a), 3), "(", round(np.exp(mu_a - 1.96 * se_a), 3), ",", round(np.exp(mu_a + 1.96 * se_a), 3), ") , tau2 =", round(t2a, 3))
-print("⟦unpublished: trials, median size per arm, with a significant benefit:|não publicados: ensaios, tamanho mediano por braço, com benefício significativo:⟧", len(u), u["n_ctrl"].median(), int((u_lor / u_se < -1.96).sum()))
+print("⟦unpublished: trials, median size in the control and probiotic arms, with a significant benefit:|não publicados: ensaios, tamanho mediano nos braços controle e do probiótico, com benefício significativo:⟧", len(u), u["n_ctrl"].median(), u["n_prob"].median(), int((u_lor / u_se < -1.96).sum()))
 
-# 4. ⟦Trim-and-fill (L0 estimator, fixed-effect centre), looking for missing trials on the side of harm|Trim-and-fill (estimador L0, centro de efeito fixo), procurando ensaios ausentes do lado do dano⟧
+# 4. ⟦Trim-and-fill (L0 estimator, fixed-effect center), looking for missing trials on the side of harm|Trim-and-fill (estimador L0, centro de efeito fixo), procurando ensaios ausentes do lado do dano⟧
 y_flip = -y
 k0 = 0
 for it in range(50):
@@ -467,7 +467,7 @@ C["s13"] = R('''
 for base_risk in [0.15, 0.25, 0.35]:
     odds_new = base_risk / (1 - base_risk) * np.exp(mu_reml)
     risk_new = odds_new / (1 + odds_new)
-    print("⟦baseline risk|risco basal⟧", base_risk, ": ⟦risk with the probiotic|risco com o probiótico⟧", round(risk_new, 3), ", ⟦prevented per 100:|evitados por 100:⟧", round(100 * (base_risk - risk_new), 1), ", NNT =", round(1 / (base_risk - risk_new), 1))
+    print("⟦baseline risk|risco basal⟧", base_risk, ": ⟦risk with the probiotic|risco com o probiótico⟧", round(risk_new, 3), ", ⟦prevented per 100:|evitados por 100:⟧", round(100 * (base_risk - risk_new), 1), ", NNT =", round(1 / (base_risk - risk_new), 1), ", ⟦rounded up|arredondado para cima⟧", int(np.ceil(1 / (base_risk - risk_new))))
 ''')
 
 EX = {}
@@ -480,14 +480,14 @@ ex(2, "Effect measures of three trials", "Medidas de efeito de três ensaios", '
 # 1. ⟦Odds ratio, risk ratio and risk difference with intervals|Razão de chances, razão de riscos e diferença de riscos com intervalos⟧
 for s in [1, 4, 17]:
     r = d[d["study"] == s].iloc[0]
-    print(s, round(np.exp(r["lrr"] - 1.96 * r["se_lrr"]), 2), round(np.exp(r["lrr"] + 1.96 * r["se_lrr"]), 2), round(r["rd"] - 1.96 * r["se_rd"], 3), round(r["rd"] + 1.96 * r["se_rd"], 3))
+    print(s, round(r["se_lrr"], 3), round(r["se_rd"], 3), round(np.exp(r["lrr"] - 1.96 * r["se_lrr"]), 2), round(np.exp(r["lrr"] + 1.96 * r["se_lrr"]), 2), round(r["rd"] - 1.96 * r["se_rd"], 3), round(r["rd"] + 1.96 * r["se_rd"], 3))
 ''')
 ex(3, "Common-effect estimate", "Estimativa de efeito comum", '''
 # 1. ⟦Pooled estimate and weights (cell of Section 12.4)|Estimativa agrupada e pesos (célula da Seção 12.4)⟧
 print(round(pooled, 4), round(se_pooled, 4), round(np.exp(pooled), 3), round(100 * share.max(), 1), round(100 * share.min(), 1))
 ''')
 ex(4, "Q, I-squared and the DL tau-squared", "Q, I ao quadrado e o tau ao quadrado de DL", '''
-# 1. ⟦Q, H, I-squared and tau-squared (cells of Sections 12.5 and 10.6)|Q, H, I ao quadrado e tau ao quadrado (células das Seções 12.5 e 10.6)⟧
+# 1. ⟦Q, H, I-squared and tau-squared (cells of Sections 12.5 and 12.6)|Q, H, I ao quadrado e tau ao quadrado (células das Seções 12.5 e 12.6)⟧
 print(round(q, 2), round(np.sqrt(q / (k - 1)), 2), round(100 * (q - (k - 1)) / q, 1), round(c_dl, 2), round(tau2_dl, 4))
 ''')
 ex(5, "REML and Paule-Mandel", "REML e Paule-Mandel", '''
@@ -534,7 +534,7 @@ ex(15, "Number needed to treat", "Número necessário para tratar", '''
 # 1. ⟦NNT for three baseline risks|NNT para três riscos basais⟧
 for base_risk in [0.15, 0.25, 0.35]:
     odds_new = base_risk / (1 - base_risk) * np.exp(mu_reml)
-    print(base_risk, round(1 / (base_risk - odds_new / (1 + odds_new)), 1))
+    print(base_risk, round(1 / (base_risk - odds_new / (1 + odds_new)), 1), int(np.ceil(1 / (base_risk - odds_new / (1 + odds_new)))))
 ''')
 ex(16, "Unpublished trials", "Ensaios não publicados", '''
 # 1. ⟦All 43 trials and the 19 alone (cell of Section 12.10)|Os 43 ensaios e os 19 sozinhos (célula da Seção 12.10)⟧
@@ -543,15 +543,15 @@ print(len(u), round(np.exp(mu_a), 3), round(t2a, 3))
 
 SECTIONS = [
     ("12.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("12.3", "Effect sizes and their standard errors", "Tamanhos de efeito e seus erros padrão", "On what scale should each trial be summarized?", "Em que escala cada ensaio deve ser resumido?", "s3"),
-    ("12.4", "The common-effect model", "O modelo de efeito comum", "What does the pooled estimate say if all trials estimate the same effect?", "O que a estimativa agrupada diz se todos os ensaios estimam o mesmo efeito?", "s4"),
-    ("12.5", "Heterogeneity: Q and I-squared", "Heterogeneidade: Q e I ao quadrado", "Do the trials agree with each other?", "Os ensaios concordam entre si?", "s5"),
-    ("12.6", "The between-study variance", "A variância entre estudos", "How large are the differences between the trials?", "Quão grandes são as diferenças entre os ensaios?", "s6"),
+    ("12.3", "Effect sizes and their standard errors on the right scale", "Tamanhos de efeito e seus erros padrão na escala certa", "On what scale should each trial be summarized?", "Em que escala cada ensaio deve ser resumido?", "s3"),
+    ("12.4", "The common-effect model and inverse-variance weighting", "O modelo de efeito comum e a ponderação pela variância inversa", "What does the pooled estimate say if all trials estimate the same effect?", "O que a estimativa agrupada diz se todos os ensaios estimam o mesmo efeito?", "s4"),
+    ("12.5", "Heterogeneity: Cochran's Q and I-squared", "Heterogeneidade: o Q de Cochran e o I ao quadrado", "Do the trials agree with each other?", "Os ensaios concordam entre si?", "s5"),
+    ("12.6", "The between-study variance τ²", "A variância entre estudos τ²", "How large are the differences between the trials?", "Quão grandes são as diferenças entre os ensaios?", "s6"),
     ("12.7", "The random-effects model", "O modelo de efeitos aleatórios", "What if the effect differs between trials?", "E se o efeito difere entre ensaios?", "s7"),
     ("12.8", "The prediction interval", "O intervalo de predição", "What will happen in a new setting?", "O que acontecerá em um cenário novo?", "s8"),
     ("12.9", "Subgroups and meta-regression", "Subgrupos e metarregressão", "Can the differences be explained?", "As diferenças podem ser explicadas?", "s9"),
     ("12.10", "Small-study effects and publication bias", "Efeitos de estudos pequenos e viés de publicação", "Are small or unpublished studies distorting the result?", "Estudos pequenos ou não publicados distorcem o resultado?", "s10"),
-    ("12.11", "Cumulative and sensitivity analyses", "Análises cumulativa e de sensibilidade", "How sensitive is the result?", "Quão sensível é o resultado?", "s11"),
+    ("12.11", "Cumulative meta-analysis and sensitivity analyses", "Metanálise cumulativa e análises de sensibilidade", "How sensitive is the result?", "Quão sensível é o resultado?", "s11"),
     ("12.12", "Rare outcomes and zero cells", "Desfechos raros e células zero", "What about the rare outcome?", "E o desfecho raro?", "s12"),
     ("12.13", "From a pooled estimate to a recommendation", "Da estimativa agrupada a uma recomendação", "What should the committee be told?", "O que o comitê deve ouvir?", "s13"),
 ]

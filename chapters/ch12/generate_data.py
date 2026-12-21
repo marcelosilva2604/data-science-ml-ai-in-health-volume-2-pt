@@ -1,4 +1,4 @@
-"""Chapter 10 (Volume 2): synthetic meta-analysis file. Seed 12. Run from any directory.
+"""Chapter 12 (Volume 2): synthetic meta-analysis file. Seed 12. Run from any directory.
 Case: randomized trials of probiotics to prevent antibiotic-associated diarrhea in children (event counts by arm), published 2004-2023.
 Planted truth (kept in truth.csv):
 - trial-level log odds ratio = -0.10 (low dose) or -0.40 (high dose) + u_i, u_i ~ N(0, 0.15^2); trials at high risk of bias add -0.15 (bias);
