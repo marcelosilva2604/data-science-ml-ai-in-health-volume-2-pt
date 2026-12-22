@@ -1,4 +1,4 @@
-"""Chapter 11 (Volume 2): synthetic chronic kidney disease cohort with planted missing data. Seed 13. Run from any directory.
+"""Chapter 13 (Volume 2): synthetic chronic kidney disease cohort with planted missing data. Seed 13. Run from any directory.
 Case: 1,500 adults with chronic kidney disease followed for two years; outcome = annual change in eGFR (mL/min/1.73 m2 per year, negative = decline);
 exposure of interest = log urinary albumin-to-creatinine ratio (log ACR, mg/g) at baseline, which is not measured in every patient.
 Complete data (the truth, known by construction):

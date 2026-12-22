@@ -43,6 +43,7 @@ def tex_to_md(s, lang):
     for i in range(0, len(parts), 2):
         parts[i] = parts[i].replace("\\%", "%").replace("~", " ").replace("\\,", " ")
         parts[i] = re.sub(r"\\text\{([^}]*)\}", r"\1", parts[i])
+        parts[i] = re.sub(r"\\texttt\{([^}]*)\}", lambda m_: "`" + m_.group(1).replace("\\_", "_") + "`", parts[i])
     s = "".join(parts)
     return s.strip()
 

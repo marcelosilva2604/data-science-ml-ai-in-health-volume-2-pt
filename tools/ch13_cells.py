@@ -77,12 +77,12 @@ mar["miss"] = mar["log_acr"].isna().astype(int)
 for col in ["age", "male", "diabetes", "sbp", "egfr0", "slope"]:
     a = mar[mar["miss"] == 0][col]
     b = mar[mar["miss"] == 1][col]
-    print(col, ": ⟦observed|observada⟧", round(a.mean(), 2), ", ⟦missing|ausente⟧", round(b.mean(), 2), ", ⟦difference|diferença⟧", round(b.mean() - a.mean(), 2), ", p =", round(stats.ttest_ind(b, a, equal_var=False).pvalue, 4))
+    print(col, ": ⟦observed|observada⟧", round(a.mean(), 2), ", ⟦missing|ausente⟧", round(b.mean(), 2), ", ⟦difference|diferença⟧", round(b.mean() - a.mean(), 2), ", p =", "%.2g" % stats.ttest_ind(b, a, equal_var=False).pvalue)
 
 # 2. ⟦Logistic model of the missingness and its C statistic|Modelo logístico da ausência e sua estatística C⟧
 miss_model = smf.logit("miss ~ age + diabetes + egfr0 + slope + sbp + male", mar).fit(disp=0)
 print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict())
-print("⟦p values:|valores p:⟧", np.round(miss_model.pvalues.drop("Intercept"), 4).to_dict())
+print("⟦p values:|valores p:⟧", {k_: float("%.2g" % v_) for k_, v_ in miss_model.pvalues.drop("Intercept").items()})
 pred = miss_model.predict(mar).to_numpy()
 miss_vals = mar["miss"].to_numpy()
 pos = pred[miss_vals == 1]
@@ -123,7 +123,7 @@ s2_imp = (res_imp @ res_imp) / (observed.sum() - Xi.shape[1])
 reg_imp = mar.copy()
 reg_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp
 b_r, V_r = fit_ols(reg_imp, ana)
-print("⟦regression imputation: coefficient, se, variance, R2 of the imputation model:|imputação por regressão: coeficiente, erro padrão, variância, R2 do modelo de imputação:⟧", round(b_r[1], 3), round(np.sqrt(V_r[1, 1]), 3), round(reg_imp["log_acr"].var(), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3))
+print("⟦regression imputation: coefficient, se, variance, adjusted R2 of the imputation model:|imputação por regressão: coeficiente, erro padrão, variância, R2 ajustado do modelo de imputação:⟧", round(b_r[1], 3), round(np.sqrt(V_r[1, 1]), 3), round(reg_imp["log_acr"].var(), 3), round(1 - s2_imp / mar["log_acr"][observed].var(), 3))
 rng = np.random.default_rng(5)
 sto_imp = mar.copy()
 sto_imp.loc[~observed, "log_acr"] = Xi[~observed] @ b_imp + rng.normal(0, np.sqrt(s2_imp), (~observed).sum())
@@ -270,15 +270,18 @@ for rep in range(200):
             est_d.append(b_j[1])
             var_d.append(V_j[1, 1])
         t_d = np.mean(var_d) + 1.1 * np.var(est_d, ddof=1)
-        results[mech]["mi"].append((np.mean(est_d), np.sqrt(t_d)))
+        r_d = 1.1 * np.var(est_d, ddof=1) / np.mean(var_d)
+        df_d = 9 * (1 + 1 / r_d) ** 2
+        results[mech]["mi"].append((np.mean(est_d), np.sqrt(t_d), df_d))
 for mech in ["mcar", "mar", "mnar", "mnaro"]:
     for method in ["cc", "mean", "mi"]:
         arr = np.array(results[mech][method])
-        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1])  # normal interval; the book's table uses t for multiple imputation
+        crit = stats.t.ppf(0.975, arr[:, 2]) if method == "mi" else 1.96  # t interval for multiple imputation, as in the book's table
+        coverage = np.mean(np.abs(arr[:, 0] + 0.60) <= crit * arr[:, 1])
         print(mech, method, ": ⟦mean estimate:|estimativa média:⟧", round(arr[:, 0].mean(), 3), ", ⟦bias:|viés:⟧", round(arr[:, 0].mean() + 0.60, 3), ", ⟦coverage:|cobertura:⟧", round(coverage, 3))
 ''')
 C["s9"] = R('''
-# 1. ⟦Chained equations with three incomplete variables (statsmodels MICE), 20 imputations of 10 cycles|Equações encadeadas com três variáveis incompletas (MICE do statsmodels), 20 imputações de 10 ciclos⟧
+# 1. ⟦Chained equations with three incomplete variables (statsmodels MICE), 20 imputations, 10 burn-in cycles and one data set every four cycles|Equações encadeadas com três variáveis incompletas (MICE do statsmodels), 20 imputações, 10 ciclos de aquecimento e um conjunto a cada quatro ciclos⟧
 np.random.seed(11)
 data3 = mar3.drop(columns=["patient_id"])
 imp3 = mice.MICEData(data3, perturbation_method="gaussian", rng=11)
@@ -296,6 +299,7 @@ print("⟦complete cases of the three-variable file: n, log ACR coefficient, se:
 rng = np.random.default_rng(13)
 est_pmm = []
 var_pmm = []
+pmm_min, pmm_max = np.inf, -np.inf
 for j in range(20):
     s2_draw = s2_imp * (n1 - p_imp) / rng.chisquare(n1 - p_imp)
     b_draw = rng.multivariate_normal(b_imp, XtXi * s2_draw)
@@ -306,13 +310,14 @@ for j in range(20):
     for pm in pred_mis:
         closest = np.argsort(np.abs(pred_obs - pm))[:5]
         values.append(donors[rng.choice(closest)])
+    pmm_min, pmm_max = min(pmm_min, min(values)), max(pmm_max, max(values))
     completed = mar.copy()
     completed.loc[~observed, "log_acr"] = values
     b_j, V_j = fit_ols(completed, ana)
     est_pmm.append(b_j[1])
     var_pmm.append(V_j[1, 1])
 t_pmm = np.mean(var_pmm) + 1.05 * np.var(est_pmm, ddof=1)
-print("PMM: Qbar =", round(np.mean(est_pmm), 3), ", se =", round(np.sqrt(t_pmm), 3), ", ⟦imputed range:|faixa imputada:⟧", round(min(values), 2), round(max(values), 2))
+print("PMM: Qbar =", round(np.mean(est_pmm), 3), ", se =", round(np.sqrt(t_pmm), 3), ", ⟦imputed range:|faixa imputada:⟧", round(pmm_min, 2), round(pmm_max, 2), "(⟦all 20 imputations|todas as 20 imputações⟧)")
 
 # 3. ⟦The imputation model and the other coefficients: truth, complete cases, multiple imputation|O modelo de imputação e os outros coeficientes: verdade, casos completos, imputação múltipla⟧
 print("⟦imputation model coefficients (intercept, age, male, diabetes, sbp, egfr0, slope):|coeficientes do modelo de imputação (intercepto, idade, sexo, diabetes, pressão, eGFR basal, mudança):⟧", np.round(b_imp, 4), ", ⟦residual sd:|dp residual:⟧", round(np.sqrt(s2_imp), 3))
@@ -384,7 +389,7 @@ ex(2, "Comparison and model of the missingness", "Comparação e modelo da ausê
 print(np.round(np.exp(miss_model.params.drop("Intercept")), 2).to_dict(), round(c_stat, 3))
 ''')
 ex(3, "Complete data and complete cases", "Dados completos e casos completos", '''
-# 1. ⟦Truth and complete-case coefficients (cells of Sections 13.1 and 11.4)|Coeficientes da verdade e de casos completos (células das Seções 13.1 e 11.4)⟧
+# 1. ⟦Truth and complete-case coefficients (cells of Sections 13.1 and 13.4)|Coeficientes da verdade e de casos completos (células das Seções 13.1 e 13.4)⟧
 print(np.round(b_truth, 4), round(np.sqrt(V_truth[1, 1]), 3))
 for name, data in [("mcar", mcar), ("mar", mar), ("mnar", mnar)]:
     b_x, V_x = fit_ols(data.dropna(subset=["log_acr"]), ana)
@@ -436,7 +441,8 @@ ex(10, "Simulation of bias and coverage", "Simulação de viés e cobertura", ''
 # 1. ⟦MAR rows of the simulation (cell of Section 13.8)|Linhas MAR da simulação (célula da Seção 13.8)⟧
 for method in ["cc", "mean", "mi"]:
     arr = np.array(results["mar"][method])
-    print(method, round(arr[:, 0].mean(), 3), round(np.mean(np.abs(arr[:, 0] + 0.60) <= 1.96 * arr[:, 1]), 3))
+    crit = stats.t.ppf(0.975, arr[:, 2]) if method == "mi" else 1.96
+    print(method, round(arr[:, 0].mean(), 3), round(np.mean(np.abs(arr[:, 0] + 0.60) <= crit * arr[:, 1]), 3))
 ''')
 ex(11, "Chained equations", "Equações encadeadas", '''
 # 1. ⟦Log ACR coefficient by chained equations and in the complete cases (cell of Section 13.9)|Coeficiente do log ACR por equações encadeadas e nos casos completos (célula da Seção 13.9)⟧
@@ -445,6 +451,23 @@ print(round(res3.params[1], 3), round(res3.bse[1], 3), len(cc3), round(b_cc3[1],
 ex(12, "Missing outcome", "Desfecho ausente", '''
 # 1. ⟦Complete cases when the outcome is missing (cell of Section 13.10)|Casos completos quando o desfecho está ausente (célula da Seção 13.10)⟧
 print(len(cc_o), round(b_o[1], 3), round(np.sqrt(V_o[1, 1]), 3))
+
+# 2. ⟦Multiple imputation under MAR for the missing outcome (m = 20, seed 10)|Imputação múltipla sob MAR para o desfecho ausente (m = 20, semente 10)⟧
+rng = np.random.default_rng(10)
+est_mar_o = []
+var_mar_o = []
+for j in range(20):
+    s2_draw = s2_o * (obs_o.sum() - Xo.shape[1]) / rng.chisquare(obs_o.sum() - Xo.shape[1])
+    b_draw = rng.multivariate_normal(b_oimp, XtXi_o * s2_draw)
+    completed = mnaro.copy()
+    completed.loc[~obs_o, "slope"] = Xo[~obs_o] @ b_draw + rng.normal(0, np.sqrt(s2_draw), (~obs_o).sum())
+    b_j, V_j = fit_ols(completed, ana)
+    est_mar_o.append(b_j[1])
+    var_mar_o.append(V_j[1, 1])
+B_o = np.var(est_mar_o, ddof=1)
+r_o = 1.05 * B_o / np.mean(var_mar_o)
+nu_o = 19 * (1 + 1 / r_o) ** 2
+print(round(np.mean(est_mar_o), 3), round(np.sqrt(np.mean(var_mar_o) + 1.05 * B_o), 3), round((r_o + 2 / (nu_o + 3)) / (1 + r_o), 3))
 ''')
 ex(13, "Delta adjustment", "Ajuste delta", '''
 # 1. ⟦Last delta analysis (delta = -3) (cell of Section 13.10)|Última análise delta (delta = -3) (célula da Seção 13.10)⟧
@@ -464,13 +487,13 @@ SECTIONS = [
     ("13.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("13.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
     ("13.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
-    ("13.5", "Single imputation", "Imputação simples", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
-    ("13.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
+    ("13.5", "Single imputation: mean, regression, stochastic, and the missing indicator", "Imputação simples: média, regressão, estocástica e o indicador de ausência", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
+    ("13.6", "Multiple imputation and Rubin's rules", "Imputação múltipla e as regras de Rubin", "How does multiple imputation work?", "Como funciona a imputação múltipla?", "s6"),
     ("13.7", "How many imputations", "Quantas imputações", "How many imputations are needed?", "Quantas imputações são necessárias?", "s7"),
-    ("13.8", "Bias and coverage under the mechanisms", "Viés e cobertura sob os mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
+    ("13.8", "Bias and coverage under the three mechanisms", "Viés e cobertura sob os três mecanismos", "How do the methods compare under each mechanism?", "Como os métodos se comparam sob cada mecanismo?", "s8"),
     ("13.9", "Chained equations and the imputation model", "Equações encadeadas e o modelo de imputação", "What if several variables are incomplete?", "E se várias variáveis estão incompletas?", "s9"),
     ("13.10", "Missing not at random and sensitivity analysis", "Ausência não ao acaso e análise de sensibilidade", "What if the values are missing for a reason related to the value itself?", "E se os valores faltam por uma razão relacionada ao próprio valor?", "s10"),
-    ("13.11", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("13.11", "Reporting missing data", "Relatar dados ausentes", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 
