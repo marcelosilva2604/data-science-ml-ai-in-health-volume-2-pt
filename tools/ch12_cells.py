@@ -77,6 +77,9 @@ se_pooled = np.sqrt(1 / w.sum())
 print("⟦pooled log OR =|log da RC agrupado =⟧", round(pooled, 4), ", se =", round(se_pooled, 4), ", OR =", round(np.exp(pooled), 3), "(", round(np.exp(pooled - 1.96 * se_pooled), 3), ",", round(np.exp(pooled + 1.96 * se_pooled), 3), ") , z =", round(pooled / se_pooled, 2))
 share = w / w.sum()
 print("⟦largest and smallest weight (%), trial numbers:|maior e menor peso (%), números dos ensaios:⟧", round(100 * share.max(), 1), round(100 * share.min(), 1), d["study"][share.argmax()], d["study"][share.argmin()], "; ⟦five largest together:|cinco maiores juntos:⟧", round(100 * np.sort(share)[-5:].sum(), 1))
+for s_ in [17, 19]:
+    i_ = int(np.flatnonzero((d["study"] == s_).to_numpy())[0])
+    print("⟦trial|ensaio⟧", s_, ": ⟦children|crianças⟧", int(d["n_prob"].iloc[i_] + d["n_ctrl"].iloc[i_]), ", ⟦events|eventos⟧", int(d["events_prob"].iloc[i_] + d["events_ctrl"].iloc[i_]), ", ⟦common-effect weight (%)|peso no efeito comum (%)⟧", round(100 * share[i_], 1))
 ''')
 C["s5"] = R('''
 # 1. ⟦Cochran's Q, H and I-squared|Q de Cochran, H e I ao quadrado⟧
