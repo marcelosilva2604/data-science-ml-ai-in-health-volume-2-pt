@@ -14,7 +14,7 @@ HEAD = R("""
 
 ## Part A. The case
 
-**Data.** `data/pneumonia_cohort.csv` is what an analyst sees (6,000 patients). `data/pneumonia_truth.csv` has the unmeasured frailty and both potential outcomes for every patient: it exists **by construction**; a real analyst never has it. Columns of the cohort file: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `icu`, `death`.
+**Data.** `data/pneumonia_cohort.csv` is what an analyst sees (6,000 patients). `data/pneumonia_truth.csv` has the unmeasured frailty and both potential outcomes for every patient: it exists **by construction**; a real analyst never has it. Columns of the cohort file: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `delirium`, `death`.
 
 **Methods.** Counterfactual contrasts, stratification and Mantel-Haenszel, standardization by a logistic outcome model (g-formula), the bootstrap, subgroup effects, and the E-value are computed with `pandas`, `numpy`, and `statsmodels`. Run the cells in order.
 """) if LANG == "en" else R("""
@@ -27,7 +27,7 @@ A **Parte A** percorre o caso do capítulo, corticoide precoce e óbito em 30 di
 
 ## Parte A. O caso
 
-**Dados.** `data/pneumonia_cohort.csv` é o que um analista vê (6.000 pacientes). `data/pneumonia_truth.csv` tem a fragilidade não medida e os dois desfechos potenciais de cada paciente: existe **por construção**; um analista real nunca o tem. Colunas do arquivo da coorte: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `icu`, `death`.
+**Dados.** `data/pneumonia_cohort.csv` é o que um analista vê (6.000 pacientes). `data/pneumonia_truth.csv` tem a fragilidade não medida e os dois desfechos potenciais de cada paciente: existe **por construção**; um analista real nunca o tem. Colunas do arquivo da coorte: `patient_id`, `severity`, `age`, `diabetes`, `comorbidity`, `steroid`, `hyperglycemia`, `delirium`, `death`.
 
 **Métodos.** Contrastes contrafactuais, estratificação e Mantel-Haenszel, padronização por um modelo logístico de desfecho (fórmula g), o bootstrap, efeitos em subgrupos e o E-value são calculados com `pandas`, `numpy` e `statsmodels`. Execute as células em ordem.
 """)
@@ -62,7 +62,7 @@ def gformula(data, formula):
 
 # 2. ⟦Describe the cohort|Descreva a coorte⟧
 print("⟦Patients, treated, deaths:|Pacientes, tratados, óbitos:⟧", n, int(A.sum()), "(", round(100 * A.mean(), 1), "%) ,", int(d["death"].sum()), "(", round(100 * d["death"].mean(), 1), "%)")
-print("⟦age mean, sd:|idade média, dp:⟧", round(d["age"].mean(), 1), round(d["age"].std(), 1), "; ⟦diabetes:|diabetes:⟧", round(100 * d["diabetes"].mean(), 1), "% ; ⟦hyperglycemia:|hiperglicemia:⟧", round(100 * d["hyperglycemia"].mean(), 1), "% ; ICU", round(100 * d["icu"].mean(), 1), "%")
+print("⟦age mean, sd:|idade média, dp:⟧", round(d["age"].mean(), 1), round(d["age"].std(), 1), "; ⟦diabetes:|diabetes:⟧", round(100 * d["diabetes"].mean(), 1), "% ; ⟦hyperglycemia:|hiperglicemia:⟧", round(100 * d["hyperglycemia"].mean(), 1), "% ; delirium", round(100 * d["delirium"].mean(), 1), "%")
 ''')
 C["s2"] = R('''
 # 1. ⟦The truth known by construction: both potential outcomes|A verdade conhecida por construção: os dois desfechos potenciais⟧
@@ -79,7 +79,7 @@ print("⟦crude bias against the truth:|viés bruto contra a verdade:⟧", round
 ''')
 C["s3"] = R('''
 # 1. ⟦Table 15.2: means by treatment group|Tabela 15.2: médias por grupo de tratamento⟧
-print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
+print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "delirium", "death"]].mean().round(3))
 
 # 2. ⟦Treatment and death by fifth of severity|Tratamento e óbito por quinto de gravidade⟧
 q = pd.qcut(d["severity"], 5, labels=False)
@@ -154,19 +154,19 @@ C["s6"] = R('''
 rdm, rrm, p1m, p0m, mm = gformula(d, f_full + " + hyperglycemia")
 print("⟦with hyperglycemia: odds ratio, difference, ratio:|com hiperglicemia: razão de chances, diferença, razão:⟧", round(np.exp(mm.params["steroid"]), 3), round(rdm, 4), round(rrm, 3))
 
-# 2. ⟦Adjusting for the collider (ICU admission), and restricting to ICU or not|Ajustando para o colisor (admissão na UTI) e restringindo ou não à UTI⟧
-rdc, rrc, p1c, p0c, mc = gformula(d, f_full + " + icu")
-print("⟦with ICU: odds ratio, difference, ratio:|com UTI: razão de chances, diferença, razão:⟧", round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
+# 2. ⟦Adjusting for the collider (delirium), and restricting to delirium or not|Ajustando para o colisor (delirium) e restringindo ou não ao delirium⟧
+rdc, rrc, p1c, p0c, mc = gformula(d, f_full + " + delirium")
+print("⟦with delirium: odds ratio, difference, ratio:|com delirium: razão de chances, diferença, razão:⟧", round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
 for k in [0, 1]:
-    g = d[d["icu"] == k]
+    g = d[d["delirium"] == k]
     rdk, rrk, p1k, p0k, mk = gformula(g, f_full)
-    print("icu =", k, ": n", len(g), ", ⟦crude difference|diferença bruta⟧", round(g["death"][g["steroid"] == 1].mean() - g["death"][g["steroid"] == 0].mean(), 4), ", ⟦adjusted OR|RC ajustada⟧", round(np.exp(mk.params["steroid"]), 3), ", ⟦standardized difference|diferença padronizada⟧", round(rdk, 4))
-print("⟦correlation of the drug with frailty: overall, ICU, no ICU:|correlação do medicamento com a fragilidade: total, UTI, sem UTI⟧", round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 1]["steroid"], dd[dd["icu"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 0]["steroid"], dd[dd["icu"] == 0]["frailty"])[0, 1], 3))
+    print("delirium =", k, ": n", len(g), ", ⟦crude difference|diferença bruta⟧", round(g["death"][g["steroid"] == 1].mean() - g["death"][g["steroid"] == 0].mean(), 4), ", ⟦adjusted OR|RC ajustada⟧", round(np.exp(mk.params["steroid"]), 3), ", ⟦standardized difference|diferença padronizada⟧", round(rdk, 4))
+print("⟦correlation of the drug with frailty: overall, delirium, no delirium:|correlação do medicamento com a fragilidade: total, com delirium, sem delirium⟧", round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 1]["steroid"], dd[dd["delirium"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 0]["steroid"], dd[dd["delirium"] == 0]["frailty"])[0, 1], 3))
 
 # 3. ⟦Pitfall: one regression with everything, and the standardized difference with mediator and collider together|Armadilha: uma regressão com tudo e a diferença padronizada com mediador e colisor juntos⟧
-m_all = smf.logit("death ~ steroid + severity + age + diabetes + comorbidity + hyperglycemia + icu", d).fit(disp=0)
+m_all = smf.logit("death ~ steroid + severity + age + diabetes + comorbidity + hyperglycemia + delirium", d).fit(disp=0)
 print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict())
-rd_both = gformula(d, f_full + " + hyperglycemia + icu")[0]
+rd_both = gformula(d, f_full + " + hyperglycemia + delirium")[0]
 print("⟦standardized difference with both:|diferença padronizada com os dois:⟧", round(rd_both, 4))
 print("⟦biases against the truth: crude, measured confounders, oracle, mediator, collider:|vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4), round(rd - (Y1 - Y0).mean(), 4), round(rdo - (Y1 - Y0).mean(), 4), round(rdm - (Y1 - Y0).mean(), 4), round(rdc - (Y1 - Y0).mean(), 4))
 ''')
@@ -197,7 +197,7 @@ print("⟦frailty (odds ratios as an approximation; 1 SD contrast): with treatme
 C["s9"] = R('''
 # 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
 truth_rd = (Y1 - Y0).mean()
-table = [("⟦truth (by construction)|verdade (por construção)⟧", truth_rd), ("⟦crude|bruta⟧", r1 - r0), ("⟦severity fifths only|só quintos de gravidade⟧", np.average([r_[5] for r_ in rows], weights=sizes)), ("⟦measured confounders (g-formula)|confundidores medidos (fórmula g)⟧", rd), ("⟦+ frailty (oracle)|+ fragilidade (oráculo)⟧", rdo), ("⟦+ hyperglycemia (mediator)|+ hiperglicemia (mediador)⟧", rdm), ("⟦+ ICU (collider)|+ UTI (colisor)⟧", rdc)]
+table = [("⟦truth (by construction)|verdade (por construção)⟧", truth_rd), ("⟦crude|bruta⟧", r1 - r0), ("⟦severity fifths only|só quintos de gravidade⟧", np.average([r_[5] for r_ in rows], weights=sizes)), ("⟦measured confounders (g-formula)|confundidores medidos (fórmula g)⟧", rd), ("⟦+ frailty (oracle)|+ fragilidade (oráculo)⟧", rdo), ("⟦+ hyperglycemia (mediator)|+ hiperglicemia (mediador)⟧", rdm), ("⟦+ delirium (collider)|+ delirium (colisor)⟧", rdc)]
 for label, est in table:
     print(label, ":", round(100 * est, 1), "⟦points; bias|pontos; viés⟧", round(100 * (est - truth_rd), 1))
 ''')
@@ -207,7 +207,7 @@ def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Cohort and Table 15.2", "Coorte e Tabela 15.2", '''
 # 1. ⟦Treated, deaths, means by group (cell of Section 15.3)|Tratados, óbitos, médias por grupo (célula da Seção 15.3)⟧
 print(int(A.sum()), round(d["death"].mean(), 3))
-print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
+print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "delirium", "death"]].mean().round(3))
 ''')
 ex(2, "Crude comparison", "Comparação bruta", '''
 # 1. ⟦Crude risks, difference with interval, ratio, odds ratio|Riscos brutos, diferença com intervalo, razão, razão de chances⟧
@@ -262,13 +262,13 @@ ex(12, "Adjusting for the mediator", "Ajustando para o mediador", '''
 print(round(np.exp(mm.params["steroid"]), 3), round(rdm, 4), round(rrm, 3))
 ''')
 ex(13, "Adjusting for the collider", "Ajustando para o colisor", '''
-# 1. ⟦With ICU in the model, and restricted|Com UTI no modelo e restrito⟧
+# 1. ⟦With delirium in the model, and restricted|Com delirium no modelo e restrito⟧
 print(round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
 for k in [0, 1]:
-    g = d[d["icu"] == k]
+    g = d[d["delirium"] == k]
     print(k, len(g), round(gformula(g, f_full)[0], 4))
 # 2. ⟦Correlation of the drug with the frailty: overall, admitted, not admitted|Correlação do medicamento com a fragilidade: total, admitidos, não admitidos⟧
-print(round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 1]["steroid"], dd[dd["icu"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 0]["steroid"], dd[dd["icu"] == 0]["frailty"])[0, 1], 3))
+print(round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 1]["steroid"], dd[dd["delirium"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 0]["steroid"], dd[dd["delirium"] == 0]["frailty"])[0, 1], 3))
 ''')
 ex(14, "One regression with everything", "Uma regressão com tudo", '''
 # 1. ⟦Odds ratios of the model with every measured variable|Razões de chances do modelo com toda variável medida⟧
