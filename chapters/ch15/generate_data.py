@@ -1,4 +1,4 @@
-"""Chapter 13 (Volume 2): synthetic cohort of adults hospitalized with pneumonia; early corticosteroid (exposure) and 30-day death (outcome). Seed 16. Run from any directory.
+"""Chapter 15 (Volume 2): synthetic cohort of adults hospitalized with pneumonia; early corticosteroid (exposure) and 30-day death (outcome). Seed 16. Run from any directory.
 The data are generated from a known causal structure, with both potential outcomes (known by construction):
   z  = severity score at admission (standardized), age, diabetes, comorbidity count (0-3), u = frailty (UNMEASURED, N(0,1)), correlated with age.
   A  = early corticosteroid: logit = -0.30 + 1.30 z - 0.02 (age - 68) - 0.50 u + 0.25 diabetes

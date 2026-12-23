@@ -1,4 +1,4 @@
-"""Shared helpers of Chapter 13 (Volume 2): data, standardization (g-formula) by logistic regression, Mantel-Haenszel, E-value."""
+"""Shared helpers of Chapter 15 (Volume 2): data, standardization (g-formula) by logistic regression, Mantel-Haenszel, E-value."""
 from pathlib import Path
 import numpy as np, pandas as pd
 import statsmodels.api as sm, statsmodels.formula.api as smf

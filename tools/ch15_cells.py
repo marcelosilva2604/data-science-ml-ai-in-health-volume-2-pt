@@ -69,7 +69,7 @@ C["s2"] = R('''
 print("⟦risk if all treated, if none; effect (difference, ratio):|risco se todos tratados, se nenhum; efeito (diferença, razão):⟧", round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3))
 print("⟦effect among the treated, among the untreated:|efeito entre os tratados, entre os não tratados:⟧", round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4))
 print("⟦helped, harmed, unchanged:|ajudados, prejudicados, inalterados:⟧", int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
-print("⟦first six patients: treatment, death if untreated, death if treated, observed:|seis primeiros pacientes: tratamento, óbito se não tratado, óbito se tratado, observado:⟧", list(A[:6]), list(Y0[:6]), list(Y1[:6]), list(d["death"][:6]))
+print("⟦first six patients: treatment, death if untreated, death if treated, observed:|seis primeiros pacientes: tratamento, óbito se não tratado, óbito se tratado, observado:⟧", [int(v) for v in A[:6]], [int(v) for v in Y0[:6]], [int(v) for v in Y1[:6]], [int(v) for v in d["death"][:6]])
 
 # 2. ⟦What the analyst sees: the crude comparison|O que o analista vê: a comparação bruta⟧
 r1 = d["death"][A == 1].mean()
@@ -79,7 +79,7 @@ print("⟦risk treated, untreated; difference, interval; ratio; odds ratio:|risc
 print("⟦crude bias against the truth:|viés bruto contra a verdade:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4))
 ''')
 C["s3"] = R('''
-# 1. ⟦Table 1: means by treatment group|Tabela 1: médias por grupo de tratamento⟧
+# 1. ⟦Table 15.2: means by treatment group|Tabela 15.2: médias por grupo de tratamento⟧
 print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
 
 # 2. ⟦Treatment and death by fifth of severity|Tratamento e óbito por quinto de gravidade⟧
@@ -113,7 +113,7 @@ rows = []
 for k, g in d.groupby("sev_q"):
     a1 = g["death"][g["steroid"] == 1].mean()
     a0 = g["death"][g["steroid"] == 0].mean()
-    rows.append([k + 1, len(g), int(g["steroid"].sum()), round(a1, 4), round(a0, 4), round(a1 - a0, 4), round(a1 / a0, 3)])
+    rows.append([k + 1, len(g), int(g["steroid"].sum()), float(round(a1, 4)), float(round(a0, 4)), float(round(a1 - a0, 4)), float(round(a1 / a0, 3))])
 print(pd.DataFrame(rows, columns=["fifth", "patients", "treated", "risk_T", "risk_U", "diff", "ratio"]).to_string(index=False))
 sizes = [r[1] for r in rows]
 print("⟦standardized difference (stratum sizes):|diferença padronizada (tamanhos dos estratos):⟧", round(np.average([r[5] for r in rows], weights=sizes), 4))
@@ -205,7 +205,7 @@ for label, est in table:
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
-ex(1, "Cohort and Table 1", "Coorte e Tabela 1", '''
+ex(1, "Cohort and Table 15.2", "Coorte e Tabela 15.2", '''
 # 1. ⟦Treated, deaths, means by group (cell of Section 15.3)|Tratados, óbitos, médias por grupo (célula da Seção 15.3)⟧
 print(int(A.sum()), round(d["death"].mean(), 3))
 print(d.groupby("steroid")[["severity", "age", "diabetes", "comorbidity", "hyperglycemia", "icu", "death"]].mean().round(3))
@@ -291,12 +291,12 @@ SECTIONS = [
     ("15.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
     ("15.2", "Counterfactual outcomes and the causal effect", "Desfechos contrafactuais e o efeito causal", "What does it mean for the drug to have an effect?", "O que significa o medicamento ter efeito?", "s2"),
     ("15.3", "Consistency, exchangeability, and positivity", "Consistência, permutabilidade e positividade", "Why does comparing treated and untreated patients not answer it?", "Por que comparar tratados e não tratados não responde a isso?", "s3"),
-    ("15.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment?", "Que variáveis precisam de ajuste?", "s4"),
+    ("15.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment, and which must not be adjusted for?", "Que variáveis precisam de ajuste, e quais não devem ser ajustadas?", "s4"),
     ("15.5", "Adjusting for confounding", "Ajustar para a confusão", "How is the adjustment done?", "Como o ajuste é feito?", "s5"),
     ("15.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
     ("15.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
     ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What if a variable that matters was not measured?", "E se uma variável que importa não foi medida?", "s8"),
-    ("15.9", "Reporting a causal analysis", "Relatar uma análise causal", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("15.9", "Reporting a causal analysis and what the committee can conclude", "Relatar uma análise causal e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 
