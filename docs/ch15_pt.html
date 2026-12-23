@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 15. Confusão e Diagramas Causais</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ff42b17">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7fbdecec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d59f105">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e95367a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1cb2cd24">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=490848f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7886,7 +7886,7 @@ idade média, dp: 67.6 13.7 ; diabetes: 27.9 % ; ventilação: 9.3 % ; delirium 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7840cb8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d23c1c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7896,7 +7896,7 @@ idade média, dp: 67.6 13.7 ; diabetes: 27.9 % ; ventilação: 9.3 % ; delirium 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32906f18">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84587443">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7914,7 +7914,7 @@ idade média, dp: 67.6 13.7 ; diabetes: 27.9 % ; ventilação: 9.3 % ; delirium 
 <span class="n">r0</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"death"</span><span class="p">][</span><span class="n">A</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">se</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">r1</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">A</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">r0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">A</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"risco tratados, não tratados; diferença, intervalo; razão; razão de chances:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">/</span> <span class="n">r0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">r1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">r0</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">r0</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"viés bruto contra a verdade:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"erro bruto contra a verdade:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7931,14 +7931,14 @@ idade média, dp: 67.6 13.7 ; diabetes: 27.9 % ; ventilação: 9.3 % ; delirium 
 efeito entre os tratados, entre os não tratados: -0.0515 -0.0298
 seis primeiros pacientes: tratamento, óbito se não tratado, óbito se tratado, observado: [0, 1, 1, 1, 0, 0] [0, 0, 1, 1, 0, 0] [0, 0, 0, 1, 0, 0] [0, 0, 0, 1, 0, 0]
 risco tratados, não tratados; diferença, intervalo; razão; razão de chances: 0.1896 0.1852 0.0043 -0.0156 0.0242 1.023 1.029
-viés bruto contra a verdade: 0.0438
+erro bruto contra a verdade: 0.0438
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b3d4208">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c894a722">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7948,7 +7948,7 @@ viés bruto contra a verdade: 0.0438
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3c1d3ac7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c278c98d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7998,7 +7998,7 @@ menos tratados, menos não tratados em uma célula: 30 50 ( 15 células )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82a34e4c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6083397f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8008,7 +8008,7 @@ menos tratados, menos não tratados em uma célula: 30 50 ( 15 células )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0b3998c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3dd0a958">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8046,7 +8046,7 @@ fragilidade, razão de chances por unidade do escore com o tratamento, com o ób
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3107352">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9b0a594">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8056,7 +8056,7 @@ fragilidade, razão de chances por unidade do escore com o tratamento, com o ób
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d63fbd84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e817569b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8137,7 +8137,7 @@ oráculo: diferença, razão, razão de chances: -0.0457 0.782 0.661
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fde707d9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e1a964f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8147,7 +8147,7 @@ oráculo: diferença, razão, razão de chances: -0.0457 0.782 0.661
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5539ccf1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cca1bd85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8173,7 +8173,7 @@ oráculo: diferença, razão, razão de chances: -0.0457 0.782 0.661
 <span class="nb">print</span><span class="p">(</span><span class="s2">"razões de chances:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">m_all</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"Intercept"</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 <span class="n">rd_both</span> <span class="o">=</span> <span class="n">gformula</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">f_full</span> <span class="o">+</span> <span class="s2">" + ventilation + delirium"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"diferença padronizada com os dois:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rd_both</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rd</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdo</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdm</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdc</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"erros contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rd</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdo</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdm</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">rdc</span> <span class="o">-</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8193,14 +8193,14 @@ delirium = 1 : n 1004 , diferença bruta -0.0597 , RC ajustada 0.612 , diferenç
 correlação do medicamento com a fragilidade: total, com delirium, sem delirium -0.212 -0.333 -0.277
 razões de chances: {'steroid': 0.585, 'severity': 2.628, 'age': 1.06, 'diabetes': 1.241, 'comorbidity': 1.466, 'ventilation': 3.398, 'delirium': 1.672}
 diferença padronizada com os dois: -0.06
-vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor: 0.0438 -0.0313 -0.0062 -0.0167 -0.0351
+erros contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor: 0.0438 -0.0313 -0.0062 -0.0167 -0.0351
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1694868e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e2370158">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8210,7 +8210,7 @@ vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colis
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aca0eb24">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f4e76b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8255,17 +8255,17 @@ coeficiente de interação, valor p: -0.04 0.688
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e39d2e7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37e5dfa8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">15.8 Confusão não medida e o E-value<a class="anchor-link" href="#15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">¶</a></h3><p><em>E se uma variável que importa não foi medida?</em></p>
+<h3 id="15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">15.8 Confusão não medida e o E-value<a class="anchor-link" href="#15.8-Confus%C3%A3o-n%C3%A3o-medida-e-o-E-value">¶</a></h3><p><em>O que acontece se uma variável que importa não foi medida?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86738c72">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9464cb8e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8301,7 +8301,7 @@ fragilidade, razões de chances ajustadas por unidade do escore (não são os pa
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31100c77">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a7da5b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8311,7 +8311,7 @@ fragilidade, razões de chances ajustadas por unidade do escore (não são os pa
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8e1b2834">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e6c9ced8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8323,7 +8323,7 @@ fragilidade, razões de chances ajustadas por unidade do escore (não são os pa
 <span class="n">truth_rd</span> <span class="o">=</span> <span class="p">(</span><span class="n">Y1</span> <span class="o">-</span> <span class="n">Y0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">table</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"verdade (por construção)"</span><span class="p">,</span> <span class="n">truth_rd</span><span class="p">),</span> <span class="p">(</span><span class="s2">"bruta"</span><span class="p">,</span> <span class="n">r1</span> <span class="o">-</span> <span class="n">r0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"só quintos de gravidade"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">([</span><span class="n">r_</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="k">for</span> <span class="n">r_</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">sizes</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"confundidores medidos (fórmula g)"</span><span class="p">,</span> <span class="n">rd</span><span class="p">),</span> <span class="p">(</span><span class="s2">"+ fragilidade (oráculo)"</span><span class="p">,</span> <span class="n">rdo</span><span class="p">),</span> <span class="p">(</span><span class="s2">"+ ventilação (mediador)"</span><span class="p">,</span> <span class="n">rdm</span><span class="p">),</span> <span class="p">(</span><span class="s2">"+ delirium (colisor)"</span><span class="p">,</span> <span class="n">rdc</span><span class="p">)]</span>
 <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">est</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">est</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"pontos; viés"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">est</span> <span class="o">-</span> <span class="n">truth_rd</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">est</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"pontos; erro"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">est</span> <span class="o">-</span> <span class="n">truth_rd</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8336,20 +8336,20 @@ fragilidade, razões de chances ajustadas por unidade do escore (não são os pa
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>verdade (por construção) : -4.0 pontos; viés 0.0
-bruta : 0.4 pontos; viés 4.4
-só quintos de gravidade : -11.1 pontos; viés -7.1
-confundidores medidos (fórmula g) : -7.1 pontos; viés -3.1
-+ fragilidade (oráculo) : -4.6 pontos; viés -0.6
-+ ventilação (mediador) : -5.6 pontos; viés -1.7
-+ delirium (colisor) : -7.5 pontos; viés -3.5
+<pre>verdade (por construção) : -4.0 pontos; erro 0.0
+bruta : 0.4 pontos; erro 4.4
+só quintos de gravidade : -11.1 pontos; erro -7.1
+confundidores medidos (fórmula g) : -7.1 pontos; erro -3.1
++ fragilidade (oráculo) : -4.6 pontos; erro -0.6
++ ventilação (mediador) : -5.6 pontos; erro -1.7
++ delirium (colisor) : -7.5 pontos; erro -3.5
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d42302ee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ce4e7d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8360,7 +8360,7 @@ confundidores medidos (fórmula g) : -7.1 pontos; viés -3.1
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c570cf13">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=44e2a4d2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8371,7 +8371,7 @@ confundidores medidos (fórmula g) : -7.1 pontos; viés -3.1
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f19654ad">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dea53663">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8381,7 +8381,7 @@ confundidores medidos (fórmula g) : -7.1 pontos; viés -3.1
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=906de6e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d96e4df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8415,7 +8415,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3ff12d5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d5e8537">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8426,7 +8426,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b4bb9050">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0088d612">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8436,7 +8436,7 @@ steroid
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe38bb5b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aef2929a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8465,7 +8465,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27800ab7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e975a108">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8476,7 +8476,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b76331f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdb6369c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8486,7 +8486,7 @@ steroid
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d3f0e20e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ac26a2b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8515,7 +8515,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=049acb8c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a3c5d42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8526,7 +8526,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00fb7561">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f39a5659">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8536,7 +8536,7 @@ steroid
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=507e362c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1fe370d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8565,7 +8565,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e162a95">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=373dac2f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,7 +8576,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4a3af29">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6149342">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8586,7 +8586,7 @@ steroid
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9fd3548a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4c59c48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8615,7 +8615,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0cf4abb7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1e6c31f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8626,7 +8626,7 @@ steroid
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b817127b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=53d2c328">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8636,7 +8636,7 @@ steroid
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d145276d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97e978c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8672,7 +8672,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=289e45fe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30e3a7f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8683,17 +8683,17 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eca73673">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b23de8c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Razão de riscos de Mantel-Haenszel 0,536 por quintos de gravidade e 0,677 por quintos cruzados com as três faixas etárias (15 estratos; idades $&lt;60$, 60-74, $\ge75$); a confusão pela idade deixada pela primeira explica a diferença.</p>
+<p>Razão de riscos de Mantel-Haenszel 0,536 por quintos de gravidade e 0,677 por quintos cruzados com as três faixas etárias (15 estratos; idades $&lt;60$, 60-74, $\ge75$); o movimento em direção à verdade conhecida é coerente com uma contribuição da confusão pela idade, embora essa comparação não isole essa contribuição.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56962439">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5098022e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8729,7 +8729,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4eed1d73">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54d38978">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8740,7 +8740,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=706eb785">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf55cac0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8750,7 +8750,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcf55ebc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1e774814">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8779,7 +8779,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cc90e3e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=73c3690c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8790,7 +8790,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ee77364">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d51f25f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8800,7 +8800,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18be394a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4db700a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8829,7 +8829,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dbba6fff">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a217d1da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8840,7 +8840,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef5827e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76188f5a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8850,7 +8850,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=93fba4ed">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fa939abe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8879,7 +8879,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=985f0a33">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9172b9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8890,7 +8890,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=378ada5c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8d473a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8900,7 +8900,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2c5f867">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a7bdb2f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8929,7 +8929,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6a91be9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85fb909c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8940,7 +8940,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2645374d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60202744">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8950,7 +8950,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b727fc56">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bced2642">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8979,7 +8979,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3cac821">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=336a3534">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8990,7 +8990,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e65e7124">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c70cd160">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9000,7 +9000,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b4dcfa5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59014f86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9037,7 +9037,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f4920db1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=839cef46">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9048,7 +9048,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed94c887">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1050a5ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,7 +9058,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=45ef5e4a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aacbb321">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9087,7 +9087,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9342e2b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=236f152c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9098,7 +9098,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=340b0abc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0c573376">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9108,7 +9108,7 @@ diferença padronizada (estratos sem arredondar) -0.1108
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8776bfb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10522750">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9146,7 +9146,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abfb5930">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67c184e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9157,7 +9157,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adf8007c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2cf922c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9167,7 +9167,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a12e2c6a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a0942b99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9196,7 +9196,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=103d566b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67d6a04f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9207,7 +9207,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad3924f6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa1ce1f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9217,7 +9217,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8089f9c7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d15f09c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9246,7 +9246,7 @@ sev_t high 1997 -0.103 -0.071
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0252e4da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=893f895e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -75,7 +75,7 @@ r1 = d["death"][A == 1].mean()
 r0 = d["death"][A == 0].mean()
 se = np.sqrt(r1 * (1 - r1) / (A == 1).sum() + r0 * (1 - r0) / (A == 0).sum())
 print("⟦risk treated, untreated; difference, interval; ratio; odds ratio:|risco tratados, não tratados; diferença, intervalo; razão; razão de chances:⟧", round(r1, 4), round(r0, 4), round(r1 - r0, 4), round(r1 - r0 - 1.96 * se, 4), round(r1 - r0 + 1.96 * se, 4), round(r1 / r0, 3), round((r1 / (1 - r1)) / (r0 / (1 - r0)), 3))
-print("⟦crude bias against the truth:|viés bruto contra a verdade:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4))
+print("⟦crude error against the truth:|erro bruto contra a verdade:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4))
 ''')
 C["s3"] = R('''
 # 1. ⟦Table 15.2: means by treatment group|Tabela 15.2: médias por grupo de tratamento⟧
@@ -168,7 +168,7 @@ m_all = smf.logit("death ~ steroid + severity + age + diabetes + comorbidity + v
 print("⟦odds ratios:|razões de chances:⟧", np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict())
 rd_both = gformula(d, f_full + " + ventilation + delirium")[0]
 print("⟦standardized difference with both:|diferença padronizada com os dois:⟧", round(rd_both, 4))
-print("⟦biases against the truth: crude, measured confounders, oracle, mediator, collider:|vieses contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4), round(rd - (Y1 - Y0).mean(), 4), round(rdo - (Y1 - Y0).mean(), 4), round(rdm - (Y1 - Y0).mean(), 4), round(rdc - (Y1 - Y0).mean(), 4))
+print("⟦errors against the truth: crude, measured confounders, oracle, mediator, collider:|erros contra a verdade: bruta, confundidores medidos, oráculo, mediador, colisor:⟧", round(r1 - r0 - (Y1 - Y0).mean(), 4), round(rd - (Y1 - Y0).mean(), 4), round(rdo - (Y1 - Y0).mean(), 4), round(rdm - (Y1 - Y0).mean(), 4), round(rdc - (Y1 - Y0).mean(), 4))
 ''')
 C["s7"] = R('''
 # 1. ⟦Standardized and true differences by age group and by third of severity|Diferenças padronizada e verdadeira por faixa etária e por terço de gravidade⟧
@@ -199,7 +199,7 @@ C["s9"] = R('''
 truth_rd = (Y1 - Y0).mean()
 table = [("⟦truth (by construction)|verdade (por construção)⟧", truth_rd), ("⟦crude|bruta⟧", r1 - r0), ("⟦severity fifths only|só quintos de gravidade⟧", np.average([r_[5] for r_ in rows], weights=sizes)), ("⟦measured confounders (g-formula)|confundidores medidos (fórmula g)⟧", rd), ("⟦+ frailty (oracle)|+ fragilidade (oráculo)⟧", rdo), ("⟦+ ventilation (mediator)|+ ventilação (mediador)⟧", rdm), ("⟦+ delirium (collider)|+ delirium (colisor)⟧", rdc)]
 for label, est in table:
-    print(label, ":", round(100 * est, 1), "⟦points; bias|pontos; viés⟧", round(100 * (est - truth_rd), 1))
+    print(label, ":", round(100 * est, 1), "⟦points; error|pontos; erro⟧", round(100 * (est - truth_rd), 1))
 ''')
 
 EX = {}
@@ -298,7 +298,7 @@ SECTIONS = [
     ("15.5", "Adjusting for confounding", "Ajustar para a confusão", "How is the adjustment done?", "Como o ajuste é feito?", "s5"),
     ("15.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
     ("15.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
-    ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What if a variable that matters was not measured?", "E se uma variável que importa não foi medida?", "s8"),
+    ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What happens if a variable that matters was not measured?", "O que acontece se uma variável que importa não foi medida?", "s8"),
     ("15.9", "Reporting a causal analysis and what the committee can conclude", "Relatar uma análise causal e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
