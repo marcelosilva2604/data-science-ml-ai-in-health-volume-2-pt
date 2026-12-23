@@ -14,8 +14,13 @@ def nr_adjust(d, w_col="w_design", cells=("stratum", "urban")):
 def poststratify(r, tot, w_col="w_nr"):
     """Post-stratification to known counts of children by region x urban."""
     out = r.copy(); out["w_ps"] = out[w_col]
-    for _, t in tot.iterrows():
-        m = (out.stratum == t.region) & (out.urban == t.urban) & (out.responded == 1); out.loc[m, "w_ps"] = out.loc[m, w_col] * t.children / out.loc[m, w_col].sum()
+    for reg, tr in tot.groupby("region"):
+        cells = [((out.stratum == t.region) & (out.urban == t.urban) & (out.responded == 1), t.children) for _, t in tr.iterrows()]
+        if all(m.any() for m, _ in cells):
+            for m, n in cells: out.loc[m, "w_ps"] = out.loc[m, w_col] * n / out.loc[m, w_col].sum()
+        else:
+            # a replicate or sample with no responders in a cell: collapse the cells of the region and post-stratify to the region total
+            m = (out.stratum == reg) & (out.responded == 1); out.loc[m, "w_ps"] = out.loc[m, w_col] * tr.children.sum() / out.loc[m, w_col].sum()
     return out
 def rake(r, tot, w_col="w_nr", iters=50):
     out = r.copy(); w = out[w_col].to_numpy().copy(); resp = (out.responded == 1).to_numpy(); mr = tot.groupby("region").children.sum(); mu = tot.groupby("urban").children.sum()
