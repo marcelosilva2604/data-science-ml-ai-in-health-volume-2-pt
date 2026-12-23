@@ -68,7 +68,6 @@ C["s2"] = R('''
 # 1. ⟦The truth known by construction: both potential outcomes|A verdade conhecida por construção: os dois desfechos potenciais⟧
 print("⟦risk if all treated, if none; effect (difference, ratio):|risco se todos tratados, se nenhum; efeito (diferença, razão):⟧", round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3))
 print("⟦effect among the treated, among the untreated:|efeito entre os tratados, entre os não tratados:⟧", round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4))
-print("⟦helped, harmed, unchanged:|ajudados, prejudicados, inalterados:⟧", int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
 print("⟦first six patients: treatment, death if untreated, death if treated, observed:|seis primeiros pacientes: tratamento, óbito se não tratado, óbito se tratado, observado:⟧", [int(v) for v in A[:6]], [int(v) for v in Y0[:6]], [int(v) for v in Y1[:6]], [int(v) for v in d["death"][:6]])
 
 # 2. ⟦What the analyst sees: the crude comparison|O que o analista vê: a comparação bruta⟧
@@ -215,8 +214,8 @@ ex(2, "Crude comparison", "Comparação bruta", '''
 print(round(r1, 4), round(r0, 4), round(r1 - r0, 4), round(r1 - r0 - 1.96 * se, 4), round(r1 - r0 + 1.96 * se, 4), round(r1 / r0, 3), round((r1 / (1 - r1)) / (r0 / (1 - r0)), 3))
 ''')
 ex(3, "The truth by construction", "A verdade por construção", '''
-# 1. ⟦True risks, effect, helped, harmed, unchanged|Riscos verdadeiros, efeito, ajudados, prejudicados, inalterados⟧
-print(round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3), round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4), int(((Y1 == 0) & (Y0 == 1)).sum()), int(((Y1 == 1) & (Y0 == 0)).sum()), int((Y1 == Y0).sum()))
+# 1. ⟦True risks, effect, effect among the treated and among the untreated|Riscos verdadeiros, efeito, efeito entre os tratados e entre os não tratados⟧
+print(round(Y1.mean(), 4), round(Y0.mean(), 4), round(Y1.mean() - Y0.mean(), 4), round(Y1.mean() / Y0.mean(), 3), round((Y1 - Y0)[A == 1].mean(), 4), round((Y1 - Y0)[A == 0].mean(), 4))
 ''')
 ex(4, "Treatment and death by severity", "Tratamento e óbito por gravidade", '''
 # 1. ⟦By fifth of severity (cell of Section 15.3)|Por quinto de gravidade (célula da Seção 15.3)⟧
