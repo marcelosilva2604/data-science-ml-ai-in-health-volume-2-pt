@@ -124,7 +124,7 @@ for label, col in [("⟦design weights|pesos de desenho⟧", "w_design"), ("⟦+
     print(label, ":", round(est, 4), ", ⟦se|ep⟧", round(np.sqrt(var), 4), ", ⟦interval|intervalo⟧", round(est - half, 4), round(est + half, 4), ", ⟦sum of weights|soma dos pesos⟧", round(r[col].sum()))
 ''')
 C["s4"] = R('''
-# 1. ⟦Horvitz-Thompson total of vaccinated children (post-stratified weights)|Total de Horvitz-Thompson de crianças vacinadas (pesos pós-estratificados)⟧
+# 1. ⟦Weighted total of vaccinated children (post-stratified weights)|Total ponderado de crianças vacinadas (pesos pós-estratificados)⟧
 total = (r["w_ps"] * r["vaccinated"]).sum()
 # the post-stratified weights sum to N, so the total is N times the proportion and its standard error is N times that of the proportion
 p_ps, var_p, df_p = ratio_se(r, r["vaccinated"], pd.Series(1.0, index=r.index), r["w_ps"])
