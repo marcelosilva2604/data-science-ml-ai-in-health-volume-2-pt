@@ -385,12 +385,18 @@ ex(12, "Bootstrap", "Bootstrap", '''
 # 1. ⟦Bootstrap standard error|Erro padrão do bootstrap⟧
 print(round(np.std(boot, ddof=1), 4), round(np.mean(boot), 4))
 ''')
-ex(13, "Domains by region, education and wealth", "Domínios por região, escolaridade e riqueza", '''
+ex(13, "Domains by region and mother's education", "Domínios por região e escolaridade da mãe", '''
 # 1. ⟦Estimates of the region domains (cell of Section 14.8)|Estimativas dos domínios de região (célula da Seção 14.8)⟧
 for lev in range(1, 6):
     ind = (r["stratum"] == lev).astype(float)
     e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
     print(lev, round(e, 3), round(np.sqrt(v), 3), round(truth.loc[str(lev), "coverage"], 3))
+
+# 2. ⟦Estimates of the education domains (whole design)|Estimativas dos domínios de escolaridade (desenho inteiro)⟧
+for lev in range(1, 5):
+    ind = (r["mother_edu"] == lev).astype(float)
+    e, v, df_ = ratio_se(r, r["vaccinated"] * ind, ind, r["w_ps"])
+    print(lev, round(e, 3), round(np.sqrt(v), 3))
 ''')
 ex(14, "A small domain", "Um domínio pequeno", '''
 # 1. ⟦Whole design, subset and simple formula (cell of Section 14.8)|Desenho inteiro, subconjunto e fórmula simples (célula da Seção 14.8)⟧
@@ -422,7 +428,7 @@ SECTIONS = [
     ("14.8", "Subpopulations (domains)", "Subpopulações (domínios)", "What can be said about a region or a group of children?", "O que se pode dizer de uma região ou de um grupo de crianças?", "s8"),
     ("14.9", "Regression with survey data", "Regressão com dados de inquérito", "Should the weights be used in a regression?", "Os pesos devem ser usados em uma regressão?", "s9"),
     ("14.10", "Repeated surveys: bias and coverage", "Inquéritos repetidos: viés e cobertura", "How do the methods perform over many surveys?", "Como os métodos se comportam em muitos inquéritos?", "s10"),
-    ("14.11", "Reporting a survey analysis", "Relatar uma análise de inquérito", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("14.11", "Reporting a survey analysis and what the committee can conclude", "Relatar uma análise de inquérito e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 

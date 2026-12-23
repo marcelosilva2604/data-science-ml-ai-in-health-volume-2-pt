@@ -1,4 +1,4 @@
-"""Chapter 12 (Volume 2): synthetic national child-vaccination survey. Seed 14. Run from any directory.
+"""Chapter 14 (Volume 2): synthetic national child-vaccination survey. Seed 14. Run from any directory.
 Finite population (known by construction): children aged 12-23 months in five regions; census areas (PSUs) within regions.
   region sizes (PSUs): 400, 250, 600, 300, 150; PSU size (children 12-23 months) ~ lognormal(mean 120) with an urban/rural type per PSU (urban PSUs larger).
   child: age 12-23 months, mother's education (1 none/primary, 2 lower secondary, 3 upper secondary, 4 tertiary), wealth quintile (1-5),

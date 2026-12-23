@@ -1,4 +1,4 @@
-"""Shared helpers of Chapter 12 (Volume 2): survey data, weights, estimators, variance by linearization and replication."""
+"""Shared helpers of Chapter 14 (Volume 2): survey data, weights, estimators, variance by linearization and replication."""
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy import stats

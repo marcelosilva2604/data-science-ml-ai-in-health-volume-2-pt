@@ -1,4 +1,4 @@
-"""Repeated-sampling evaluation for Chapter 12: draw 500 surveys from the finite population (known by construction) with the same design and nonresponse model, and compare estimators. Seed 15."""
+"""Repeated-sampling evaluation for Chapter 14: draw 500 surveys from the finite population (known by construction) with the same design and nonresponse model, and compare estimators. Seed 15."""
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from common14 import *
