@@ -27,5 +27,5 @@ obs = pd.DataFrame({"patient_id": ids, "severity": np.round(z, 3), "age": age.as
 tru = pd.DataFrame({"patient_id": ids, "frailty": np.round(u, 3), "death_if_untreated": Y[0], "death_if_treated": Y[1], "ventilation_if_untreated": M[0], "ventilation_if_treated": M[1]})
 (HERE / "data").mkdir(exist_ok=True); obs.to_csv(HERE / "data/pneumonia_cohort.csv", index=False); tru.to_csv(HERE / "data/pneumonia_truth.csv", index=False)
 print("treated", Aobs.mean().round(3), "death", Yobs.mean().round(3), "crude RD", (Yobs[Aobs == 1].mean() - Yobs[Aobs == 0].mean()).round(4))
-print("TRUE ATE risk difference", (Y[1] - Y[0]).mean().round(4), "risks", Y[1].mean().round(4), Y[0].mean().round(4), "ATT", (Y[1] - Y[0])[A == 1].mean().round(4), "direct RD (M fixed at M(0))")
+print("TRUE ATE risk difference", (Y[1] - Y[0]).mean().round(4), "risks", Y[1].mean().round(4), Y[0].mean().round(4), "ATT", (Y[1] - Y[0])[A == 1].mean().round(4))
 print("ventilation if treated/untreated", M[1].mean().round(3), M[0].mean().round(3), "delirium", delirium.mean().round(3))

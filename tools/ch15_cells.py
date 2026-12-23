@@ -115,7 +115,7 @@ for k, g in d.groupby("sev_q"):
     rows.append([k + 1, len(g), int(g["steroid"].sum()), float(round(a1, 4)), float(round(a0, 4)), float(round(a1 - a0, 4)), float(round(a1 / a0, 3))])
 print(pd.DataFrame(rows, columns=["fifth", "patients", "treated", "risk_T", "risk_U", "diff", "ratio"]).to_string(index=False))
 sizes = [r[1] for r in rows]
-print("⟦standardized difference (stratum sizes):|diferença padronizada (tamanhos dos estratos):⟧", round(np.average([r[5] for r in rows], weights=sizes), 4))
+print("⟦standardized difference (stratum sizes):|diferença padronizada (tamanhos dos estratos):⟧", round(sum(len(g) * (g["death"][g["steroid"] == 1].mean() - g["death"][g["steroid"] == 0].mean()) for _, g in d.groupby("sev_q")) / len(d), 4))
 
 # 2. ⟦Mantel-Haenszel risk ratio: by fifth of severity, and by fifth x age group (15 strata)|Razão de riscos de Mantel-Haenszel: por quinto de gravidade e por quinto x faixa etária (15 estratos)⟧
 for label, keys in [("⟦severity fifths|quintos de gravidade⟧", ["sev_q"]), ("⟦severity x age (15)|gravidade x idade (15)⟧", ["sev_q", "age_g"])]:
@@ -192,7 +192,7 @@ def evalue(rr_):
     return rr_ + np.sqrt(rr_ * (rr_ - 1))
 ci_rr = np.percentile(boot_rr, [2.5, 97.5])
 print("⟦adjusted RR, E-value; E-value for the limit closest to 1; crude RR, E-value:|RR ajustada, E-value; E-value do limite mais próximo de 1; RR bruta, E-value:⟧", round(rr, 3), round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(r1 / r0, 3), round(evalue(r1 / r0), 2))
-print("⟦frailty (odds ratios as an approximation; 1 SD contrast): with treatment inverse, with death:|fragilidade (razões de chances como aproximação): inverso com o tratamento, com o óbito:⟧", round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2), "⟦; the curve at x = 1.56 requires y of|; a curva em x = 1,56 exige y de⟧", round((1 / rr) * (1.56 - 1) / (1.56 - 1 / rr), 2))
+print("⟦frailty, fitted odds ratios per unit of the score (not the E-value sensitivity parameters): with treatment inverse, with death:|fragilidade, razões de chances ajustadas por unidade do escore (não são os parâmetros de sensibilidade do E-value): inverso com o tratamento, com o óbito:⟧", round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
 ''')
 C["s9"] = R('''
 # 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
@@ -267,7 +267,7 @@ print(round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
 for k in [0, 1]:
     g = d[d["delirium"] == k]
     print(k, len(g), round(gformula(g, f_full)[0], 4))
-# 2. ⟦Correlation of the drug with the frailty: overall, admitted, not admitted|Correlação do medicamento com a fragilidade: total, admitidos, não admitidos⟧
+# 2. ⟦Correlation of the drug with the frailty: overall, with delirium, without delirium|Correlação do medicamento com a fragilidade: total, com delirium, sem delirium⟧
 print(round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 1]["steroid"], dd[dd["delirium"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["delirium"] == 0]["steroid"], dd[dd["delirium"] == 0]["frailty"])[0, 1], 3))
 ''')
 ex(14, "One regression with everything", "Uma regressão com tudo", '''
@@ -285,8 +285,8 @@ ex(16, "E-values", "E-values", '''
 # 1. ⟦E-values (cell of Section 15.8)|E-values (célula da Seção 15.8)⟧
 print(round(evalue(rr), 2), round(evalue(ci_rr[1]), 2), round(evalue(r1 / r0), 2))
 ''')
-ex(17, "Frailty and the E-value diagram", "Fragilidade e o diagrama do E-value", '''
-# 1. ⟦Frailty odds ratios and the position against the curve|Razões de chances da fragilidade e a posição contra a curva⟧
+ex(17, "Frailty odds ratios and the E-value", "Razões de chances da fragilidade e o E-value", '''
+# 1. ⟦Fitted frailty odds ratios (not placeable on the E-value diagram)|Razões de chances ajustadas da fragilidade (não situáveis no diagrama do E-value)⟧
 print(round(np.exp(m_t.params["frailty"]), 2), round(1 / np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
 ''')
 
