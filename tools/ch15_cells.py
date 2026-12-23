@@ -105,7 +105,7 @@ print("⟦correlation of death with severity, age, frailty:|correlação do óbi
 # 2. ⟦Frailty odds ratios (oracle model): with the treatment and with death|Razões de chances da fragilidade (modelo oráculo): com o tratamento e com o óbito⟧
 m_t = smf.logit("steroid ~ severity + age + diabetes + frailty", dd).fit(disp=0)
 m_y = smf.logit(f_full + " + frailty", dd).fit(disp=0)
-print("⟦frailty, odds ratio per SD with treatment, with death:|fragilidade, razão de chances por DP com o tratamento, com o óbito:⟧", round(np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
+print("⟦frailty, odds ratio per unit of the score with treatment, with death:|fragilidade, razão de chances por unidade do escore com o tratamento, com o óbito:⟧", round(np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
 ''')
 C["s5"] = R('''
 # 1. ⟦Stratification by fifth of severity: risks, differences, ratios|Estratificação por quinto de gravidade: riscos, diferenças, razões⟧
@@ -230,6 +230,7 @@ ex(6, "Stratified risks", "Riscos estratificados", '''
 # 1. ⟦Rows of the stratified table and the standardized difference|Linhas da tabela estratificada e a diferença padronizada⟧
 for r_ in rows:
     print(r_)
+print("⟦standardized difference (unrounded strata)|diferença padronizada (estratos sem arredondar)⟧", round(sum(len(g) * (g["death"][g["steroid"] == 1].mean() - g["death"][g["steroid"] == 0].mean()) for _, g in d.groupby("sev_q")) / len(d), 4))
 ''')
 ex(7, "Mantel-Haenszel", "Mantel-Haenszel", '''
 # 1. ⟦Mantel-Haenszel ratios (cell of Section 15.5)|Razões de Mantel-Haenszel (célula da Seção 15.5)⟧
@@ -267,6 +268,8 @@ print(round(np.exp(mc.params["steroid"]), 3), round(rdc, 4), round(rrc, 3))
 for k in [0, 1]:
     g = d[d["icu"] == k]
     print(k, len(g), round(gformula(g, f_full)[0], 4))
+# 2. ⟦Correlation of the drug with the frailty: overall, admitted, not admitted|Correlação do medicamento com a fragilidade: total, admitidos, não admitidos⟧
+print(round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 1]["steroid"], dd[dd["icu"] == 1]["frailty"])[0, 1], 3), round(np.corrcoef(dd[dd["icu"] == 0]["steroid"], dd[dd["icu"] == 0]["frailty"])[0, 1], 3))
 ''')
 ex(14, "One regression with everything", "Uma regressão com tudo", '''
 # 1. ⟦Odds ratios of the model with every measured variable|Razões de chances do modelo com toda variável medida⟧
@@ -275,8 +278,9 @@ print(np.round(np.exp(m_all.params.drop("Intercept")), 3).to_dict(), round(rd_bo
 ex(15, "Subgroups and interaction", "Subgrupos e interação", '''
 # 1. ⟦Interaction coefficient (cell of Section 15.7)|Coeficiente de interação (célula da Seção 15.7)⟧
 print(round(m_int.params["steroid:severity"], 3), round(m_int.pvalues["steroid:severity"], 3))
-for lev, g in dd.groupby("age_g"):
-    print(lev, len(g), round(gformula(g, f_full)[0], 3), round((g["death_if_treated"] - g["death_if_untreated"]).mean(), 3))
+for col_ in ["age_g", "sev_t"]:
+    for lev, g in dd.groupby(col_):
+        print(col_, lev, len(g), round(gformula(g, f_full)[0], 3), round((g["death_if_treated"] - g["death_if_untreated"]).mean(), 3))
 ''')
 ex(16, "E-values", "E-values", '''
 # 1. ⟦E-values (cell of Section 15.8)|E-values (célula da Seção 15.8)⟧
