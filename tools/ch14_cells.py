@@ -158,9 +158,13 @@ def full_estimate(dd):
         dd.loc[g.index[g["responded"] == 1], "w_a"] = g.loc[g["responded"] == 1, "w_design"] * factor
     rr = dd[dd["responded"] == 1].copy()
     rr["w_b"] = rr["w_a"]
-    for i in range(len(tot)):
-        m = (rr["stratum"] == tot.loc[i, "region"]) & (rr["urban"] == tot.loc[i, "urban"])
-        rr.loc[m, "w_b"] = rr.loc[m, "w_a"] * tot.loc[i, "children"] / rr.loc[m, "w_a"].sum()
+    # ⟦a region with no responders in one of its cells: the cells are combined and the weights go to the region total|uma região sem respondentes em uma de suas células: as células são combinadas e os pesos vão ao total da região⟧
+    for reg, tr in tot.groupby("region"):
+        cells = [((rr["stratum"] == t.region) & (rr["urban"] == t.urban), t.children) for _, t in tr.iterrows()]
+        if all(m.any() for m, _ in cells):
+            for m, n in cells: rr.loc[m, "w_b"] = rr.loc[m, "w_a"] * n / rr.loc[m, "w_a"].sum()
+        else:
+            m = rr["stratum"] == reg; rr.loc[m, "w_b"] = rr.loc[m, "w_a"] * tr.children.sum() / rr.loc[m, "w_a"].sum()
     return (rr["w_b"] * rr["vaccinated"]).sum() / rr["w_b"].sum()
 
 # 2. ⟦Delete-one-PSU jackknife (JKn): 120 replicates|Jackknife com exclusão de uma UPA (JKn): 120 réplicas⟧
@@ -316,9 +320,13 @@ for b in range(n_sim):
         sm_.loc[g.index[g["responded"] == 1], "w_a"] = g.loc[g["responded"] == 1, "w_design"] * factor
     rr_ = sm_[sm_["responded"] == 1].copy()
     rr_["w_b"] = rr_["w_a"]
-    for i in range(len(tot)):
-        m = (rr_["stratum"] == tot.loc[i, "region"]) & (rr_["urban"] == tot.loc[i, "urban"])
-        rr_.loc[m, "w_b"] = rr_.loc[m, "w_a"] * tot.loc[i, "children"] / rr_.loc[m, "w_a"].sum()
+    # ⟦a region with no responders in one of its cells: the cells are combined and the weights go to the region total|uma região sem respondentes em uma de suas células: as células são combinadas e os pesos vão ao total da região⟧
+    for reg, tr in tot.groupby("region"):
+        cells = [((rr_["stratum"] == t.region) & (rr_["urban"] == t.urban), t.children) for _, t in tr.iterrows()]
+        if all(m.any() for m, _ in cells):
+            for m, n in cells: rr_.loc[m, "w_b"] = rr_.loc[m, "w_a"] * n / rr_.loc[m, "w_a"].sum()
+        else:
+            m = rr_["stratum"] == reg; rr_.loc[m, "w_b"] = rr_.loc[m, "w_a"] * tr.children.sum() / rr_.loc[m, "w_a"].sum()
     e3, v3, f3 = ratio_se(rr_, rr_["vaccinated"], pd.Series(1.0, index=rr_.index), rr_["w_b"])
     est_sim["ps"].append(e3)
     hit["ps"] = hit["ps"] + (abs(e3 - T) <= 1.96 * np.sqrt(v3))
