@@ -432,7 +432,7 @@ SECTIONS = [
     ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
     ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
     ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
-    ("16.8", "Choosing between the designs", "Escolher entre os delineamentos", "Why not simply compare the change in the HbA1c of the enrolled with that of the others?", "Por que não comparar simplesmente a mudança da HbA1c dos inscritos com a dos outros?", "s8"),
+    ("16.8", "Choosing between the designs", "Escolher entre os desenhos", "Why not simply compare the change in the HbA1c of the enrolled with that of the others?", "Por que não comparar simplesmente a mudança da HbA1c dos inscritos com a dos outros?", "s8"),
     ("16.9", "Reporting and what the committee can conclude", "Relato e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
