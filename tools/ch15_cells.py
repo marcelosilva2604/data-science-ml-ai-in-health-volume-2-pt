@@ -101,7 +101,7 @@ dd = d.merge(t, on="patient_id")
 print("⟦correlation of treatment with severity, age, frailty:|correlação do tratamento com gravidade, idade, fragilidade:⟧", round(np.corrcoef(dd["steroid"], dd["severity"])[0, 1], 3), round(np.corrcoef(dd["steroid"], dd["age"])[0, 1], 3), round(np.corrcoef(dd["steroid"], dd["frailty"])[0, 1], 3))
 print("⟦correlation of death with severity, age, frailty:|correlação do óbito com gravidade, idade, fragilidade:⟧", round(np.corrcoef(dd["death"], dd["severity"])[0, 1], 3), round(np.corrcoef(dd["death"], dd["age"])[0, 1], 3), round(np.corrcoef(dd["death"], dd["frailty"])[0, 1], 3))
 
-# 2. ⟦Frailty odds ratios (oracle model): with the treatment and with death|Razões de chances da fragilidade (modelo oráculo): com o tratamento e com o óbito⟧
+# 2. ⟦Frailty odds ratios from separate treatment and outcome models: with the treatment and with death|Razões de chances da fragilidade em modelos separados de tratamento e desfecho: com o tratamento e com o óbito⟧
 m_t = smf.logit("steroid ~ severity + age + diabetes + frailty", dd).fit(disp=0)
 m_y = smf.logit(f_full + " + frailty", dd).fit(disp=0)
 print("⟦frailty, odds ratio per unit of the score with treatment, with death:|fragilidade, razão de chances por unidade do escore com o tratamento, com o óbito:⟧", round(np.exp(m_t.params["frailty"]), 2), round(np.exp(m_y.params["frailty"]), 2))
@@ -180,7 +180,7 @@ for col in ["age_g", "sev_t"]:
         true_g = (g["death_if_treated"] - g["death_if_untreated"]).mean()
         print(col, lev, ": n", len(g), ", ⟦risk if untreated (true)|risco se não tratados (verdadeiro)⟧", round(g["death_if_untreated"].mean(), 3), ", ⟦adjusted|ajustada⟧", round(rd_g, 4), ", ⟦true|verdadeira⟧", round(true_g, 4))
 
-# 2. ⟦Interaction on the odds scale: drug x severity|Interação na escala das chances: medicamento x gravidade⟧
+# 2. ⟦Interaction on the conditional log-odds scale: drug x severity|Interação na escala do logaritmo das chances condicionais: medicamento x gravidade⟧
 m_int = smf.logit("death ~ steroid * severity + age + diabetes + comorbidity", d).fit(disp=0)
 print("⟦interaction coefficient, p value:|coeficiente de interação, valor p:⟧", round(m_int.params["steroid:severity"], 3), round(m_int.pvalues["steroid:severity"], 3))
 ''')
