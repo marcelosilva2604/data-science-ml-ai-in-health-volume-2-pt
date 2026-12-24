@@ -78,7 +78,7 @@ true_att = effect[a == 1].mean()
 print("⟦true average effect, in the enrolled, in the not enrolled:|efeito médio verdadeiro, nos inscritos, nos não inscritos:⟧", round(true_ate, 4), round(true_att, 4), round(effect[a == 0].mean(), 4), "; ⟦sd of individual effects:|dp dos efeitos individuais:⟧", round(effect.std(), 3))
 ''')
 C["s2"] = R('''
-# 1. ⟦Table 1: means and standardized mean differences|Tabela 1: médias e diferenças padronizadas de médias⟧
+# 1. ⟦Table 16.2: means and standardized mean differences|Tabela 16.2: médias e diferenças padronizadas de médias⟧
 ones = np.ones(n)
 for c in cov:
     print(c, ": ⟦not enrolled|não inscritos⟧", round(d[d["program"] == 0][c].mean(), 2), ", ⟦enrolled|inscritos⟧", round(d[d["program"] == 1][c].mean(), 2), ", SMD", round(smd(d, c, ones), 3))
@@ -312,7 +312,7 @@ print("⟦post-period coefficients (months 13-24):|coeficientes do pós-período
 # 4. ⟦Pre-period slope and the placebo (fake start in month 7, months 1-12)|Inclinação do pré-período e o placebo (início falso no mês 7, meses 1-12)⟧
 def pre_slope(data):
     pr = data[data["month"] <= 12]
-    sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
+    sl = smf.ols("mean_hba1c ~ month + treated_clinic:month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
     return sl.params["treated_clinic:month"], sl.bse["treated_clinic:month"]
 def placebo(data):
     pl = data[data["month"] <= 12].copy()
@@ -328,6 +328,16 @@ b_t, se_t = twfe(panel_trend)
 ev_t, names_t, pre_t, p_t = event_study(panel_trend)
 print("⟦difference-in-differences, two-way (se):|diferença em diferenças, bidirecional (ep):⟧", round(did_t, 3), round(b_t, 3), round(se_t, 3), "; ⟦bias against the true -0.35:|viés contra o verdadeiro -0,35:⟧", round(b_t + 0.35, 3))
 print("⟦event study pre-period coefficients; joint p:|coeficientes do pré-período do estudo de eventos; p conjunto:⟧", [round(ev_t.params[nm], 3) for nm in pre_t], round(p_t, 4), "; ⟦pre-period slope; placebo:|inclinação pré-período; placebo:⟧", np.round(pre_slope(panel_trend), 4), np.round(placebo(panel_trend), 3))
+''')
+C["s8"] = R('''
+# 1. ⟦Change from baseline, enrolled and not enrolled, and the true effect in the enrolled|Mudança desde a linha de base, inscritos e não inscritos, e o efeito verdadeiro nos inscritos⟧
+chg = d["hba1c12"] - d["hba1c0"]
+patient_did = chg[a == 1].mean() - chg[a == 0].mean()
+print("⟦change in the enrolled and in the not enrolled:|mudança nos inscritos e nos não inscritos:⟧", round(chg[a == 1].mean(), 3), round(chg[a == 0].mean(), 3), "; ⟦difference:|diferença:⟧", round(patient_did, 3))
+print("⟦true effect in the enrolled:|efeito verdadeiro nos inscritos:⟧", round(effect[a == 1].mean(), 3))
+# 2. ⟦What the enrolled would have changed without the program: the trends are not parallel|O que os inscritos teriam mudado sem o programa: as tendências não são paralelas⟧
+chg0 = truth["hba1c12_if_untreated"] - d["hba1c0"]
+print("⟦counterfactual change, enrolled minus not enrolled:|mudança contrafactual, inscritos menos não inscritos:⟧", round(chg0[a == 1].mean() - chg0[a == 0].mean(), 3))
 ''')
 C["s9"] = R('''
 # 1. ⟦The table of estimates of the report (percentage points)|A tabela de estimativas do relatório (pontos percentuais)⟧
@@ -416,13 +426,14 @@ print(round(did_t, 3), round(b_t, 3), round(b_t + 0.35, 3), round(p_t, 4), np.ro
 
 SECTIONS = [
     ("16.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
-    ("16.2", "The crude comparison fails; the propensity score", "A comparação bruta falha; o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
+    ("16.2", "Why the crude comparison fails, and the propensity score", "Por que a comparação bruta falha, e o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritos e não inscritos não dá o efeito?", "s2"),
     ("16.3", "Matching", "Pareamento", "Can the patients be made comparable by matching?", "Os pacientes podem ser tornados comparáveis por pareamento?", "s3"),
     ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornados comparáveis por ponderação?", "s4"),
     ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
     ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
     ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
-    ("16.9", "Reporting", "Relato", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("16.8", "Choosing between the designs", "Escolher entre os delineamentos", "Why not simply compare the change in the HbA1c of the enrolled with that of the others?", "Por que não comparar simplesmente a mudança da HbA1c dos inscritos com a dos outros?", "s8"),
+    ("16.9", "Reporting and what the committee can conclude", "Relato e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 

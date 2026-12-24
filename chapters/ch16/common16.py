@@ -1,4 +1,4 @@
-"""Shared helpers of Chapter 14 (Volume 2): propensity scores, balance, matching, weighting, doubly robust estimation, difference-in-differences."""
+"""Shared helpers of Chapter 16 (Volume 2): propensity scores, balance, matching, weighting, doubly robust estimation, difference-in-differences."""
 from pathlib import Path
 import numpy as np, pandas as pd
 import statsmodels.api as sm, statsmodels.formula.api as smf

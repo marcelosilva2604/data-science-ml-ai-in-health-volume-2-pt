@@ -1,4 +1,4 @@
-"""Chapter 14 (Volume 2): synthetic evaluation of a community health worker (CHW) program for type 2 diabetes in a network of 40 clinics. Seed 17. Run from any directory.
+"""Chapter 16 (Volume 2): synthetic evaluation of a community health worker (CHW) program for type 2 diabetes in a network of 40 clinics. Seed 17. Run from any directory.
 Two files built from the same story, with the true effect known by construction:
  (1) patients.csv: 5,000 patients (125 per clinic). Covariates: age, female, diabetes duration (years), BMI, insured, baseline HbA1c (%). Enrollment in the CHW program A depends on baseline HbA1c, duration, age, insurance, BMI
      (logit -0.80 + 1.10 (hba1c0 - 8) + 0.03 (duration - 8) - 0.015 (age - 58) + 0.40 insured + 0.03 (bmi - 31) + clinic effect). HbA1c at 12 months:
