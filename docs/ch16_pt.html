@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 16. Escores de Propensão e Diferença em Diferenças</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27261584">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=119599f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,14 +7813,14 @@ a.anchor-link {
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
-<p>A <strong>Parte A</strong> percorre o caso do capítulo, o programa de ACS para o diabetes tipo 2, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
-<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/patients.csv</code> (5.000 pacientes: covariáveis, <code>program</code>, <code>hba1c12</code>), <code>data/clinic_panel.csv</code> e <code>data/clinic_panel_trend.csv</code> (40 clínicas x 24 meses; o segundo tem uma pré-tendência extra). <code>data/patients_truth.csv</code> tem os dois desfechos potenciais e o efeito individual: existe <strong>por construção</strong>; um analista real nunca o tem.</p>
+<p>A <strong>Parte A</strong> percorre o caso do capítulo, o programa de pré-natal em grupo, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
+<h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/patients.csv</code> (5.000 gestantes: covariáveis, <code>program</code>, <code>birth_weight</code>), <code>data/clinic_panel.csv</code> e <code>data/clinic_panel_trend.csv</code> (40 clínicas x 24 meses; o segundo tem uma pré-tendência extra). <code>data/patients_truth.csv</code> tem os dois desfechos potenciais e o efeito individual: existe <strong>por construção</strong>; um analista real nunca o tem.</p>
 <p><strong>Métodos.</strong> O escore de propensão, o balanço, o pareamento, a ponderação, o estimador duplamente robusto (AIPW), o bootstrap e a diferença em diferenças com estudo de eventos e placebo são calculados com <code>pandas</code>, <code>numpy</code> e <code>statsmodels</code>. Execute as células em ordem.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abd5094e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e920a186">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d71c59d6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed58d817">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7851,8 +7851,8 @@ a.anchor-link {
 <span class="n">panel_trend</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/clinic_panel_trend.csv"</span><span class="p">)</span>
 <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">cov</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"female"</span><span class="p">,</span> <span class="s2">"duration"</span><span class="p">,</span> <span class="s2">"bmi"</span><span class="p">,</span> <span class="s2">"insured"</span><span class="p">,</span> <span class="s2">"hba1c0"</span><span class="p">]</span>
-<span class="n">ps_formula</span> <span class="o">=</span> <span class="s2">"program ~ age + female + duration + bmi + insured + hba1c0"</span>
+<span class="n">cov</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"smoker"</span><span class="p">,</span> <span class="s2">"hypertension"</span><span class="p">,</span> <span class="s2">"bmi"</span><span class="p">,</span> <span class="s2">"first_visit"</span><span class="p">,</span> <span class="s2">"insured"</span><span class="p">]</span>
+<span class="n">ps_formula</span> <span class="o">=</span> <span class="s2">"program ~ age + smoker + hypertension + bmi + first_visit + insured"</span>
 <span class="n">effect</span> <span class="o">=</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"effect"</span><span class="p">]</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">add_score</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">formula</span><span class="p">):</span>
@@ -7874,8 +7874,8 @@ a.anchor-link {
     <span class="k">return</span> <span class="p">(</span><span class="n">m1</span> <span class="o">-</span> <span class="n">m0</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">v1</span> <span class="o">+</span> <span class="n">v0</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
 
 <span class="c1"># 2. Descreva a coorte e a verdade conhecida por construção</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"pacientes, clínicas, inscritos:"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"idade, </span><span class="si">% f</span><span class="s2">eminino, duração, IMC, </span><span class="si">% s</span><span class="s2">egurado, HbA1c basal (média, dp):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"female"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"duration"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"insured"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gestantes, clínicas, inscritas:"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"("</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"idade, % tabagista, </span><span class="si">% hi</span><span class="s2">pertensas, IMC, semana da primeira consulta, </span><span class="si">% s</span><span class="s2">egurada, peso ao nascer em g (média, dp):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"smoker"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hypertension"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"first_visit"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">d</span><span class="p">[</span><span class="s2">"insured"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
 <span class="n">true_ate</span> <span class="o">=</span> <span class="n">effect</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">true_att</span> <span class="o">=</span> <span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"efeito médio verdadeiro, nos inscritos, nos não inscritos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_ate</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"; dp dos efeitos individuais:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
@@ -7891,16 +7891,16 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>pacientes, clínicas, inscritos: 5000 40 2778 ( 55.6 %)
-idade, % feminino, duração, IMC, % segurado, HbA1c basal (média, dp): 58.3 55.9 9.0 30.9 65.0 8.8 0.8
-efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.4885 ; dp dos efeitos individuais: 0.144
+<pre>gestantes, clínicas, inscritas: 5000 40 2600 ( 52.0 %)
+idade, % tabagista, % hipertensas, IMC, semana da primeira consulta, % segurada, peso ao nascer em g (média, dp): 27.2 16.9 7.7 25.0 11.4 57.6 3277.9 461.4
+efeito médio verdadeiro, nos inscritos, nos não inscritos: 79.033 88.4231 68.8604 ; dp dos efeitos individuais: 29.669
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a28b682a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=904fb1c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7910,7 @@ efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=58a2b1b1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3bb44f88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7924,12 +7924,12 @@ efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.
     <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">": não inscritos"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">", inscritos"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">", SMD"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">ones</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 2. Comparação bruta e ajuste por regressão</span>
-<span class="n">y1</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
-<span class="n">y0</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">y1</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">y0</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
 <span class="n">se</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">var</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y1</span><span class="p">)</span> <span class="o">+</span> <span class="n">y0</span><span class="o">.</span><span class="n">var</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">y0</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"HbA1c média em 12 meses, inscritos, não inscritos; diferença, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"viés contra o efeito médio verdadeiro; mudança desde a linha de base:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">true_ate</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">])[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">])[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="n">reg</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"hba1c12 ~ program + age + female + duration + bmi + insured + hba1c0"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"peso médio ao nascer em g, inscritas, não inscritas; diferença, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"erro contra o efeito médio verdadeiro:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">true_ate</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">reg</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"birth_weight ~ program + age + smoker + hypertension + bmi + first_visit + insured"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"ajuste por regressão: coeficiente, ep:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 3. O escore de propensão: coeficientes, AUC, sobreposição, quintos, estratificação</span>
@@ -7939,10 +7939,10 @@ efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.
 <span class="n">top</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"inscritos acima do máximo dos não inscritos; acima de 0,95; pacientes acima de 0,99:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">top</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.95</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.99</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="n">q</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">],</span> <span class="mi">5</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"proporção inscrita por quinto:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"; HbA1c basal média:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"hba1c0"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"proporção inscrita por quinto:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"; idade média:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 <span class="n">diffs</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">):</span>
-    <span class="n">diffs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">][</span><span class="n">g</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">g</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">][</span><span class="n">g</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">diffs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">][</span><span class="n">g</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">g</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">][</span><span class="n">g</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"diferenças por quinto; média:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">diffs</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">diffs</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -7956,27 +7956,27 @@ efeito médio verdadeiro, nos inscritos, nos não inscritos: -0.5433 -0.5872 -0.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>age : não inscritos 58.82 , inscritos 57.88 , SMD -0.086
-female : não inscritos 0.56 , inscritos 0.56 , SMD 0.01
-duration : não inscritos 8.11 , inscritos 9.71 , SMD 0.31
-bmi : não inscritos 30.48 , inscritos 31.25 , SMD 0.156
-insured : não inscritos 0.62 , inscritos 0.67 , SMD 0.12
-hba1c0 : não inscritos 8.49 , inscritos 9.04 , SMD 0.747
-HbA1c média em 12 meses, inscritos, não inscritos; diferença, intervalo: 8.102 8.312 -0.21 -0.265 -0.154
-viés contra o efeito médio verdadeiro; mudança desde a linha de base: 0.334 -0.937 -0.18
-ajuste por regressão: coeficiente, ep: -0.534 0.028
-coeficientes: {'Intercept': -10.152, 'age': -0.008, 'female': -0.002, 'duration': 0.027, 'bmi': 0.035, 'insured': 0.302, 'hba1c0': 1.066} ; AUC 0.713
-faixa do escore, inscritos e não inscritos: 0.168 0.996 0.15 0.916
-inscritos acima do máximo dos não inscritos; acima de 0,95; pacientes acima de 0,99: 154 76 3
-proporção inscrita por quinto: [0.322, 0.429, 0.525, 0.671, 0.831] ; HbA1c basal média: [7.99, 8.31, 8.64, 9.04, 10.01]
-diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
+<pre>age : não inscritos 29.23 , inscritos 25.32 , SMD -0.699
+smoker : não inscritos 0.11 , inscritos 0.22 , SMD 0.312
+hypertension : não inscritos 0.07 , inscritos 0.08 , SMD 0.054
+bmi : não inscritos 24.69 , inscritos 25.29 , SMD 0.137
+first_visit : não inscritos 11.77 , inscritos 11.12 , SMD -0.191
+insured : não inscritos 0.54 , inscritos 0.6 , SMD 0.124
+peso médio ao nascer em g, inscritas, não inscritas; diferença, intervalo: 3295.419 3258.967 36.453 10.844 62.061
+erro contra o efeito médio verdadeiro: -42.58
+ajuste por regressão: coeficiente, ep: 81.924 13.606
+coeficientes: {'Intercept': 3.178, 'age': -0.132, 'smoker': 0.781, 'hypertension': 0.566, 'bmi': 0.033, 'first_visit': -0.065, 'insured': 0.409} ; AUC 0.722
+faixa do escore, inscritos e não inscritos: 0.119 0.954 0.038 0.929
+inscritos acima do máximo dos não inscritos; acima de 0,95; pacientes acima de 0,99: 11 2 0
+proporção inscrita por quinto: [0.253, 0.396, 0.521, 0.644, 0.786] ; idade média: [34.5, 29.8, 27.1, 24.4, 20.2]
+diferenças por quinto; média: [ 15.549 106.876  59.892  93.394  88.806] 72.903
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86176b02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c81b75c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7986,7 +7986,7 @@ diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=968273ac">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=80a6a699">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8015,7 +8015,7 @@ diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
     <span class="k">return</span> <span class="n">t_idx</span><span class="p">,</span> <span class="n">c_idx</span>
 
 <span class="n">t_idx</span><span class="p">,</span> <span class="n">c_idx</span> <span class="o">=</span> <span class="n">match</span><span class="p">(</span><span class="n">dp</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">effect_match</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c_idx</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">effect_match</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">t_idx</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c_idx</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"pares, inscritos sem par; efeito; efeito verdadeiro nos inscritos pareados; efeito verdadeiro em todos os inscritos:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">t_idx</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">t_idx</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect_match</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">t_idx</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 2. Balanço depois do pareamento</span>
@@ -8031,14 +8031,14 @@ diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
     <span class="n">s</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">sp</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ps_formula</span><span class="p">)</span>
     <span class="n">ti</span><span class="p">,</span> <span class="n">ci</span> <span class="o">=</span> <span class="n">match</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">boot_match</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">boot_match</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">s</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"ep bootstrap, intervalo percentil de 95%:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">boot_match</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot_match</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 4. Calibres e pareamento com reposição</span>
 <span class="k">for</span> <span class="n">cal</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
     <span class="n">ti</span><span class="p">,</span> <span class="n">ci</span> <span class="o">=</span> <span class="n">match</span><span class="p">(</span><span class="n">dp</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">mm</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">dp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">],</span> <span class="n">dp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">]])</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"calibre"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="s2">": pares"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="s2">", estimativa"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", verdadeiro nos pareados"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">ti</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", maior DPM"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mm</span><span class="p">))))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"calibre"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="s2">": pares"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="s2">", estimativa"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", verdadeiro nos pareados"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">ti</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", maior DPM"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mm</span><span class="p">))))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">treated</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">dp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">controls</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">dp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
 <span class="n">cal</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"lps"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
@@ -8050,7 +8050,7 @@ diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
     <span class="k">if</span> <span class="n">dist</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">cal</span><span class="p">:</span>
         <span class="n">ti</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">treated</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
         <span class="n">ci</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">controls</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ci</span><span class="p">)),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">ti</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ci</span><span class="p">)),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">ti</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8063,23 +8063,23 @@ diferenças por quinto; média: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>pares, inscritos sem par; efeito; efeito verdadeiro nos inscritos pareados; efeito verdadeiro em todos os inscritos: 1731 1047 -0.537 -0.512 -0.587
-DPM antes: {'age': np.float64(-0.086), 'female': np.float64(0.01), 'duration': np.float64(0.31), 'bmi': np.float64(0.156), 'insured': np.float64(0.12), 'hba1c0': np.float64(0.747)} 
-DPM depois: {'age': np.float64(-0.014), 'female': np.float64(0.005), 'duration': np.float64(-0.005), 'bmi': np.float64(0.016), 'insured': np.float64(0.011), 'hba1c0': np.float64(0.009)}
-ep bootstrap, intervalo percentil de 95%: 0.031 [-0.599 -0.48 ]
-calibre 0.05 : pares 1707 , estimativa -0.552 , verdadeiro nos pareados -0.511 , maior DPM 0.024
-calibre 0.1 : pares 1714 , estimativa -0.547 , verdadeiro nos pareados -0.511 , maior DPM 0.018
-calibre 0.2 : pares 1731 , estimativa -0.537 , verdadeiro nos pareados -0.512 , maior DPM 0.016
-calibre 0.5 : pares 1815 , estimativa -0.522 , verdadeiro nos pareados -0.516 , maior DPM 0.075
-calibre 100 : pares 2222 , estimativa -0.207 , verdadeiro nos pareados -0.588 , maior DPM 0.753
-com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados: 2658 1171 -0.567 -0.568
+<pre>pares, inscritos sem par; efeito; efeito verdadeiro nos inscritos pareados; efeito verdadeiro em todos os inscritos: 1703 897 83.978 78.18 88.423
+DPM antes: {'age': np.float64(-0.699), 'smoker': np.float64(0.312), 'hypertension': np.float64(0.054), 'bmi': np.float64(0.137), 'first_visit': np.float64(-0.191), 'insured': np.float64(0.124)} 
+DPM depois: {'age': np.float64(-0.001), 'smoker': np.float64(-0.017), 'hypertension': np.float64(0.02), 'bmi': np.float64(-0.002), 'first_visit': np.float64(-0.033), 'insured': np.float64(0.015)}
+ep bootstrap, intervalo percentil de 95%: 14.737 [ 55.231 112.517]
+calibre 0.05 : pares 1683 , estimativa 81.729 , verdadeiro nos pareados 78.197 , maior DPM 0.031
+calibre 0.1 : pares 1687 , estimativa 84.426 , verdadeiro nos pareados 78.248 , maior DPM 0.031
+calibre 0.2 : pares 1703 , estimativa 83.978 , verdadeiro nos pareados 78.18 , maior DPM 0.033
+calibre 0.5 : pares 1767 , estimativa 77.621 , verdadeiro nos pareados 78.959 , maior DPM 0.045
+calibre 100 : pares 2400 , estimativa 35.529 , verdadeiro nos pareados 88.35 , maior DPM 0.697
+com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados: 2594 1147 84.036 88.304
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=951d9dcc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb5ee2b4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8089,7 +8089,7 @@ com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=994fc267">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d5f6e0d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8099,7 +8099,7 @@ com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pesos pelo inverso da probabilidade: estabilizados e não estabilizados, efeito médio</span>
 <span class="n">ps</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">w_un</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">ps</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ps</span><span class="p">))</span>
 <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">ps</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ps</span><span class="p">))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">weighted_diff</span><span class="p">(</span><span class="n">wts</span><span class="p">):</span>
@@ -8129,15 +8129,15 @@ com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados
     <span class="n">sp</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ps_formula</span><span class="p">)</span>
     <span class="n">p_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">a_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">w_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p_</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p_</span><span class="p">))</span>
     <span class="n">boot_ate</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]))</span>
     <span class="n">wa_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">p_</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p_</span><span class="p">))</span>
     <span class="n">boot_att</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wa_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wa_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wa_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">wa_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"efeito médio: ep bootstrap, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">boot_ate</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot_ate</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; nos inscritos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">boot_att</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot_att</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 
-<span class="c1"># 5. Um escore mais rico (quadrados) e um escore errado (só idade)</span>
-<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">formula</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"quadrados"</span><span class="p">,</span> <span class="n">ps_formula</span> <span class="o">+</span> <span class="s2">" + I(hba1c0**2) + I(duration**2)"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"só idade"</span><span class="p">,</span> <span class="s2">"program ~ age"</span><span class="p">)]:</span>
+<span class="c1"># 5. Um escore mais rico (quadrados) e um escore errado (só IMC)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">formula</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"quadrados"</span><span class="p">,</span> <span class="n">ps_formula</span> <span class="o">+</span> <span class="s2">" + I(age**2) + I(bmi**2)"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"só IMC"</span><span class="p">,</span> <span class="s2">"program ~ bmi"</span><span class="p">)]:</span>
     <span class="n">s2</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">formula</span><span class="p">)</span>
     <span class="n">p2</span> <span class="o">=</span> <span class="n">s2</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">w2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p2</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p2</span><span class="p">))</span>
@@ -8154,23 +8154,23 @@ com reposição: pares, controles distintos, estimativa, verdadeiro nos pareados
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>efeito médio, estabilizado e não estabilizado: -0.513 -0.513
-pesos estabilizados: mín, máx, média; não estabilizados máx, média: 0.52 5.31 0.995 11.95 1.99
-percentis dos pesos, não estabilizados (0, 1, 25, 50, 75, 99, 100): [ 1.    1.04  1.44  1.73  2.24  5.99 11.95]
-tamanho efetivo da amostra, inscritos, não inscritos: 2439 1734
-DPM depois da ponderação: {'age': np.float64(-0.021), 'female': np.float64(0.011), 'duration': np.float64(0.008), 'bmi': np.float64(-0.002), 'insured': np.float64(-0.003), 'hba1c0': np.float64(0.061)}
-aparado: -0.5
-efeito nos inscritos por ponderação: -0.521
-efeito médio: ep bootstrap, intervalo: 0.028 [-0.564 -0.464] ; nos inscritos: 0.03 [-0.574 -0.459]
-quadrados : efeito médio -0.514 , maior DPM 0.058
-só idade : efeito médio -0.204 , maior DPM 0.746
+<pre>efeito médio, estabilizado e não estabilizado: 80.49 80.49
+pesos estabilizados: mín, máx, média; não estabilizados máx, média: 0.5 6.8 0.999 14.18 2.0
+percentis dos pesos, não estabilizados (0, 1, 25, 50, 75, 99, 100): [ 1.04  1.1   1.4   1.7   2.23  5.9  14.18]
+tamanho efetivo da amostra, inscritos, não inscritos: 2158 1884
+DPM depois da ponderação: {'age': np.float64(-0.012), 'smoker': np.float64(-0.004), 'hypertension': np.float64(0.006), 'bmi': np.float64(-0.011), 'first_visit': np.float64(-0.001), 'insured': np.float64(0.014)}
+aparado: 77.167
+efeito nos inscritos por ponderação: 88.729
+efeito médio: ep bootstrap, intervalo: 13.838 [ 55.124 110.564] ; nos inscritos: 15.309 [ 62.303 119.527]
+quadrados : efeito médio 81.141 , maior DPM 0.013
+só IMC : efeito médio 24.661 , maior DPM 0.702
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67fbbaea">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ade48f88">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8180,7 +8180,7 @@ só idade : efeito médio -0.204 , maior DPM 0.746
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d5d9061">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f37c255c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8189,7 +8189,7 @@ só idade : efeito médio -0.204 , maior DPM 0.746
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Duplamente robusto (AIPW): modelos de desfecho por braço mais o escore de propensão</span>
-<span class="n">out_formula</span> <span class="o">=</span> <span class="s2">"hba1c12 ~ age + female + duration + bmi + insured + hba1c0"</span>
+<span class="n">out_formula</span> <span class="o">=</span> <span class="s2">"birth_weight ~ age + smoker + hypertension + bmi + first_visit + insured"</span>
 <span class="n">m1</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">out_formula</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">m0</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">out_formula</span><span class="p">,</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">mu1</span> <span class="o">=</span> <span class="n">m1</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -8204,7 +8204,7 @@ só idade : efeito médio -0.204 , maior DPM 0.746
     <span class="n">s</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">sp</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ps_formula</span><span class="p">)</span>
     <span class="n">a_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">p_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">f1</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">out_formula</span><span class="p">,</span> <span class="n">sp</span><span class="p">[</span><span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
     <span class="n">f0</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">out_formula</span><span class="p">,</span> <span class="n">sp</span><span class="p">[</span><span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
@@ -8224,15 +8224,15 @@ só idade : efeito médio -0.204 , maior DPM 0.746
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>efeito médio AIPW; erro contra a verdade: -0.545 -0.001
-ep bootstrap, intervalo: 0.029 [-0.606 -0.488]
+<pre>efeito médio AIPW; erro contra a verdade: 82.085 3.052
+ep bootstrap, intervalo: 13.958 [ 55.875 110.175]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=263fdce2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=556ed55d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8242,7 +8242,7 @@ ep bootstrap, intervalo: 0.029 [-0.606 -0.488]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=122ffc0b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f218ce6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8250,20 +8250,20 @@ ep bootstrap, intervalo: 0.029 [-0.606 -0.488]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Sobreposição pobre: restringir a HbA1c basal &lt;= 11 e reajustar o escore</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"pacientes acima de 11, proporção inscrita:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">11</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="n">sub</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">11</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Sobreposição pobre: restringir a gestantes com 18 anos ou mais e reajustar o escore</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gestantes com menos de 18 anos, proporção inscrita:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; inscritas, não inscritas:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">18</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="n">sub</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">sp</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">sub</span><span class="p">,</span> <span class="n">ps_formula</span><span class="p">)</span>
 <span class="n">p_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">a_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">w_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p_</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p_</span><span class="p">))</span>
 <span class="n">est_sub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"restrito: pacientes, efeito por ponderação, efeito médio verdadeiro no subconjunto:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">est_sub</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">11</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"restrito: gestantes, efeito por ponderação, efeito médio verdadeiro no subconjunto:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">est_sub</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 
-<span class="c1"># 2. Efeito por HbA1c basal: ponderação contra a verdade</span>
-<span class="k">for</span> <span class="n">lo_</span><span class="p">,</span> <span class="n">hi_</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]:</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">lo_</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">hi_</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="c1"># 2. Efeito por idade: ponderação contra a verdade</span>
+<span class="k">for</span> <span class="n">lo_</span><span class="p">,</span> <span class="n">hi_</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="mi">34</span><span class="p">),</span> <span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">99</span><span class="p">)]:</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">lo_</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">hi_</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">est_g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">y</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)])</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"("</span><span class="p">,</span> <span class="n">lo_</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">hi_</span><span class="p">,</span> <span class="s2">"] : n"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">", inscritos"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">m</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">", ponderado"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">est_g</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", verdadeiro"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 
@@ -8281,7 +8281,7 @@ ep bootstrap, intervalo: 0.029 [-0.606 -0.488]
     <span class="n">sp</span><span class="p">,</span> <span class="n">m_</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">ps_formula</span><span class="p">)</span>
     <span class="n">p_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">a_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">y_</span> <span class="o">=</span> <span class="n">sp</span><span class="p">[</span><span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="n">w_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p_</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a_</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p_</span><span class="p">))</span>
     <span class="n">boot_cl</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">y_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w_</span><span class="p">[</span><span class="n">a_</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"ep do bootstrap de clínicas, intervalo:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">boot_cl</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot_cl</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
@@ -8297,20 +8297,20 @@ ep bootstrap, intervalo: 0.029 [-0.606 -0.488]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>pacientes acima de 11, proporção inscrita: 86 1.0
-restrito: pacientes, efeito por ponderação, efeito médio verdadeiro no subconjunto: 4914 -0.536 -0.534
-( 0 , 8 ] : n 755 , inscritos 246 , ponderado -0.264 , verdadeiro -0.375
-( 8 , 9.5 ] : n 3463 , inscritos 1880 , ponderado -0.571 , verdadeiro -0.522
-( 9.5 , 20 ] : n 782 , inscritos 652 , ponderado -0.504 , verdadeiro -0.799
-efeito com a clínica no escore: -0.508 ; proporção inscrita por clínica, mín, máx: 0.376 0.728
-ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
+<pre>gestantes com menos de 18 anos, proporção inscrita: 269 0.87 ; inscritas, não inscritas: 234 35
+restrito: gestantes, efeito por ponderação, efeito médio verdadeiro no subconjunto: 4731 72.798 75.702
+( 0 , 19 ] : n 503 , inscritos 415 , ponderado 190.238 , verdadeiro 130.537
+( 19 , 34 ] : n 3943 , inscritos 2050 , ponderado 78.735 , verdadeiro 79.63
+( 34 , 99 ] : n 554 , inscritos 135 , ponderado 18.757 , verdadeiro 28.023
+efeito com a clínica no escore: 78.383 ; proporção inscrita por clínica, mín, máx: 0.384 0.632
+ep do bootstrap de clínicas, intervalo: 16.186 [ 50.459 111.867]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c119fbb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15889794">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8320,7 +8320,7 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83de7179">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=27a849a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8329,7 +8329,7 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. A tabela 2 x 2 de médias e a diferença em diferenças</span>
-<span class="n">means</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"treated_clinic"</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">])[</span><span class="s2">"mean_hba1c"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">means</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"treated_clinic"</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">])[</span><span class="s2">"mean_bw"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">c_before</span><span class="p">,</span> <span class="n">c_after</span> <span class="o">=</span> <span class="n">means</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">means</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">t_before</span><span class="p">,</span> <span class="n">t_after</span> <span class="o">=</span> <span class="n">means</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">means</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
 <span class="n">did</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_after</span> <span class="o">-</span> <span class="n">t_before</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">c_after</span> <span class="o">-</span> <span class="n">c_before</span><span class="p">)</span>
@@ -8338,7 +8338,7 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
 
 <span class="c1"># 2. Efeitos fixos bidirecionais, agrupados por clínica</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">twfe</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ program_on + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_bw ~ program_on + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
     <span class="k">return</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program_on"</span><span class="p">],</span> <span class="n">model</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program_on"</span><span class="p">]</span>
 <span class="n">b</span><span class="p">,</span> <span class="n">se_b</span> <span class="o">=</span> <span class="n">twfe</span><span class="p">(</span><span class="n">panel</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_b</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="mi">39</span><span class="p">)</span> <span class="o">*</span> <span class="n">se_b</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="mi">39</span><span class="p">)</span> <span class="o">*</span> <span class="n">se_b</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
@@ -8351,7 +8351,7 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
         <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="mi">12</span><span class="p">:</span>
             <span class="n">q</span><span class="p">[</span><span class="s2">"e"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">=</span> <span class="p">((</span><span class="n">q</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="s2">"treated_clinic"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
             <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"e"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">))</span>
-    <span class="n">ev</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ "</span> <span class="o">+</span> <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">q</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_bw ~ "</span> <span class="o">+</span> <span class="s2">" + "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">q</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
     <span class="n">pre</span> <span class="o">=</span> <span class="p">[</span><span class="n">nm</span> <span class="k">for</span> <span class="n">nm</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">nm</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">]</span>
     <span class="n">R_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">pre</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">params</span><span class="p">)))</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">nm</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pre</span><span class="p">):</span>
@@ -8365,21 +8365,21 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
 <span class="c1"># 4. Inclinação do pré-período e o placebo (início falso no mês 7, meses 1-12)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">pre_slope</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
     <span class="n">pr</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">]</span>
-    <span class="n">sl</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ month + treated_clinic:month + C(clinic)"</span><span class="p">,</span> <span class="n">pr</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pr</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
+    <span class="n">sl</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_bw ~ month + treated_clinic:month + C(clinic)"</span><span class="p">,</span> <span class="n">pr</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pr</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
     <span class="k">return</span> <span class="n">sl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"treated_clinic:month"</span><span class="p">],</span> <span class="n">sl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"treated_clinic:month"</span><span class="p">]</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">placebo</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
     <span class="n">pl</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">pl</span><span class="p">[</span><span class="s2">"fake"</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">pl</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">7</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">pl</span><span class="p">[</span><span class="s2">"treated_clinic"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
-    <span class="n">mp</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ fake + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">pl</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pl</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
+    <span class="n">mp</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_bw ~ fake + C(clinic) + C(month)"</span><span class="p">,</span> <span class="n">pl</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pl</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
     <span class="k">return</span> <span class="n">mp</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"fake"</span><span class="p">],</span> <span class="n">mp</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"fake"</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"inclinação pré-período da diferença entre grupos (estimativa, ep); placebo (estimativa, ep):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">pre_slope</span><span class="p">(</span><span class="n">panel</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">placebo</span><span class="p">(</span><span class="n">panel</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 5. O painel com tendência prévia diferente</span>
-<span class="n">means_t</span> <span class="o">=</span> <span class="n">panel_trend</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"treated_clinic"</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">])[</span><span class="s2">"mean_hba1c"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">means_t</span> <span class="o">=</span> <span class="n">panel_trend</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"treated_clinic"</span><span class="p">,</span> <span class="s2">"after"</span><span class="p">])[</span><span class="s2">"mean_bw"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="n">did_t</span> <span class="o">=</span> <span class="p">(</span><span class="n">means_t</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">means_t</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span> <span class="o">-</span> <span class="p">(</span><span class="n">means_t</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">means_t</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">b_t</span><span class="p">,</span> <span class="n">se_t</span> <span class="o">=</span> <span class="n">twfe</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">)</span>
 <span class="n">ev_t</span><span class="p">,</span> <span class="n">names_t</span><span class="p">,</span> <span class="n">pre_t</span><span class="p">,</span> <span class="n">p_t</span> <span class="o">=</span> <span class="n">event_study</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"diferença em diferenças, bidirecional (ep):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">did_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; viés contra o verdadeiro -0,35:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"diferença em diferenças, bidirecional (ep):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">did_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; erro contra o verdadeiro +50 g:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span> <span class="o">-</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"coeficientes do pré-período do estudo de eventos; p conjunto:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">ev_t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">nm</span><span class="p">],</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">nm</span> <span class="ow">in</span> <span class="n">pre_t</span><span class="p">],</span> <span class="nb">round</span><span class="p">(</span><span class="n">p_t</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"; inclinação pré-período; placebo:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">pre_slope</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">placebo</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8393,31 +8393,31 @@ ep do bootstrap de clínicas, intervalo: 0.03 [-0.573 -0.45 ]
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>controle antes, depois; tratadas antes, depois: 7.927 7.805 8.258 7.794
-mudanças (outras, clínicas do programa); diferença em diferenças; antes e depois nas clínicas do programa; programa menos outras depois; diferença de nível antes: -0.121 -0.464 -0.343 -0.464 -0.011 0.331
-efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): -0.343 0.015 -0.373 -0.313
-coeficientes do pré-período (meses 1-11): [np.float64(-0.024), np.float64(0.001), np.float64(-0.009), np.float64(0.007), np.float64(-0.039), np.float64(0.04), np.float64(0.0), np.float64(0.017), np.float64(-0.022), np.float64(-0.0), np.float64(0.05)]
-coeficientes do pós-período (meses 13-24): [np.float64(-0.344), np.float64(-0.344), np.float64(-0.375), np.float64(-0.324), np.float64(-0.369), np.float64(-0.347), np.float64(-0.308), np.float64(-0.33), np.float64(-0.305), np.float64(-0.369), np.float64(-0.339), np.float64(-0.339)] ; teste conjunto do pré-período, p: 0.485
-inclinação pré-período da diferença entre grupos (estimativa, ep); placebo (estimativa, ep): [0.0026 0.0025] [0.012 0.017]
-diferença em diferenças, bidirecional (ep): -0.487 -0.487 0.015 ; viés contra o verdadeiro -0,35: -0.137
-coeficientes do pré-período do estudo de eventos; p conjunto: [np.float64(0.108), np.float64(0.121), np.float64(0.099), np.float64(0.103), np.float64(0.045), np.float64(0.112), np.float64(0.06), np.float64(0.065), np.float64(0.014), np.float64(0.024), np.float64(0.062)] 0.0004 ; inclinação pré-período; placebo: [-0.0094  0.0025] [-0.06   0.017]
+<pre>controle antes, depois; tratadas antes, depois: 3259.454 3280.347 3207.565 3280.648
+mudanças (outras, clínicas do programa); diferença em diferenças; antes e depois nas clínicas do programa; programa menos outras depois; diferença de nível antes: 20.893 73.083 52.19 73.083 0.301 -51.889
+efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): 52.19 2.8 46.526 57.853
+coeficientes do pré-período (meses 1-11): [np.float64(7.059), np.float64(-8.098), np.float64(4.653), np.float64(-3.596), np.float64(5.812), np.float64(-3.279), np.float64(8.482), np.float64(6.556), np.float64(12.429), np.float64(9.517), np.float64(5.408)]
+coeficientes do pós-período (meses 13-24): [np.float64(50.134), np.float64(55.043), np.float64(58.345), np.float64(70.625), np.float64(44.979), np.float64(52.22), np.float64(69.219), np.float64(62.464), np.float64(49.506), np.float64(52.23), np.float64(54.841), np.float64(51.615)] ; teste conjunto do pré-período, p: 0.301
+inclinação pré-período da diferença entre grupos (estimativa, ep); placebo (estimativa, ep): [0.6017 0.5682] [6.64  4.059]
+diferença em diferenças, bidirecional (ep): 70.19 70.19 2.8 ; erro contra o verdadeiro +50 g: 20.19
+coeficientes do pré-período do estudo de eventos; p conjunto: [np.float64(-9.441), np.float64(-23.098), np.float64(-8.847), np.float64(-15.596), np.float64(-4.688), np.float64(-12.279), np.float64(0.982), np.float64(0.556), np.float64(7.929), np.float64(6.517), np.float64(3.908)] 0.0009 ; inclinação pré-período; placebo: [2.1017 0.5682] [15.64   4.059]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82cb2482">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d48520d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.8-Escolher-entre-os-desenhos">16.8 Escolher entre os desenhos<a class="anchor-link" href="#16.8-Escolher-entre-os-desenhos">¶</a></h3><p><em>Por que não comparar simplesmente a mudança da HbA1c dos inscritos com a dos outros?</em></p>
+<h3 id="16.8-Escolher-entre-os-desenhos">16.8 Escolher entre os desenhos<a class="anchor-link" href="#16.8-Escolher-entre-os-desenhos">¶</a></h3><p><em>Qual desenho cabe nos dados disponíveis?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cec7609e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69b36d23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8425,14 +8425,9 @@ coeficientes do pré-período do estudo de eventos; p conjunto: [np.float64(0.10
 <div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Mudança desde a linha de base, inscritos e não inscritos, e o efeito verdadeiro nos inscritos</span>
-<span class="n">chg</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span>
-<span class="n">patient_did</span> <span class="o">=</span> <span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"mudança nos inscritos e nos não inscritos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; diferença:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">patient_did</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"efeito verdadeiro nos inscritos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="c1"># 2. O que os inscritos teriam mudado sem o programa: as tendências não são paralelas</span>
-<span class="n">chg0</span> <span class="o">=</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"hba1c12_if_untreated"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"mudança contrafactual, inscritos menos não inscritos:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg0</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">chg0</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. O que cada desenho tem: o arquivo de pacientes tem um peso ao nascer por gestante, sem medida antes do programa; o painel tem 12 meses antes do programa</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"colunas do arquivo de pacientes:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"meses antes do programa no painel; clínicas do programa; outras clínicas:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"after"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="s2">"month"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"treated_clinic"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"clinic"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(</span><span class="n">panel</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"treated_clinic"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="s2">"clinic"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()))</span>
 </pre></div>
 </div>
 </div>
@@ -8445,16 +8440,15 @@ coeficientes do pré-período do estudo de eventos; p conjunto: [np.float64(0.10
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>mudança nos inscritos e nos não inscritos: -0.937 -0.18 ; diferença: -0.758
-efeito verdadeiro nos inscritos: -0.587
-mudança contrafactual, inscritos menos não inscritos: -0.17
+<pre>colunas do arquivo de pacientes: ['patient_id', 'clinic', 'age', 'smoker', 'hypertension', 'bmi', 'first_visit', 'insured', 'program', 'birth_weight']
+meses antes do programa no painel; clínicas do programa; outras clínicas: 12 20 20
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01b0a0e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=615804ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8464,7 +8458,7 @@ mudança contrafactual, inscritos menos não inscritos: -0.17
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb0855cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a0f2f24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8472,11 +8466,11 @@ mudança contrafactual, inscritos menos não inscritos: -0.17
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. A tabela de estimativas do relatório (pontos percentuais)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. A tabela de estimativas do relatório (gramas)</span>
 <span class="n">table</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"bruta"</span><span class="p">,</span> <span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="p">(</span><span class="s2">"regressão linear"</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"estratificação, quintos"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">diffs</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"pareamento (inscritos pareados)"</span><span class="p">,</span> <span class="n">effect_match</span><span class="p">),</span> <span class="p">(</span><span class="s2">"IPTW"</span><span class="p">,</span> <span class="n">weighted_diff</span><span class="p">(</span><span class="n">w</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"IPTW, nos inscritos"</span><span class="p">,</span> <span class="n">weighted_diff</span><span class="p">(</span><span class="n">w_att</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"AIPW"</span><span class="p">,</span> <span class="n">aipw</span><span class="p">),</span> <span class="p">(</span><span class="s2">"diferença em diferenças (clínicas)"</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
 <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">est</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">est</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"verdadeiros: médio, nos inscritos, programa das clínicas:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_ate</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="o">-</span><span class="mf">0.35</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"verdadeiros: médio, nos inscritos, programa das clínicas:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_ate</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">50</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8489,22 +8483,22 @@ mudança contrafactual, inscritos menos não inscritos: -0.17
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bruta : -0.21
-regressão linear : -0.534
-estratificação, quintos : -0.502
-pareamento (inscritos pareados) : -0.537
-IPTW : -0.513
-IPTW, nos inscritos : -0.521
-AIPW : -0.545
-diferença em diferenças (clínicas) : -0.343
-verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
+<pre>bruta : 36.453
+regressão linear : 81.924
+estratificação, quintos : 72.903
+pareamento (inscritos pareados) : 83.978
+IPTW : 80.49
+IPTW, nos inscritos : 88.729
+AIPW : 82.085
+diferença em diferenças (clínicas) : 52.19
+verdadeiros: médio, nos inscritos, programa das clínicas: 79.033 88.423 50
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f788a204">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71963fdb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8515,7 +8509,7 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8cdb7ca2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29b56718">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8526,17 +8520,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c664d89">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=deebec9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>2.778 inscritos (55,6%) de 5.000. Médias, não inscritos e inscritos (DPM): idade 58,8 e 57,9 ($-0{,}086$); sexo feminino 0,56 e 0,56 ($+0{,}010$); duração 8,1 e 9,7 ($+0{,}310$); IMC 30,5 e 31,2 ($+0{,}156$); segurado 0,62 e 0,67 ($+0{,}120$); HbA1c basal 8,49 e 9,04 ($+0{,}747$).</p>
+<p>2.600 inscritas (52,0%) de 5.000. Médias, não inscritas e inscritas (DPM): idade 29,2 e 25,3 ($-0{,}699$); tabagista 0,11 e 0,22 ($+0{,}312$); hipertensão 0,07 e 0,08 ($+0{,}054$); IMC 24,7 e 25,3 ($+0{,}137$); semana da primeira consulta 11,8 e 11,1 ($-0{,}191$); segurada 0,54 e 0,60 ($+0{,}124$).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be8bac0c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75d101ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8558,14 +8552,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>2778 {'age': np.float64(-0.086), 'female': np.float64(0.01), 'duration': np.float64(0.31), 'bmi': np.float64(0.156), 'insured': np.float64(0.12), 'hba1c0': np.float64(0.747)}
+<pre>2600 {'age': np.float64(-0.699), 'smoker': np.float64(0.312), 'hypertension': np.float64(0.054), 'bmi': np.float64(0.137), 'first_visit': np.float64(-0.191), 'insured': np.float64(0.124)}
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c1af4c4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8846024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,17 +8570,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f810c136">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0085c77b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>HbA1c média em 12 meses 8,102 (inscritos) e 8,312 (não inscritos); diferença $-0{,}210$ (intervalo de confiança de 95% de $-0{,}265$ a $-0{,}154$); mudança desde a linha de base $-0{,}937$ e $-0{,}180$.</p>
+<p>Peso médio ao nascer 3.295,4 g (inscritas) e 3.259,0 g (não inscritas); diferença bruta 36,5 g (intervalo de confiança de 95% de 10,8 a 62,1 g).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ac141c65">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=350c26ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8594,8 +8588,8 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Diferença bruta, intervalo, mudança desde a linha de base</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">])[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">])[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Médias dos grupos, diferença bruta, intervalo</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">y0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">se</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8608,14 +8602,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.21 -0.265 -0.154 -0.937 -0.18
+<pre>3295.42 3258.97 36.453 10.844 62.061
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4e390ef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9208cb44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8626,17 +8620,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bca945bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a085709b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Efeito médio verdadeiro $-0{,}5433$; entre os inscritos $-0{,}5872$; entre os não inscritos $-0{,}4885$; HbA1c média se todos se inscrevessem 7,978 e se nenhum 8,522 (desvio padrão dos efeitos individuais 0,144).</p>
+<p>Efeito médio verdadeiro 79,03 g; entre as inscritas 88,42 g; entre as não inscritas 68,86 g; peso médio ao nascer se todas se inscrevessem 3.311,0 g e se nenhuma 3.231,9 g (desvio padrão dos efeitos individuais 29,7 g).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=70dcaa1e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26aace18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8645,7 +8639,7 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Efeitos verdadeiros e médias se todos ou ninguém se inscrevesse</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">true_ate</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="s2">"hba1c12_if_treated"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="s2">"hba1c12_if_untreated"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">true_ate</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_att</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="s2">"bw_if_treated"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">truth</span><span class="p">[</span><span class="s2">"bw_if_untreated"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8658,14 +8652,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.5433 -0.5872 -0.4885 7.978 8.522
+<pre>79.033 88.4231 68.8604 3310.975 3231.942
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f01cadfb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25f3a595">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8676,17 +8670,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c8f4bf9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14d677ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Coeficiente do programa $-0{,}534$ (erro padrão 0,028), $0{,}009$ acima do efeito médio verdadeiro.</p>
+<p>Coeficiente do programa 81,9 g (erro padrão 13,6), 2,9 g acima do efeito médio verdadeiro.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0593883">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ed7ff83">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8708,14 +8702,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.534 0.028 0.009
+<pre>81.924 13.606 2.891
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b6f18f7d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b872be5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8726,17 +8720,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba395b81">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7ec5217">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Coeficientes: intercepto $-10{,}152$, idade $-0{,}008$, sexo feminino $-0{,}002$, duração 0,027, IMC 0,035, segurado 0,302, HbA1c basal 1,066; área sob a curva 0,713; faixa do escore 0,168 a 0,996 (inscritos) e 0,150 a 0,916 (não inscritos); 154 inscritos acima do maior escore entre os controles, cerca de 0,916 (76 acima de 0,95; 3 pacientes acima de 0,99).</p>
+<p>Coeficientes: intercepto 3,178, idade $-0{,}132$, tabagista 0,781, hipertensão 0,566, IMC 0,033, primeira consulta $-0{,}065$, segurada 0,409; área sob a curva 0,722; faixa do escore 0,119 a 0,954 (inscritas) e 0,038 a 0,929 (não inscritas); 11 inscritas acima do escore mais alto dos controles, cerca de 0,929 (2 acima de 0,95; nenhuma acima de 0,99).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b31e16cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3428326f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8758,14 +8752,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'Intercept': -10.152, 'age': -0.008, 'female': -0.002, 'duration': 0.027, 'bmi': 0.035, 'insured': 0.302, 'hba1c0': 1.066} 0.713 0.168 0.996 0.15 0.916 154
+<pre>{'Intercept': 3.178, 'age': -0.132, 'smoker': 0.781, 'hypertension': 0.566, 'bmi': 0.033, 'first_visit': -0.065, 'insured': 0.409} 0.722 0.119 0.954 0.038 0.929 11
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3cc5ffd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6e2f38c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8776,17 +8770,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4caaf405">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24fa5daa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Quintos do escore (proporção inscrita 0,322, 0,429, 0,525, 0,671, 0,831): diferenças $-0{,}326$, $-0{,}527$, $-0{,}600$, $-0{,}555$, $-0{,}499$; média $-0{,}502$.</p>
+<p>Quintos do escore (proporção inscrita 0,253, 0,396, 0,521, 0,644, 0,786): diferenças 15,5, 106,9, 59,9, 93,4 e 88,8 g; média 72,9 g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=335ade3a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53274752">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8808,14 +8802,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
+<pre>[ 15.549 106.876  59.892  93.394  88.806] 72.903
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36a2f767">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42c6b12f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8826,17 +8820,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de930823">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9e3e94c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>1.731 pares (1.047 inscritos sem par; calibre de 0,2 desvio padrão do logit, ordem aleatória, semente 0); efeito $-0{,}537$; maior diferença padronizada depois do pareamento 0,016 (antes 0,747); o efeito verdadeiro nos inscritos pareados é $-0{,}512$.</p>
+<p>1.703 pares (897 inscritas sem par; calibre 0,2 desvio padrão do logit, ordem aleatória, semente 0); efeito 84,0 g; maior diferença padronizada depois do pareamento 0,033 (antes 0,699); o efeito verdadeiro nas inscritas pareadas é 78,2 g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=12bf6118">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2c90ea6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8858,14 +8852,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>1731 -0.537 0.016 -0.512
+<pre>1703 83.978 0.033 78.18
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=122990bd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0e164bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8876,17 +8870,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94695843">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7e11e915">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Bootstrap (100 amostras, escore reajustado, semente 5): erro padrão 0,031, intervalo percentil de 95% de $-0{,}599$ a $-0{,}480$.</p>
+<p>Bootstrap (100 amostras, escore reajustado, semente 5): erro padrão 14,7 g, intervalo percentil de 95% de 55,2 a 112,5 g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f09ab9cd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=808f299a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8908,14 +8902,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>0.031 [-0.599 -0.48 ]
+<pre>14.737 [ 55.231 112.517]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=983a8cc5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dcc24bc3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8926,17 +8920,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=866e572f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74386c53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Pesos estabilizados de 0,52 a 5,31 (média 0,995); não estabilizados até 11,95 (média 1,99); ambos dão o efeito médio $-0{,}513$. Tamanho efetivo da amostra 2.439 (de 2.778 inscritos) e 1.734 (de 2.222 não inscritos).</p>
+<p>Pesos estabilizados de 0,50 a 6,80 (média 1,00); não estabilizados até 14,18 (média 2,00); ambos dão o efeito médio 80,5 g. Tamanho efetivo da amostra 2.158 (de 2.600 inscritas) e 1.884 (de 2.400 não inscritas).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=86f1c464">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6d653ba3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8958,14 +8952,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.513 -0.513 0.52 5.31 11.95 2439 1734
+<pre>80.49 80.49 0.5 6.8 14.18 2158 1884
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aea716c2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ad91268">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8976,17 +8970,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97ac5f2a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=796e769d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Diferenças padronizadas depois da ponderação: idade $-0{,}021$, sexo feminino $+0{,}011$, duração $+0{,}008$, IMC $-0{,}002$, segurado $-0{,}003$, HbA1c basal $+0{,}061$ (maior 0,061). Aparando os pesos nos percentis 1 e 99: $-0{,}500$.</p>
+<p>Diferenças padronizadas depois da ponderação: idade $-0{,}012$, tabagista $-0{,}004$, hipertensão $+0{,}006$, IMC $-0{,}011$, primeira consulta $-0{,}001$, segurada $+0{,}014$ (maior 0,014). Aparando os pesos nos percentis 1 e 99: 77,2 g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b4ed70b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09859d41">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9008,14 +9002,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'age': np.float64(-0.021), 'female': np.float64(0.011), 'duration': np.float64(0.008), 'bmi': np.float64(-0.002), 'insured': np.float64(-0.003), 'hba1c0': np.float64(0.061)} -0.5
+<pre>{'age': np.float64(-0.012), 'smoker': np.float64(-0.004), 'hypertension': np.float64(0.006), 'bmi': np.float64(-0.011), 'first_visit': np.float64(-0.001), 'insured': np.float64(0.014)} 77.167
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0edf90d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e576c908">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9026,17 +9020,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d250da1e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c29bdac8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Pesos 1 para os inscritos e $e/(1-e)$ para os não inscritos: efeito nos inscritos $-0{,}521$ (erro padrão bootstrap 0,030; intervalo de 95% de $-0{,}574$ a $-0{,}459$); o efeito médio por ponderação tem erro padrão bootstrap 0,028 e intervalo de $-0{,}564$ a $-0{,}464$ (200 amostras, semente 5).</p>
+<p>Pesos 1 para as inscritas e $e/(1-e)$ para as não inscritas: efeito nas inscritas 88,7 g (erro padrão bootstrap 15,3; intervalo de 95% de 62,3 a 119,5 g); o efeito médio por ponderação tem erro padrão bootstrap 13,8 e intervalo de 55,1 a 110,6 g (200 amostras, semente 5).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7af39056">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=25decf1b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,14 +9052,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.521 0.03 [-0.574 -0.459] 0.028 [-0.564 -0.464]
+<pre>88.729 15.309 [ 62.303 119.527] 13.838 [ 55.124 110.564]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58797ef5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46ad4688">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9076,17 +9070,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63189af4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bddcc95f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Escore só com a idade: efeito médio $-0{,}204$; a maior diferença padronizada continua em 0,746 (sem ganho de balanço); com os quadrados da HbA1c basal e da duração acrescentados ao escore de seis covariáveis o resultado é $-0{,}514$ (maior diferença 0,058).</p>
+<p>Escore só com o IMC (área sob a curva 0,54): efeito médio 24,7 g; a maior diferença padronizada fica em 0,70 (nenhum ganho de balanço); com os quadrados de idade e IMC acrescentados ao escore de seis covariáveis o resultado é 81,1 g (maior diferença 0,013).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=212cf3a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2e771a90">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9094,8 +9088,8 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Ponderação com um escore só da idade (célula da Seção 16.4)</span>
-<span class="n">s2</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">"program ~ age"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Ponderação com um escore só do IMC (célula da Seção 16.4)</span>
+<span class="n">s2</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">"program ~ bmi"</span><span class="p">)</span>
 <span class="n">p2</span> <span class="o">=</span> <span class="n">s2</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">w2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p2</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p2</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">weighted_diff</span><span class="p">(</span><span class="n">w2</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">s2</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">w2</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
@@ -9111,14 +9105,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.204 0.746
+<pre>24.661 0.702
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b021688">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acd767ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9129,17 +9123,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5387dd5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba6db174">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>AIPW: $-0{,}545$ (erro padrão bootstrap 0,029; intervalo de 95% de $-0{,}606$ a $-0{,}488$), $0{,}001$ abaixo da média verdadeira.</p>
+<p>AIPW: 82,1 g (erro padrão bootstrap 14,0; intervalo de 95% de 55,9 a 110,2 g), 3,1 g acima do efeito médio verdadeiro.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5ea88acc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c8a8dac1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9161,35 +9155,35 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.545 0.029 [-0.606 -0.488]
+<pre>82.085 13.958 [ 55.875 110.175]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a09c6925">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65143a4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.10-Exerc%C3%ADcio-14.-An%C3%A1lise-restrita-e-efeito-por-valor-basal">16.10 Exercício 14. Análise restrita e efeito por valor basal<a class="anchor-link" href="#16.10-Exerc%C3%ADcio-14.-An%C3%A1lise-restrita-e-efeito-por-valor-basal">¶</a></h3>
+<h3 id="16.10-Exerc%C3%ADcio-14.-An%C3%A1lise-restrita-e-efeito-por-idade">16.10 Exercício 14. Análise restrita e efeito por idade<a class="anchor-link" href="#16.10-Exerc%C3%ADcio-14.-An%C3%A1lise-restrita-e-efeito-por-idade">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b04faf1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e203b93a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Restrito a uma HbA1c basal de 11 ou menos (4.914 pacientes; 86 excluídos): efeito por ponderação $-0{,}536$; efeito médio verdadeiro neste subconjunto $-0{,}534$. Efeito verdadeiro por HbA1c basal: $\le8$ $-0{,}375$ (755 pacientes), 8-9,5 $-0{,}522$ (3.463), $&gt;9{,}5$ $-0{,}799$ (782); estimativas ponderadas $-0{,}264$, $-0{,}571$, $-0{,}504$.</p>
+<p>Restrito a 18 anos ou mais (4.731 gestantes; 269 excluídas, das quais 234 inscritas e 35 não): efeito por ponderação 72,8 g; efeito médio verdadeiro neste subconjunto 75,7 g. Efeito verdadeiro por idade: $\le19$ 130,5 g (503 gestantes), 20-34 79,6 g (3.943), $\ge35$ 28,0 g (554); estimativas ponderadas 190,2, 78,7 e 18,8 g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f3c0829">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8df0299">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9198,9 +9192,9 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Efeito restrito e verdade no subconjunto</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">est_sub</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">11</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">lo_</span><span class="p">,</span> <span class="n">hi_</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">9.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">9.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]:</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">lo_</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">hi_</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">est_sub</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">lo_</span><span class="p">,</span> <span class="n">hi_</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="mi">19</span><span class="p">,</span> <span class="mi">34</span><span class="p">),</span> <span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">99</span><span class="p">)]:</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">lo_</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">hi_</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">lo_</span><span class="p">,</span> <span class="n">hi_</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9214,17 +9208,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>4914 -0.536 -0.534
-0 8 755 -0.375
-8 9.5 3463 -0.522
-9.5 20 782 -0.799
+<pre>4731 72.798 75.702
+0 19 503 130.537
+19 34 3943 79.63
+34 99 554 28.023
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da5d74fb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=255b20d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9235,17 +9229,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42f1b42c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84ed9491">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Painel de clínicas, médias (antes, depois): outras clínicas 7,927 e 7,805 ($-0{,}121$); clínicas do programa 8,258 e 7,794 ($-0{,}464$); diferença em diferenças $-0{,}343$. Antes e depois nas clínicas do programa: $-0{,}464$; clínicas do programa menos outras depois: $-0{,}011$; diferença de nível antes: $+0{,}331$.</p>
+<p>Painel de clínicas, médias (antes, depois): outras clínicas 3.259,5 e 3.280,3 g (+20,9); clínicas do programa 3.207,6 e 3.280,6 g (+73,1); diferença em diferenças 52,2 g. Antes e depois nas clínicas do programa: +73,1 g; programa menos outras clínicas depois: +0,3 g; diferença de nível antes: $-51{,}9$ g.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d1e9fbc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cbb16d01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9267,14 +9261,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>7.927 7.805 8.258 7.794 -0.343 -0.464 -0.011 0.331
+<pre>3259.454 3280.347 3207.565 3280.648 52.19 73.083 0.301 -51.889
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97a1eaef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=309a3eb9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9285,17 +9279,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ec1d36d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f59ce0b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Efeitos fixos bidirecionais: $-0{,}343$ (erro padrão 0,015, agrupado por clínica; intervalo $t$ com 39 graus de liberdade de $-0{,}373$ a $-0{,}313$). Estudo de eventos (mês de referência 12): os coeficientes do pré-período vão de $-0{,}039$ a $+0{,}050$ (teste conjunto $p=0{,}485$); pós-período de $-0{,}375$ a $-0{,}305$. Placebo (início falso no mês 7, meses 1-12): $+0{,}012$ (0,017). Inclinação pré-período da diferença entre grupos $+0{,}0026$ (0,0025).</p>
+<p>Efeitos fixos bidirecionais: 52,2 g (erro padrão 2,8, agrupado por clínica; intervalo $t$ com 39 graus de liberdade de 46,5 a 57,9 g). Estudo de eventos (referência mês 12): os coeficientes do pré-período vão de $-8{,}1$ a $+12{,}4$ g (teste conjunto $p=0{,}30$); os do pós-período de 45,0 a 70,6 g. Placebo (início falso no mês 7, meses 1-12): 6,6 g (4,1). Inclinação pré-período da diferença entre grupos $+0{,}60$ g por mês (0,57).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d1647156">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ef3a1fd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9317,14 +9311,14 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.343 0.015 0.485 [0.012 0.017] [0.0026 0.0025]
+<pre>52.19 2.8 0.301 [6.64  4.059] [0.6017 0.5682]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3aed1e1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b46c8e44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9335,17 +9329,17 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98b69cda">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ef2f789">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Painel com tendência prévia diferente: diferença em diferenças e efeitos fixos bidirecionais $-0{,}487$ (0,015), um viés de $-0{,}137$ contra o verdadeiro $-0{,}35$; coeficientes do pré-período de $+0{,}014$ a $+0{,}121$ (conjunto $p=0{,}0004$); inclinação pré-período $-0{,}0094$ (0,0025); placebo $-0{,}060$ (0,017).</p>
+<p>Painel com tendência prévia diferente: diferença em diferenças e efeitos fixos bidirecionais 70,2 g (2,8), um erro de $+20{,}2$ g contra o verdadeiro 50 g; coeficientes do pré-período de $-23{,}1$ a $+7{,}9$ g (conjunto $p=0{,}0009$); inclinação pré-período $+2{,}10$ g por mês (0,57); placebo 15,6 g (4,1).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f9b03e9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77777f68">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9354,7 +9348,7 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimativa, viés, teste conjunto, placebo no arquivo com tendência</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">did_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span> <span class="o">+</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">p_t</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">placebo</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">pre_slope</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">did_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_t</span> <span class="o">-</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">p_t</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">placebo</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">pre_slope</span><span class="p">(</span><span class="n">panel_trend</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -9367,21 +9361,21 @@ verdadeiros: médio, nos inscritos, programa das clínicas: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>-0.487 -0.487 -0.137 0.0004 [-0.06   0.017] [-0.0094  0.0025]
+<pre>70.19 70.19 20.19 0.0009 [15.64   4.059] [2.1017 0.5682]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bc1024a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45d1561c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<p><em>Dados sintéticos (semente 17, <code>generate_data.py</code>). Valores de ensino; nada aqui avalia um programa real de ACS.</em></p>
+<p><em>Dados sintéticos (semente 17, <code>generate_data.py</code>). Valores de ensino; nada aqui avalia um programa real de pré-natal em grupo.</em></p>
 </div>
 </div>
 </div>
