@@ -14,7 +14,7 @@ bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
 en = ["women, clinics, enrolled: 5000 40 2600", "true average effect, in the enrolled, in the not enrolled: 79.033 88.4231 68.8604", "AIPW average effect; error against the truth: 82.085", "two-way fixed effects: estimate, se, interval (t, 39 df): 52.19 2.8 46.526 57.853", "difference-in-differences, two-way (se): 70.19 70.19 2.8"]
-pt = ["gestantes, clínicas, inscritas: 5000 40 2600", "efeito médio verdadeiro, nos inscritos, nos não inscritos: 79.033 88.4231 68.8604", "efeito médio AIPW; erro contra a verdade: 82.085", "efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): 52.19 2.8 46.526 57.853", "diferença em diferenças, bidirecional (ep): 70.19 70.19 2.8"]
+pt = ["gestantes, clínicas, inscritas: 5000 40 2600", "efeito médio verdadeiro, nas inscritas, nas não inscritas: 79.033 88.4231 68.8604", "efeito médio AIPW; erro contra a verdade: 82.085", "efeitos fixos bidirecionais: estimativa, ep, intervalo (t, 39 gl): 52.19 2.8 46.526 57.853", "diferença em diferenças, bidirecional (ep): 70.19 70.19 2.8"]
 for name, items in (("ch16_propensity_scores_did_en.ipynb", en), ("ch16_escores_propensao_did_pt.ipynb", pt)):
     path = ROOT / "chapters/ch16" / name
     if not path.exists():
