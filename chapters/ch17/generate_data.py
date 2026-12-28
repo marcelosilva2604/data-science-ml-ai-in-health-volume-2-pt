@@ -40,7 +40,7 @@ if __name__ == "__main__":
     def yz(z): 
         Dz = dict(D); Dz["z"] = np.full(N, z); a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); return sbp6(Dz, l, a2_rule(D, l), a), a
     y1, a_1 = yz(1); y0, a_0 = yz(0); t["itt_reminder"] = y1.mean() - y0.mean(); t["compliance_rate_effect"] = a_1.mean() - a_0.mean()
-    comp = (a_1 == 1) & (a_0 == 0); t["complier_share"] = comp.mean(); t["late_program"] = (y1 - y0)[comp].mean(); t["att_never_always_check"] = ((a_1 == 1) & (a_0 == 1)).mean()
+    comp = (a_1 == 1) & (a_0 == 0); t["complier_share"] = comp.mean(); t["late_program"] = (y1 - y0 - P["z_y"])[comp].mean(); t["att_never_always_check"] = ((a_1 == 1) & (a_0 == 1)).mean()
     for z in (0, 1):
         for a2v in (0, 1):
             Dz = dict(D); Dz["z"] = np.full(N, z); a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); t["y_z%d_a2%d" % (z, a2v)] = sbp6(Dz, l, np.full(N, a2v), a).mean()
