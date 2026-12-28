@@ -120,6 +120,7 @@ for c_ in ["age", "male", "bmi", "sbp0"]:
     cm_ = ((X_ * A_)[Z_ == 1].mean() - (X_ * A_)[Z_ == 0].mean()) / fs_obs
     print("⟦covariate; all; compliers; always-takers; never-takers:|covariável; todos; cumpridores; sempre-tratados; nunca-tratados:⟧", c_, round(X_.mean(), 2), round(cm_, 2), round(X_[(Z_ == 0) & (A_ == 1)].mean(), 2), round(X_[(Z_ == 1) & (A_ == 0)].mean(), 2))
 print("⟦unadjusted Wald-type 2SLS interval:|intervalo 2SLS sem covariáveis:⟧", round(b0 - 1.96 * se0, 2), round(b0 + 1.96 * se0, 2))
+print("⟦baseline SBP below 140 mmHg (count); minimum:|PAS basal abaixo de 140 mmHg (contagem); mínimo:⟧", int((d["sbp0"] < 140).sum()), round(d["sbp0"].min(), 1))
 r9 = np.random.default_rng(99)
 D9 = G.draw(r9, 400000)
 A1z9 = {zz: (D9["u1"] < G.expit(G.P["a1_int"] + G.P["a1_z"] * zz + G.P["a1_u"] * D9["u"] + G.P["a1_l0"] * (D9["l0"] - 150))).astype(int) for zz in (0, 1)}

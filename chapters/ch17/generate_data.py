@@ -1,5 +1,5 @@
 """Chapter 17 folder (Volume 2, new book chapter 17): instrumental variables, mediation, and time-varying treatment.
-Synthetic data. 2,400 adults with uncontrolled hypertension in a primary care network. A text-message reminder (Z) is randomized 1:1; it raises attendance at the nurse
+Synthetic data. 2,400 adults with uncontrolled hypertension in a health plan. A text-message reminder (Z) is randomized 1:1; it raises attendance at the nurse
 titration program (A1), which also depends on an unmeasured motivation U and on baseline SBP. Program attendance raises adherence (M, % of days with medication taken)
 and lowers SBP at 3 months (L3); at 3 months treatment is intensified (A2) according to L3 and baseline SBP only; SBP at 6 months (Y) depends on L3, A2, A1 (direct) and U.
 Run: python3 generate_data.py  (seed 22). The truth by construction (counterfactuals with shared noise, 400,000 adults) goes to data/unpublished_by_construction.csv."""
