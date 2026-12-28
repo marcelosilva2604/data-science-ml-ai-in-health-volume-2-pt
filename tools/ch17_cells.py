@@ -110,6 +110,30 @@ print("⟦2SLS with covariates: estimate, standard error, interval, first-stage 
 b0, se0, F0, pi0 = tsls(y, x, z, np.zeros((n, 0)))
 print("⟦2SLS without covariates: estimate, standard error, F:|2SLS sem covariáveis: estimativa, erro padrão, F:⟧", round(b0, 2), round(se0, 2), round(F0, 1))
 print("⟦complier share by construction; effect among compliers by construction:|proporção de cumpridores por construção; efeito entre cumpridores por construção:⟧", round(truth["complier_share"], 3), round(truth["late_program"], 2))
+# 3. ⟦Characteristics of always-takers, compliers, and never-takers (Table 17.2, first four rows)|Características dos sempre-tratados, cumpridores e nunca-tratados (Tabela 17.2, quatro primeiras linhas)⟧
+A_ = d["program"].to_numpy(float)
+Z_ = d["reminder"].to_numpy()
+fs_obs = A_[Z_ == 1].mean() - A_[Z_ == 0].mean()
+print("⟦share of always-takers; share of never-takers; observed first stage:|proporção de sempre-tratados; proporção de nunca-tratados; primeiro estágio observado:⟧", round(A_[Z_ == 0].mean(), 3), round(1 - A_[Z_ == 1].mean(), 3), round(fs_obs, 3))
+for c_ in ["age", "male", "bmi", "sbp0"]:
+    X_ = d[c_].to_numpy(float)
+    cm_ = ((X_ * A_)[Z_ == 1].mean() - (X_ * A_)[Z_ == 0].mean()) / fs_obs
+    print("⟦covariate; all; compliers; always-takers; never-takers:|covariável; todos; cumpridores; sempre-tratados; nunca-tratados:⟧", c_, round(X_.mean(), 2), round(cm_, 2), round(X_[(Z_ == 0) & (A_ == 1)].mean(), 2), round(X_[(Z_ == 1) & (A_ == 0)].mean(), 2))
+print("⟦unadjusted Wald-type 2SLS interval:|intervalo 2SLS sem covariáveis:⟧", round(b0 - 1.96 * se0, 2), round(b0 + 1.96 * se0, 2))
+r9 = np.random.default_rng(99)
+D9 = G.draw(r9, 400000)
+A1z9 = {zz: (D9["u1"] < G.expit(G.P["a1_int"] + G.P["a1_z"] * zz + G.P["a1_u"] * D9["u"] + G.P["a1_l0"] * (D9["l0"] - 150))).astype(int) for zz in (0, 1)}
+def y_set(v):
+    a_ = np.full(400000, v)
+    m_ = G.adherence(D9, a_)
+    l_ = G.sbp3(D9, a_, m_)
+    return G.sbp6(D9, l_, G.a2_rule(D9, l_), a_)
+eff9 = y_set(1) - y_set(0)
+c9 = (A1z9[1] == 1) & (A1z9[0] == 0)
+al9 = (A1z9[1] == 1) & (A1z9[0] == 1)
+nv9 = (A1z9[1] == 0) & (A1z9[0] == 0)
+print("⟦400,000 adults: motivation mean overall; always-takers; compliers; never-takers:|400.000 adultos: média da motivação no total; sempre-tratados; cumpridores; nunca-tratados:⟧", round(D9["u"].mean(), 2), round(D9["u"][al9].mean(), 2), round(D9["u"][c9].mean(), 2), round(D9["u"][nv9].mean(), 2))
+print("⟦400,000 adults: effect of the program in always-takers; compliers; never-takers:|400.000 adultos: efeito do programa em sempre-tratados; cumpridores; nunca-tratados:⟧", round(eff9[al9].mean(), 2), round(eff9[c9].mean(), 2), round(eff9[nv9].mean(), 2))
 ''')
 C["s5"] = R('''
 # 1. ⟦Weak instruments: 500 trials at each strength of the reminder (this cell takes about a minute)|Instrumentos fracos: 500 ensaios em cada força do lembrete (esta célula leva cerca de um minuto)⟧
@@ -119,6 +143,7 @@ for a1z in [1.5, 0.6, 0.3, 0.15, 0.08]:
     ests = []
     Fs = []
     cover = []
+    ols_ = []
     for r in range(500):
         rng = np.random.default_rng(5000 + r)
         D = G.draw(rng, n)
@@ -132,10 +157,13 @@ for a1z in [1.5, 0.6, 0.3, 0.15, 0.08]:
         ests.append(bb)
         Fs.append(FF)
         cover.append(abs(bb - truth["late_program"]) <= 1.96 * ss)
+        Xo = np.column_stack([np.ones(n), a1, D["age"], D["male"], D["bmi"], D["l0"]])
+        ols_.append(np.linalg.lstsq(Xo, yy, rcond=None)[0][1])
     ests = np.array(ests)
-    print("⟦first-stage coefficient setting; median F; median estimate; middle half; coverage; share beyond 50:|configuração do primeiro estágio; F mediano; estimativa mediana; metade central; cobertura; proporção além de 50:⟧", a1z, round(np.median(Fs), 1), round(np.median(ests), 2), np.round(np.percentile(ests, [25, 75]), 2).tolist(), round(np.mean(cover), 3), round(np.mean(np.abs(ests) > 50), 3))
+    print("⟦first-stage coefficient setting; median F; median estimate; middle half; coverage; share beyond 50; median ordinary regression estimate:|configuração do primeiro estágio; F mediano; estimativa mediana; metade central; cobertura; proporção além de 50; estimativa mediana da regressão comum:⟧", a1z, round(np.median(Fs), 1), round(np.median(ests), 2), np.round(np.percentile(ests, [25, 75]), 2).tolist(), round(np.mean(cover), 3), round(np.mean(np.abs(ests) > 50), 3), round(np.median(ols_), 2))
 
 # 2. ⟦A direct effect of the reminder on the outcome (exclusion restriction violated), 400,000 adults|Um efeito direto do lembrete sobre o desfecho (restrição de exclusão violada), 400.000 adultos⟧
+w0 = None
 for zy in [0.0, -1.0, -2.0]:
     Pm = dict(G.P)
     Pm["z_y"] = zy
@@ -147,7 +175,9 @@ for zy in [0.0, -1.0, -2.0]:
     a2 = G.a2_rule(D, l3, Pm)
     yy = G.sbp6(D, l3, a2, a1, Pm)
     w_ = (yy[D["z"] == 1].mean() - yy[D["z"] == 0].mean()) / (a1[D["z"] == 1].mean() - a1[D["z"] == 0].mean())
-    print("⟦direct effect; Wald estimate; bias; predicted bias:|efeito direto; estimativa de Wald; viés; viés previsto:⟧", zy, round(w_, 2), round(w_ - truth["late_program"], 2), round(zy / truth["compliance_rate_effect"], 2))
+    fs_ = a1[D["z"] == 1].mean() - a1[D["z"] == 0].mean()
+    w0 = w_ if w0 is None else w0
+    print("⟦direct effect; Wald estimate; shift from the zero-direct-effect run; predicted shift (direct effect / first stage of this file):|efeito direto; estimativa de Wald; deslocamento em relação à execução sem efeito direto; deslocamento previsto (efeito direto / primeiro estágio deste arquivo):⟧", zy, round(w_, 2), round(w_ - w0, 2), round(zy / fs_, 2), round(fs_, 4))
 ''')
 C["s6"] = R('''
 # 1. ⟦Product of coefficients: indirect and direct effects through adherence|Produto de coeficientes: efeitos indireto e direto pela adesão⟧
@@ -166,6 +196,7 @@ for r in range(1000):
 bs = np.array(bs)
 print("⟦bootstrap intervals: indirect; direct:|intervalos de bootstrap: indireto; direto:⟧", np.round(np.percentile(bs[:, 0], [2.5, 97.5]), 2).tolist(), np.round(np.percentile(bs[:, 1], [2.5, 97.5]), 2).tolist())
 print("⟦by construction: indirect; direct; total; share through adherence:|por construção: indireto; direto; total; parcela pela adesão:⟧", round(truth["nie"], 2), round(truth["nde"], 2), round(truth["total_effect_program"], 2), round(truth["nie"] / truth["total_effect_program"], 2))
+print("⟦share of the total effect attributed to adherence by the product method (%):|parcela do efeito total atribuída à adesão pelo método do produto (%):⟧", round(100 * a_ * b_ / (a_ * b_ + mb.params["program"]), 1))
 
 # 2. ⟦The same with the motivation recorded (400,000 adults generated by the same program)|O mesmo com a motivação registrada (400.000 adultos gerados pelo mesmo programa)⟧
 Dm = G.draw(np.random.default_rng(88), 400000)

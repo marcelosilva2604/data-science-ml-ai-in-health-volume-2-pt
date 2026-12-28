@@ -1,4 +1,4 @@
-"""Chapter 18 folder (Volume 2, new book chapter 17): instrumental variables, mediation, and time-varying treatment.
+"""Chapter 17 folder (Volume 2, new book chapter 17): instrumental variables, mediation, and time-varying treatment.
 Synthetic data. 2,400 adults with uncontrolled hypertension in a primary care network. A text-message reminder (Z) is randomized 1:1; it raises attendance at the nurse
 titration program (A1), which also depends on an unmeasured motivation U and on baseline SBP. Program attendance raises adherence (M, % of days with medication taken)
 and lowers SBP at 3 months (L3); at 3 months treatment is intensified (A2) according to L3 and baseline SBP only; SBP at 6 months (Y) depends on L3, A2, A1 (direct) and U.
@@ -38,12 +38,12 @@ if __name__ == "__main__":
     # effect of the reminder Z (intention to treat): A1 depends on Z
     A1z = {z: (D["u1"] < expit(P["a1_int"] + P["a1_z"] * z + P["a1_u"] * D["u"] + P["a1_l0"] * (D["l0"] - 150))).astype(int) for z in (0, 1)}
     def yz(z): 
-        a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); return sbp6(D, l, a2_rule(D, l), a), a
+        Dz = dict(D); Dz["z"] = np.full(N, z); a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); return sbp6(Dz, l, a2_rule(D, l), a), a
     y1, a_1 = yz(1); y0, a_0 = yz(0); t["itt_reminder"] = y1.mean() - y0.mean(); t["compliance_rate_effect"] = a_1.mean() - a_0.mean()
     comp = (a_1 == 1) & (a_0 == 0); t["complier_share"] = comp.mean(); t["late_program"] = (y1 - y0)[comp].mean(); t["att_never_always_check"] = ((a_1 == 1) & (a_0 == 1)).mean()
     for z in (0, 1):
         for a2v in (0, 1):
-            a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); t["y_z%d_a2%d" % (z, a2v)] = sbp6(D, l, np.full(N, a2v), a).mean()
+            Dz = dict(D); Dz["z"] = np.full(N, z); a = A1z[z]; mm = adherence(D, a); l = sbp3(D, a, mm); t["y_z%d_a2%d" % (z, a2v)] = sbp6(Dz, l, np.full(N, a2v), a).mean()
     t["effect_z_a2fixed"] = t["y_z1_a20"] - t["y_z0_a20"]; t["effect_a2_z0"] = t["y_z0_a21"] - t["y_z0_a20"]; t["joint_z1a21_vs_z0a20"] = t["y_z1_a21"] - t["y_z0_a20"]
     pd.Series(t, name="value").to_frame().to_csv(HERE / "data/unpublished_by_construction.csv")
     print(df.describe().T[["mean", "std", "min", "max"]].round(2)); print("program", df.program.mean(), "intensified", df.intensified.mean()); print(pd.Series(t).round(3))
