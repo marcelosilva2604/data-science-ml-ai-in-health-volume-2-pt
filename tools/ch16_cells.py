@@ -1,6 +1,6 @@
 """All code cells of the Chapter 16 notebook (Part A by book section, and Part B): one cell each, reasoning as numbered comments, output as plain sentences.
 Beginner-friendly Python: print with commas, round(), no f-strings; one helper only (the propensity score fit), because every section reuses it; matching, weighting, the doubly robust estimator, the bootstrap, and the difference-in-differences are written out.
-The case: a group prenatal care program in 40 primary care clinics; a patient file (5,000 patients) and a clinic panel (40 clinics x 24 months); the true effects are known by construction."""
+The case: a group prenatal care program in 40 primary care clinics; a patient file (5,000 women) and a clinic panel (40 clinics x 24 months); the true effects are known by construction."""
 from pathlib import Path
 from common import R, LANG, tex_to_md, solutions
 
@@ -97,8 +97,10 @@ dp, ps_model = add_score(d, ps_formula)
 print("⟦coefficients:|coeficientes:⟧", ps_model.params.round(3).to_dict(), "; AUC", round(roc_auc_score(a, dp["ps"]), 3))
 print("⟦score range, enrolled and not enrolled:|faixa do escore, inscritas e não inscritas:⟧", round(dp["ps"][a == 1].min(), 3), round(dp["ps"][a == 1].max(), 3), round(dp["ps"][a == 0].min(), 3), round(dp["ps"][a == 0].max(), 3))
 top = dp["ps"][a == 0].max()
-print("⟦enrolled above the maximum of the not enrolled; above 0.95; patients above 0.99:|inscritas acima do máximo das não inscritas; acima de 0,95; gestantes acima de 0,99:⟧", int(((dp["ps"] > top) & (a == 1)).sum()), int(((dp["ps"] > 0.95) & (a == 1)).sum()), int((dp["ps"] > 0.99).sum()))
+print("⟦enrolled above the maximum of the not enrolled; above 0.95; women above 0.99:|inscritas acima do máximo das não inscritas; acima de 0,95; gestantes acima de 0,99:⟧", int(((dp["ps"] > top) & (a == 1)).sum()), int(((dp["ps"] > 0.95) & (a == 1)).sum()), int((dp["ps"] > 0.99).sum()))
+print("⟦not enrolled below the minimum of the enrolled:|não inscritas abaixo do mínimo das inscritas:⟧", int(((dp["ps"] < dp["ps"][a == 1].min()) & (a == 0)).sum()))
 q = pd.qcut(dp["ps"], 5, labels=False)
+print("⟦highest fifth: enrolled, not enrolled:|quinto mais alto: inscritas, não inscritas:⟧", int(((q == 4) & (a == 1)).sum()), int(((q == 4) & (a == 0)).sum()))
 print("⟦enrolled share by fifth:|proporção inscrita por quinto:⟧", dp.groupby(q)["program"].mean().round(3).tolist(), "; ⟦mean age:|idade média:⟧", dp.groupby(q)["age"].mean().round(1).tolist())
 diffs = []
 for k, g in dp.groupby(q):
@@ -166,6 +168,8 @@ for i in range(len(treated)):
         ti.append(treated.index[i])
         ci.append(controls.index[j])
 print("⟦with replacement: pairs, distinct controls, estimate, true in matched:|com reposição: pares, controles distintos, estimativa, verdadeiro nas pareadas:⟧", len(ti), len(set(ci)), round(d.loc[ti, "birth_weight"].mean() - d.loc[ci, "birth_weight"].mean(), 3), round(effect[ti].mean(), 3))
+mm_r = pd.concat([dp.loc[ti], dp.loc[ci]])
+print("⟦with replacement: enrolled with no control within the caliper; largest SMD:|com reposição: inscritas sem nenhum controle dentro do calibre; maior DPM:⟧", len(treated) - len(ti), round(max(abs(smd(mm_r, c, np.ones(len(mm_r)))) for c in cov), 3))
 
 # 5. ⟦Other random orders of matching, and the true effect in the enrolled left out|Outras ordens aleatórias do pareamento e o efeito verdadeiro nas inscritas deixadas de fora⟧
 orders = []
@@ -466,7 +470,7 @@ SECTIONS = [
     ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornadas comparáveis por ponderação?", "s4"),
     ("16.5", "An estimator that uses both models", "Um estimador que usa os dois modelos", "Is there an estimator less sensitive to a wrong model?", "Há um estimador menos sensível a um modelo errado?", "s5"),
     ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
-    ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the patients, were exposed?", "E se as clínicas, e não os pacientes, foram expostas?", "s7"),
+    ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the women, were exposed?", "E se as clínicas, e não as gestantes, foram expostas?", "s7"),
     ("16.8", "Choosing between the designs", "Escolher entre os desenhos", "Which design to use?", "Que desenho usar?", "s8"),
     ("16.9", "Reporting and what the committee can conclude", "Relato e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]

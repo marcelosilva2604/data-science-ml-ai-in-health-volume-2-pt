@@ -1,6 +1,6 @@
 """Chapter 16 (Volume 2): synthetic evaluation of a group prenatal care program (GPC) in a network of 40 primary care clinics. Seed 17. Run from any directory.
 Two files built from the same story, with the true effect known by construction:
- (1) patients.csv: 5,000 pregnant women (125 per clinic). Covariates: age (years), smoker, chronic hypertension, pre-pregnancy BMI, week of the first prenatal visit, insured. Enrollment in the program A depends on age (younger women are referred more often), smoking,
+ (1) patients.csv: 5,000 pregnant women (125 per clinic). Covariates: age (years), smoker, chronic hypertension, pre-pregnancy BMI, week of the first prenatal visit, insured. Enrollment in the program A depends on age (younger women enroll more often), smoking,
      hypertension, BMI, insurance, the week of the first visit, and a clinic effect:
      logit P(A=1) = -0.20 - 0.14 (age - 27) + 0.70 smoker + 0.60 hypertension + 0.03 (bmi - 25) + 0.40 insured - 0.06 (first_visit - 10) + clinic effect.
      Birth weight (g): Y(a) = 3250 + 14 (age - 27) - 180 smoker - 150 hypertension + 18 (bmi - 25) + 45 insured - 6 (first_visit - 10) + tau_i a + e, with tau_i = 80 - 5 (age - 27)
