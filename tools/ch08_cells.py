@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the time to the first catheter-related bloodstream infection in 600 central venous catheters, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the time to the first catheter-related bloodstream infection in 600 central venous catheters, through the hospital's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o tempo até a primeira infecção de corrente sanguínea relacionada ao cateter em 600 cateteres venosos centrais, pelas perguntas do hospital. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -460,7 +460,7 @@ print(size, "⟦fits that converged:|ajustes que convergiram:⟧", len(estimates
 ''')
 
 SECTIONS = [
-    ("8.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("8.1", "Introduction", "Introdução", "The hospital asks eight questions; the data are read below.", "O hospital faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("8.2", "The Cox model and its partial likelihood", "O modelo de Cox e sua verossimilhança parcial", "How is the model estimated without specifying the baseline hazard?", "Como o modelo é estimado sem especificar o risco basal?", "s2"),
     ("8.3", "Fitting and reading the model", "Ajustar e ler o modelo", "How is the hazard of infection related to the characteristics?", "Como o risco de infecção se relaciona às características?", "s3"),
     ("8.4", "Checking proportional hazards", "Verificar riscos proporcionais", "Is the hazard ratio constant over time?", "A razão de riscos é constante no tempo?", "s4"),

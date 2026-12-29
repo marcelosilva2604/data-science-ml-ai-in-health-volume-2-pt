@@ -1,4 +1,4 @@
-"""Shared helpers of Chapter 15 (Volume 2): weekly ILI series, Fourier regression (negative binomial), benchmarks, interval coverage, surveillance thresholds."""
+"""Shared helpers of Chapter 18 (Volume 2): weekly ILI series, Fourier regression (negative binomial), benchmarks, interval coverage, surveillance thresholds."""
 from pathlib import Path
 import numpy as np, pandas as pd
 import statsmodels.api as sm, statsmodels.formula.api as smf

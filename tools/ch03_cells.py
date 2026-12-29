@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the bone density clinic and the lumbar spine BMD of postmenopausal women, through the committee's nine questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the bone density clinic and the lumbar spine BMD of postmenopausal women, through the clinic's nine questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o ambulatório de saúde óssea e a DMO da coluna lombar de mulheres na pós-menopausa, pelas nove perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o ambulatório de saúde óssea e a DMO da coluna lombar de mulheres na pós-menopausa, pelas nove perguntas do ambulatório. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -263,11 +263,11 @@ print("n =", n, "; R2 =", round(full.rsquared, 3), "; ⟦residual standard error
 ''')
 
 SECTIONS = [
-    ("3.1", "Introduction", "Introdução", "The committee asks nine questions; the data are read below.", "O comitê faz nove perguntas; os dados são lidos abaixo.", "load"),
+    ("3.1", "Introduction", "Introdução", "The clinic asks nine questions; the data are read below.", "O ambulatório faz nove perguntas; os dados são lidos abaixo.", "load"),
     ("3.3", "The line and least squares", "A reta e os mínimos quadrados", "How much lower is the BMD for each additional year of age?", "Quanto a DMO é menor para cada ano a mais de idade?", "s3"),
-    ("3.4", "Reading the slope and the intercept", "Lendo a inclinação e o intercepto", "What do the two numbers of the line mean, in units the committee can use?", "O que significam os dois números da reta, em unidades que o comitê possa usar?", "s4"),
+    ("3.4", "Reading the slope and the intercept", "Lendo a inclinação e o intercepto", "What do the two numbers of the line mean, in units the clinic can use?", "O que significam os dois números da reta, em unidades que o ambulatório possa usar?", "s4"),
     ("3.5", "Residual standard error and R²", "Erro padrão residual e R²", "How far from the line does a woman's BMD fall, and how much of the variation does age account for?", "A que distância da reta cai a DMO de uma mulher, e quanto da variação a idade explica?", "s5"),
-    ("3.6", "Inference on the coefficients", "Inferência sobre os coeficientes", "How sure is the committee of the slope, and of the value of the line at a given age?", "Quão segura é a inclinação, e quão seguro é o valor da reta em uma dada idade?", "s6"),
+    ("3.6", "Inference on the coefficients", "Inferência sobre os coeficientes", "How sure is the clinic of the slope, and of the value of the line at a given age?", "Quão segura é a inclinação, e quão seguro é o valor da reta em uma dada idade?", "s6"),
     ("3.7", "The F test of the regression", "O teste F da regressão", "Is there any linear relationship between age and BMD at all?", "Existe alguma relação linear entre idade e DMO?", "s7"),
     ("3.8", "Multiple regression and adjustment", "Regressão múltipla e ajuste", "Do the differences by body mass index and by smoking remain after the women are compared at the same age?", "As diferenças por índice de massa corporal e por tabagismo permanecem quando as mulheres são comparadas na mesma idade?", "s8"),
     ("3.9", "Categorical predictors", "Preditores categóricos", "How do the three levels of physical activity compare?", "Como se comparam os três níveis de atividade física?", "s9"),

@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, 2,400 adults with uncontrolled hypertension, a randomized text-message reminder, attendance at a nurse titration program, adherence, and intensification of treatment, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, 2,400 adults with uncontrolled hypertension, a randomized text-message reminder, attendance at a nurse titration program, adherence, and intensification of treatment, through the health plan's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, 2.400 adultos com hipertensão não controlada, um lembrete por mensagem de texto randomizado, o comparecimento a um programa de titulação por enfermagem, a adesão e a intensificação do tratamento, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, 2.400 adultos com hipertensão não controlada, um lembrete por mensagem de texto randomizado, o comparecimento a um programa de titulação por enfermagem, a adesão e a intensificação do tratamento, pelas perguntas do plano de saúde. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -332,7 +332,7 @@ print([round(g[k], 2) for k in [(0, 0), (0, 1), (1, 0), (1, 1)]], round(g[(1, 0)
 ''')
 
 SECTIONS = [
-    ("17.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
+    ("17.1", "Introduction", "Introdução", "The health plan asks seven questions; the data are read below.", "O plano de saúde faz sete perguntas; os dados são lidos abaixo.", "load"),
     ("17.2", "Comparing attenders with non-attenders", "Comparando quem compareceu com quem não compareceu", "Can attenders be compared with non-attenders?", "Quem compareceu pode ser comparado com quem não compareceu?", "s2"),
     ("17.3", "What the randomized reminder shows", "O que o lembrete randomizado mostra", "What is the intention-to-treat effect?", "Qual é o efeito de intenção de tratar?", "s3"),
     ("17.4", "Instrumental variables", "Variáveis instrumentais", "What is the effect of the program among compliers?", "Qual é o efeito do programa entre os cumpridores?", "s4"),

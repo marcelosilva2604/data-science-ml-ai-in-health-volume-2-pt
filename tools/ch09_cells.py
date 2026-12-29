@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, recurrent admissions for heart failure in 800 outpatients randomized to telemonitoring or usual care, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, recurrent admissions for heart failure in 800 outpatients randomized to telemonitoring or usual care, through the clinic's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, internações recorrentes por insuficiência cardíaca em 800 pacientes ambulatoriais randomizados para telemonitoramento ou cuidado habitual, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, internações recorrentes por insuficiência cardíaca em 800 pacientes ambulatoriais randomizados para telemonitoramento ou cuidado habitual, pelas perguntas do ambulatório. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -389,7 +389,7 @@ print([int((p["end_day"] >= t).sum()) for t in [545, 600, 700, 730]])
 ''')
 
 SECTIONS = [
-    ("9.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("9.1", "Introduction", "Introdução", "The clinic asks eight questions; the data are read below.", "O ambulatório faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("9.2", "The structure of recurrent events", "A estrutura dos eventos recorrentes", "Why not count the patients or analyze the first admission?", "Por que não contar os pacientes ou analisar a primeira internação?", "s2"),
     ("9.3", "The mean cumulative function", "A função média cumulativa", "How many admissions should be expected, given death?", "Quantas internações esperar, dado o óbito?", "s3"),
     ("9.4", "The Andersen-Gill model", "O modelo de Andersen-Gill", "What is the effect of the program on the rate?", "Qual é o efeito do programa sobre a taxa?", "s4"),

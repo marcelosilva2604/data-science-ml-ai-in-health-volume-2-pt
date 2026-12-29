@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the lipid clinic and the serum triglycerides of 421 adults, through the committee's eight questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the lipid clinic and the serum triglycerides of 421 adults, through the clinic's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o ambulatório de lípides e os triglicerídeos séricos de 421 adultos, pelas oito perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o ambulatório de lípides e os triglicerídeos séricos de 421 adultos, pelas perguntas do ambulatório. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -290,7 +290,7 @@ print("R2 =", round(mh.rsquared, 3), "; n =", n, "; ⟦coefficients:|coeficiente
 ''')
 
 SECTIONS = [
-    ("4.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("4.1", "Introduction", "Introdução", "The clinic asks the following questions; the data are read below.", "O ambulatório faz as seguintes perguntas; os dados são lidos abaixo.", "load"),
     ("4.3", "Residuals, leverage, and Cook's distance", "Resíduos, alavancagem e distância de Cook", "Does a first model for triglycerides meet the assumptions?", "Um primeiro modelo para triglicerídeos cumpre os pressupostos?", ["s3", "s3b"]),
     ("4.4", "Influence", "Influência", "Do a few patients determine the result?", "Poucos pacientes determinam o resultado?", "s4"),
     ("4.5", "Transforming the outcome: the log of triglycerides", "Transformando o desfecho: o log dos triglicerídeos", "Does the log scale repair the model, and how are its coefficients read?", "A escala log repara o modelo, e como se leem seus coeficientes?", "s5"),

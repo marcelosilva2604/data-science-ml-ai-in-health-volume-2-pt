@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, early corticosteroid and death by 30 days in a pneumonia cohort, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, early corticosteroid and death by 30 days in a pneumonia cohort, through the hospital group's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, corticoide precoce e óbito em 30 dias em uma coorte de pneumonia, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, corticoide precoce e óbito em 30 dias em uma coorte de pneumonia, pelas perguntas do grupo hospitalar. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -291,7 +291,7 @@ print(round(np.exp(m_t.params["frailty"]), 2), round(1 / np.exp(m_t.params["frai
 ''')
 
 SECTIONS = [
-    ("15.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
+    ("15.1", "Introduction", "Introdução", "The hospital group asks the following questions; the data are read below.", "O grupo hospitalar faz as seguintes perguntas; os dados são lidos abaixo.", "load"),
     ("15.2", "Counterfactual outcomes and the causal effect", "Desfechos contrafactuais e o efeito causal", "What does it mean for the drug to have an effect?", "O que significa o medicamento ter efeito?", "s2"),
     ("15.3", "Consistency, exchangeability, and positivity", "Consistência, permutabilidade e positividade", "Why does comparing treated and untreated patients not answer it?", "Por que comparar tratados e não tratados não responde a isso?", "s3"),
     ("15.4", "Causal diagrams", "Diagramas causais", "Which variables need adjustment, and which must not be adjusted for?", "Que variáveis precisam de ajuste, e quais não devem ser ajustadas?", "s4"),
@@ -299,7 +299,7 @@ SECTIONS = [
     ("15.6", "What not to adjust for: mediators and colliders", "O que não ajustar: mediadores e colisores", "Why not adjust for everything that was measured?", "Por que não ajustar para tudo que foi medido?", "s6"),
     ("15.7", "Effect modification", "Modificação do efeito", "Does the effect differ across patients?", "O efeito difere entre os pacientes?", "s7"),
     ("15.8", "Unmeasured confounding and the E-value", "Confusão não medida e o E-value", "What happens if a variable that matters was not measured?", "O que acontece se uma variável que importa não foi medida?", "s8"),
-    ("15.9", "Reporting a causal analysis and what the committee can conclude", "Relatar uma análise causal e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("15.9", "Reporting a causal analysis and what the hospital group can conclude", "Relatar uma análise causal e o que o grupo hospitalar pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 

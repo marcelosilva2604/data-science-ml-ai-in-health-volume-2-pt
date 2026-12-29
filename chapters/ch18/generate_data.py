@@ -1,9 +1,9 @@
-"""Chapter 15 (Volume 2): synthetic weekly emergency department (ED) visits for influenza-like illness (ILI) in a region, 8 years (416 weeks starting 2018-01-01). Seed 19. Run from any directory.
+"""Chapter 18 (Volume 2): synthetic weekly emergency department (ED) visits for influenza-like illness (ILI) in a region, 8 years (416 weeks starting 2018-01-01). Seed 19. Run from any directory.
 Truth (known by construction), expected visits mu_t = 230 x trend x season x holiday x shift x outbreak:
   trend   exp(0.025 t / 52): +2.5% per year;
   season  1 + 0.35 cos(2 pi (w - 5) / 52.18): winter peak near week 5, +-35%;
   holiday weeks 52 and 1: x0.90 (fewer visits), the week after (week 2): x1.05;
-  shift   x0.88 from week 313 (2024-01-01): a walk-in respiratory clinic diverts 12% of ED visits (an intervention for the interrupted time series);
+  shift   x0.88 from week 313 (2023-12-25, the last week of 2023): a walk-in respiratory clinic diverts 12% of ED visits (an intervention for the interrupted time series);
   outbreak weeks 395-400 (2025-07 to 2025-08, a summer outbreak): x1.55, x1.80, x1.90, x1.70, x1.45, x1.25.
 Counts are negative binomial (gamma-Poisson) with size 60, so the variance exceeds the mean (variance = mu + mu^2 / 60).
 Files: ili_weekly.csv (what an analyst sees: week, week_start, visits, holiday_week), ili_truth.csv (mu, outbreak factor, shift factor: by construction).

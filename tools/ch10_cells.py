@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the change in HbA1c in 1,445 adults in 30 clinics, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the change in HbA1c in 1,445 adults in 30 clinics, through the network's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a mudança da HbA1c em 1.445 adultos em 30 clínicas, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a mudança da HbA1c em 1.445 adultos em 30 clínicas, pelas perguntas da rede. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -388,7 +388,7 @@ print(round(1 / np.sqrt(1 + c2 * sd_u ** 2), 3), round(logit.params["base_c"] / 
 ''')
 
 SECTIONS = [
-    ("10.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("10.1", "Introduction", "Introdução", "The network asks eight questions; the data are read below.", "A rede faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("10.2", "Clustered data and the intraclass correlation", "Dados agrupados e a correlação intraclasse", "How much of the variation lies between clinics?", "Quanto da variação está entre as clínicas?", "s2"),
     ("10.3", "What ignoring the clustering does", "O que ignorar o agrupamento faz", "What happens to the program effect and its standard error if the clinics are ignored?", "O que acontece com o efeito do programa e seu erro padrão se as clínicas forem ignoradas?", "s3"),
     ("10.4", "Honoring the clustering: clinic means and cluster-robust errors", "Respeitar o agrupamento: médias das clínicas e erros robustos", "How can the clustering be honored without a new model?", "Como respeitar o agrupamento sem um modelo novo?", "s4"),

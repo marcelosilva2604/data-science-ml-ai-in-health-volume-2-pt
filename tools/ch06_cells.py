@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, a stroke rehabilitation unit with 900 patients, through the committee's seven questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, a stroke rehabilitation unit with 900 patients, through the unit's seven questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, uma unidade de reabilitação de AVC com 900 pacientes, pelas sete perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, uma unidade de reabilitação de AVC com 900 pacientes, pelas sete perguntas da unidade. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -316,7 +316,7 @@ print(round(y.mean(), 4), round(y.var(), 4), round((y == 0).mean(), 4), 0.4 + 1.
 '''))
 
 SECTIONS = [
-    ("6.1", "Introduction", "Introdução", "The committee asks seven questions; the data are read below.", "O comitê faz sete perguntas; os dados são lidos abaixo.", "load"),
+    ("6.1", "Introduction", "Introdução", "The unit asks seven questions; the data are read below.", "A unidade faz sete perguntas; os dados são lidos abaixo.", "load"),
     ("6.2", "Ordered categories: what the Rankin score is", "Categorias ordenadas: o que é o escore de Rankin", "How should an ordered outcome such as the Rankin score be analyzed?", "Como analisar um desfecho ordenado como o escore de Rankin?", "s2"),
     ("6.3", "Unordered categories: the multinomial logistic model", "Categorias não ordenadas: o modelo logístico multinomial", "How is a destination with three unordered categories modeled?", "Como se modela um destino com três categorias não ordenadas?", "s3"),
     ("6.4", "The proportional-odds model", "O modelo de chances proporcionais", "What does the proportional-odds model estimate?", "O que o modelo de chances proporcionais estima?", "s4"),

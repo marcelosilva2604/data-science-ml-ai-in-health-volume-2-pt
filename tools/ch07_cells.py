@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the time to first relapse in 260 children with nephrotic syndrome, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the time to first relapse in 260 children with nephrotic syndrome, through the unit's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o tempo até a primeira recidiva em 260 crianças com síndrome nefrótica, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o tempo até a primeira recidiva em 260 crianças com síndrome nefrótica, pelas perguntas da unidade. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -451,7 +451,7 @@ print("see Section 7.8")
 ''')
 
 SECTIONS = [
-    ("7.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("7.1", "Introduction", "Introdução", "The unit asks eight questions; the data are read below.", "A unidade faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("7.2", "Censoring and why the usual summaries fail", "Censura e por que os resumos usuais falham", "What is censoring, and why do the usual summaries fail?", "O que é censura, e por que os resumos usuais falham?", "s2"),
     ("7.3", "The survival function, the hazard, and the cumulative hazard", "A função de sobrevida, o risco instantâneo e o risco acumulado", "How are they defined, and how do they relate?", "Como se definem, e como se relacionam?", "s3"),
     ("7.4", "The Kaplan-Meier estimator", "O estimador de Kaplan-Meier", "How is the proportion relapse-free estimated when some children are censored?", "Como se estima a proporção sem recidiva quando algumas crianças são censuradas?", "s4"),

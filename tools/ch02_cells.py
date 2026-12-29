@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, early mobilization after hip fracture surgery and the rehabilitation unit's quality committee, through the committee's nine questions. **Part B** gives the code and the written solution of each chapter exercise.
+**Part A** follows the chapter's case, early mobilization after hip fracture surgery and the rehabilitation unit, through the unit's questions. **Part B** gives the code and the written solution of each chapter exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a mobilização precoce após cirurgia de fratura de quadril e o comitê de qualidade da unidade de reabilitação, pelas nove perguntas do comitê. A **Parte B** traz o código e a solução escrita de cada exercício do capítulo.
+A **Parte A** percorre o caso do capítulo, a mobilização precoce após cirurgia de fratura de quadril e a unidade de reabilitação, pelas perguntas da unidade. A **Parte B** traz o código e a solução escrita de cada exercício do capítulo.
 
 ## Parte A. O caso
 
@@ -372,24 +372,24 @@ print("⟦Region of practical equivalence: ratio 0.90 to 1.10, set before the po
 ''')
 
 SECTIONS = [
-    ("2.1", "Introduction", "Introdução", "The committee asks nine questions; the data are read below.", "O comitê faz nove perguntas; os dados são lidos abaixo.", "load"),
+    ("2.1", "Introduction", "Introdução", "The unit asks the following questions; the data are read below.", "A unidade faz as seguintes perguntas; os dados são lidos abaixo.", "load"),
     ("2.2", "A model with one unknown: the normal-normal update", "Um modelo com uma incógnita: a atualização normal-normal", "What does the prior do to the typical time, if the spread were known?", "O que a priori faz com o tempo típico, se a dispersão fosse conhecida?", "s2"),
     ("2.3", "A model with two unknowns", "Um modelo com duas incógnitas", "What is the typical time to walking under usual care, and how uncertain is it, when the spread is unknown too?", "Qual é o tempo típico até caminhar no cuidado usual, e quão incerto ele é, quando a dispersão também é desconhecida?", "s3"),
     ("2.4", "Grid approximation", "Aproximação em grade", "How uncertain is the typical time under usual care?", "Quão incerto é o tempo típico no cuidado usual?", ["s4", "s4b"]),
     ("2.5", "The difference between the groups", "A diferença entre os grupos", "By how much does early mobilization shorten the time to walking?", "Em quanto a mobilização precoce encurta o tempo até caminhar?", "s5"),
     ("2.6", "When the grid fails: Markov chain Monte Carlo", "Quando a grade falha: Cadeia de Markov Monte Carlo", "How can the posterior be obtained when a grid is too large?", "Como obter a posteriori quando uma grade é grande demais?", "s6"),
-    ("2.7", "Checking the chains", "Conferindo as cadeias", "Can the committee trust the draws of a sampler?", "O comitê pode confiar nos sorteios de um amostrador?", "s7"),
-    ("2.8", "Modern samplers and software", "Amostradores modernos e programas", "Does the committee have to write its own sampler?", "O comitê precisa escrever o próprio amostrador?", None),
+    ("2.7", "Checking the chains", "Conferindo as cadeias", "Can the unit trust the draws of a sampler?", "A unidade pode confiar nos sorteios de um amostrador?", "s7"),
+    ("2.8", "Modern samplers and software", "Amostradores modernos e programas", "Does the unit have to write its own sampler?", "A unidade precisa escrever o próprio amostrador?", None),
     ("2.9", "Does the model fit the data?", "O modelo se ajusta aos dados?", "Does the model describe the data?", "O modelo descreve os dados?", "s9"),
     ("2.10", "Is the difference large enough?", "A diferença é grande o bastante?", "Is the difference large enough to adopt early mobilization?", "A diferença é grande o bastante para adotar a mobilização precoce?", "s10"),
     ("2.11", "Bayes factors", "Fatores de Bayes", "Would a Bayes factor answer differently?", "Um fator de Bayes responderia de outro modo?", None),
     ("2.12", "What the report must state", "O que o relatório deve declarar", "What must the report state now that the posterior comes from a sampler?", "O que o relatório deve declarar agora que a posteriori vem de um amostrador?", "s12"),
-    ("2.13", "What the committee can conclude", "O que o comitê pode concluir", "What can the committee conclude?", "O que o comitê pode concluir?", None),
+    ("2.13", "What the unit can conclude", "O que a unidade pode concluir", "What can the unit conclude?", "O que a unidade pode concluir?", None),
 ]
 
 NOTE_ONLY = {
     "2.8": R("⟦No calculation in this section. The book describes Hamiltonian Monte Carlo, the No-U-Turn sampler, and the software that implements them (Stan and PyMC). The Metropolis sampler written in Section 2.6 is the one used in this notebook, and the diagnostics of Section 2.7 apply to any sampler.|Sem cálculo nesta seção. O livro descreve o Monte Carlo hamiltoniano, o amostrador No-U-Turn e os programas que os implementam (Stan e PyMC). O amostrador de Metropolis escrito na Seção 2.6 é o usado neste caderno, e os diagnósticos da Seção 2.7 valem para qualquer amostrador.⟧"),
-    "2.11": R("⟦No calculation in this section. The book explains why a Bayes factor is not used beyond that section: it compares exact equality with a difference, which is not the committee's question, and the posterior probabilities of Section 2.10 answer how large the difference is.|Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além daquela seção: ele compara a igualdade exata com uma diferença, que não é a pergunta do comitê, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.⟧"),
+    "2.11": R("⟦No calculation in this section. The book explains why a Bayes factor is not used beyond that section: it compares exact equality with a difference, which is not the unit's question, and the posterior probabilities of Section 2.10 answer how large the difference is.|Sem cálculo nesta seção. O livro explica por que o fator de Bayes não é usado além daquela seção: ele compara a igualdade exata com uma diferença, que não é a pergunta da unidade, e as probabilidades a posteriori da Seção 2.10 respondem quão grande é a diferença.⟧"),
     "2.13": R("⟦No calculation in this section. The book gathers the answers in a table and states the conclusion with its limits, using the numbers printed in Sections 2.2 to 2.10 of this notebook.|Sem cálculo nesta seção. O livro reúne as respostas em uma tabela e declara a conclusão com seus limites, usando os números impressos nas Seções 2.2 a 2.10 deste caderno.⟧"),
 }
 EX = {}

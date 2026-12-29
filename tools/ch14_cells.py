@@ -11,7 +11,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the coverage of full vaccination for age in a stratified two-stage survey, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the coverage of full vaccination for age in a stratified two-stage survey, through the program's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -24,7 +24,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a cobertura de vacinação completa para a idade em um inquérito estratificado em dois estágios, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a cobertura de vacinação completa para a idade em um inquérito estratificado em dois estágios, pelas perguntas do programa. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -426,7 +426,7 @@ print(round(x.mean() - T, 4), round(hit["ps"] / n_sim, 3))
 ''')
 
 SECTIONS = [
-    ("14.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("14.1", "Introduction", "Introdução", "The program asks the following questions; the data are read below.", "O programa faz as seguintes perguntas; os dados são lidos abaixo.", "load"),
     ("14.2", "Why a survey is not a simple random sample", "Por que um inquérito não é uma amostra aleatória simples", "What does each sampled child represent?", "O que cada criança amostrada representa?", "s2"),
     ("14.3", "Weights: design, nonresponse, calibration", "Pesos: desenho, não resposta, calibração", "How are the weights corrected for nonresponse?", "Como os pesos são corrigidos para a não resposta?", "s3"),
     ("14.4", "Estimating a total, a proportion, and a ratio", "Estimar um total, uma proporção e uma razão", "How are the coverage and the number of vaccinated children estimated?", "Como se estimam a cobertura e o número de crianças vacinadas?", "s4"),
@@ -436,7 +436,7 @@ SECTIONS = [
     ("14.8", "Subpopulations (domains)", "Subpopulações (domínios)", "What can be said about a region or a group of children?", "O que se pode dizer de uma região ou de um grupo de crianças?", "s8"),
     ("14.9", "Regression with survey data", "Regressão com dados de inquérito", "Should the weights be used in a regression?", "Os pesos devem ser usados em uma regressão?", "s9"),
     ("14.10", "Repeated surveys: bias and coverage", "Inquéritos repetidos: viés e cobertura", "How do the methods perform over many surveys?", "Como os métodos se comportam em muitos inquéritos?", "s10"),
-    ("14.11", "Reporting a survey analysis and what the committee can conclude", "Relatar uma análise de inquérito e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s11"),
+    ("14.11", "Reporting a survey analysis and what the program can conclude", "Relatar uma análise de inquérito e o que o programa pode concluir", "What must the report state?", "O que o relatório deve informar?", "s11"),
 ]
 
 

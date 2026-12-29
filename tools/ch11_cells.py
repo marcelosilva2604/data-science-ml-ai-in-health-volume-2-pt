@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, FEV1 (% predicted) in 420 children with asthma randomized to a school-based self-management program or usual care, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, FEV1 (% predicted) in 420 children with asthma randomized to a school-based self-management program or usual care, through the service's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, VEF1 (% do previsto) em 420 crianças com asma randomizadas para um programa escolar de autogerenciamento ou cuidado habitual, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, VEF1 (% do previsto) em 420 crianças com asma randomizadas para um programa escolar de autogerenciamento ou cuidado habitual, pelas perguntas do serviço. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -362,7 +362,7 @@ print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"
 ''')
 
 SECTIONS = [
-    ("11.1", "Introduction", "Introdução", "The committee asks nine questions; the data are read below.", "O comitê faz nove perguntas; os dados são lidos abaixo.", "load"),
+    ("11.1", "Introduction", "Introdução", "The service asks nine questions; the data are read below.", "O serviço faz nove perguntas; os dados são lidos abaixo.", "load"),
     ("11.2", "Describing repeated measures", "Descrevendo medidas repetidas", "How should the repeated measures and the missing visits be described?", "Como descrever as medidas repetidas e as visitas perdidas?", "s2"),
     ("11.3", "Last visit, change scores, and analysis of covariance", "Última visita, escores de mudança e análise de covariância", "Can the groups be compared at the last visit?", "Os grupos podem ser comparados na última visita?", "s3"),
     ("11.4", "Correlation among repeated measures", "Correlação entre medidas repetidas", "How correlated are the repeated measures?", "Quão correlacionadas são as medidas repetidas?", "s4"),

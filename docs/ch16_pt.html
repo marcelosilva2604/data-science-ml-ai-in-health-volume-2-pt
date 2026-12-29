@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Capítulo 16. Escores de Propensão e Diferença em Diferenças</span><span class="grow"></span><a href="#Parte-A.-O-caso">Parte A. O caso</a><a href="#Parte-B.-Solu%C3%A7%C3%B5es-dos-exerc%C3%ADcios">Parte B. Soluções dos exercícios</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=080a28f9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=430230c5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,24 +7813,24 @@ a.anchor-link {
 <blockquote>
 <p><strong>Este caderno acompanha o capítulo do livro; não o reproduz.</strong> Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são <strong>sintéticos</strong>.</p>
 </blockquote>
-<p>A <strong>Parte A</strong> percorre o caso do capítulo, o programa de pré-natal em grupo, pelas perguntas do comitê. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
+<p>A <strong>Parte A</strong> percorre o caso do capítulo, o programa de pré-natal em grupo, pelas perguntas do departamento. A <strong>Parte B</strong> traz a solução escrita e o código de cada exercício.</p>
 <h2 id="Parte-A.-O-caso">Parte A. O caso<a class="anchor-link" href="#Parte-A.-O-caso">¶</a></h2><p><strong>Dados.</strong> <code>data/patients.csv</code> (5.000 gestantes: covariáveis, <code>program</code>, <code>birth_weight</code>), <code>data/clinic_panel.csv</code> e <code>data/clinic_panel_trend.csv</code> (40 clínicas x 24 meses; o segundo tem uma pré-tendência extra). <code>data/patients_truth.csv</code> tem os dois desfechos potenciais e o efeito individual: existe <strong>por construção</strong>; um analista real nunca o tem.</p>
 <p><strong>Métodos.</strong> O escore de propensão, o balanço, o pareamento, a ponderação, o estimador duplamente robusto (AIPW), o bootstrap e a diferença em diferenças com estudo de eventos e placebo são calculados com <code>pandas</code>, <code>numpy</code> e <code>statsmodels</code>. Execute as células em ordem.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a7f5343">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e0f162f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.1-Introdu%C3%A7%C3%A3o">16.1 Introdução<a class="anchor-link" href="#16.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O comitê faz oito perguntas; os dados são lidos abaixo.</em></p>
+<h3 id="16.1-Introdu%C3%A7%C3%A3o">16.1 Introdução<a class="anchor-link" href="#16.1-Introdu%C3%A7%C3%A3o">¶</a></h3><p><em>O departamento faz oito perguntas; os dados são lidos abaixo.</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d34ec6cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48472ae6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,7 +7900,7 @@ efeito médio verdadeiro, nas inscritas, nas não inscritas: 79.033 88.4231 68.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bfabe154">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88ba6194">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7910,7 @@ efeito médio verdadeiro, nas inscritas, nas não inscritas: 79.033 88.4231 68.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=648180e0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8c3420d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7984,7 +7984,7 @@ razões de chances: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertensi
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3cfbdeac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1fc7224">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7994,7 +7994,7 @@ razões de chances: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertensi
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3fd4c329">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=54ab57d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8101,7 +8101,7 @@ efeito verdadeiro nas inscritas deixadas de fora: 107.87
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da246544">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f8fdb8a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8111,7 +8111,7 @@ efeito verdadeiro nas inscritas deixadas de fora: 107.87
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6d981650">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=657b950e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8198,7 +8198,7 @@ DPM depois dos pesos para as inscritas: {'age': np.float64(-0.018), 'smoker': np
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36e1e079">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20ff9fa5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8208,7 +8208,7 @@ DPM depois dos pesos para as inscritas: {'age': np.float64(-0.018), 'smoker': np
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09cfa0d5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75539279">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8273,7 +8273,7 @@ seis e seis; escore só IMC e seis; seis e desfecho só IMC; os dois só IMC: 82
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b09560e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3763f7da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8283,7 +8283,7 @@ seis e seis; escore só IMC e seis; seis e desfecho só IMC; os dois só IMC: 82
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4211466">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d730a31c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8359,7 +8359,7 @@ correlação intraclasse do peso ao nascer: -0.0003
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dbed3e66">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29c441dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8369,7 +8369,7 @@ correlação intraclasse do peso ao nascer: -0.0003
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f950ef8c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bcb0713a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8463,7 +8463,7 @@ tendência prévia diferente : p (qui-quadrado) 0.0009 , p (F) 0.0076
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8a50fc4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2705e84">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8473,7 +8473,7 @@ tendência prévia diferente : p (qui-quadrado) 0.0009 , p (F) 0.0076
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=45ecf3ff">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18f97b8f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8504,17 +8504,17 @@ meses antes do programa no painel; clínicas do programa; outras clínicas: 12 2
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b366952">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff13e74c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.9-Relato-e-o-que-o-comit%C3%AA-pode-concluir">16.9 Relato e o que o comitê pode concluir<a class="anchor-link" href="#16.9-Relato-e-o-que-o-comit%C3%AA-pode-concluir">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
+<h3 id="16.9-Relato-e-o-que-o-departamento-pode-concluir">16.9 Relato e o que o departamento pode concluir<a class="anchor-link" href="#16.9-Relato-e-o-que-o-departamento-pode-concluir">¶</a></h3><p><em>O que o relatório deve informar?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=85fa4afa">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c448aac6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8554,7 +8554,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66c0f806">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df311550">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8565,7 +8565,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fbe85341">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e7d24697">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8576,7 +8576,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d8a07e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19f9753d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8586,7 +8586,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fab1296c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2dda176f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8615,7 +8615,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8751525">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c65dc6a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8626,7 +8626,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0245692">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7c5fa69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8636,7 +8636,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95de17e2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cfe7f167">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8665,7 +8665,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5e36376">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69d3573f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8676,7 +8676,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae723a65">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46e062cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8686,7 +8686,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8012add1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5700dc95">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8715,7 +8715,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22748704">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65150c9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8726,7 +8726,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6bd04c7a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af70fa96">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8736,7 +8736,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7a42c8c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8f4117a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8765,7 +8765,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7681260">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c6492f9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8776,7 +8776,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e4fb009">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1be7cc33">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8786,7 +8786,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a2148cc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c244080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8815,7 +8815,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=848f981a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdc2539d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8826,7 +8826,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d33eaf6c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de3c5587">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8836,7 +8836,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9838d5fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=db0e3376">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8865,7 +8865,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7db43d3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3c8a63f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8876,7 +8876,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ddf8d118">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2d58661">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8886,7 +8886,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61f009fd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f99356ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8915,7 +8915,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=191fc0cd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2fefae55">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8926,7 +8926,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b276923e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=77a471c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8936,7 +8936,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ed909af1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1df0c11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8965,7 +8965,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b15831f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=115d01f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8976,7 +8976,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89c0478b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22126408">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8986,7 +8986,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3212d421">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2aa452c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9015,7 +9015,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b99c1d5d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49bf00fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9026,7 +9026,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e709d269">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b87abe60">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9036,7 +9036,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a762a08">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7140420">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9065,7 +9065,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c1cd6679">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06086412">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9076,7 +9076,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33a9acac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=61c29f36">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9086,7 +9086,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56615497">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1ed284f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9115,7 +9115,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cbaf30e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef6b5bd5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9126,7 +9126,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82435e32">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04d6ec18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9136,7 +9136,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3248b82f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11edd390">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9168,7 +9168,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80071736">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e955405">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9179,7 +9179,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=626d258e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e7bc57e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9189,7 +9189,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2a5a07a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8dd1dfda">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9218,7 +9218,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cd439af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b23edbcf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9229,7 +9229,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=075d2fb4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45f07adb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9239,7 +9239,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=635b1779">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f396d54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9274,7 +9274,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=191c2b44">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e7bba76">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9285,7 +9285,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9088678">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9226142a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9295,7 +9295,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94dc4210">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ee82f231">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9324,7 +9324,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=90ca4bce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b940045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9335,7 +9335,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58cbc67c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e8f02f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9345,7 +9345,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=691a35b6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb0f3aa6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9374,7 +9374,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e70e7fdd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e3dc208d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9385,7 +9385,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ab27e06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=195e58fa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9395,7 +9395,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0b1e185">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68eba875">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9424,7 +9424,7 @@ verdadeiros: médio, nas inscritas, programa das clínicas: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e62e7d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=515d6acb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

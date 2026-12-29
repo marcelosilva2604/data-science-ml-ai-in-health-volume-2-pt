@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, weekly ED visits for influenza-like illness, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, weekly ED visits for influenza-like illness, through the network's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, visitas semanais ao PS por síndrome gripal, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, visitas semanais ao PS por síndrome gripal, pelas perguntas da rede. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -36,6 +36,8 @@ FOOT = R("---\n*⟦Synthetic data (seed 19, `generate_data.py`). Teaching values
 C = {}
 C["load"] = R('''
 # 1. ⟦Read the data and define the two helpers: the seasonal design matrix and the negative binomial fit|Leia os dados e defina os dois auxiliares: a matriz de desenho sazonal e o ajuste binomial negativo⟧
+import warnings
+warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -44,6 +46,8 @@ from statsmodels.tsa.seasonal import STL
 from statsmodels.tsa.stattools import adfuller, acf, pacf
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+warnings.simplefilter("ignore")
 
 d = pd.read_csv("data/ili_weekly.csv")
 truth = pd.read_csv("data/ili_truth.csv")
@@ -231,7 +235,7 @@ for week in range(209, 365):
     row = d[d["week"] == week]
     mu_w = model_w.predict(design(row)).to_numpy()[0]
     false_alarms.append(row["visits"].iloc[0] > nb_upper(np.array([mu_w]), alpha_w, 0.95)[0])
-print("⟦false alarm rate, weeks 209-364 (nominal 0.025):|taxa de falsos alarmes, semanas 209-364 (nominal 0,025):⟧", round(np.mean(false_alarms), 3), sum(false_alarms), "de", len(false_alarms))
+print("⟦false alarm rate, weeks 209-364 (nominal 0.025):|taxa de falsos alarmes, semanas 209-364 (nominal 0,025):⟧", round(np.mean(false_alarms), 3), sum(false_alarms), "⟦of|de⟧", len(false_alarms))
 
 # 3. ⟦Standardized residuals, CUSUM (k = 0.5, h = 4) with and without reset, EWMA (lambda = 0.2, limit 3 sd)|Resíduos padronizados, CUSUM (k = 0,5, h = 4) com e sem reinício, EWMA (lambda = 0,2, limite 3 dp)⟧
 alpha_last = alpha
@@ -293,14 +297,52 @@ print("⟦probability of more than 400, by week:|probabilidade de mais de 400, p
 C["s10"] = R('''
 # 1. ⟦The summary of the report|O resumo do relatório⟧
 print("⟦clinic effect (rate ratio, 95% interval); true 0.88:|efeito da clínica (razão de taxas, intervalo de 95%); verdadeiro 0,88:⟧", round(np.exp(nb.params["shift"]), 3), round(ci[0], 3), round(ci[1], 3))
-print("⟦MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive:|MASE da regressão BN, Holt-Winters, ARIMA, ingênua sazonal:⟧", [round(np.mean(np.abs(y_test - np.asarray(forecasts[k], float))) / scale, 2) for k in ["NB regression", "Holt-Winters", "ARIMA", "seasonal naive"]])
+print("⟦MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive:|MASE da regressão BN, Holt-Winters, ARIMA, ingênua sazonal:⟧", [round(float(np.mean(np.abs(y_test - np.asarray(forecasts[k], float))) / scale), 2) for k in ["NB regression", "Holt-Winters", "ARIMA", "seasonal naive"]])
 print("⟦alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of weeks 421-428, mean upper limit:|alarmes nas 6 semanas do surto; falsos alarmes em 46 semanas; planejamento: média das semanas 421-428, limite superior médio:⟧", int(alarm[outbreak].sum()), int(alarm[~outbreak].sum()), round(mu_future[4:].mean()), round(upper95[4:].mean()))
+
+# 2. ⟦Quantities quoted in the chapter that are not printed above (Sections 18.2, 18.4, 18.5, 18.6, 18.7)|Quantidades citadas no capítulo que não foram impressas acima (Seções 18.2, 18.4, 18.5, 18.6, 18.7)⟧
+from scipy.stats import norm
+res_t, a_t = fit_nb(train, design(train))
+ci_t = res_t.conf_int()
+for nm_ in ["t", "hol", "post", "shift"]:
+    print("⟦coefficient; rate ratio; 95% interval:|coeficiente; razão de taxas; intervalo de 95%:⟧", nm_, round(res_t.params[nm_], 4), round(np.exp(res_t.params[nm_]), 3), round(np.exp(ci_t.loc[nm_, 0]), 3), round(np.exp(ci_t.loc[nm_, 1]), 3))
+winter = train["visits"][train["week_of_year"] <= 8].mean()
+summer = train["visits"][(train["week_of_year"] >= 24) & (train["week_of_year"] <= 36)].mean()
+print("⟦training weeks: winter mean; summer mean; ratio:|semanas de treino: média do inverno; média do verão; razão:⟧", round(winter), round(summer), round(winter / summer, 2))
+for lab_, Xj in [("with clinic term", design(train)), ("without clinic term", design(train, shift=False))]:
+    print("⟦joint maximum-likelihood AIC:|AIC por máxima verossimilhança conjunta:⟧", lab_, round(sm.NegativeBinomial(train["visits"], Xj).fit(disp=0, maxiter=500).aic, 1))
+def mase_(f):
+    return np.mean(np.abs(y_test - f)) / np.mean(np.abs(y_train[52:] - y_train[:-52]))
+f_sn = d["visits"].shift(52).to_numpy()[TRAIN_END:]
+f_reg = res_t.predict(design(test)).to_numpy()
+f_nosh = fit_nb(train, design(train, shift=False))[0].predict(design(test, shift=False)).to_numpy()
+print("⟦MASE: seasonal naive; regression; without the clinic term; share of the improvement due to the clinic term (%):|MASE: ingênua sazonal; regressão; sem o termo da clínica; parcela da melhora devida ao termo da clínica (%):⟧", round(mase_(f_sn), 3), round(mase_(f_reg), 3), round(mase_(f_nosh), 3), round(100 * (mase_(f_nosh) - mase_(f_reg)) / (mase_(f_sn) - mase_(f_reg)), 1))
+out_ = test["week"].between(395, 400).to_numpy()
+mu_true = truth["mu"].to_numpy()[TRAIN_END:]
+print("⟦test weeks without the outbreak: mean forecast; true mean by construction:|semanas de teste sem o surto: previsão média; média verdadeira por construção:⟧", round(f_reg[~out_].mean(), 1), round(mu_true[~out_].mean(), 1))
+dd_ = d[~d["week"].between(395, 400)]
+rr_, _ = fit_nb(dd_, design(dd_))
+cc_ = rr_.conf_int()
+print("⟦clinic rate ratio without the six outbreak weeks; interval:|razão de taxas da clínica sem as seis semanas do surto; intervalo:⟧", round(np.exp(rr_.params["shift"]), 3), round(np.exp(cc_.loc["shift", 0]), 3), round(np.exp(cc_.loc["shift", 1]), 3))
+stl_ = STL(np.log(y_train), period=52, robust=True).fit()
+wk_ = np.arange(1, len(stl_.trend) + 1)
+print("⟦STL trend: peak week; average growth over the 364 training weeks (% a year):|tendência STL: semana do pico; crescimento médio nas 364 semanas de treino (% ao ano):⟧", int(wk_[np.argmax(stl_.trend)]), round(100 * (np.exp(np.polyfit(wk_, stl_.trend, 1)[0] * 52) - 1), 2))
+def cusum_arl(k=0.5, h=4.0, m=400):
+    w = h / (m - 0.5)
+    x = np.arange(m) * w
+    R_ = np.zeros((m, m))
+    for i_, xi in enumerate(x):
+        R_[i_, 0] = norm.cdf(0.5 * w - xi + k)
+        for j_ in range(1, m):
+            R_[i_, j_] = norm.cdf((j_ + 0.5) * w - xi + k) - norm.cdf((j_ - 0.5) * w - xi + k)
+    return np.linalg.solve(np.eye(m) - R_, np.ones(m))[0]
+print("⟦CUSUM (k=0.5, h=4) average run length for N(0,1) residuals, Markov chain approximation (weeks):|CUSUM (k=0,5, h=4): comprimento médio de corrida para resíduos N(0,1), aproximação por cadeia de Markov (semanas):⟧", round(cusum_arl(), 1))
 ''')
 
 EX = {}
 def ex(k_, en, pt, code): EX[k_] = (en, pt, R(code))
 ex(1, "Describing the series", "Descrevendo a série", '''
-# 1. ⟦Weeks, mean, sd, range, block totals (cells of Sections 18.1 and 15.2)|Semanas, média, dp, faixa, totais dos blocos (células das Seções 18.1 e 15.2)⟧
+# 1. ⟦Weeks, mean, sd, range, block totals (cells of Sections 18.1 and 18.2)|Semanas, média, dp, faixa, totais dos blocos (células das Seções 18.1 e 18.2)⟧
 print(n, round(d["visits"].mean(), 1), round(d["visits"].std(), 1), d["visits"].min(), d["visits"].max(), blocks.tolist())
 ''')
 ex(2, "STL decomposition", "Decomposição STL", '''
@@ -385,7 +427,7 @@ print(np.round(mu_future).astype(int).tolist(), upper95.astype(int).tolist(), np
 ''')
 
 SECTIONS = [
-    ("18.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("18.1", "Introduction", "Introdução", "The network asks the following questions; the data are read below.", "A rede faz as seguintes perguntas; os dados são lidos abaixo.", "load"),
     ("18.2", "Trend, seasonality, and noise", "Tendência, sazonalidade e ruído", "What does the series consist of?", "De que se compõe a série?", "s2"),
     ("18.3", "Autocorrelation and stationarity", "Autocorrelação e estacionariedade", "How correlated are the weeks?", "Quão correlacionadas são as semanas?", "s3"),
     ("18.4", "A regression for counts", "Uma regressão para contagens", "Can a regression for counts describe the series?", "Uma regressão para contagens pode descrever a série?", "s4"),

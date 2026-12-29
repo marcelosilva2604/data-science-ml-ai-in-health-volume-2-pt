@@ -10,7 +10,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the group prenatal care program, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the group prenatal care program, through the department's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -23,7 +23,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, o programa de pré-natal em grupo, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, o programa de pré-natal em grupo, pelas perguntas do departamento. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -464,7 +464,7 @@ print(round(did_t, 3), round(b_t, 3), round(b_t - 50, 3), round(p_t, 4), np.roun
 ''')
 
 SECTIONS = [
-    ("16.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("16.1", "Introduction", "Introdução", "The department asks eight questions; the data are read below.", "O departamento faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("16.2", "Why the crude comparison fails, and the propensity score", "Por que a comparação bruta falha, e o escore de propensão", "Why does the comparison of enrolled and not enrolled not give the effect?", "Por que a comparação de inscritas e não inscritas não dá o efeito?", "s2"),
     ("16.3", "Matching", "Pareamento", "Can the women be made comparable by matching?", "As gestantes podem ser tornadas comparáveis por pareamento?", "s3"),
     ("16.4", "Weighting", "Ponderação", "Can they be made comparable by weighting?", "Podem ser tornadas comparáveis por ponderação?", "s4"),
@@ -472,7 +472,7 @@ SECTIONS = [
     ("16.6", "When propensity score methods fail", "Quando os métodos de escore de propensão falham", "When does the analysis fail?", "Quando a análise falha?", "s6"),
     ("16.7", "Difference-in-differences", "Diferença em diferenças", "What if the clinics, and not the women, were exposed?", "E se as clínicas, e não as gestantes, foram expostas?", "s7"),
     ("16.8", "Choosing between the designs", "Escolher entre os desenhos", "Which design to use?", "Que desenho usar?", "s8"),
-    ("16.9", "Reporting and what the committee can conclude", "Relato e o que o comitê pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
+    ("16.9", "Reporting and what the department can conclude", "Relato e o que o departamento pode concluir", "What must the report state?", "O que o relatório deve informar?", "s9"),
 ]
 
 

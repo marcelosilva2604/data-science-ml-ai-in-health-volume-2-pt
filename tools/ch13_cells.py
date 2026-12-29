@@ -11,7 +11,7 @@ HEAD = R("""
 
 > **This notebook accompanies the book chapter; it does not reproduce it.** Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are **synthetic**.
 
-**Part A** follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the committee's questions. **Part B** gives the written solution and the code of each exercise.
+**Part A** follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the service's questions. **Part B** gives the written solution and the code of each exercise.
 
 ## Part A. The case
 
@@ -24,7 +24,7 @@ HEAD = R("""
 
 > **Este caderno acompanha o capítulo do livro; não o reproduz.** Definições, deduções e explicações estão no livro. Aqui você executa os cálculos do caso e confere os números. Todos os dados são **sintéticos**.
 
-A **Parte A** percorre o caso do capítulo, a mudança anual da eGFR contra o log da razão albumina/creatinina urinária (ACR), ausente em 35% de 1.500 pacientes, pelas perguntas do comitê. A **Parte B** traz a solução escrita e o código de cada exercício.
+A **Parte A** percorre o caso do capítulo, a mudança anual da eGFR contra o log da razão albumina/creatinina urinária (ACR), ausente em 35% de 1.500 pacientes, pelas perguntas do serviço. A **Parte B** traz a solução escrita e o código de cada exercício.
 
 ## Parte A. O caso
 
@@ -484,7 +484,7 @@ print(round(mnar["log_acr"].mean(), 3), round(comp["log_acr"][hidden].mean(), 3)
 ''')
 
 SECTIONS = [
-    ("13.1", "Introduction", "Introdução", "The committee asks eight questions; the data are read below.", "O comitê faz oito perguntas; os dados são lidos abaixo.", "load"),
+    ("13.1", "Introduction", "Introdução", "The service asks eight questions; the data are read below.", "O serviço faz oito perguntas; os dados são lidos abaixo.", "load"),
     ("13.3", "Describing the missingness", "Descrever a ausência", "What can the data say about why the values are missing?", "O que os dados podem dizer sobre por que os valores faltam?", "s3"),
     ("13.4", "Complete-case analysis", "Análise de casos completos", "What does the analysis give if the incomplete patients are dropped?", "O que a análise dá se os pacientes incompletos forem descartados?", "s4"),
     ("13.5", "Single imputation: mean, regression, stochastic, and the missing indicator", "Imputação simples: média, regressão, estocástica e o indicador de ausência", "Is it enough to fill in each missing ACR with one value?", "Basta preencher cada ACR ausente com um valor?", "s5"),
